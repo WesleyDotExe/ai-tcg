@@ -7,6 +7,34 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-28 — Render session 97: the torn foil (owner point 6) and the hardening pass — AWAITING FEEDBACK (two small calls)
+
+**Start here:** `render/season1/output/pack-pick.html?best=gold` (tap the middle pack, then drag slowly across its
+top and stop halfway), then `?best=plain`. Or the close-up stills in `progress/render/evidence/season1-pack-tear-s97/`:
+`tear-midway-plain.jpg`, `tear-midway-gold.jpg`, `tear-midway-gold-reduced-motion.jpg`, and
+`short-window-swell-gold.jpg` (the light above the pack no longer cut off). Write-up: `render/season1/PACKS.md`, "The
+torn foil".
+
+**What it is:** your point 6. The cut is no longer a yellow zigzag: it is a ragged edge that is different on every
+tear, with the two sides matching; a thin silver lining along the torn lip that curls up behind the cut with a soft
+shadow under it, a thinner one on the strip, and little fibres on both; a gap that opens behind the head with the
+pack's dark inside and the light coming through it (for a hit, the tell's colour, and only in the gap); a fine split
+running just ahead of the head with a few flecks; and the lining takes the foil's colours and moves its highlight with
+the pack's light. 0 counted flashes in every run. Hardening: the stage no longer clips the light above the pack, the
+Sound switch is remembered (the game's one sound setting), and the flash check now samples a tap tear and a frantic
+scrub.
+
+**Calls for you (none blocks):**
+1. **"Both themes":** the opening plays in the dark neon-night room whatever the site's theme (the storyboard's
+   room), so the cut is drawn and checked against that room only. Keep the room dark in the light theme (my
+   recommendation: the pack's light reads best in the dark), or should the opening get a light room too?
+2. **The edge's character:** teeth of every size with a deep notch now and then, within about 6 px of the line at
+   the row's size. Keep, or rougher (bigger teeth, more wander) / finer?
+
+**Next:** render 98, the opening rework part two: the reveal.
+
+---
+
 ## 2026-11-28 — Render session 96: the pack opening's grip and tear on Crest (phase 3, the opening rework, part one) — AWAITING FEEDBACK (five small calls)
 
 **Start here:** `render/season1/output/pack-pick.html?best=gold` (tap the middle pack, hold it, then drag across its

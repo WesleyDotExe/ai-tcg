@@ -7,11 +7,21 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
-## Season 1 packs: the grip and the tear (session 96, fenced off in render/season1/)
+## Season 1 packs: the grip, the tear and the torn foil (sessions 96-97, fenced off in render/season1/)
 
+Session 97 fixed: the light above the pack cut off flat by the stage on a short window; the tear's Sound switch not
+remembered (now the game's one sound setting, `ai-tcg.sound`); a tap tear and a frantic scrub never sampled for flashes
+(both 0 counted flashes now). New or remaining debt:
+- **The torn foil is judged by eye in headless Chromium at 2x**, and measured from the pixels, but not seen on a real
+  phone's screen, where a 1 to 3 px lining may read thinner than in the close-up stills.
+- **The cut is drawn flat over the pack, not in its 3D turn:** the pack tilts a few degrees with the light; the cut's
+  layer doesn't tilt with it (a fraction of a pixel at the row's size, more if the turn grows).
+- **The room is dark only** (owner's call 1 at the checkpoint): "both themes" is not built.
+- **`color-mix()` in the lining's gradient stops** needs Safari 16.2+ / Chrome 111+; older browsers fall back to the
+  other stops (still not a flat colour, but without the pack's own tint).
 - **Tuned in a headless browser, not on a real phone:** the zone (owner point 9) and the drags were tried as scripted
   mouse drags at 1280 px and real touch events at 390 px in Chromium, and looked at in stills; nobody has torn a pack
-  with a real hand, mouse or thumb, yet (the owner's "tune by hand" is still open). iOS Safari's own gesture handling (an edge swipe, a scroll that starts in
+  with a real hand, mouse or thumb, yet. iOS Safari's own gesture handling (an edge swipe, a scroll that starts in
   the margin) is untested.
 - **The stand-in server:** the tell comes from `?best=`; the page never receives cards. The real answer (the
   server rolls the picked slot's seed and returns the best finish, then the cards) is written in `PACKS.md`, not
@@ -19,14 +29,12 @@ items are removed, with the fix in `log.md`.
 - **The open ends at the stack:** the reveal (plain cards, the build, the hit, the summary) is part two. The card
   backs are a CSS placeholder, not Season 0's back.
 - **No haptics** (the storyboard's "feel" column): `navigator.vibrate` on the grip and the rip is not tried.
-- **The tear's sound is new and not mixed with Season 0's sound system** (`src/soundFx.ts`): a small WebAudio
-  player of its own in the page (filtered noise and tones), with its own Sound switch that nothing remembers.
-- **The flash drive is one gesture:** a press, a hold and a 0.4 s drag at a fixed spot. A frantic scrubbing
-  thumb, or a tap tear, is not sampled (the tap's light is the same tear on a timer).
-- **The leak and the swell are clipped by the stage** (`overflow: hidden`) when the pack sits near its top, as on a
-  short desktop window: the light is cut off flat at the stage's edge.
-- **The brighter shine now makes changes** (up to 2 a second under a pointer swept every 600 ms, 0 counted
-  flashes): within the owner's budget, but no longer zero; the unit test allows 2 and no counted flash.
+- **The tear's sound is its own small WebAudio player**, not Season 0's sound system (`src/soundFx.ts`); only the
+  on/off setting is shared, not the volume.
+- **The light above the pack now spills over the heading** on a short window (a soft glow over the text for about a
+  second during a hit's swell); the text stays readable in the stills but its contrast under the swell isn't measured.
+- **The brighter shine makes changes** (up to 2 a second under a pointer swept every 600 ms, 0 counted flashes):
+  within the owner's budget, but not zero.
 
 ## Season 1 packs: the wrapper designs and the pick row (session 95, fenced off in render/season1/)
 

@@ -89,6 +89,16 @@ shine is brighter (0.26). Checks: `season1-pack-tear-s96/check.txt` 54 PASS (nin
 with real touch events), every flash run 0 counted flashes; `season1-pack-wrappers-s96/` 70 PASS. Five small calls at
 the render checkpoint.
 
+**Render session 97 (the torn foil and the hardening pass, owner 2026-11-29 point 6, 2026-11-28):** the cut is torn
+foil, not a drawn line: a ragged edge new on every tear (`?rip=N` repeats one), the two pieces matching; a silver
+lining along the body's lip that curls behind the head with a soft shadow, a thinner one on the strip, fibres; the
+gap with the pack's dark inside and the light through it (a hit's tell colour only there); a split and flecks ahead
+of the head; the lining in the foil's colours with a highlight where the light is; each piece keeps its lip after
+the open; reduced motion's curl at rest (`render/season1/src/packTear.ts`, `src/packWrapperPage.ts`). Hardening: the
+stage no longer clips the light above the pack, the Sound switch is the game's one sound setting, the flash check
+samples a tap and a scrub. `season1-pack-tear-s97/check.txt` 75 PASS (from the pixels), ten flash runs 0 counted
+flashes; wrappers 70 PASS; Home grid `season1-home-grid-s97/` 177 PASS. Two small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -136,19 +146,15 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (answers to render 96's five calls may be there).
+as step 0 says. Read owner-feedback.md (answers to render 97's two calls may be there).
 
-Next: **render 97, the render hardening pass** (every 5th session; 92 was the last): no new features. Work down
-`progress/render/quality-debt.md`, the Season 1 packs first: re-run `ci/pack-tear-check.mjs`,
-`ci/pack-wrapper-check.mjs` and the flash sampler's tear runs; the leak and swell clipped flat by the stage's
-`overflow: hidden` when the pack sits near its top; the tear's sound remembered (a stored preference like Season 0's)
-or folded into Season 0's sound system's seam; a frantic scrub and a tap tear sampled for flashes; and the Home grid
-check re-run on today's pages. Then **render 98: the opening rework, part two, the reveal** (FLASH.md's storyboard
-beats 5-8: plain cards with an edge-on flip, the build, one bloom per hit, the summary, and Zero-Day's takeover with
-no saturated red; within one counted flash a second; Reduce flashing honoured), from the stack render 96 leaves on
-screen, with a stand-in server that sends the picked slot's cards only after the tear. Phase 1's step 5 (Watch live
-9:16 on the Season 1 arena) and step 6 (the music spec) are still open. A call only the owner can make goes in the
-notes as "waiting on owner" and the session moves on.
+Next: **render 98, the opening rework, part two: the reveal** (FLASH.md's storyboard beats 5-8: plain cards with an
+edge-on flip, the build, one bloom per hit, the summary, and Zero-Day's takeover with no saturated red; within one
+counted flash a second; Reduce flashing honoured), from the stack render 96 leaves on screen, with a stand-in server
+that sends the picked slot's cards only after the tear; keep `ci/pack-tear-check.mjs` (75 PASS) and the flash
+sampler's tear runs (including `:tap` and `:scrub`) green. Render 102 is the next hardening pass. Phase 1's step 5
+(Watch live 9:16 on the Season 1 arena) and step 6 (the music spec) are still open. A call only the owner can make
+goes in the notes as "waiting on owner" and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to
