@@ -1,0 +1,19 @@
+open=0@zeroDay (picked, torn open and revealed to the summary (one drag across)), tapping as fast as the page allows: PASS
+  675 frames at 30 fps (22.5 s, 675 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 2 flashes (4 changes) from 19.23 s (flashed area 93% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.061 -> 0.025 at 20.90 s
+  single flashes big enough to count (over 25% of a field): 5.27 s (32%), 19.23 s (62%)
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/14%  0.27:1/10%  0.53:1/9%  0.80:0/4%  1.07:0/5%  1.33:0/9%  1.60:0/14%  1.87:1/17%
+    2.13:1/22%  2.40:2/43%  2.67:2/38%  2.93:2/30%  3.20:1/15%  3.47:0/2%  3.73:0/2%  4.00:1/8%
+    4.27:1/22%  4.53:2/43%  4.80:4/55%  5.07:3/50%  5.33:2/26%  5.60:1/21%  5.87:1/14%  6.13:1/7%
+    6.40:2/38%  6.67:1/19%  6.93:1/19%  7.20:1/12%  7.47:0/1%  7.73:0/1%  8.00:0/2%  8.27:0/2%
+    8.53:0/2%  8.80:0/2%  9.07:0/3%  9.33:0/8%  9.60:0/8%  9.87:0/9%  10.13:0/9%  10.40:0/10%
+    10.67:0/13%  10.93:0/13%  11.20:0/14%  11.47:0/14%  11.73:0/14%  12.00:0/14%  12.27:0/14%  12.53:0/13%
+    12.80:0/4%  13.07:0/7%  13.33:0/9%  13.60:0/9%  13.87:0/6%  14.13:0/5%  14.40:0/5%  14.67:0/5%
+    14.93:0/5%  15.20:0/6%  15.47:0/7%  15.73:0/7%  16.00:0/7%  16.27:0/7%  16.53:0/7%  16.80:0/6%
+    17.07:0/6%  17.33:0/7%  17.60:0/7%  17.87:0/14%  18.13:0/11%  18.40:2/36%  18.67:4/85%  18.93:4/91%
+    19.20:4/92%  19.47:3/78%  19.73:2/40%  20.00:2/41%  20.27:1/25%  20.53:1/19%  20.80:1/15%  21.07:0/2%
+    21.33:0/5%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:zeroDay,stages:4 | takeover:zeroDay,card:4 | terminal:5 | land:4,hit:true,finish:zeroDay | tap:key,act:summary,top:4 | summary:5 || lights: dim@5.90s=0.33 glow@5.90s=0.34 settle@6.99s=0.12 roomUp@6.99s=0 dim@7.40s=0.7 glow@7.40s=0.34 glow@8.70s=0.48 glow@10.00s=0.62 glow@11.29s=0.76 black@12.82s=0.94 terminal@13.52s=0.12 roomUp@19.48s=0 bloom@19.48s=0.62

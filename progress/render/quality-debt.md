@@ -20,7 +20,8 @@ Where the reveal falls short now:
   Season 1 reveal; the storyboard named only Zero-Day's. A call for the owner.
 - **The fastest thumb still makes one counted flash a pack** (a plain card's face flying off over the next card's
   back while that one turns): within the design's budget (one a second) and WCAG, but not none. At an owner's pace
-  there is none.
+  there is none, except a pack with no hit, whose first card turning over the dark deck measures 26% of a field (the
+  line is 25%): one counted flash.
 - **The summary's set bar, pity line and starter-hit note** (Season 0's summary has them) are not drawn: the stand-in
   doesn't send them and Season 1's set has no binder yet.
 - **"Open another" reloads to a fresh row;** on the site it should open the next waiting pack (or go to the Store).

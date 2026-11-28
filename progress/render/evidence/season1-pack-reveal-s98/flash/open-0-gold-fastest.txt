@@ -1,0 +1,15 @@
+open=0@gold (picked, torn open and revealed to the summary (one drag across)), tapping as fast as the page allows: PASS
+  447 frames at 30 fps (14.9 s, 447 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 2 flashes (4 changes) from 4.93 s (flashed area 60% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.01 -> 0.05 at 10.90 s
+  single flashes big enough to count (over 25% of a field): 5.23 s (30%), 12.03 s (34%)
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/16%  0.27:1/12%  0.53:1/11%  0.80:0/4%  1.07:0/5%  1.33:0/9%  1.60:0/13%  1.87:1/16%
+    2.13:1/21%  2.40:2/41%  2.67:2/37%  2.93:2/29%  3.20:1/13%  3.47:0/3%  3.73:0/3%  4.00:1/8%
+    4.27:1/21%  4.53:2/32%  4.80:3/42%  5.07:3/48%  5.33:2/35%  5.60:2/27%  5.87:1/15%  6.13:1/8%
+    6.40:2/36%  6.67:1/18%  6.93:1/18%  7.20:1/13%  7.47:0/1%  7.73:0/2%  8.00:0/2%  8.27:0/2%
+    8.53:0/2%  8.80:0/7%  9.07:0/8%  9.33:0/9%  9.60:0/9%  9.87:0/9%  10.13:2/37%  10.40:2/38%
+    10.67:2/37%  10.93:2/29%  11.20:2/41%  11.47:2/54%  11.73:2/54%  12.00:2/54%  12.27:0/11%  12.53:1/17%
+    12.80:1/17%  13.07:1/16%  13.33:1/11%  13.60:0/8%  13.87:0/8%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:gold,stages:3 | flip:4,mode:held,ms:1243 | land:4,hit:true,finish:gold | tap:key,act:summary,top:4 | summary:5 || lights: dim@5.90s=0.33 glow@5.90s=0.34 settle@6.99s=0.12 roomUp@6.99s=0 dim@7.40s=0.66 glow@7.40s=0.34 glow@8.47s=0.48 glow@9.54s=0.62 roomUp@12.02s=0 bloom@12.02s=0.565

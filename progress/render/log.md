@@ -7210,3 +7210,49 @@ functions with the module's. Esbuild wraps named inner arrow helpers in `__name(
 the shared functions keep their helpers inline. **Thin:** render/quality-debt.md (judged by eye in headless
 Chromium, not on a phone; the room is dark only). **Blocked:** nothing; two small calls at the render checkpoint.
 **Next:** render 98, the opening rework part two, the reveal.
+
+---
+
+## 2026-11-28 — Render session 98: the pack opening's reveal (phase 3, the opening rework, part two)
+
+**Lane:** render. The last merged PR (#207) is a render PR, which by TASKS.md's alternation would make this a game
+session, but the owner's 2026-11-22 point 7 runs the scheduled sessions on the render lane only; the newest owner
+entry (answers to render 97, both kept: marked handled) names this session "render 98, the opening rework part two
+(the reveal)". No open render PR. Started from origin/main at e0ecf16, which contains #207.
+
+**Built:** FLASH.md's storyboard beats 5-8 and the Zero-Day takeover on the pick page, from the stack the tear leaves.
+- `render/season1/src/packReveal.ts` (new, pure, shared with the page as `REVEAL_JS`): each card's plan on Season 0's
+  reveal ladder (snap / held / Zero-Day), the light levels (a glow that only climbs, one bloom per hit capped at
+  0.62, Reduce flashing's levels), the tap rule, the summary's fan, the Zero-Day terminal and colours, `redShare`,
+  and the stand-in server's answer (`answerOf`: what the page draws, no seed or odds).
+- `src/packRevealPage.ts` (new): the page's CSS and client: the deal (stack to deck), the edge-on snap, the fly, the
+  build (dim, stages, tremble, risers), the hit (bloom at least 1 s after the last big light, room up, ward, motes,
+  shake, bass, sting, the finish's shine after), Zero-Day (dark, the terminal typing above the card, the arrival and
+  the green and violet ring), the summary (a cross-fade into the fan, NEW stamps, pack points, Open another / Done),
+  input (tap, swipe, Enter / Space / right arrow), Reduce flashing and reduced motion.
+- `src/packWrapperPage.ts`: the tear asks for the cards when the cut completes (`__askCards`), the open starts the
+  reveal; the page loads `card-face.js` (Season 0's face, the website's bundle); the heading and help text.
+- `mockup/buildPacks.ts`: also writes `output/card-face.js` and `output/pack-standin.js` (real openings from the
+  economy's store, Season 0's showcase; refuses an untorn pack; loaded by the page only after the tear).
+- `flash/sample.ts`: `open=0@best[:flags]` (the whole opening to the summary, a key `--pace` ms after each card will
+  take one; the run's report lists what played and each light), and **the clock fix**: `clock.install()` let the
+  page's time keep flowing with real time, so on this machine the page's timers ran far ahead of the frames (a page
+  clock 22 s in at 6.7 s of frames); now paused (`pauseAt`), the page moves only by the frames' step.
+- `ci/pack-reveal-check.mjs` (new), `test/packReveal.test.ts` (new, 19).
+
+**Ran it:** `season1-pack-reveal-s98/check.txt` **37 PASS, 0 FAIL** (it caught the summary's fan spilling off a
+phone, a NEW badge under the next card, and the Zero-Day terminal over the card's top: all fixed).
+`season1-pack-tear-s98/check.txt` 75 PASS (the tear unchanged); tests: season1 195 of 195, the render suite 1284 of
+1284, typecheck clean. **The flash sampler** (`flash/`), the whole opening per run: the first pass (with the clock
+still flowing) looked like it failed; under the fixed clock the real faults showed and were fixed: the last card cut
+away as the fan popped in (now a cross-fade), the finishes' CSS sheen at full strength on a 300 px card (now 30%, 7 s
+a sweep), and with Reduce flashing a bright face widening from edge-on, Zero-Day's 1.5x arrival and a 12 px shake
+(now cross-fades and a 3 px cap). Final: every finish at the fastest tapping pace, at an owner's pace, with Reduce
+flashing and with reduced motion **passes WCAG**, no red; at an owner's pace worst 1-2 flashes' worth a second, the
+only counted flash a hit's bloom (a plain pack: one at 26% of a field, the first card turning); Reduce flashing 0
+counted flashes for Gold, Zero-Day and the Prototype. Details in `flash/summary*.txt`.
+
+**Worked:** the stand-in as a file loaded only after the tear (the "no card before the tear" rule checked by the
+requests themselves); Season 0's face bundle reused as is. **Thin:** render/quality-debt.md (Season 0's cards, no
+Prototype takeover, synthesised sound, headless only). **Blocked:** nothing; five small calls at the render
+checkpoint. **Next:** render 99, the Watch live tile in the new Home.

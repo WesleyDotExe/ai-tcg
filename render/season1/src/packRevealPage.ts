@@ -309,6 +309,8 @@ function bloom(colour, peak, size) {
 }
 function shake(px, ms) {
   if (REDUCED || !px) return;
+  // with Reduce flashing the jolt stays small: a bright card shaking 9-12 px flips the blocks along its edges (a counted flash on its own)
+  if (reducedFlash()) px = Math.min(px, 3);
   const frames = [], n = 10;
   for (let f = 0; f <= n; f++) { const a = px * (1 - f / n) * (1 - f / n); frames.push({ transform: f === n ? 'none' : 'translate(' + (a * (f % 2 ? -1 : 1)).toFixed(1) + 'px,' + (a * 0.5 * (f % 3 ? 1 : -1)).toFixed(1) + 'px)' }); }
   shakeEl.animate(frames, { duration: ms, easing: 'linear' });

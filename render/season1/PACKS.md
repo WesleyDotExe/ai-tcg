@@ -224,8 +224,8 @@ leaves on screen. Pure parts in `src/packReveal.ts` (shared with the page as `RE
   at 30% and 7 s a sweep: at full strength a Gold's band crossing a 300 px card read as two counted flashes a sweep.
 - **Reduce flashing:** the bloom 0.07, the glows 0.08-0.17, the dims 0.35 at most, the settle 0.05; and the cards
   themselves: a face cross-fades in over as long as its turn would take (a bright face widening from edge-on, or
-  Zero-Day's arriving at 1.5x, was itself a counted flash with every light already low), and cards fade off instead
-  of flying. **Reduced
+  Zero-Day's arriving at 1.5x, was itself a counted flash with every light already low), cards fade off instead
+  of flying, and the hit's shake stays under 3 px (a bright card jolting 9-12 px flipped the blocks along its edges). **Reduced
   motion:** the faces cross-fade (200 ms) instead of turning, cards slide off, no tremble, no shake, no motes, the
   ring and the cursor still; the moments are kept (the Gold still lands its bloom).
 
