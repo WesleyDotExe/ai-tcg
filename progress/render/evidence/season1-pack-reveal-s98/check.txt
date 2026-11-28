@@ -5,10 +5,10 @@ PASS stand-in: a pack that isn't torn gets no cards (refused: the pack is not to
 PASS deal: the stack the tear left became the deck: five backs (5), 300 px wide; the old stack hidden (hidden)
 PASS beat 5: a plain card turns in 150 ms about its long edge: 92% of its width a quarter of the way, 4% at the middle (edge-on: a sliver, never a full-card cut), 100% at the end
 PASS beat 5: the next tap flies the card off and turns the one under it, one tap a card ({"tap":"key","act":"fly","top":0} {"fly":0} {"flip":1,"mode":"snap"})
-PASS beat 6: the Rare waits face down and glowing for its own tap (top 3, down; glow 0.15, under the flash line)
+PASS beat 6: the Rare waits face down and glowing for its own tap (top 3, down; glow 0.14, under the flash line)
 PASS beat 6: taps during the build are ignored (2 ignored; still card 4)
 PASS beat 6: a Rare isn't a hit: it lands on a soft settle (0.12), no bloom
-PASS beat 6: the Gold's build, sampled every 250 ms until its flip: the room dims (to 0.66), the back's glow only climbs (0.31 0.34 0.34 0.34 0.44 0.48 0.48 0.48 0.56 0.62 0.62 0.62 0.62), the card trembles
+PASS beat 6: the Gold's build, sampled every 250 ms until its flip: the room dims (to 0.66), the back's glow only climbs (0.30 0.34 0.34 0.34 0.44 0.48 0.48 0.48 0.55 0.62 0.62 0.62), the card trembles
 PASS beat 6: three stages in the tell's colours, each brighter (#7fe3ff 0.34, #c48bff 0.48, #ffcf6a 0.62)
 PASS beat 7: one bloom for the Gold, in its colour (#ffcf6a), at 0.56 near its peak (capped at 0.62), more than a second after any other big light
 PASS beat 7: the bloom has fallen (0.000), the room is back up (0.000), and the Gold's own shine is on (true)

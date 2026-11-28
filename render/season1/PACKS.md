@@ -218,7 +218,14 @@ leaves on screen. Pure parts in `src/packReveal.ts` (shared with the page as `RE
 - **Beat 8, the summary:** the cards fan in 70 ms apart with their finish chips; NEW stamps land one by one with a
   soft chord each; the pack points and how many are new; **Open another** (a fresh row here; on the site, the next
   pack) and **Done**. A Prototype pack's sixth card is in the deck and the fan. On a phone the fan closes up to fit.
-- **Reduce flashing:** the bloom 0.07, the glows 0.08-0.17, the dims 0.35 at most, the settle 0.05. **Reduced
+- **Tuned by the flash check (the same session):** the last card first cut away and the fan popped in, a counted
+  flash on top of the bloom's fall: now the deck fades out as the fan fades in (500 / 650 ms) and the fan's finishes
+  start their shine once it has settled. The finishes' lasting shine (Season 0's CSS sheens) at the reveal's size is
+  at 30% and 7 s a sweep: at full strength a Gold's band crossing a 300 px card read as two counted flashes a sweep.
+- **Reduce flashing:** the bloom 0.07, the glows 0.08-0.17, the dims 0.35 at most, the settle 0.05; and the cards
+  themselves: a face cross-fades in over as long as its turn would take (a bright face widening from edge-on, or
+  Zero-Day's arriving at 1.5x, was itself a counted flash with every light already low), and cards fade off instead
+  of flying. **Reduced
   motion:** the faces cross-fade (200 ms) instead of turning, cards slide off, no tremble, no shake, no motes, the
   ring and the cursor still; the moments are kept (the Gold still lands its bloom).
 

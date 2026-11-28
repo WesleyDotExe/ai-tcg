@@ -65,6 +65,9 @@ export const REVEAL_CSS = `
 .sumbar .acts { display: flex; gap: 10px; }
 .sumbar .acts button { font-size: 14px; padding: 9px 18px; }
 .sumbar .acts button.primary { background: #c9d4ff; color: #0b1030; border-color: transparent; }
+/* The finishes' lasting shine (Season 0's CSS sheens) at the reveal's size: softer and slower. At full strength a
+   gold sheen's band crossing a 300 px card read as two counted flashes a sweep (render 98's flash runs). */
+.rc .face[class*="fx-css-"]::after, .fan .face[class*="fx-css-"]::after { opacity: .3; animation-duration: 7s; }
 @media (prefers-reduced-motion: reduce) { .rc .ring.turn, .term .cur.blink { animation: none; } }
 `;
 
@@ -203,11 +206,16 @@ function advance(how) {
 }
 window.__revealKey = () => advance('key');
 
+// Reduced motion, or Reduce flashing (render 98: a bright face sweeping in edge-on, or arriving large, was itself a
+// counted flash with the lights already low): the face cross-fades in instead, over as long as the turn would take.
+const fades = () => REDUCED || reducedFlash();
 function turn(k, ms) { // the flip: about the long edge, edge-on at the middle (a sliver, never a full-card cut)
-  if (REDUCED) {
-    k.el.querySelector('.rf').animate([{ opacity: 0 }, { opacity: 1 }], { duration: REVEAL.fadeMs, fill: 'forwards' });
-    k.el.querySelector('.rb').animate([{ opacity: 1 }, { opacity: 0 }], { duration: REVEAL.fadeMs, fill: 'forwards' });
-    return REVEAL.fadeMs;
+  if (fades()) {
+    const d = REDUCED ? REVEAL.fadeMs : Math.max(REVEAL.fadeMs * 2, ms);
+    k.el.classList.add('fade');
+    k.el.querySelector('.rf').animate([{ opacity: 0 }, { opacity: 1 }], { duration: d, easing: 'ease-in-out', fill: 'forwards' });
+    k.el.querySelector('.rb').animate([{ opacity: 1 }, { opacity: 0 }], { duration: d, easing: 'ease-in-out', fill: 'forwards' });
+    return d;
   }
   k.el.querySelector('.rin').animate([{ transform: 'rotateY(0deg)' }, { transform: 'rotateY(180deg)' }], { duration: ms, easing: ms > 300 ? 'cubic-bezier(.45,0,.2,1)' : 'ease-in-out', fill: 'forwards' });
   return ms;
@@ -221,8 +229,8 @@ function snapFlip(i) {
 }
 function fly(i) {
   const k = R.cards[i]; if (!k || k.gone) return; k.gone = true;
-  const a = REDUCED
-    ? k.el.animate([{ opacity: 1, transform: k.el.style.transform }, { opacity: 0, transform: k.el.style.transform + ' translateX(40%)' }], { duration: REVEAL.fadeMs, fill: 'forwards' })
+  const a = fades()
+    ? k.el.animate([{ opacity: 1, transform: k.el.style.transform }, { opacity: 0, transform: k.el.style.transform + (REDUCED ? '' : ' translateX(40%)') }], { duration: REDUCED ? REVEAL.fadeMs : REVEAL.fadeMs * 2, fill: 'forwards' })
     : k.el.animate([{ transform: k.el.style.transform, opacity: 1 }, { transform: 'translate(135%, -6%) rotate(16deg)', opacity: 0 }], { duration: REVEAL.flyMs, easing: 'cubic-bezier(.4,0,.8,.6)', fill: 'forwards' });
   a.onfinish = () => { k.el.style.visibility = 'hidden'; };
   R.events.push({ fly: i });
@@ -358,9 +366,8 @@ function arrive(i) {
   const k = R.cards[i], L = k.light;
   ramp(termEl, 0, ZERO_DAY.fadeMs);
   // 7c: the card arrives large and settles, one bloom in the cold green-white, the ring a slow turning band of green and violet
-  const ms = REDUCED ? REVEAL.fadeMs : 600;
-  turn(k, ms);
-  if (!REDUCED) k.el.animate([{ scale: ZERO_DAY.fromScale }, { scale: 1 }], { duration: ZERO_DAY.arriveMs, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'none' });
+  const ms = turn(k, 600);
+  if (!fades()) k.el.animate([{ scale: ZERO_DAY.fromScale }, { scale: 1 }], { duration: ZERO_DAY.arriveMs, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'none' });
   later(() => {
     bloom(REVEAL_COLOURS.zeroDayBloom, L.bloom, 1.05);
     ramp(blackEl, 0, 1000, 'ease-in-out'); logLight('roomUp', 0);
