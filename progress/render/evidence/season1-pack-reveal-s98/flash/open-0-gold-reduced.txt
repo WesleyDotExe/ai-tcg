@@ -1,0 +1,17 @@
+open=0@gold (picked, torn open and revealed to the summary (one drag across)), reduced motion, tapping 900 ms after the page is ready: PASS
+  585 frames at 30 fps (19.5 s, 585 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 15.53 s (flashed area 75% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.011 -> 0.073 at 15.57 s
+  single flashes big enough to count (over 25% of a field): 15.60 s (39%)
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/0%  0.27:1/0%  0.53:1/0%  0.80:0/0%  1.07:0/0%  1.33:0/0%  1.60:0/0%  1.87:0/1%
+    2.13:1/16%  2.40:1/17%  2.67:1/17%  2.93:1/16%  3.20:0/1%  3.47:1/0%  3.73:1/0%  4.00:1/0%
+    4.27:1/0%  4.53:0/0%  4.80:0/3%  5.07:0/3%  5.33:0/3%  5.60:0/3%  5.87:0/0%  6.13:0/4%
+    6.40:0/4%  6.67:0/4%  6.93:0/4%  7.20:0/0%  7.47:1/0%  7.73:1/0%  8.00:1/0%  8.27:0/0%
+    8.53:0/0%  8.80:0/0%  9.07:0/3%  9.33:0/2%  9.60:0/3%  9.87:0/3%  10.13:0/3%  10.40:0/0%
+    10.67:0/0%  10.93:0/0%  11.20:0/0%  11.47:0/0%  11.73:0/0%  12.00:0/0%  12.27:0/0%  12.53:0/0%
+    12.80:0/0%  13.07:0/0%  13.33:0/0%  13.60:0/0%  13.87:0/0%  14.13:0/0%  14.40:0/0%  14.67:1/0%
+    14.93:1/4%  15.20:2/75%  15.47:2/75%  15.73:2/39%  16.00:1/11%  16.27:0/11%  16.53:0/10%  16.80:0/10%
+    17.07:1/11%  17.33:1/15%  17.60:1/15%  17.87:1/9%  18.13:0/6%  18.40:0/6%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:200 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:gold,stages:3 | flip:4,mode:held,ms:200 | land:4,hit:true,finish:gold | tap:key,act:summary,top:4 | summary:5 || lights: dim@9.20s=0.33 glow@9.20s=0.34 settle@10.00s=0.12 roomUp@10.00s=0 dim@12.20s=0.66 glow@12.20s=0.34 glow@13.27s=0.48 glow@14.34s=0.62 roomUp@15.78s=0 bloom@15.78s=0.565

@@ -1,0 +1,21 @@
+open=0@zeroDay (picked, torn open and revealed to the summary (one drag across)), reduced motion, tapping 900 ms after the page is ready: PASS
+  840 frames at 30 fps (28.0 s, 840 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 23.97 s (flashed area 80% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.016 -> 0.076 at 23.87 s
+  single flashes big enough to count (over 25% of a field): 24.00 s (44%)
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/0%  0.27:1/0%  0.53:1/0%  0.80:0/0%  1.07:0/0%  1.33:0/0%  1.60:0/1%  1.87:0/1%
+    2.13:1/21%  2.40:1/23%  2.67:1/22%  2.93:1/22%  3.20:0/1%  3.47:1/0%  3.73:1/0%  4.00:1/0%
+    4.27:1/0%  4.53:0/0%  4.80:0/10%  5.07:0/10%  5.33:0/10%  5.60:0/10%  5.87:0/0%  6.13:0/2%
+    6.40:0/2%  6.67:0/2%  6.93:0/2%  7.20:0/0%  7.47:0/0%  7.73:0/0%  8.00:0/0%  8.27:0/0%
+    8.53:0/0%  8.80:0/0%  9.07:0/3%  9.33:0/2%  9.60:0/3%  9.87:0/3%  10.13:0/3%  10.40:0/0%
+    10.67:0/0%  10.93:0/0%  11.20:0/0%  11.47:0/0%  11.73:0/0%  12.00:0/0%  12.27:0/0%  12.53:0/0%
+    12.80:0/0%  13.07:0/0%  13.33:0/0%  13.60:0/0%  13.87:0/0%  14.13:0/0%  14.40:0/0%  14.67:0/0%
+    14.93:0/0%  15.20:0/0%  15.47:0/0%  15.73:0/0%  16.00:0/0%  16.27:0/0%  16.53:0/0%  16.80:0/0%
+    17.07:0/0%  17.33:0/0%  17.60:0/4%  17.87:0/7%  18.13:0/9%  18.40:0/9%  18.67:0/6%  18.93:0/5%
+    19.20:0/5%  19.47:0/5%  19.73:0/5%  20.00:0/6%  20.27:0/7%  20.53:0/7%  20.80:0/7%  21.07:0/7%
+    21.33:0/7%  21.60:0/6%  21.87:0/6%  22.13:0/7%  22.40:0/7%  22.67:0/5%  22.93:0/3%  23.20:1/3%
+    23.47:2/79%  23.73:2/80%  24.00:2/80%  24.27:2/32%  24.53:1/0%  24.80:1/9%  25.07:1/21%  25.33:1/4%
+    25.60:1/4%  25.87:1/9%  26.13:1/5%  26.40:1/4%  26.67:0/0%  26.93:0/0%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:200 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:zeroDay,stages:4 | takeover:zeroDay,card:4 | terminal:5 | land:4,hit:true,finish:zeroDay | tap:key,act:summary,top:4 | summary:5 || lights: dim@9.20s=0.33 glow@9.20s=0.34 settle@10.00s=0.12 roomUp@10.00s=0 dim@12.20s=0.7 glow@12.20s=0.34 glow@13.50s=0.48 glow@14.80s=0.62 glow@16.10s=0.76 black@17.63s=0.94 terminal@18.32s=0.12 roomUp@24.09s=0 bloom@24.09s=0.62
