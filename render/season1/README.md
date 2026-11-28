@@ -124,7 +124,8 @@ The owner's plan, phase 3, the opening rework's first part, on Crest, with the o
 Written up in `PACKS.md`, "The grip and the tear".
 
 - `src/packTear.ts`: the grab zone, the gesture (any direction), the tremble, the torn edge and its two clips, the
-  honest tell's light per finish; shared with the page as `TEAR_JS`.
+  honest tell's light per finish; shared with the page as `TEAR_JS`. Render 97: the torn foil (a ragged edge per
+  tear, the silver lining and curl, the gap with the light inside, fibres, the split and flecks at the tip).
 - `src/packWrapperPage.ts` (`TEAR_CLIENT`) -> `output/pack-pick.html?best=plain|gold|zeroDay|...`: the grip, the tear,
   the open, the sound, Reduce flashing.
 - `test/packTear.test.ts`; `ci/pack-tear-check.mjs` (headless Chromium, a mouse and real touch events);

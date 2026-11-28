@@ -3,7 +3,7 @@
 // crooked path), the tremble, the torn edge, the honest tell's light, and the
 // page (no row buttons, no way back after a pick: points 6-7).
 import { describe, expect, it } from "vitest";
-import { cutLength, inZone, isHit, OPEN, TEAR, TEAR_JS, TEAR_Y, tearLight, tearProgress, tearZone, tornClips, tornEdge, trembleAmp, trembleAt } from "../src/packTear.js";
+import { cutLength, cutRun, cutShape, FOIL, inZone, isHit, liningWidths, OPEN, pieceLips, TEAR, TEAR_JS, TEAR_Y, tearLight, tearProgress, tearZone, tipFlecks, tornClips, tornEdge, tornFibres, trembleAmp, trembleAt } from "../src/packTear.js";
 import { packPickPage } from "../src/packWrapperPage.js";
 import { REDUCED_CEILING } from "../src/openingStoryboard.js";
 
@@ -71,22 +71,93 @@ describe("the grip", () => {
   });
 });
 
-describe("the torn edge", () => {
-  it("is jagged, stays near the line under the crimp, and spans the pack", () => {
-    const e = tornEdge();
-    expect(e[0]!.x).toBe(0); expect(e[e.length - 1]!.x).toBe(100);
-    for (const p of e) { expect(Math.abs(p.y - TEAR_Y)).toBeLessThanOrEqual(2.2); }
-    for (let k = 1; k < e.length; k++) expect(e[k]!.x).toBeGreaterThan(e[k - 1]!.x);
-    const ups = e.slice(1).filter((p, k) => (p.y - TEAR_Y) * (e[k]!.y - TEAR_Y) < 0).length;
-    expect(ups).toBeGreaterThan(e.length / 2); // it zigzags
-    expect(tornEdge(96)).toEqual(tornEdge(96));
+describe("the torn edge (owner 2026-11-29, point 6: torn foil, not a drawn line)", () => {
+  const ys = (pts: { y: number }[]) => pts.map((p) => p.y);
+  it("spans the pack, stays near the line under the crimp, and runs left to right", () => {
+    for (const rip of [1, 96, 4242, 987654321]) {
+      const e = tornEdge(rip);
+      expect(e[0]!.x).toBe(0); expect(e[e.length - 1]!.x).toBe(100);
+      for (const p of e) expect(Math.abs(p.y - TEAR_Y)).toBeLessThanOrEqual(FOIL.reach + 1e-9);
+      for (let k = 1; k < e.length; k++) expect(e[k]!.x).toBeGreaterThan(e[k - 1]!.x);
+    }
   });
-  it("cuts the pack in two pieces along the same line", () => {
-    const { body, strip } = tornClips();
+  it("is ragged, not a regular zigzag: uneven spacing, teeth of every size, never the same twice", () => {
+    for (const rip of [1, 96, 4242]) {
+      const e = tornEdge(rip);
+      const gaps = e.slice(1).map((p, k) => p.x - e[k]!.x), steps = e.slice(1).map((p, k) => Math.abs(p.y - e[k]!.y));
+      const spread = (a: number[]) => { const m = a.reduce((s, v) => s + v, 0) / a.length; return Math.sqrt(a.reduce((s, v) => s + (v - m) ** 2, 0) / a.length) / m; };
+      expect(spread(gaps)).toBeGreaterThan(0.35); // a regular zigzag's spacing spread is about 0.1
+      expect(spread(steps)).toBeGreaterThan(0.45); // and its teeth are all one size
+      expect(Math.max(...steps)).toBeGreaterThan(4 * Math.min(...steps.filter((v) => v > 0)));
+      const turns = e.slice(1, -1).filter((p, k) => (p.y - e[k]!.y) * (e[k + 2]!.y - p.y) < 0).length;
+      expect(turns).toBeGreaterThan(e.length * 0.4); // still jagged all along
+      expect(e.length).toBeGreaterThan(30);
+    }
+    expect(tornEdge(96)).toEqual(tornEdge(96));
+    expect(ys(tornEdge(96))).not.toEqual(ys(tornEdge(97)));
+  });
+  it("cuts the pack in two pieces along the same line, so the two sides match", () => {
+    const { body, strip } = tornClips(tornEdge(4242));
     expect(body).toMatch(/^polygon\(/); expect(strip).toMatch(/^polygon\(/);
     const pts = (s: string) => s.slice(8, -1).split(", ");
     const mid = (s: string) => pts(s).filter((p) => !/-30%|130%/.test(p));
     expect(mid(body)).toEqual(mid(strip).reverse());
+    expect(mid(body).length).toBe(tornEdge(4242).length);
+  });
+  it("has an uneven silver lining, thinner on the strip, and fibres hanging from both lips", () => {
+    const e = tornEdge(5), w = liningWidths(e, 5), sw = liningWidths(e, 6, FOIL.stripLining);
+    expect(w.length).toBe(e.length);
+    for (const v of w) { expect(v).toBeGreaterThanOrEqual(FOIL.lining[0]); expect(v).toBeLessThanOrEqual(FOIL.lining[1]); }
+    expect(Math.max(...w) - Math.min(...w)).toBeGreaterThan(0.2);
+    expect(Math.max(...sw)).toBeLessThan(Math.min(...w) + 0.01);
+    const f = tornFibres(e, 5);
+    expect(f.length).toBeGreaterThanOrEqual(FOIL.fibres[0]); expect(f.length).toBeLessThanOrEqual(FOIL.fibres[1]);
+    expect(f.some((x) => x.side === "body") && f.some((x) => x.side === "strip")).toBe(true);
+    for (const x of f) { expect(x.side === "body" ? x.y2 > x.y : x.y2 < x.y).toBe(true); expect(Math.hypot(x.x2 - x.x, x.y2 - x.y)).toBeLessThan(1.8); }
+  });
+});
+
+describe("the cut, drawn", () => {
+  const e = tornEdge(4242), w = liningWidths(e, 4242), sw = liningWidths(e, 4243, FOIL.stripLining), f = tornFibres(e, 4242);
+  const parse = (s: string) => s.split(" ").map((p) => { const [x, y] = p.split(",").map(Number); return { x: x!, y: y! }; });
+  it("runs from the side it starts, ends at the head, and the split runs a little ahead of it (and of the finger)", () => {
+    const r = cutRun(e, 0.4, 1), l = cutRun(e, 0.4, -1);
+    expect(r[0]!.x).toBe(0); expect(r[r.length - 1]!.x).toBeCloseTo(40, 5);
+    expect(l[0]!.x).toBe(100); expect(l[l.length - 1]!.x).toBeCloseTo(60, 5);
+    const s = cutShape(e, w, sw, f, 0.4, 1, 0, false);
+    const tip = parse(s.tip);
+    expect(tip[tip.length - 1]!.x).toBeCloseTo(40 + FOIL.tipLead, 5);
+  });
+  it("opens a gap behind the head (none at the head), and wider once the strip lifts", () => {
+    const s = cutShape(e, w, sw, f, 0.6, 1, 0, false), g = parse(s.gap), n = g.length / 2;
+    const at = (k: number) => g[k]!.y - g[g.length - 1 - k]!.y; // body side minus strip side, at the same point
+    expect(at(n - 1)).toBeCloseTo(0, 5); // at the head
+    expect(at(0)).toBeCloseTo(FOIL.gap, 1); // far behind it
+    const lifted = parse(cutShape(e, w, sw, f, 1, 1, 1, false).gap);
+    expect(lifted[0]!.y - lifted[lifted.length - 1]!.y).toBeCloseTo(FOIL.gap + FOIL.gapOpen, 1);
+  });
+  it("curls the lip behind the head; under reduced motion the curl is drawn at rest, the same all along", () => {
+    const thick = (s: string) => { const p = parse(s), n = p.length / 2; return [p[p.length - 1]!.y - p[0]!.y, p[n]!.y - p[n - 1]!.y]; };
+    const [behind = 0, head = 0] = thick(cutShape(e, w, sw, f, 0.6, 1, 0, false).lip);
+    expect(behind / w[0]!).toBeCloseTo(1 + FOIL.curl, 2); expect(head).toBeLessThan(behind);
+    const still = cutShape(e, w, sw, f, 0.6, 1, 0, true);
+    const p = parse(still.lip), n = p.length / 2;
+    for (let k = 0; k < n; k++) { const i = Math.max(0, e.findIndex((q) => q.x >= p[k]!.x - 1e-6)); expect(p[p.length - 1 - k]!.y - p[k]!.y).toBeCloseTo(w[i]! * (1 + FOIL.curl), 2); }
+    expect(still.shadow.length).toBeGreaterThan(0);
+  });
+  it("shows only the fibres the cut has passed, and flecks just ahead of the head that hold still when the cut does", () => {
+    const s = cutShape(e, w, sw, f, 0.5, 1, 0, false);
+    for (const x of s.fibres) expect(x.x).toBeLessThanOrEqual(50);
+    expect(s.fibres.length).toBeLessThan(f.length + 1);
+    const fl = tipFlecks(s.head!, 1, 0.5, 4242);
+    expect(fl).toEqual(tipFlecks(s.head!, 1, 0.5, 4242));
+    for (const c of fl) { expect(c.x).toBeGreaterThan(s.head!.x); expect(c.x - s.head!.x).toBeLessThan(3.2); }
+    expect(tipFlecks(s.head!, -1, 0.5, 4242).every((c) => c.x < s.head!.x)).toBe(true);
+  });
+  it("gives each piece its own lip once they part, right on the shared edge", () => {
+    const L = pieceLips(e, w, sw), b = parse(L.body), st = parse(L.strip);
+    expect(b.slice(0, e.length)).toEqual(e.map((p) => ({ x: p.x, y: p.y })));
+    expect(st.slice(e.length).reverse()).toEqual(e.map((p) => ({ x: p.x, y: p.y })));
   });
 });
 
@@ -123,14 +194,28 @@ describe("the page", () => {
     expect(h).not.toMatch(/Pick this pack|Back to the row/);
   });
   it("runs the same functions as here, and the open's numbers", () => {
-    const f = new Function(`${TEAR_JS}; return { tearZone, tearProgress, cutLength, trembleAt, TORN, OPEN };`)() as {
-      tearZone: typeof tearZone; tearProgress: typeof tearProgress; cutLength: typeof cutLength; trembleAt: typeof trembleAt; TORN: { edge: unknown; clips: unknown }; OPEN: typeof OPEN };
+    const f = new Function(`${TEAR_JS}; return { tearZone, tearProgress, cutLength, trembleAt, tornEdge, tornClips, liningWidths, tornFibres, cutShape, pieceLips, tipFlecks, OPEN };`)() as {
+      tearZone: typeof tearZone; tearProgress: typeof tearProgress; cutLength: typeof cutLength; trembleAt: typeof trembleAt; tornEdge: typeof tornEdge; tornClips: typeof tornClips;
+      liningWidths: typeof liningWidths; tornFibres: typeof tornFibres; cutShape: typeof cutShape; pieceLips: typeof pieceLips; tipFlecks: typeof tipFlecks; OPEN: typeof OPEN };
     expect(f.tearZone(phone, true)).toEqual(tearZone(phone, true));
     expect(f.tearProgress(1, 2, 80, 40, 160, 90)).toEqual(tearProgress(1, 2, 80, 40, 160, 90));
     expect(f.cutLength(0.37)).toBe(cutLength(0.37));
     expect(f.trembleAt(333, 200)).toEqual(trembleAt(333, 200));
-    expect(f.TORN).toEqual({ edge: tornEdge(), clips: tornClips() });
+    const e = tornEdge(31337), w = liningWidths(e, 31337), sw = liningWidths(e, 31338, FOIL.stripLining), fb = tornFibres(e, 31337);
+    expect(f.tornEdge(31337)).toEqual(e); expect(f.tornClips(e)).toEqual(tornClips(e));
+    expect(f.liningWidths(e, 31337)).toEqual(w); expect(f.tornFibres(e, 31337)).toEqual(fb);
+    expect(f.cutShape(e, w, sw, fb, 0.43, -1, 0.2, false)).toEqual(cutShape(e, w, sw, fb, 0.43, -1, 0.2, false));
+    expect(f.pieceLips(e, w, sw)).toEqual(pieceLips(e, w, sw));
+    expect(f.tipFlecks({ x: 40, y: 12 }, 1, 0.4, 7)).toEqual(tipFlecks({ x: 40, y: 12 }, 1, 0.4, 7));
     expect(f.OPEN).toEqual(OPEN);
+  });
+  it("draws the cut with no flat colour of its own: the lips are the foil's gradient, the leak only shows through the gap", () => {
+    expect(h).not.toMatch(/id="cutedge"|stroke="rgba\(235,240,255/);
+    expect(h).toMatch(/id="cutlip" fill="url\(#lining\)"/);
+    expect(h).toMatch(/clip-path="url\(#gapclip\)"><polyline id="cutleak"/);
+    const stops = /<linearGradient id=\\?"lining\\?"[^]*?<\/linearGradient>/.exec(h)![0].match(/<stop /g)!;
+    expect(stops.length).toBeGreaterThanOrEqual(6);
+    expect(h).toMatch(/var\(--fc\)/);
   });
   it("carries the tell's light per finish, and still no seed, card or odds line", () => {
     const lights = JSON.parse(/<script type="application\/json" id="tear-lights">(.*?)<\/script>/.exec(h)![1]!);

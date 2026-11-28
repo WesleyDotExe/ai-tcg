@@ -7170,3 +7170,43 @@ pushing the phone's pack 16 px off screen: moved under the stage). Flash sampler
 exercise the browser's own touch-action rules. **Thin:** render/quality-debt.md (no real hand has torn a pack yet;
 the stand-in server; no haptics). **Blocked:** nothing; five small calls at the render checkpoint. **Next:** render 97
 is the hardening pass; then part two of the opening (the reveal).
+
+---
+
+## 2026-11-28 — Render session 97: the torn foil and the hardening pass (the owner's 2026-11-29 point 6)
+
+**Lane:** render. The last merged PR (#206) is a render PR, which by TASKS.md's alternation would make this a game
+session, but the owner's 2026-11-22 point 7 runs the scheduled sessions on the render lane only; the newest owner
+entry names this session ("render 97, the hardening pass (with point 6, or right after it)"). No open render PR.
+Started from origin/main at 7095aca, which contains #206.
+
+**Built** (all in `render/season1/`; no Season 0 page changed):
+- `src/packTear.ts`: the torn foil as pure geometry, shared with the page: `ripRandom`, a ragged `tornEdge(rip)`
+  (uneven spacing, teeth of every size, a deep notch now and then, a slow wander; within 2.2 units of the line),
+  `liningWidths`, `tornFibres`, `cutRun`, `cutShape` (the gap, the body's lip with its curl, the shadow, the strip's
+  lip, the split ahead of the head, the fibres passed), `pieceLips` (each piece's lip once parted), `tipFlecks`,
+  tuning in `FOIL`. A plain pack's light in the gap 0.3 -> 0.45 (reduced 0.12 -> 0.18) so the light inside shows.
+- `src/packWrapperPage.ts`: `FOIL_DEFS` (the lining's gradient of the foil's colours, its highlight, the gap's dark,
+  the gap's clip, two blurs) and the new `drawCut` / `cutLight`: no stroke of its own; a new edge per tear (`?rip=N`
+  repeats one); the pieces carry their lips after the open. Hardening: `.pick.picked` no longer clips the light
+  above the pack (`overflow-y: visible`, `overflow-x: clip`); the Sound switch is the game's one sound setting
+  (Season 0's `ai-tcg.sound`, `{ muted, volume }`), remembered.
+- `flash/sample.ts`: `tear=MS@best:tap` and `:scrub` (a tap on the top; a frantic thumb, five times a second for
+  1.6 s), flags joined with `+`.
+- `ci/pack-tear-check.mjs`: the foil's checks (from the pixels: the lip bright and varying, the gap darker, a Gold's
+  gap gold and its lip not, a plain gap blue), a new edge per tear, matching pieces, the highlight following the
+  light, reduced motion's resting curl, the short window, the phone's width, the sound setting; close-up stills of
+  the tear midway, plain and for a hit. `test/packTear.test.ts` 16 -> 24.
+
+**Ran it:** `season1-pack-tear-s97/check.txt` **75 PASS, 0 FAIL** (on the way it caught the `?rip=` parameter being
+ignored: a `\d` regex lost its backslash inside the page's template string, so the "repeatable" stills were random;
+replaced with a plain number check). Flash sampler, ten runs (plain, Gold, Zero-Day, Reduce flashing, a tap, two
+scrubs, the sweep; Gold and a scrub with reduced motion): **0 counted flashes**, no red, every tear run opened
+(`flash/`). `season1-pack-wrappers-s97/check.txt` 70 PASS; `season1-home-grid-s97/` 177 PASS, 0 FAIL, 1 OPEN (Music L,
+waiting on the music spec). Tests: season1 176 of 176, the render suite 1265 of 1265, typecheck clean.
+
+**Worked:** drawing the cut as layered polygons from one pure shape function; the tests compare the page's own
+functions with the module's. Esbuild wraps named inner arrow helpers in `__name()`, which the page doesn't have, so
+the shared functions keep their helpers inline. **Thin:** render/quality-debt.md (judged by eye in headless
+Chromium, not on a phone; the room is dark only). **Blocked:** nothing; two small calls at the render checkpoint.
+**Next:** render 98, the opening rework part two, the reveal.

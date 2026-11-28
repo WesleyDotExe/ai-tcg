@@ -137,13 +137,54 @@ held 0.9 s, then a drag across in 0.4 s): plain, Gold, Zero-Day, Gold with Reduc
 motion all **0 counted flashes**, worst 2 flashes' worth of changes a second, no red
 (`progress/render/evidence/season1-pack-tear-s96/`).
 
+## The torn foil (render session 97)
+
+The owner's 2026-11-29 entry, point 6: the cut should look like torn foil, not a drawn line (render 96 drew a flat
+zigzag stroke over the pack). Pure geometry in `src/packTear.ts` (`tornEdge`, `liningWidths`, `tornFibres`,
+`cutRun`, `cutShape`, `pieceLips`, `tipFlecks`, tuning in `FOIL`, all in pack units of 100 x 160), shared with the page
+as `TEAR_JS`; the paints (`FOIL_DEFS`) and the drawing (`drawCut`, `cutLight`) in `src/packWrapperPage.ts`.
+
+- **A ragged edge, new on every tear.** Uneven spacing (0.6 to 4.2 units between points), teeth of every size with
+  now and then a deep notch, sometimes two the same way, over a slow wander; within 2.2 units of the line under the
+  crimp. Every tear draws its own edge from a random `rip` (cosmetic only: it has nothing to do with the cards and
+  the page still holds no card, seed or odds); `?rip=N` draws a given one, so the checks' stills are repeatable.
+  Both pieces are clipped along the one edge, so they match like real torn foil.
+- **The foil's layers.** The printed face is the pack itself; along the body's torn lip a thin silver lining of
+  uneven width (0.42 to 1.05 units, about 1 to 3 px at the row's size), the strip's lip a thinner one; the body's
+  lip curls up behind the head of the cut (more of the lining shows, up to 1.55 times) with a soft shadow under it;
+  small fibres (8 to 14 strands, short and curved) hang from both lips once the cut has passed them.
+- **The gap.** Behind the head the two lips part (to 2.3 units, about 6 px), wider as the strip lifts at the end
+  of the tear; inside is the pack's dark, with the light inside coming through: a plain pack's room blue, a hit's
+  tell colour (a Gold's gold). The tell's light is clipped to the gap, so it never colours the line.
+- **At the finger.** A fine split runs 3.2 units ahead of the head (which already leads the finger), with four tiny
+  flecks just ahead of it, placed from the rip and how far the cut has run: they shift as the cut moves and hold
+  still when it stops; the scraps still curl off the head.
+- **Never a flat colour.** The lining is a gradient of the foil's colours (a silver mixed with the pack's own
+  colour, pastel holo hues and a darker band), sliding with the pack's holo, with a highlight that sits where the
+  pack's light is (pointer, tilt or sweep). The cut has no stroke of its own.
+- **Once parted** each piece carries its lip: the body its silver lining and curl's shadow, the strip its thin one.
+- **Reduced motion** keeps the look; the curl is drawn at rest, the same all along the cut, so nothing moves but the
+  cut itself. Reduce flashing lowers the gap's light with the rest (a plain pack's gap 0.45, 0.18 reduced).
+- **Hardening (the same session):** once a pack is picked the stage no longer clips the light above it
+  (`overflow-y: visible`; it still clips sideways), so on a short window the leak and the swell aren't cut off flat
+  at the stage's top; the flash sampler drives a tap tear and a frantic scrubbing drag as well as one drag.
+
+**Checks:** `ci/pack-tear-check.mjs` (74 PASS: render 96's 54 plus the foil's: the lip filled with the gradient and
+no stroke; from the pixels, the lip bright and varying along the cut, the gap darker, a Gold's gap gold and its lip
+not, a plain gap blue; the split and flecks at the head, fibres behind it; a new edge per tear and the same for the
+same rip; the pieces matching point for point and each carrying a lip; the highlight following the sweep; reduced
+motion's resting curl; the short window and the phone), `test/packTear.test.ts` (24), and the flash sampler, ten runs
+(one drag, a tap, a scrub, plain, Gold, Zero-Day, Reduce flashing, reduced motion): all **0 counted flashes**, no red.
+Stills: `progress/render/evidence/season1-pack-tear-s97/tear-midway-plain.jpg`, `tear-midway-gold.jpg` (close up),
+`tear-midway-gold-reduced-motion.jpg`, `short-window-swell-gold.jpg`.
+
 ## Checks
 
     npx tsx season1/mockup/buildPacks.ts                 # (in render/) -> season1/output/pack-wrappers.html, pack-pick.html
     npx vitest run season1/test/packWrapper.test.ts      # (in render/) 19 tests: layout, set name, light, row motion
     node render/season1/ci/pack-wrapper-check.mjs         # headless Chromium -> progress/render/evidence/season1-pack-wrappers-s96/
-    node render/season1/ci/pack-tear-check.mjs            # the grip and the tear -> progress/render/evidence/season1-pack-tear-s96/
-    npx tsx render/season1/flash/sample.ts --page render/season1/output/pack-pick.html --runs tear=6000@gold,tear=6000@gold:reduced --out ...
+    node render/season1/ci/pack-tear-check.mjs            # the grip, the tear and the torn foil -> progress/render/evidence/season1-pack-tear-s97/
+    npx tsx render/season1/flash/sample.ts --page render/season1/output/pack-pick.html --runs tear=6000@gold,tear=6000@gold:reduced,tear=6000@gold:tap,tear=6000@gold:scrub --out ...
     npx tsx render/season1/flash/sample.ts --page render/season1/output/pack-pick.html --runs idle=10000,sweep=8000 --out ...
 
 `ci/pack-wrapper-check.mjs` measures: print inside the safe area and inside its own region, nothing overlapping, the

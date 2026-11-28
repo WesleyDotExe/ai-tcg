@@ -25,8 +25,19 @@
 // the tell's colour, for a plain pack it doesn't; the reduced-flash setting
 // lowers it. The open: the strip flies off, the stack rises, the pick event
 // carried only the slot. Reduced motion: no tremble, no scraps, still opens.
+// The torn foil (render session 97; the owner's 2026-11-29 entry, point 6):
+// the edge is ragged and new on every tear (and the same for the same ?rip);
+// the two pieces part along one edge, each carrying its own lip; the cut has
+// no flat line of its own: the lips are the foil's gradient, measured from the
+// pixels (bright, and varying along the cut), the light inside shows through
+// the gap (a hit's tell colour there, never on the lip; a plain pack's room
+// blue); the lining's highlight follows the light; the tip runs ahead of the
+// head with flecks; reduced motion draws the curl at rest. Stills of the tear
+// midway, plain and for a hit, close up. The stage no longer clips the light
+// above a picked pack (a hardening fix: on a short window the leak and the
+// swell were cut off flat at the stage's top).
 // Fails on any miss. Writes check.txt and stills to
-// progress/render/evidence/season1-pack-tear-s96/ (or the folder given).
+// progress/render/evidence/season1-pack-tear-s97/ (or the folder given).
 //
 //   node render/season1/ci/pack-tear-check.mjs [outDir]
 
@@ -36,7 +47,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
-const out = resolve(process.argv[2] ?? join(season1, '../../progress/render/evidence/season1-pack-tear-s96'));
+const out = resolve(process.argv[2] ?? join(season1, '../../progress/render/evidence/season1-pack-tear-s97'));
 mkdirSync(out, { recursive: true });
 const { loadChromium } = await import(pathToFileURL(resolve(season1, '../ci/pw.mjs')).href);
 const chromium = await loadChromium();
@@ -51,7 +62,7 @@ const note = (s) => lines.push(`     ${s}`);
 const DESK = { width: 1280, height: 900 }, PHONE = { width: 390, height: 844 };
 
 async function open(q, opts = {}) {
-  const ctx = await browser.newContext({ viewport: opts.phone ? PHONE : DESK, deviceScaleFactor: 1, reducedMotion: opts.reduce ? 'reduce' : 'no-preference', hasTouch: !!opts.phone, isMobile: !!opts.phone });
+  const ctx = await browser.newContext({ viewport: opts.view ?? (opts.phone ? PHONE : DESK), deviceScaleFactor: opts.dsf ?? 1, reducedMotion: opts.reduce ? 'reduce' : 'no-preference', hasTouch: !!opts.phone, isMobile: !!opts.phone });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
@@ -251,7 +262,7 @@ for (const [q, what, test] of [['?best=plain', 'a plain pack', (op) => op === 0]
   const a = { x: b.l + b.w * 0.12, y: b.t + b.h * 0.07 };
   await page.mouse.move(a.x, a.y); await page.mouse.down();
   for (let k = 1; k <= 6; k++) { await page.mouse.move(a.x + k * b.w * 0.035, a.y + k * 1.5); await page.waitForTimeout(40); }
-  await page.screenshot({ path: join(out, 'tear-midway-gold.jpg'), type: 'jpeg', quality: 88 });
+  await page.screenshot({ path: join(out, 'tear-midway-gold-drag.jpg'), type: 'jpeg', quality: 88 });
   const mid = await O(page);
   for (let k = 7; k <= 12; k++) { await page.mouse.move(a.x + k * b.w * 0.035, a.y + k * 1.5); await page.waitForTimeout(30); }
   await page.mouse.up();
@@ -266,6 +277,146 @@ for (const [q, what, test] of [['?best=plain', 'a plain pack', (op) => op === 0]
   ok(!!strip && /polygon/.test(strip.clip) && !strip.live, `open: the strip above the torn edge comes away as its own piece and flies off (${JSON.stringify(strip)})`);
   ok(o.phase === 'opened' && stack.n === 5 && stack.top >= stack.pickTop, `open: five cards rise out as a stack, backs up, and settle on screen (stack top ${Math.round(stack.top)} px, the stage's top ${Math.round(stack.pickTop)} px)`);
   ok(!g.errors.length, `open: no page error${g.errors.length ? `: ${g.errors.join(' | ')}` : ''}`);
+  await g.ctx.close();
+}
+
+// ---------- the torn foil (owner 2026-11-29, point 6) ----------
+// Pixels of a screenshot, read back through a canvas in the page.
+async function pixels(page, png, pts) {
+  return page.evaluate(async ({ src, pts }) => {
+    const img = new Image(); img.src = src; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+    const x = c.getContext('2d'); x.drawImage(img, 0, 0);
+    return pts.map((p) => { const d = x.getImageData(Math.round(p.x), Math.round(p.y), 1, 1).data; return [d[0], d[1], d[2]]; });
+  }, { src: 'data:image/png;base64,' + png.toString('base64'), pts });
+}
+const lum = ([r, g, b]) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+// Drag the cut to about 40% across from the left, in small steps, and hold there.
+async function tearMidway(g, b) {
+  const a = { x: b.l + b.w * 0.12, y: b.t + b.h * 0.07 };
+  await g.page.mouse.move(a.x, a.y); await g.page.mouse.down();
+  for (let k = 1; k <= 6; k++) { await g.page.mouse.move(a.x + k * b.w * 0.035, a.y + k * 1.5); await g.page.waitForTimeout(40); }
+  await g.page.waitForTimeout(250);
+}
+// Where to sample, in screen px: points on the body's lip and in the gap, behind the head (from the page's own shape).
+const samplePoints = (page) => page.evaluate(() => {
+  const ov = document.querySelector('.slot.chosen .ov').getBoundingClientRect(), O = window.__open;
+  const sx = ov.width / 100, sy = ov.height / 160;
+  const sh = cutShape(FT.edge, FT.widths, FT.stripWidths, FT.fibres, O.cut, O.dir, O.gapOpen, false);
+  const run = cutRun(FT.edge, O.cut, O.dir), head = run[run.length - 1];
+  const lip = [], gap = [];
+  for (const p of run) {
+    const behind = Math.abs(head.x - p.x); if (behind < 12 || p.x < 3) continue;
+    const i = Math.max(0, FT.edge.findIndex((q) => q.x >= p.x - 1e-6));
+    const w = FT.widths[i] * (1 + FOIL.curl * smooth(behind / FOIL.curlRamp)), gp = FOIL.gap * smooth(behind / FOIL.gapRamp);
+    lip.push({ x: ov.left + p.x * sx, y: ov.top + (p.y + w / 2) * sy });
+    gap.push({ x: ov.left + p.x * sx, y: ov.top + (p.y - gp / 2) * sy });
+  }
+  return { lip, gap, cut: O.cut, rip: O.rip, lipFill: document.getElementById('cutlip').getAttribute('fill'), tip: !!document.getElementById('cuttip').getAttribute('points'), flecks: document.querySelectorAll('#cutflecks circle').length, fibres: document.querySelectorAll('#cutfibres path').length, edgeStroke: !!document.getElementById('cutedge') };
+});
+const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+const foil = {};
+for (const best of ['plain', 'gold']) {
+  const g = await open(`?design=crest&best=${best}&rip=4242&light=still`, { dsf: 2 });
+  const b = await pickCentre(g);
+  await tearMidway(g, b);
+  const sp = await samplePoints(g.page);
+  await g.page.screenshot({ path: join(out, `tear-midway-${best}.jpg`), type: 'jpeg', quality: 90, clip: { x: b.l - 24, y: b.t - 24, width: b.w + 48, height: b.h * 0.3 } });
+  await g.page.screenshot({ path: join(out, `tear-midway-${best}-whole.jpg`), type: 'jpeg', quality: 85 });
+  const png = await g.page.screenshot({ type: 'png', scale: 'css' });
+  const lipPx = await pixels(g.page, png, sp.lip), gapPx = await pixels(g.page, png, sp.gap);
+  foil[best] = { sp, lipPx, gapPx };
+  const lipL = lipPx.map(lum), gapRB = mean(gapPx.map(([r, , bl]) => r - bl));
+  ok(sp.lipFill === 'url(#lining)' && !sp.edgeStroke, `${best}: the cut has no drawn line: the lip is filled with the foil's gradient (${sp.lipFill}), the old flat stroke is gone`);
+  ok(mean(lipL) > 0.3 && Math.max(...lipL) - Math.min(...lipL) > 0.08, `${best}: the lip reads as bright silver foil, never one flat colour: luminance ${mean(lipL).toFixed(2)} on average, from ${Math.min(...lipL).toFixed(2)} to ${Math.max(...lipL).toFixed(2)} along the cut (${lipL.length} points)`);
+  ok(mean(gapPx.map(lum)) < mean(lipL) * 0.8, `${best}: the gap is the pack's dark inside with the light coming through (luminance ${mean(gapPx.map(lum)).toFixed(3)}, under the lip's ${mean(lipL).toFixed(2)})`);
+  if (best === 'gold') ok(gapRB > 40 && mean(lipPx.map(([r, , bl]) => r - bl)) < gapRB * 0.6, `gold: the tell's colour glows through the gap (red minus blue ${gapRB.toFixed(0)} there), not on the lip (${mean(lipPx.map(([r, , bl]) => r - bl)).toFixed(0)}): the line is not coloured by the tell`);
+  else ok(gapRB < 0, `plain: the light in the gap is the room's own blue (red minus blue ${gapRB.toFixed(0)}), no tell`);
+  ok(sp.tip && sp.flecks >= 3 && sp.fibres >= 1, `${best}: at the finger, the split runs ahead of the head with ${sp.flecks} flecks; ${sp.fibres} fibres left along the cut so far`);
+  ok(!g.errors.length, `${best}: no page error${g.errors.length ? `: ${g.errors.join(' | ')}` : ''}`);
+  await g.ctx.close();
+}
+note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (close up, 2x), and the whole page beside each`);
+// a new edge on every tear; the same edge for the same rip; the pieces match
+{
+  const shapes = [];
+  for (const q of ['', '', '&rip=4242', '&rip=4242']) {
+    const g = await open('?design=crest&best=gold' + q);
+    const b = await pickCentre(g);
+    const a = { x: b.l + b.w * 0.2, y: b.t + b.h * 0.08 };
+    await gesture(g, line(a, { x: a.x + b.w * 0.4, y: a.y }));
+    await g.page.waitForTimeout(1900);
+    shapes.push(await g.page.evaluate(() => {
+      const body = document.querySelector('.slot.chosen .pw:not(.strip)').style.clipPath, strip = document.querySelector('.slot.chosen .pw.strip').style.clipPath;
+      const mid = (s) => s.replace(/^polygon\(|\)$/g, '').split(', ').filter((p) => !/-30%|130%/.test(p));
+      return { rip: window.__open.rip, body: mid(body), strip: mid(strip), lips: document.querySelectorAll('.slot.chosen svg.lips').length, phase: window.__open.phase };
+    }));
+    await g.ctx.close();
+  }
+  const [a, b2, c, d] = shapes;
+  ok(a.rip !== b2.rip && JSON.stringify(a.body) !== JSON.stringify(b2.body), `foil: every tear gets its own edge (two tears: rip ${a.rip} and ${b2.rip}, ${a.body.length} and ${b2.body.length} points, different)`);
+  ok(JSON.stringify(c.body) === JSON.stringify(d.body) && c.rip === 4242, `foil: the same rip draws the same edge (?rip=4242 twice)`);
+  ok(shapes.every((s) => JSON.stringify(s.body) === JSON.stringify(s.strip.slice().reverse())), `foil: the two pieces are cut along the one edge, so the strip's edge matches the body's, point for point, on all four tears`);
+  ok(shapes.every((s) => s.lips === 2 && s.phase === 'opened'), `foil: once parted, each piece carries its own lip (the body's silver lining and curl, the strip's thin one): ${shapes.map((s) => s.lips).join(', ')} lip layers`);
+}
+// the lining's highlight follows the light
+{
+  const g = await open('?design=crest&best=plain&rip=77&light=sweep');
+  const b = await pickCentre(g);
+  await tearMidway(g, b);
+  const xs = [];
+  for (let k = 0; k < 5; k++) { xs.push(await g.page.evaluate(() => +document.getElementById('liningspec').getAttribute('x1'))); await g.page.waitForTimeout(700); }
+  await g.page.mouse.up();
+  ok(new Set(xs.map((x) => x.toFixed(1))).size >= 3, `foil: the lining's highlight moves with the scene's light (the slow sweep: its left edge at ${xs.map((x) => x.toFixed(1)).join(', ')} pack units)`);
+  await g.ctx.close();
+}
+// reduced motion keeps the look, the curl at rest
+{
+  const g = await open('?design=crest&best=gold&rip=4242', { reduce: true });
+  const b = await pickCentre(g);
+  await tearMidway(g, b);
+  const r = await g.page.evaluate(() => { const O = window.__open; return { drawn: document.getElementById('cutlip').getAttribute('points'), still: cutShape(FT.edge, FT.widths, FT.stripWidths, FT.fibres, O.cut, O.dir, O.gapOpen, true).lip, moving: cutShape(FT.edge, FT.widths, FT.stripWidths, FT.fibres, O.cut, O.dir, O.gapOpen, false).lip, gap: !!document.getElementById('cutgap').getAttribute('points'), shadow: !!document.getElementById('cutshadow').getAttribute('points') }; });
+  await g.page.screenshot({ path: join(out, 'tear-midway-gold-reduced-motion.jpg'), type: 'jpeg', quality: 88, clip: { x: b.l - 24, y: b.t - 24, width: b.w + 48, height: b.h * 0.3 } });
+  ok(r.drawn === r.still && r.drawn !== r.moving && r.gap && r.shadow, `reduced motion: the torn foil keeps its look (the gap, the lip, the shadow) with the curl drawn at rest, the same all along the cut (not growing behind the head)`);
+  await g.ctx.close();
+}
+// hardening: the Sound switch is the game's one sound setting (Season 0's 'ai-tcg.sound'), remembered
+{
+  const ctx = await browser.newContext({ viewport: DESK });
+  const page = await ctx.newPage();
+  await page.goto(url('?design=crest'));
+  await page.waitForTimeout(300);
+  const first = await page.evaluate(() => document.getElementById('sound').checked);
+  await page.click('#sound');
+  const stored = await page.evaluate(() => localStorage.getItem('ai-tcg.sound'));
+  await page.reload(); await page.waitForTimeout(300);
+  const after = await page.evaluate(() => document.getElementById('sound').checked);
+  await page.evaluate(() => localStorage.setItem('ai-tcg.sound', JSON.stringify({ muted: false, volume: 0.4 })));
+  await page.reload(); await page.waitForTimeout(300);
+  const s0on = await page.evaluate(() => document.getElementById('sound').checked);
+  await page.click('#sound');
+  const kept = await page.evaluate(() => JSON.parse(localStorage.getItem('ai-tcg.sound')));
+  ok(first && JSON.parse(stored).muted === true && !after && s0on && kept.muted === true && kept.volume === 0.4,
+    `hardening: the Sound switch is remembered in the game's one sound setting (on at first; off -> ${stored}; off again after a reload; Season 0's "on" turns it on, and switching it off keeps Season 0's volume: ${JSON.stringify(kept)})`);
+  await ctx.close();
+}
+// hardening: the stage no longer clips the light above a picked pack (a short window)
+{
+  const g = await open('?design=crest&best=gold', { view: { width: 1280, height: 640 } });
+  const b = await pickCentre(g);
+  const r = await g.page.evaluate(() => { const p = document.getElementById('pick'), cs = getComputedStyle(p), l = document.querySelector('.slot.chosen .leak').getBoundingClientRect(), pr = p.getBoundingClientRect(); return { ox: cs.overflowX, oy: cs.overflowY, leakTop: l.top, pickTop: pr.top, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }; });
+  const a = { x: b.l + b.w * 0.2, y: b.t + b.h * 0.08 };
+  await gesture(g, line(a, { x: a.x + b.w * 0.4, y: a.y }));
+  await g.page.waitForTimeout(500);
+  await g.page.screenshot({ path: join(out, 'short-window-swell-gold.jpg'), type: 'jpeg', quality: 85 });
+  ok(r.oy === 'visible' && r.ox === 'clip' && r.leakTop < r.pickTop && r.sw <= r.cw, `hardening: on a 640 px tall window the light above the pack (it starts ${Math.round(r.pickTop - r.leakTop)} px above the stage) is no longer cut off flat by the stage (overflow-y ${r.oy}), and it still clips sideways (overflow-x ${r.ox}; page ${r.sw} px wide in ${r.cw})`);
+  await g.ctx.close();
+}
+{
+  const g = await open('?design=crest&best=gold', { phone: true });
+  await pickCentre(g);
+  const r = await g.page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
+  ok(r.sw <= r.cw, `hardening: on a phone the picked pack's light never widens the page (${r.sw} px in ${r.cw})`);
   await g.ctx.close();
 }
 
@@ -286,7 +437,7 @@ for (const [q, what, test] of [['?best=plain', 'a plain pack', (op) => op === 0]
 }
 
 await browser.close();
-lines.unshift(`Season 1 pack opening, the grip and the tear (render session 96): ${pass} PASS, ${fail} FAIL`, '');
+lines.unshift(`Season 1 pack opening, the grip, the tear and the torn foil (render sessions 96-97): ${pass} PASS, ${fail} FAIL`, '');
 writeFileSync(join(out, 'check.txt'), lines.join('\n') + '\n');
 console.log(lines.join('\n'));
 process.exitCode = fail ? 1 : 0;
