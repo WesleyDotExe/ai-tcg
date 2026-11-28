@@ -178,12 +178,68 @@ motion's resting curl; the short window and the phone), `test/packTear.test.ts` 
 Stills: `progress/render/evidence/season1-pack-tear-s97/tear-midway-plain.jpg`, `tear-midway-gold.jpg` (close up),
 `tear-midway-gold-reduced-motion.jpg`, `short-window-swell-gold.jpg`.
 
+## The reveal (render session 98)
+
+Phase 3's second part (the owner's plan: "the reveal and big-pull moments within the flash limit, plus a
+reduced-flash setting"), FLASH.md's storyboard beats 5-8 and the Zero-Day takeover, from the stack of backs the tear
+leaves on screen. Pure parts in `src/packReveal.ts` (shared with the page as `REVEAL_JS`), the page's CSS and client in
+`src/packRevealPage.ts`. Look at `output/pack-pick.html?best=gold` (or `plain`, `foil`, `fullArt`, `glitch`, `secret`,
+`prototype`, `zeroDay`): pick, tear, then tap through.
+
+- **The stand-in server, asked only after the tear.** The page still holds no card, seed or odds: once the cut has
+  run to the far edge it loads `pack-standin.js` and asks it for the picked slot's cards (`{ slot, best, torn: true }`);
+  the stand-in refuses a pack that isn't torn and answers after a short wait like a network's. Its packs are real
+  openings from the economy's own store (Season 0's showcase, `src/packDemo.ts`), cut by `answerOf` to what the page
+  draws (no seed, no odds, no pity). Season 1 has no card list yet, so the cards and faces are Season 0's.
+- **The faces** are Season 0's own (`card-face.js`: the website's face bundle, `packFaceHtml`, the same face the
+  Collection and Season 0's opening draw), with their text fit and their finishes' lasting looks.
+- **The deal:** the stack becomes the deck, card for card (the same backs, scaled from the stack's place to the
+  deck's), so nothing changes but their size.
+- **Beat 5, plain cards:** a tap (or a swipe, Enter, Space or the right arrow) turns the card about its long edge in
+  150 ms, edge-on at the middle (4% of its width: a sliver, never a full-card cut), with a snap a step higher each
+  card; the next tap flies it off to the right (300 ms) and turns the one under it, so a plain card is one tap.
+- **Beat 6, the build:** a held card (Season 0's ladder: a plain Rare or Mythic, Foil and up) waits face down and
+  glowing (low, 0.1-0.2) for its own tap; the tap dims the room (500 ms) and the back climbs its glow stages in the
+  tell's colours, each brighter (0.34, 0.48, 0.62, 0.76), never dropping between them, with a riser per stage, while
+  the card trembles faster each stage. Its timing is Season 0's (`revealBuildOf`: the owner's escalation). Taps
+  during the build and the hold are ignored, so a double tap can't skip a reveal.
+- **Beat 7, the hit:** the flip (slow for a big pull), then for a hit (Full Art or better) **one bloom**, from the
+  card in its finish's colour, rising over 250 ms and falling over 900, capped at 0.34 + 0.3 x the ladder's weight
+  (0.62 at most), at least a second after the last big light; the room comes back up behind it over 700 ms; the
+  faction's ward flares and turns (a thin ring), motes in the faction's colour (both mixed 60/40 with white, so even
+  Aegis's orange is under WCAG's saturated red), a shake by tier, a bass hit and a sting; the finish's own shine
+  starts once the bloom has fallen. A held card that isn't a hit lands on a soft settle under the flash line: no
+  bloom.
+- **Zero-Day's takeover** (7a-7c): the room falls to black over 600 ms with the card hanging still; a terminal types
+  ZERO-DAY DETECTED and the breach lines in phosphor green above the card, the breach a slip of the text's lines
+  (motion), the cursor blinking at 1.25 Hz; then the card turns and arrives from 1.5x, one bloom in a cold
+  green-white, the room comes back, and a slow turning band of green and violet rings the card (no saturated red
+  anywhere: Season 0's red-to-green ring is gone).
+- **Beat 8, the summary:** the cards fan in 70 ms apart with their finish chips; NEW stamps land one by one with a
+  soft chord each; the pack points and how many are new; **Open another** (a fresh row here; on the site, the next
+  pack) and **Done**. A Prototype pack's sixth card is in the deck and the fan. On a phone the fan closes up to fit.
+- **Reduce flashing:** the bloom 0.07, the glows 0.08-0.17, the dims 0.35 at most, the settle 0.05. **Reduced
+  motion:** the faces cross-fade (200 ms) instead of turning, cards slide off, no tremble, no shake, no motes, the
+  ring and the cursor still; the moments are kept (the Gold still lands its bloom).
+
+**Checks:** `ci/pack-reveal-check.mjs` (37 PASS: the stand-in not even requested before the tear, asked once for
+the picked slot after it, refusing an untorn pack; the deck; the edge-on turn measured mid-animation; one tap a plain
+card; the waiting glow; ignored taps; the Rare's settle without a bloom; the Gold's build sampled every 250 ms, only
+climbing; one bloom near its cap a second clear of other lights; the shine after it; the summary's five cards, NEW
+badges on top, the chip, the points, the buttons; a pack with no hit, no bloom, seven taps; Zero-Day's dark, terminal,
+arrival and ring, every colour's red share measured on screen (0.42 at most); the Prototype's six cards; Reduce
+flashing's levels; reduced motion; a phone with real touch taps and a swipe, the fan inside the screen; Open another),
+`test/packReveal.test.ts` (19), and the flash sampler's `open=` runs (below and in
+`progress/render/evidence/season1-pack-reveal-s98/flash/`).
+
 ## Checks
 
     npx tsx season1/mockup/buildPacks.ts                 # (in render/) -> season1/output/pack-wrappers.html, pack-pick.html
     npx vitest run season1/test/packWrapper.test.ts      # (in render/) 19 tests: layout, set name, light, row motion
     node render/season1/ci/pack-wrapper-check.mjs         # headless Chromium -> progress/render/evidence/season1-pack-wrappers-s96/
     node render/season1/ci/pack-tear-check.mjs            # the grip, the tear and the torn foil -> progress/render/evidence/season1-pack-tear-s97/
+    node render/season1/ci/pack-reveal-check.mjs          # the reveal -> progress/render/evidence/season1-pack-reveal-s98/
+    npx tsx render/season1/flash/sample.ts --page render/season1/output/pack-pick.html --pace 0 --runs open=0@gold,open=0@zeroDay,open=0@gold:reduced --out ...
     npx tsx render/season1/flash/sample.ts --page render/season1/output/pack-pick.html --runs tear=6000@gold,tear=6000@gold:reduced,tear=6000@gold:tap,tear=6000@gold:scrub --out ...
     npx tsx render/season1/flash/sample.ts --page render/season1/output/pack-pick.html --runs idle=10000,sweep=8000 --out ...
 

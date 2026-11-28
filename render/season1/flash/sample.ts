@@ -28,7 +28,9 @@
 // pick page: Enter picks at 0.6 s, the pack is gripped at 1.5 s for 0.9 s, then
 // dragged across its top in 0.4 s; then left until MS; `@gold` is the best card's
 // finish the stand-in server answers with, `:reduced` turns Reduce flashing on; render 97: `:tap` tears with a tap on the top instead,
-// `:scrub` with a frantic thumb scrubbing back and forth five times a second for 1.6 s; flags join with `+`). The driving taps as soon as the page takes a tap,
+// `:scrub` with a frantic thumb scrubbing back and forth five times a second for 1.6 s; flags join with `+`)
+// or `open=MS[@best[:flags]]` (render session 98: the same pick and tear, then the reveal driven to its summary: Enter
+// `pace` ms after each card will take a tap, through every flip, build, hit and takeover; ends 1.5 s into the summary). The driving taps as soon as the page takes a tap,
 // which is the fastest an owner can go: the worst case for flashes per
 // second. --reduce runs with prefers-reduced-motion: reduce.
 //
@@ -85,7 +87,7 @@ const launchArgs = {
 // A plain browser for turning kept PNG frames into JPEG stills.
 const plain = stills ? await chromium.launch() : null;
 
-interface RunResult { run: string; report: FlashReport; ended: string; taps: number; drawn: number; label: string; errors: string[]; secs: { capture: number; measure: number } }
+interface RunResult { run: string; report: FlashReport; ended: string; taps: number; drawn: number; label: string; errors: string[]; secs: { capture: number; measure: number }; trace?: string }
 
 // A run's file name: no '@' or ':' (tear=6000@gold:reduced -> tear-6000-gold-lessflash).
 // (render 97: the flags after ':' join with '+': tear=6000@gold:reduced+scrub -> tear-6000-gold-lessflash-scrub.)
@@ -118,15 +120,20 @@ async function sampleRun(browser: any, run: string): Promise<RunResult> {
   const errors: string[] = [];
   p.on("pageerror", (e: Error) => errors.push(String(e)));
   await p.clock.install({ time: new Date("2026-11-23T00:00:00Z") });
+  // Render 98: install() alone lets the page's clock keep flowing with real time as well as by runFor, so on a slow
+  // machine (a frame takes ~0.3 s of real time to draw and measure) the page's timers ran far ahead of the frames:
+  // an open run's page clock was 22 s in at 6.7 s of frames, every setTimeout-driven beat squeezed together. Paused,
+  // the page's time moves only when the sampler moves it, frame by frame (FLASH.md's "not exact" note).
+  await p.clock.pauseAt(new Date("2026-11-23T00:00:00.500Z"));
   // The page's sparks, jitter and glitches use Math.random: seeded, so a run
   // gives the same frames every time.
   await p.addInitScript(() => { let a = 0x85f1a5; Math.random = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; });
   const cdp = await ctx.newCDPSession(p);
-  const url = pathToFileURL(page).href + (kind === "pack" ? `?pack=${n}` : kind === "bulk" ? `?bulk=${n}` : kind === "tear" ? `?best=${best}${tearFlash === "reduced" ? "&flash=reduced" : ""}` : "");
+  const url = pathToFileURL(page).href + (kind === "pack" ? `?pack=${n}` : kind === "bulk" ? `?bulk=${n}` : kind === "tear" || kind === "open" ? `?best=${best}${tearFlash === "reduced" ? "&flash=reduced" : ""}` : "");
   await p.goto(url, { waitUntil: "load" });
   const label = await p.evaluate(({ kind, n, tearMode }: { kind: string; n: number; tearMode: string }) => {
     const d = JSON.parse(document.getElementById("pack-data")?.textContent || "{}");
-    const l = kind === "pack" ? d.packs?.[n - 1]?.label : kind === "bulk" ? d.bulks?.[n - 1]?.label : kind === "sweep" ? "the pointer swept across and back every 600 ms" : kind === "tear" ? `picked, gripped and torn open (${tearMode === "tap" ? "a tap on the top: the 600 ms tear" : tearMode === "scrub" ? "a frantic scrubbing drag, five times a second for 1.6 s" : "one drag across"})` : "the page at rest";
+    const l = kind === "pack" ? d.packs?.[n - 1]?.label : kind === "bulk" ? d.bulks?.[n - 1]?.label : kind === "sweep" ? "the pointer swept across and back every 600 ms" : kind === "open" ? `picked, torn open and revealed to the summary (${tearMode === "tap" ? "a tap on the top" : "one drag across"})` : kind === "tear" ? `picked, gripped and torn open (${tearMode === "tap" ? "a tap on the top: the 600 ms tear" : tearMode === "scrub" ? "a frantic scrubbing drag, five times a second for 1.6 s" : "one drag across"})` : "the page at rest";
     return l || "";
   }, { kind, n, tearMode }).catch(() => "");
   const tracker = new FlashTracker();
@@ -165,13 +172,22 @@ async function sampleRun(browser: any, run: string): Promise<RunResult> {
       w.__sweepLast = { x, y };
       document.elementFromPoint(x, y)?.dispatchEvent(new PointerEvent("pointermove", { clientX: x, clientY: y, movementX: x - last.x || 1, movementY: y - last.y, pointerType: "mouse", bubbles: true }));
     }, { x: Math.round(VIEW.width / 2 + (VIEW.width * 0.45) * Math.sin((2 * Math.PI * clockMs) / 600)), y: Math.round(VIEW.height * 0.55 + 120 * Math.sin((2 * Math.PI * clockMs) / 1300)) });
-    if (kind === "tear") {
+    if (kind === "tear" || kind === "open") {
       // Synthetic events, as for the sweep: Enter picks, then a press on the pack's top, a hold, a drag across.
       const t = clockMs, G = { pick: 600, down: 1500, hold: 900, drag: tearMode === "scrub" ? 1600 : 400 };
       const phase = t < G.pick ? "" : t < G.down ? "pick" : t < G.down + G.hold ? "down" : t <= G.down + G.hold + G.drag + step ? "drag" : "up";
       // (a string, not a function: tsx would wrap the helper below in a __name() the page doesn't have)
       await p.evaluate(`(${TEAR_DRIVE})(${JSON.stringify({ phase, k: (t - G.down - G.hold) / G.drag, mode: tearMode, dragMs: G.drag })})`);
-      if (phase === "up" && clockMs >= n) { ended = `its time (the pack: ${await p.evaluate("window.__open && window.__open.phase")})`; break; }
+      if (kind === "tear") { if (phase === "up" && clockMs >= n) { ended = `its time (the pack: ${await p.evaluate("window.__open && window.__open.phase")})`; break; } continue; }
+      if (phase !== "up" || frame % 3 !== 0) continue;
+      // The reveal (render 98): a key `pace` ms after the top card will take one (face down, or face up with its hold done).
+      const rv = (await p.evaluate(`(function () { var R = window.__reveal; if (!R) return { phase: 'none' }; return { phase: R.phase, ready: R.phase === 'cards' && R.face !== 'busy' && (R.face === 'down' || performance.now() >= R.holdUntil) }; })()`)) as { phase: string; ready: boolean };
+      if (rv.phase === "summary" || rv.phase === "done") { if (summaryAt < 0) summaryAt = clockMs; if (clockMs - summaryAt >= 1500) { ended = "the summary"; break; } continue; }
+      if (!rv.ready) { readyAt = -1; continue; }
+      if (readyAt < 0) readyAt = clockMs;
+      if (clockMs - readyAt < pace) continue;
+      readyAt = -1; taps++;
+      await p.evaluate(`document.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }))`);
       continue;
     }
     if (kind === "idle" || kind === "sweep") { if (clockMs >= n) { ended = "its time"; break; } continue; }
@@ -205,6 +221,8 @@ async function sampleRun(browser: any, run: string): Promise<RunResult> {
     }
   }
   const report = analyse(tracker, fps, VIEW.width, VIEW.height);
+  // An open run's own account of what played (render 98): each tap's action and each beat, with the page's time.
+  const trace = kind === "open" ? String(await p.evaluate(`(function () { var R = window.__reveal; if (!R) return ''; return R.events.map(function (e) { return Object.keys(e).map(function (k) { return k + ':' + e[k]; }).join(','); }).join(' | ') + ' || lights: ' + R.lights.map(function (l) { return l.what + '@' + (l.at / 1000).toFixed(2) + 's=' + l.peak; }).join(' '); })()`)) : undefined;
   if (stills && plain) {
     const sp = await (await plain.newContext({ viewport: VIEW })).newPage();
     for (const [k, bf] of report.bigFlashes.entries()) {
@@ -218,7 +236,7 @@ async function sampleRun(browser: any, run: string): Promise<RunResult> {
     await sp.context().close();
   }
   await ctx.close();
-  return { run, report, ended, taps, drawn, label, errors, secs: { capture: Math.round(tCapture / 1000), measure: Math.round(tMeasure / 1000) } };
+  return { run, report, ended, taps, drawn, label, errors, secs: { capture: Math.round(tCapture / 1000), measure: Math.round(tMeasure / 1000) }, trace };
 }
 
 function describe(r: RunResult): string {
@@ -235,6 +253,7 @@ function describe(r: RunResult): string {
   const q = Math.max(1, Math.round(R.fps / 4));
   for (let i = 0; i < R.windows.length; i += q) { const w = R.windows[i]!; row.push(`${(w.at / 1000).toFixed(2)}:${w.changes}${w.redChanges ? `r${w.redChanges}` : ""}/${Math.round(w.flashArea * 100)}%`); }
   for (let i = 0; i < row.length; i += 8) L.push(`    ${row.slice(i, i + 8).join("  ")}`);
+  if (r.trace) L.push(`  what played: ${r.trace}`);
   return L.join("\n");
 }
 

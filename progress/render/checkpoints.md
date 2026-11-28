@@ -7,7 +7,50 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
-## 2026-11-28 — Render session 97: the torn foil (owner point 6) and the hardening pass — AWAITING FEEDBACK (two small calls)
+## 2026-11-28 — Render session 98: the pack opening's reveal (phase 3, the opening rework, part two) — AWAITING FEEDBACK (five small calls)
+
+**Start here:** `render/season1/output/pack-pick.html?best=gold`: tap the middle pack, tear it, then tap (or press
+Enter) through the cards. Then `?best=zeroDay` (the takeover), `?best=plain` (no hit) and `?best=prototype` (six
+cards). Or the stills in `progress/render/evidence/season1-pack-reveal-s98/`: `deck-desktop.jpg`,
+`build-gold-stage3.jpg`, `hit-gold-bloom.jpg`, `hit-gold-settled.jpg`, `zero-day-terminal.jpg`,
+`zero-day-arrival.jpg`, `summary-gold-desktop.jpg`, `summary-fullart-phone.jpg`. Write-up: `render/season1/PACKS.md`,
+"The reveal".
+
+**What it is:** the second half of the opening, as the storyboard planned it, on the pack you tear. The page holds no
+card until the pack is torn; then it asks the server (a stand-in here, with real Season 0 openings) for that pack's
+cards. Plain cards turn about their edge with a snap, one tap each; a card that waits face down and glowing builds
+when tapped: the room dims, the back climbs its glow stages (Season 0's ladder and timing), the card trembles harder;
+then it turns, and a hit gets one soft bloom of light in its colour (rising in a quarter second, falling over most of
+one), the room coming back, the faction's ward ring, motes, a shake and the bass hit. Zero-Day keeps its takeover:
+dark, the terminal typing ZERO-DAY DETECTED, then the card arriving in a cold green-white with a slow green and violet
+ring; no red anywhere. The summary fans the cards in with their finish, NEW stamps and the pack points, with Open
+another and Done. Reduce flashing keeps every light low; reduced motion swaps turns and flights for fades.
+
+**Measured:** the browser check, 37 PASS; the flash check runs the whole opening, tear to summary, for every finish at
+the fastest a thumb can tap, at an owner's pace, with Reduce flashing and with reduced motion (results in the PR and
+`flash/summary*.txt`). On the way the flash check itself was fixed: its page clock had been running ahead of its
+frames, squeezing beats together (FLASH.md).
+
+**Calls for you (none blocks):**
+1. **One tap a plain card:** a tap flies the shown card off and turns the next at once (the storyboard had two taps:
+   turn, then fly). Keep one (my recommendation: five plain taps is already plenty), or two?
+2. **No bloom without a hit:** a plain Rare or Mythic, or a Foil, builds and turns but lands on a soft settle, no
+   bloom ("one bloom per hit"). Keep, or give a Foil a small light of its own (under the flash line)?
+3. **The Prototype** lands as a plain hit (a gold bloom). Season 0 gave it its own takeover (black, a gold field with
+   rays, PROTOTYPE stamped, the serial counting up, the plate slamming down); the storyboard named only Zero-Day's.
+   Build a Season 1 Prototype takeover within the flash budget (my recommendation: yes, it's the rarest pull), or keep
+   the plain hit?
+4. **Open another:** here it reloads to a fresh row. On the site: straight into the next waiting pack's row, and
+   "Get packs" (to the Store) when none wait? (My recommendation.)
+5. **The fastest thumb:** tapping plain cards as fast as the page allows makes one counted flash a pack (a face flying
+   off over the next card's back as it turns); at a normal pace none. Keep (within the budget and WCAG), or have the
+   next card already face up under the top one (no back between, but its turn is no longer seen)?
+
+**Next:** render 99, the Watch live tile in the new Home.
+
+---
+
+## 2026-11-28 — Render session 97: the torn foil (owner point 6) and the hardening pass — ANSWERED 2026-11-29 (both kept)
 
 **Start here:** `render/season1/output/pack-pick.html?best=gold` (tap the middle pack, then drag slowly across its
 top and stop halfway), then `?best=plain`. Or the close-up stills in `progress/render/evidence/season1-pack-tear-s97/`:
