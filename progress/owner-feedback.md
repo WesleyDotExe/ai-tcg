@@ -5361,3 +5361,27 @@ Settles point 2 ("not decided") of the entry above.
    A check covers it: drags that start off-centre and at a slant, on desktop and phone sizes, all tear.
 
 Next session: render 96, the opening's grip and tear after the pick (phase 3), on Crest, with 6–9.
+
+---
+
+## 2026-11-29 — Owner: answers to render session 96 (the grip and tear on Crest), keep all 5; a better tear line
+
+The owner: "Overall it looks great!"
+
+**Render session 96** (PR #206, `progress/render/checkpoints.md`, `render/season1/output/pack-pick.html`, `render/season1/PACKS.md`, `progress/render/evidence/season1-pack-tear-s96/`).
+1. **Keep:** a hold that ends in the top band tears (letting go lower just ends the grip).
+2. **Keep:** a part-torn pack stays part-torn; the next drag carries on the cut.
+3. **Keep:** the placeholder card backs until the January art pass (which makes the default card back).
+4. **Keep:** the strip flies off the way the tear ran, with a thump and a shimmer, heavier for a hit.
+5. **Keep:** sound on by default, with the "Sound" switch under the stage.
+
+**The tear line (owner: improve its quality, rather than just a yellow zig zag)**
+6. **The cut should look like torn foil, not a drawn line.** Today it's a flat yellow zig-zag stroke (`tear-midway-gold.jpg`). Make it:
+   - **a ragged edge, not a regular zig-zag:** uneven teeth and small fibres, different on every tear (seeded per tear), with the two sides of the cut matching like real torn foil;
+   - **the foil's layers showing:** the printed face, then a thin bright silver inner lining along the torn lip, the lip curling up slightly with a soft shadow under it;
+   - **the gap opening** as the strip lifts, with the light inside coming through the gap; for a hit, the tell's colour glows through the gap instead of colouring the line (never red);
+   - **at the finger:** the tip of the cut slightly ahead of the finger, with a few tiny flecks;
+   - **the line itself never a flat colour:** it takes the foil's colours and the scene's light, in both themes and with the brighter shine.
+   Within the flash rules (0 counted flashes). Reduced motion keeps the look, without the curl moving. Add a still of the tear midway, plain and for a hit, to the tear check's evidence.
+
+Next session: render 97, the hardening pass (with point 6, or right after it); then part two of the opening, the reveal.
