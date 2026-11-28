@@ -1,0 +1,10 @@
+tear=6000@zeroDay:scrub (picked, gripped and torn open (a frantic scrubbing drag, five times a second for 1.6 s)), tapping 900 ms after the page is ready: PASS
+  180 frames at 30 fps (6.0 s, 180 drawn), 0 taps, ended at its time (the pack: opened)
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 3.37 s (flashed area 47% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.036 -> 0.019 at 4.07 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/16%  0.27:1/12%  0.53:1/10%  0.80:0/4%  1.07:0/5%  1.33:0/10%  1.60:0/14%  1.87:1/18%
+    2.13:1/22%  2.40:2/25%  2.67:2/31%  2.93:2/32%  3.20:2/38%  3.47:2/44%  3.73:1/21%  4.00:1/13%
+    4.27:1/12%  4.53:0/2%  4.80:0/2%
