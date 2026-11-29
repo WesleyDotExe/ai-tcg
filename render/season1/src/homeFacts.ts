@@ -437,7 +437,7 @@ export const RENDER: Record<Fact, Render> = {
   credits: (d) => fx("credits", `<i class="coin" aria-hidden="true"></i>${big(n0(d.wallet.credits))}<span>credits</span>`, "row"),
   affordable: (d) => {
     const c = d.wallet.credits;
-    if (c === 0) return fx("affordable", `<span class="sub">Win matches to earn credits: your agent earns them by winning.</span>`);
+    if (c === 0) return fx("affordable", `<span class="sub">Win matches to earn credits.</span>`);
     if (!d.packs.offer.length) return fx("affordable", `<span class="sub">Credits buy packs when a pack is on sale.</span>`);
     const o = featuredOffer(d);
     const packs = Math.floor(c / o.priceCredits);
@@ -541,9 +541,11 @@ export const RENDER: Record<Fact, Render> = {
      paid and the rating change. The list under it is the matches before it
      (it never repeats the headline), one row each with a column for every
      number, and a header naming them. */
-  lastResult: (d) => {
+  lastResult: (d, size) => {
     const m = d.matches.matches[0];
-    if (!m) return fx("lastResult", `<span class="hl"><b class="rw">No matches yet</b><span class="sub ln np">Your agent's results land here.</span></span>`, "row");
+    // At M and L the list beside it says what will land here (render session
+    // 99, the design review: the two lines had said it twice).
+    if (!m) return fx("lastResult", `<span class="hl"><b class="rw">No matches yet</b>${size === "S" ? `<span class="sub ln np">Your agent's results land here.</span>` : ""}</span>`, "row");
     const r = resultOf(m.result);
     return fx("lastResult", `<span class="hl"><b class="rw res ${r.tone}">${r.word}</b> <span class="vs" title="vs ${esc(m.opponent.agentName)} (${esc(m.opponent.ownerName)})">vs ${esc(m.opponent.agentName)}</span><span class="sub ln">${payWords(m.credits, m.result)}${m.rating ? ` · rating ${signed(m.rating.change)}` : " · not rated"} · ${esc(when(m.endedAt, d))}</span></span>`, "row");
   },
@@ -780,16 +782,16 @@ export function homeArt(): { css: string; defs: string; script: string } {
 .pk { position: relative; z-index: 1; display: grid; place-items: center; }
 .pk.pile { width: 82px; height: 70px; } .pshelf.n2 .pk.pile { zoom: 1.2; } .pk.pile .spk { position: absolute; top: 3px; } .pk.pile .spk:nth-child(1) { left: 2px; transform: rotate(-12deg); } .pk.pile .spk:nth-child(2) { left: 40px; transform: rotate(12deg); } .pk.pile .spk:nth-child(3) { left: 21px; }
 .pk.pile b { position: absolute; right: -4px; bottom: 0; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
-.pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 800; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .pb figcaption { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .pb figcaption b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pb figcaption small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pb-buy { justify-self: stretch; padding: 4px 10px; font-size: 12.5px; }
-.pb-need { align-self: center; font-size: 12px; font-weight: 650; color: var(--muted); }
+.pb-need { align-self: center; font-size: 12px; font-weight: 400; color: var(--muted); }
 /* What one pack holds (a new player's Packs L): five slots as card shapes. */
 .pslots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 .pslots li { --r: #8a93b5; aspect-ratio: 5 / 7; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; padding: 5px 4px; border-radius: 8px; min-width: 0; color: #fff; font-size: 11px; line-height: 1.15;
   background: radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 55%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--r) 80%, transparent); }
-.pslots li b { font-size: 10.5px; letter-spacing: -.01em; overflow-wrap: anywhere; } .pslots li small { font-size: 9.5px; color: #dfe3ff; }
+.pslots li b { font-size: 11.5px; letter-spacing: -.01em; overflow-wrap: anywhere; } .pslots li small { font-size: 11px; color: #dfe3ff; }
 .pslots .ps-uncommon { --r: #3fb6a8; } .pslots .ps-rare { --r: #e2b33c; } .pslots .ps-shine { --r: #c86bff; background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 40%, rgba(255,255,255,.12) 60%, transparent), radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 60%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); }
 /* M: the featured pack, art on the left, the words and Buy on the right. */
 .pb.hero { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }

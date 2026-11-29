@@ -1,9 +1,9 @@
 <!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Collection states</title>
 <style>
-:root { color-scheme: light; --ink: #141a33; --muted: #4f5a78; --line: rgba(60,70,120,.14); --accent: #4f6bff; --accent2: #8b5cff;
+:root { color-scheme: light; --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; --ink: #141a33; --muted: #4f5a78; --line: rgba(60,70,120,.14); --accent: #4f6bff; --accent2: #8b5cff;
   --glass: rgba(255,255,255,.46); --glass-edge: rgba(255,255,255,.66); --shadow: 0 10px 34px rgba(50,40,140,.16), inset 0 1px 0 rgba(255,255,255,.75);
-  --soft: rgba(255,255,255,.55); --soft-edge: inset 0 1px 0 rgba(255,255,255,.8); --ok: #1f9a56; --live: #e8355a; --warn: #b8690f; --gap: 16px;
+  --soft: rgba(255,255,255,.55); --soft-edge: inset 0 1px 0 rgba(255,255,255,.8); --edge: color-mix(in srgb, var(--ink) 62%, transparent); --ok: #1f9a56; --live: #e8355a; --warn: #b8690f; --gap: 16px;
   --grid-line: rgba(79,107,255,.09); --horizon: rgba(139,92,255,.22);
   --bg: radial-gradient(1200px 800px at 12% 8%, rgb(196,212,245), transparent 60%), radial-gradient(900px 700px at 88% 24%, rgb(212,207,242), transparent 62%), radial-gradient(1000px 900px at 50% 100%, rgb(191,219,247), transparent 60%), rgb(222,230,247); }
 :root[data-theme="dark"] { color-scheme: dark; --ink: #eef1ff; --muted: #a3acd0; --line: rgba(255,255,255,.1); --accent: #6f86ff;
@@ -14,7 +14,7 @@
 * { box-sizing: border-box; }
 html { background: var(--bg); background-attachment: fixed; min-height: 100%; }
 html, body { margin: 0; }
-body { font: 14px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; color: var(--ink); min-height: 100vh; position: relative; }
+body { font: 14px/1.4 var(--sans); color: var(--ink); min-height: 100vh; position: relative; }
 /* The world behind the glass: a faint circuit grid and a synth horizon (the retro-future accent; static). */
 body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px;
@@ -22,6 +22,8 @@ body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-e
 body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60vh; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 50% 60% at 50% 100%, var(--horizon), transparent 70%); }
 body { overflow-x: hidden; }
 button { font: inherit; color: inherit; }
+/* Two weights on a screen, 400 and 700 (render session 99): a <b> inside bold text stays 700, never "bolder" (900). */
+b, strong { font-weight: 700; }
 
 .mock { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 16px; font: 12px/1.4 system-ui, sans-serif; color: var(--muted); border-bottom: 1px dashed var(--line); background: rgba(0,0,0,.28); }
 :root[data-theme="light"] .mock { background: rgba(255,255,255,.45); }
@@ -36,20 +38,23 @@ button { font: inherit; color: inherit; }
 :root[data-theme="dark"] .brand b { background-image: linear-gradient(180deg, #fff 0%, #bfe3ff 45%, #6a8cff 58%, #e6d2ff 100%); filter: drop-shadow(0 0 8px rgba(110,140,255,.45)); }
 .brand small { font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .24em; color: #c58a12; }
 .places { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--soft); box-shadow: var(--soft-edge); }
-.nav { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 12px; color: var(--muted); text-decoration: none; font: 650 14px system-ui, sans-serif; white-space: nowrap; }
+.nav { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 12px; color: var(--muted); text-decoration: none; font: 700 14px var(--sans); white-space: nowrap; }
 .nav:hover { color: var(--ink); }
 .nav[aria-current="page"] { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 6px 16px rgba(79,107,255,.35); }
 .right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
 .right .nav.set { padding: 8px; } .right .nav.set span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.wallet, .bell { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--soft); box-shadow: var(--soft-edge); font-weight: 650; text-decoration: none; color: inherit; white-space: nowrap; }
+.wallet, .bell { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--soft); box-shadow: var(--soft-edge); font-weight: 700; text-decoration: none; color: inherit; white-space: nowrap; }
 .bell b { background: var(--live); color: #fff; border-radius: 999px; padding: 0 6px; font-size: 11px; }
-.acct { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+.acct { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
 main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0; }
 .top { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
-.top h1 { font: 800 26px/1.1 system-ui, sans-serif; margin: 0; letter-spacing: -.01em; }
-.top .kick { display: block; font: 700 11px ui-monospace, Menlo, monospace; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.top h1 { font: 700 26px/1.1 var(--sans); margin: 0; letter-spacing: -.01em; }
+.top .kick { display: block; font: 700 11px var(--sans); letter-spacing: .18em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
 .top .sp { flex: 1; }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: var(--soft); box-shadow: var(--soft-edge); border-radius: 12px; padding: 9px 16px; font: 700 14px system-ui, sans-serif; cursor: pointer; white-space: nowrap; color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: var(--soft); box-shadow: var(--soft-edge); border-radius: 12px; padding: 9px 16px; font: 700 14px var(--sans); cursor: pointer; white-space: nowrap; color: var(--ink); }
+/* A secondary button's edge (render session 99, the design review): the soft fill alone sat at about 1:1 against the
+   glass, so its outline carries the 3:1 a control needs (WCAG 1.4.11); measured in design-review.mjs. */
+.btn:not(.pri):not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--edge); }
 .btn.pri { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 16px rgba(79,107,255,.3); }
 .btn.sm { padding: 4px 10px; font-size: 12.5px; border-radius: 9px; }
 .btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
@@ -69,8 +74,8 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .tile.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px); mask: linear-gradient(160deg, #000, transparent 60%); }
 .tile header { display: flex; align-items: center; gap: 9px; position: relative; }
 .tile .ic { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 10px; color: #fff; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #3b1d8f)); box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
-.tile h3 { margin: 0; font: 750 14.5px system-ui, sans-serif; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.qb { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 0; background: var(--soft); box-shadow: var(--soft-edge); font: 800 12px system-ui; color: var(--muted); cursor: pointer; }
+.tile h3 { margin: 0; font: 700 14.5px var(--sans); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qb { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 0; background: var(--soft); box-shadow: var(--soft-edge); font: 700 12px var(--sans); color: var(--muted); cursor: pointer; }
 .qb[aria-expanded="true"] { background: var(--c); color: #fff; }
 .open { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 9px; color: var(--muted); }
 .open:hover { background: var(--soft); color: var(--ink); }
@@ -84,9 +89,9 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 /* The headline: the tile's answer, big, with its picture. */
 .headline { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .headline > .fx { flex: 1; min-width: 0; }
-.headline .big { font: 850 32px/1.05 system-ui, sans-serif; letter-spacing: -.02em; }
+.headline .big { font: 700 32px/1.05 var(--sans); letter-spacing: -.02em; }
 .s-S .headline .big { font-size: 28px; }
-.headline .row > span:not(.ava):not(.bar) { color: var(--muted); font-weight: 600; }
+.headline .row > span:not(.ava):not(.bar) { color: var(--muted); font-weight: 700; }
 .body { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
 .s-M .body, .s-L .body { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px 18px; align-content: start; }
 .body:empty { display: none; }
@@ -100,31 +105,33 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .s-L :is(.al, .styles) { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; }
 .al li { flex-wrap: nowrap; } .al li > span { min-width: 0; }
 [data-fact="agentStatus"] { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
-.lab { font: 700 10.5px ui-monospace, "SF Mono", Menlo, monospace; text-transform: uppercase; letter-spacing: .12em; color: var(--muted); }
-.big { font-size: 24px; font-weight: 800; letter-spacing: -.02em; line-height: 1.05; }
+.lab { font: 700 11px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.big { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
 .sub { color: var(--muted); font-size: 12.5px; }
 .ava { width: 52px; height: 52px; flex: none; color: #dfe6ff; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 70%, transparent)); } .ava svg { width: 100%; height: 100%; display: block; }
 .s-S .ava { width: 40px; height: 40px; } .headline [data-fact="agentName"] .big { font-size: 24px; } .s-S .headline [data-fact="agentName"] .big { font-size: 19px; }
-.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 750; font-size: 12.5px; background: var(--soft); }
-.pill.live { color: var(--live); box-shadow: inset 0 0 0 1.5px var(--live); } .pill.ok { color: var(--ok); box-shadow: inset 0 0 0 1.5px var(--ok); } .pill.warn { color: var(--warn); box-shadow: inset 0 0 0 1.5px var(--warn); }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 12.5px; background: var(--soft); }
+/* A status is a tinted label, not an outlined shape (render session 99): with secondary buttons outlined, an outlined
+   pill read as a button. The word carries the meaning; the tint only groups it. */
+.pill.live { color: var(--live); background: color-mix(in srgb, var(--live) 13%, transparent); } .pill.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); } .pill.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 13%, transparent); }
 .tile.hero .pill.live { color: #ffa3b5; box-shadow: inset 0 0 0 1.5px #ffa3b5; } .tile.hero .pill.ok { color: #7ff0ae; box-shadow: inset 0 0 0 1.5px #7ff0ae; }
-.tier { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 750; color: color-mix(in srgb, var(--tc) 70%, var(--ink)); box-shadow: inset 0 0 0 1.5px var(--tc); background: color-mix(in srgb, var(--tc) 14%, transparent); }
+.tier { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; color: color-mix(in srgb, var(--tc) 70%, var(--ink)); background: color-mix(in srgb, var(--tc) 18%, transparent); }
 .tier.sm { font-size: 11px; padding: 0 7px; margin-left: auto; }
 .bar { display: block; height: 7px; border-radius: 999px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; flex: 1 1 100%; }
 .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c, var(--accent)), var(--accent2)); border-radius: inherit; }
 .up { color: var(--ok); font-weight: 700; } .down { color: var(--warn); font-weight: 700; }
 .dots { display: flex; gap: 3px; flex-wrap: wrap; }
-.dot { width: 19px; height: 19px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 10px; font-weight: 800; color: #fff; background: #9aa0b8; }
+.dot { width: 19px; height: 19px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: #9aa0b8; }
 .dot.win { background: #2fae66; } .dot.loss { background: #ff5d73; }
 .lad, .list, .steps, .bars, .styles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
 .lad li { display: flex; gap: 8px; align-items: center; padding: 4px 9px; border-radius: 10px; background: var(--soft); box-shadow: var(--soft-edge); }
 .lad li span { margin-left: auto; color: var(--muted); } .lad li.me { box-shadow: inset 0 0 0 1.5px var(--accent); }
 .list li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
 .mh li { flex-wrap: nowrap; } .mh li > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.res { font-weight: 800; } .res.win { color: var(--ok); } .res.loss { color: var(--live); }
+.res { font-weight: 700; } .res.win { color: var(--ok); } .res.loss { color: var(--live); }
 .mh .res { width: 20px; }
 .al li.new::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; align-self: center; }
-.to { color: var(--accent); font-weight: 650; text-decoration: none; cursor: pointer; font-size: 12.5px; } .to::after { content: " →"; }
+.to { color: var(--accent); font-weight: 700; text-decoration: none; cursor: pointer; font-size: 12.5px; } .to::after { content: " →"; }
 .steps { flex-direction: row; flex-wrap: wrap; gap: 4px; } .steps li { padding: 4px 9px; border-radius: 10px; background: var(--soft); box-shadow: var(--soft-edge); display: flex; flex-direction: column; font-size: 12px; }
 .steps li.done { opacity: .55; } .steps li.now { box-shadow: inset 0 0 0 1.5px var(--c); }
 .bars li { display: grid; grid-template-columns: 62px 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; }
@@ -133,9 +140,9 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
    Home; the record page draws them as its plain list. */
 .styles .choice { display: block; color: inherit; text-decoration: none; } .styles .choice .tick, .styles .choice:not(.on) .cur { display: none; } .styles .choice .cur { margin-left: 6px; font-size: 10px; color: var(--ok); } .styles .choice .ct { display: block; } .subt { margin-left: 6px; font-size: 11px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px; } .chip { padding: 2px 9px; border-radius: 999px; background: var(--soft); box-shadow: var(--soft-edge); font-size: 12px; }
-.why { display: inline; } .why summary { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--soft); font-size: 10.5px; cursor: pointer; list-style: none; }
+.why { display: inline; } .why summary { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--soft); font-size: 11px; cursor: pointer; list-style: none; }
 .why summary::-webkit-details-marker { display: none; } .why[open] > span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
-.chart { width: 100%; height: 90px; display: block; } .chart text { font: 9px system-ui; }
+.chart { width: 100%; height: 90px; display: block; } .chart text { font: 9px var(--sans); }
 /* The pictures beside a headline. */
 .art { flex: none; display: grid; place-items: center; }
 .ring { --p: 0; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 14%, transparent) 0); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 35%, transparent)); }
@@ -148,7 +155,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .badge { width: 52px; height: 52px; color: var(--c); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 55%, transparent)); } .badge svg { width: 100%; height: 100%; }
 .badge path { fill: color-mix(in srgb, var(--c) 24%, transparent); stroke: currentColor; stroke-width: 1.4; } .badge path.in { fill: color-mix(in srgb, var(--c) 55%, transparent); stroke-width: 1; }
 .bellart { width: 50px; height: 50px; border-radius: 16px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); } .bellart.on { box-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); }
-.res-art { width: 48px; height: 48px; border-radius: 14px; font: 900 22px system-ui; color: #fff; background: #9aa0b8; } .res-art.win { background: linear-gradient(135deg, #2fae66, #1c8a73); } .res-art.loss { background: linear-gradient(135deg, #ff5d73, #c13d7a); } .res-art.empty { background: var(--soft); color: var(--muted); }
+.res-art { width: 48px; height: 48px; border-radius: 14px; font: 700 22px var(--sans); color: #fff; background: #9aa0b8; } .res-art.win { background: linear-gradient(135deg, #2fae66, #1c8a73); } .res-art.loss { background: linear-gradient(135deg, #ff5d73, #c13d7a); } .res-art.empty { background: var(--soft); color: var(--muted); }
 /* Cards and the arena (shared fact markup). */
 .cards { display: flex; gap: 6px; flex-wrap: wrap; }
 .mcard { --fc: #999; position: relative; display: inline-flex; flex-direction: column; justify-content: flex-end; flex: none; width: 46px; aspect-ratio: 5 / 7; border-radius: 6px; overflow: hidden; color: #fff; font-style: normal;
@@ -164,7 +171,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .mcf { position: absolute; top: 3px; right: 3px; font-size: 7px; font-weight: 800; background: rgba(0,0,0,.6); padding: 0 3px; border-radius: 3px; }
 .vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
 .vs .side { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .vs .side b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--fc) 70%, #fff); }
-.vs .side:last-child { text-align: right; } .vsx { text-align: center; font: 800 12px ui-monospace, Menlo, monospace; color: var(--muted); line-height: 1.1; }
+.vs .side:last-child { text-align: right; } .vsx { text-align: center; font: 700 12px var(--sans); color: var(--muted); line-height: 1.1; } .vsx small { font-size: 11px; }
 .hp { display: block; height: 6px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; } .hp i { display: block; height: 100%; background: var(--fc); box-shadow: 0 0 8px var(--fc); }
 .vs .side:last-child .hp { transform: scaleX(-1); }
 .s-S .vs .sub:nth-of-type(1) { display: none; }
@@ -172,7 +179,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .arena916 { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 360px; margin: 0 auto; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
   background: linear-gradient(rgba(120,140,255,.08) 1px, transparent 1px) 0 0 / 100% 22px, radial-gradient(ellipse 70% 30% at 50% 50%, rgba(111,134,255,.35), transparent 70%), linear-gradient(180deg, #070a24, #141a44 50%, #070a24); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 24px rgba(111,134,255,.25); color: #eef1ff; }
 .arena916.empty { display: grid; place-items: center; text-align: center; color: #c6cbe8; }
-.ahud { display: flex; flex-direction: column; font-size: 10.5px; } .ahud b { font-size: 12px; } .ahud span { opacity: .75; }
+.ahud { display: flex; flex-direction: column; min-width: 0; font-size: 10.5px; } .ahud b { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ahud span { opacity: .75; }
 .arow { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
 .unit { width: 48px; aspect-ratio: 5 / 7; border-radius: 6px; padding: 3px; display: flex; flex-direction: column; justify-content: space-between; font-style: normal; font-size: 8px;
   background: linear-gradient(160deg, color-mix(in srgb, var(--fc) 60%, #0b0f22), #0b0f22); box-shadow: inset 0 0 0 1px var(--fc), 0 0 10px color-mix(in srgb, var(--fc) 40%, transparent); }
@@ -210,16 +217,16 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .pk { position: relative; z-index: 1; display: grid; place-items: center; }
 .pk.pile { width: 82px; height: 70px; } .pshelf.n2 .pk.pile { zoom: 1.2; } .pk.pile .spk { position: absolute; top: 3px; } .pk.pile .spk:nth-child(1) { left: 2px; transform: rotate(-12deg); } .pk.pile .spk:nth-child(2) { left: 40px; transform: rotate(12deg); } .pk.pile .spk:nth-child(3) { left: 21px; }
 .pk.pile b { position: absolute; right: -4px; bottom: 0; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
-.pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 800; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .pb figcaption { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .pb figcaption b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pb figcaption small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pb-buy { justify-self: stretch; padding: 4px 10px; font-size: 12.5px; }
-.pb-need { align-self: center; font-size: 12px; font-weight: 650; color: var(--muted); }
+.pb-need { align-self: center; font-size: 12px; font-weight: 400; color: var(--muted); }
 /* What one pack holds (a new player's Packs L): five slots as card shapes. */
 .pslots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
 .pslots li { --r: #8a93b5; aspect-ratio: 5 / 7; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; padding: 5px 4px; border-radius: 8px; min-width: 0; color: #fff; font-size: 11px; line-height: 1.15;
   background: radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 55%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--r) 80%, transparent); }
-.pslots li b { font-size: 10.5px; letter-spacing: -.01em; overflow-wrap: anywhere; } .pslots li small { font-size: 9.5px; color: #dfe3ff; }
+.pslots li b { font-size: 11.5px; letter-spacing: -.01em; overflow-wrap: anywhere; } .pslots li small { font-size: 11px; color: #dfe3ff; }
 .pslots .ps-uncommon { --r: #3fb6a8; } .pslots .ps-rare { --r: #e2b33c; } .pslots .ps-shine { --r: #c86bff; background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 40%, rgba(255,255,255,.12) 60%, transparent), radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 60%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); }
 /* M: the featured pack, art on the left, the words and Buy on the right. */
 .pb.hero { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }
@@ -243,7 +250,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 @media (max-width: 720px) {
   .topnav { grid-template-columns: 1fr auto; padding: 8px 14px 6px; row-gap: 6px; }
   .places { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: space-between; padding: 3px; }
-  .places .nav { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 10.5px; }
+  .places .nav { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; }
   .right .wallet { display: none; }
   main { padding: 14px 14px 40px; }
   .top h1 { font-size: 22px; }
@@ -343,19 +350,19 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
    accent edge) and press (sinks, deeper tint); .hov and .prs draw the same
    two states for the states sheet and its contrast check. Every choice is a
    link to My agent with that style ready to confirm. */
-.tile[data-tile="agent"] [data-fact="personality"] .sn { font-weight: 750; }
+.tile[data-tile="agent"] [data-fact="personality"] .sn { font-weight: 700; }
 .tile[data-tile="agent"] [data-fact="personality"] .val { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
 .tile[data-tile="agent"] .subt { font-size: 11.5px; color: var(--muted); }
 .tile[data-tile="agent"] .plain { font-size: 11.5px; line-height: 1.3; color: var(--muted); }
 .tile[data-tile="agent"] .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 6px; margin: 0; padding: 0; list-style: none; }
-.tile[data-tile="agent"] .choice { display: flex; flex-direction: column; min-width: 0; padding: 1px 8px 2px 7px; border-radius: 9px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; font-size: 12.5px; line-height: 1.16; cursor: pointer; transition: background-color .12s, box-shadow .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
+.tile[data-tile="agent"] .choice { display: flex; flex-direction: column; min-width: 0; padding: 1px 8px 2px 7px; border-radius: 9px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink); text-decoration: none; font-size: 12.5px; line-height: 1.16; cursor: pointer; transition: background-color .12s, box-shadow .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
 .tile[data-tile="agent"] .choice .cn { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .tile[data-tile="agent"] .choice .cn b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile[data-tile="agent"] .choice .ct { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile[data-tile="agent"] .choice .tick, .tile[data-tile="agent"] .choice .cur { display: none; }
 .tile[data-tile="agent"] .choice.on { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); cursor: default; }
 .tile[data-tile="agent"] .choice.on .tick { display: inline-grid; place-items: center; flex: none; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; }
-.tile[data-tile="agent"] .choice.on .cur { display: inline; margin-left: auto; flex: none; font: 750 9.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.tile[data-tile="agent"] .choice.on .cur { display: inline; margin-left: auto; flex: none; font: 700 11px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
 .tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov) { background: color-mix(in srgb, var(--accent) 9%, var(--soft)); box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-1px); }
 .tile[data-tile="agent"] .choice:not(.on):is(:active, .prs) { background: color-mix(in srgb, var(--accent) 20%, var(--soft)); box-shadow: inset 0 1px 3px rgba(30,30,90,.22), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 65%, transparent); transform: translateY(0) scale(.98); }
 .tile[data-tile="agent"] .choice:is(.on, :hover, .hov, :active, .prs) .ct { color: color-mix(in srgb, var(--muted) 55%, var(--ink)); }
@@ -399,7 +406,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .to { color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
 .tile[data-tile="ladder"] .up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); } .tile[data-tile="ladder"] .down { color: color-mix(in srgb, var(--warn) 50%, var(--ink)); }
 .tile[data-tile="ladder"] .dots { flex-wrap: nowrap; gap: 2px; }
-.tile[data-tile="ladder"] .dot { width: 16px; height: 16px; border-radius: 5px; font-size: 9px; }
+.tile[data-tile="ladder"] .dot { width: 16px; height: 16px; border-radius: 5px; font-size: 11px; }
 .tile[data-tile="ladder"] .dot.win { background: #125c33; } .tile[data-tile="ladder"] .dot.loss { background: #9c1c34; } .tile[data-tile="ladder"] .dot.draw { background: #474c66; }
 /* S: the badge beside the rating, the tier and the rank; the button. */
 .ugrid .tile[data-tile="ladder"].s-S .headline .big { font-size: 24px; }
@@ -443,22 +450,22 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 /* The rating chart (render 92, owner 2026-11-28 point 8): the tier names in a gutter of their own, left of the
    plot, so they never sit on the line; a big day is a step with its value (ratingChart.ts places it). */
 .tile[data-tile="ladder"] .floors { position: absolute; left: 0; top: 0; bottom: 0; width: 50px; }
-.tile[data-tile="ladder"] .floors > span { position: absolute; right: 5px; transform: translateY(-50%); font-size: 9.5px; font-weight: 750; line-height: 1; white-space: nowrap; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); }
+.tile[data-tile="ladder"] .floors > span { position: absolute; right: 5px; transform: translateY(-50%); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); }
 .tile[data-tile="ladder"] .plot { position: absolute; left: 50px; right: 0; top: 0; bottom: 0; }
 .tile[data-tile="ladder"] .chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .tile[data-tile="ladder"] .enddot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--accent); }
-.tile[data-tile="ladder"] .stepv { position: absolute; font-size: 10px; font-weight: 800; line-height: 14px; padding: 0 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tile[data-tile="ladder"] .stepv { position: absolute; font-size: 11px; font-weight: 700; line-height: 14px; padding: 0 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tile[data-tile="ladder"] .stepv { --tx: 0; --ty: 0; transform: translate(var(--tx), var(--ty)); }
 .tile[data-tile="ladder"] .stepv[data-ax="r"] { --tx: -100%; } .tile[data-tile="ladder"] .stepv[data-ax="c"] { --tx: -50%; }
 .tile[data-tile="ladder"] .stepv[data-ay="b"] { --ty: -100%; } .tile[data-tile="ladder"] .stepv[data-ay="c"] { --ty: -50%; }
 .tile[data-tile="ladder"] .scale { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
 .tile[data-tile="ladder"] .scale li { display: grid; grid-template-columns: 6px 1fr auto 34px; align-items: center; gap: 5px; font-size: 11px; line-height: 1.3; }
 .tile[data-tile="ladder"] .scale li > i { height: 100%; min-height: 12px; border-radius: 3px; background: var(--tc); }
-.tile[data-tile="ladder"] .scale .tn { font-weight: 750; color: color-mix(in srgb, var(--tc) 38%, var(--ink)); }
+.tile[data-tile="ladder"] .scale .tn { font-weight: 700; color: color-mix(in srgb, var(--tc) 38%, var(--ink)); }
 .tile[data-tile="ladder"] .scale .fl { color: var(--muted); font-variant-numeric: tabular-nums; }
 .tile[data-tile="ladder"] .scale .who { display: flex; gap: 2px; align-items: center; justify-content: flex-end; }
 .tile[data-tile="ladder"] .scale .who b { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-.tile[data-tile="ladder"] .scale .who em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.tile[data-tile="ladder"] .scale .who em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); }
 /* Watch live: the arena 9:16, as large as its box allows (a size container). */
 .tile[data-tile="watch"] .body { display: flex; flex-direction: column; gap: 6px; }
 .tile[data-tile="watch"] [data-fact="liveArena"] { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -505,9 +512,15 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .tile[data-tile="daily"].s-S .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .ugrid .tile[data-tile="daily"].s-S [data-fact="earnedToday"] > span:not(.big) { font-size: 12.5px; line-height: 1.25; }
 /* Watch live S: the scoreboard as two lines and the turn. */
-.tile[data-tile="watch"].s-S .vsx { font-size: 0; } .tile[data-tile="watch"].s-S .vsx small { font: 700 11px ui-monospace, Menlo, monospace; }
+.tile[data-tile="watch"].s-S .vsx { font-size: 0; } .tile[data-tile="watch"].s-S .vsx small { font: 700 11px var(--sans); }
 .tile[data-tile="watch"].s-S .vs .side .sub { font-size: 11.5px; }
 .tile[data-tile="watch"].s-S footer { justify-content: space-between; align-items: center; }
+/* Watch live S (render session 99): each side's name and health on one line, its bar under them, so the tile fits a
+   191 px unit (1280 px, every tile at S ran 27 px past its box, a size the grid check had not measured). */
+.ugrid .tile[data-tile="watch"].s-S .vs .side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 6px; }
+.ugrid .tile[data-tile="watch"].s-S .vs .side > b { grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ugrid .tile[data-tile="watch"].s-S .vs .side > .sub { grid-column: 2; grid-row: 1; }
+.ugrid .tile[data-tile="watch"].s-S .vs .side > .hp { grid-column: 1 / -1; grid-row: 2; }
 /* Packs (render session 91). M: the packs and how many wait across the
    top (a new player's "open them" line beside them), the guarantee and Open
    a pack below; the fan a little smaller. L: the guarantee one full line. */
@@ -599,7 +612,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .tile[data-tile="daily"].s-M { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
 .ugrid .tile[data-tile="daily"].s-M .ring { width: 46px; height: 46px; } .ugrid .tile[data-tile="daily"].s-M .ring > span { width: 35px; height: 35px; }
 .ugrid .tile[data-tile="daily"].s-M > .headline { align-self: start; }
-.ugrid .tile[data-tile="daily"].s-M > .body { gap: 5px; justify-content: space-between; }
+.ugrid .tile[data-tile="daily"].s-M > .body { gap: 2px; justify-content: space-between; }
 .ugrid .tile[data-tile="daily"].s-M [data-fact="winSchedule"] { gap: 3px; }
 .ugrid .tile[data-tile="daily"].s-M [data-fact="winSchedule"] .why { display: none; }
 .ugrid .tile[data-tile="daily"].s-M > footer .btn { padding: 6px 11px; font-size: 12.5px; }
@@ -609,14 +622,14 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] { grid-area: 3 / 1 / 4 / 3; }
 .ugrid .tile[data-tile="daily"].s-L .steps li { padding: 3px 8px; font-size: 12px; }
 .ugrid .tile[data-tile="daily"].s-L .steps li b { font-size: 14px; }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] > .sub { font-size: 12.5px; line-height: 1.35; }
-.tile[data-tile="daily"] .paid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 4px; }
+.ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] > .sub { font-size: 12.5px; line-height: 1.25; }
+.tile[data-tile="daily"] .paid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
 .tile[data-tile="daily"] .paid li { display: inline-flex; align-items: baseline; gap: 4px; padding: 1px 7px; border-radius: 8px; background: var(--soft); box-shadow: var(--soft-edge); font-size: 11.5px; line-height: 1.3; white-space: nowrap; }
 .tile[data-tile="daily"] .paid li b { color: color-mix(in srgb, var(--ok) 45%, var(--ink)); }
 .tile[data-tile="daily"] .paid li span { color: var(--muted); }
 .ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] { grid-column: 1 / -1; }
 .tile[data-tile="daily"] .pill.ok { color: color-mix(in srgb, var(--ok) 32%, var(--ink)); }
-.ugrid .tile[data-tile="daily"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 6px; }
+.ugrid .tile[data-tile="daily"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 4px; }
 .ugrid .tile[data-tile="daily"].s-L > header { grid-area: hd; }
 .ugrid .tile[data-tile="daily"].s-L > .headline { grid-area: nm; }
 .ugrid .tile[data-tile="daily"].s-L > footer { grid-area: ft; align-self: start; padding: 0; }
@@ -634,27 +647,28 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
    second half). Each headline is a word, not a code: the last result
    ("Won", "Cancelled", "Opponent left") or how many alerts are new. */
 .tile:is([data-tile="history"], [data-tile="notif"]) .hl { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl .rw { font-size: 19px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl .vs { font-size: 13.5px; font-weight: 650; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile:is([data-tile="history"], [data-tile="notif"]) .hl .rw { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.tile:is([data-tile="history"], [data-tile="notif"]) .hl .vs { font-size: 13.5px; font-weight: 700; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile:is([data-tile="history"], [data-tile="notif"]) .hl .ln { font-size: 12px; line-height: 1.3; }
 .tile:is([data-tile="history"], [data-tile="notif"]) [data-fact="lastResult"], .tile[data-tile="notif"] [data-fact="unread"] { min-width: 0; align-items: center; }
 .ugrid .res.draw, .ugrid .res.void { color: var(--ink); }
 .ugrid .res-art.draw, .ugrid .res-art.void, .ugrid .res-art.empty { background: var(--soft); color: color-mix(in srgb, var(--muted) 60%, var(--ink)); box-shadow: inset 0 0 0 1.5px var(--line); }
 .ugrid .res-art.win { background: linear-gradient(135deg, #1f8a50, #156b5a); } .ugrid .res-art.loss { background: linear-gradient(135deg, #c8364d, #9a2d62); }
-.ugrid .tile[data-tile="history"] .chip.res { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; background: #474c66; box-shadow: none; }
+.ugrid .tile[data-tile="history"] .chip.res { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; background: #474c66; box-shadow: none; }
 .ugrid .tile[data-tile="history"] .chip.res.win { background: #0f5a33; } .ugrid .tile[data-tile="history"] .chip.res.loss { background: #8e1c31; } .ugrid .tile[data-tile="history"] .chip.res.void { background: #474c66; }
 .tile[data-tile="history"] .mh { gap: 2px; }
 .tile[data-tile="history"] .mh li { display: grid; grid-template-columns: 18px minmax(0, 1fr) 30px 44px 54px; align-items: center; column-gap: 7px; padding: 1px 0; font-size: 12.5px; line-height: 1.3; }
 .tile[data-tile="history"] .mh li > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile[data-tile="history"] .mh li .who { font-weight: 600; }
+.tile[data-tile="history"] .mh li .who { font-weight: 700; }
 .tile[data-tile="history"] .mh :is(.cr, .rt, .tm) { text-align: right; font-variant-numeric: tabular-nums; }
 .tile[data-tile="history"] .mh .tm { color: var(--muted); }
 .tile[data-tile="history"] .mh .rt.up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); font-weight: 700; } .tile[data-tile="history"] .mh .rt.down { color: color-mix(in srgb, var(--warn) 45%, var(--ink)); font-weight: 700; }
-.tile[data-tile="history"] .mh li.hd { font: 700 9.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+/* The column names in sentence case (render session 99): short words, read as words, and they fit their columns at 11 px. */
+.tile[data-tile="history"] .mh li.hd { font: 700 11px var(--sans); color: var(--muted); }
 .tile[data-tile="history"] .mh li.hd .who { font-weight: 700; }
 .tile[data-tile="history"] .mh li.hd .chip { visibility: hidden; }
 .tile[data-tile="history"] .mh .rp { text-align: right; font-size: 12px; font-weight: 700; text-decoration: none; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
-.tile[data-tile="history"] .mh .rp.nr { color: var(--muted); font-weight: 600; }
+.tile[data-tile="history"] .mh .rp.nr { color: var(--muted); font-weight: 700; }
 .tile[data-tile="history"] .mh a.rp:hover { text-decoration: underline; }
 .tile[data-tile="history"] .pays { list-style: none; margin: 0 0 2px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .tile[data-tile="history"] .pays .chip { flex: none; }
@@ -687,7 +701,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 /* Notifications. Each alert a link in two lines (what, then the detail and
    when), a dot in its kind's colour, filled while it is new. */
 .tile[data-tile="notif"] .bellart { flex: none; }
-.tile[data-tile="notif"] [data-fact="unread"] .of { font-size: 14px; font-weight: 650; color: var(--muted); }
+.tile[data-tile="notif"] [data-fact="unread"] .of { font-size: 14px; font-weight: 700; color: var(--muted); }
 .ugrid .al li.new::before { display: none; }
 .tile[data-tile="notif"] .al { display: flex; flex-direction: column; gap: 2px; }
 .tile[data-tile="notif"] .al li { display: block; min-width: 0; }
@@ -698,14 +712,14 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .tile[data-tile="notif"] .at > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile[data-tile="notif"] .at b { font-size: 12.5px; line-height: 1.25; }
 .tile[data-tile="notif"] .at .sub { font-size: 11.5px; line-height: 1.25; }
-.tile[data-tile="notif"] li:not(.new) .at b { font-weight: 550; color: color-mix(in srgb, var(--muted) 45%, var(--ink)); }
+.tile[data-tile="notif"] li:not(.new) .at b { font-weight: 700; color: color-mix(in srgb, var(--muted) 45%, var(--ink)); }
 .tile[data-tile="notif"] .go { font-size: 12px; font-weight: 700; white-space: nowrap; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
 .tile[data-tile="notif"] .ak { display: block; width: 9px; height: 9px; border-radius: 50%; --k: var(--accent); background: var(--k); }
 .tile[data-tile="notif"] li:not(.new) .ak { background: transparent; box-shadow: inset 0 0 0 1.5px var(--k); }
 .tile[data-tile="notif"] .k-bigPull { --k: #c99a2e; } .tile[data-tile="notif"] .k-dailyPack { --k: var(--ok); } .tile[data-tile="notif"] .k-autoPlayStopped { --k: var(--warn); }
 .tile[data-tile="notif"] .more { font-size: 12px; align-self: flex-start; }
 .tile[data-tile="notif"] [data-fact="alerts"] > .hint { font-size: 12px; line-height: 1.35; margin-top: 4px; }
-.tile[data-tile="notif"] [data-fact="alerts"] .ln1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; font-weight: 650; line-height: 1.3; }
+.tile[data-tile="notif"] [data-fact="alerts"] .ln1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; font-weight: 700; line-height: 1.3; }
 .tile[data-tile="notif"] [data-fact="alerts"] > .sub { font-size: 12.5px; line-height: 1.35; }
 .tile[data-tile="notif"] .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .tile[data-tile="notif"] .kf { text-decoration: none; color: var(--ink); cursor: pointer; font-size: 12px; }
@@ -743,18 +757,25 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .tile[data-tile="collection"].s-L .mc-m .mcn { font-size: 9.5px; }
 /* My agent's Play style section (the prototype draws only this part of the
    page): the six as choices, the picked one ready to confirm. */
-.ps { margin-bottom: 16px; } .ps h2 .subt { font: 600 13px system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+.ps { margin-bottom: 16px; } .ps h2 .subt { font: 700 13px var(--sans); color: var(--muted); margin-left: 6px; }
 .ps .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; list-style: none; margin: 10px 0; padding: 0; }
-.ps .opt { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); font: 13px/1.35 system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+.ps .opt { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); font: 13px/1.35 var(--sans); color: var(--ink); cursor: pointer; }
 .ps .opt b { font-size: 14px; } .ps .opt span { flex: 1 1 100%; color: var(--muted); }
-.ps .opt .cur { font: 750 10px ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.ps .opt .cur { font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
 .ps .opt:hover { box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent); }
 .ps .opt:active { transform: scale(.99); }
 .ps .opt[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); }
 .ps .confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 9%, var(--soft)); }
 .ps .confirm p { flex: 1 1 100%; margin: 0; }
-.ps .saved { padding: 8px 12px; border-radius: 12px; font-weight: 650; background: color-mix(in srgb, var(--ok) 14%, var(--soft)); color: color-mix(in srgb, var(--ok) 40%, var(--ink)); }
+.ps .saved { padding: 8px 12px; border-radius: 12px; font-weight: 700; background: color-mix(in srgb, var(--ok) 14%, var(--soft)); color: color-mix(in srgb, var(--ok) 40%, var(--ink)); }
 .ps > .btn { margin-top: 10px; }
+/* Prose on the tiles reads at about 1.45 (render session 99, the design review: the wrapped sentences sat at 1.25-1.4,
+   set tile by tile to fit; the fit check holds every tile to its box at this height). One rule for every tile, so it
+   wins over each tile's own line height. A list row's or a match line's one-line metadata keeps its tile's height. */
+.ugrid > .tile :is(.sub, .why, .hint, .of, .plain):not(li *, .vs *, .hl *) { line-height: 1.45 !important; }
+.ugrid .tile[data-tile="ladder"].s-L > .body { row-gap: 4px; }
+/* Collection M and Daily rewards at a 191 px unit have no room for the taller lines (their state sheets measure it). */
+.ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] .sub, .ugrid .tile[data-tile="daily"] :is(.sub, .why) { line-height: 1.3 !important; }
 @media (max-width: 720px) {
   .ugrid > .tile { padding: 11px 12px; border-radius: 18px; gap: 4px; }
   .ugrid .tile header { gap: 6px; }
@@ -774,6 +795,9 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
      play style keeps its line above the button. */
   .ugrid .tile[data-tile="agent"].s-S .pill { font-size: 11.5px; padding: 1px 8px; white-space: nowrap; }
   .ugrid .tile[data-tile="agent"].s-S [data-fact="personality"] .lab { letter-spacing: .06em; }
+  /* Watch live's arena on a phone (render session 99): the turn line keeps to one line, so the 1-unit arena keeps its
+     bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
+  .tile[data-tile="watch"] .disc span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Match history S on a phone (render session 94): a new player's line gives way to the button. */
   .ugrid .tile[data-tile="history"].s-S .hl .np { display: none; }
 }

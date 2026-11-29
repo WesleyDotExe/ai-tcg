@@ -97,6 +97,24 @@ export function gridTileHtml(tileId: string, size: Size, d: OwnerData): string {
     `</article>`;
 }
 
+/** One primary action on the Home (render session 99, the owner's design
+ * review: "one primary action per view stands out"). Each tile still says
+ * what its own best next step is (homeFacts' nextAction), but when several
+ * tiles want the filled button at once (a new player saw five), only the
+ * one the owner most needs now keeps it: starting the agent first (nothing
+ * else happens until it plays), then a free pack waiting to be claimed (the
+ * next one can't come until it is), then packs to open, then watching. The
+ * rest become ordinary buttons with the same words and the same place.
+ * Plain JavaScript: the page embeds it and the tests evaluate it. */
+export const PRIMARY_ORDER = ["agent", "daily", "packs", "collection", "history", "watch", "store", "ladder", "notif", "music"];
+export const ONE_PRIMARY_JS = `function onePrimary(root, order) {
+  const all = Array.from(root.querySelectorAll('.tile footer .btn.pri'));
+  const rank = (b) => { const i = order.indexOf(b.closest('.tile').dataset.tile); return i < 0 ? order.length : i; };
+  const keep = all.slice().sort((a, b) => rank(a) - rank(b))[0];
+  for (const b of all) if (b !== keep) { b.classList.remove('pri'); b.dataset.wasPrimary = ''; }
+  return keep ? keep.closest('.tile').dataset.tile : null;
+}`;
+
 /** The grid and each size's anatomy, on top of B's look. */
 export const GRID_CSS = `
 /* The uniform grid: one square unit; the script sets the columns, the unit
@@ -185,19 +203,19 @@ export const GRID_CSS = `
    accent edge) and press (sinks, deeper tint); .hov and .prs draw the same
    two states for the states sheet and its contrast check. Every choice is a
    link to My agent with that style ready to confirm. */
-.tile[data-tile="agent"] [data-fact="personality"] .sn { font-weight: 750; }
+.tile[data-tile="agent"] [data-fact="personality"] .sn { font-weight: 700; }
 .tile[data-tile="agent"] [data-fact="personality"] .val { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
 .tile[data-tile="agent"] .subt { font-size: 11.5px; color: var(--muted); }
 .tile[data-tile="agent"] .plain { font-size: 11.5px; line-height: 1.3; color: var(--muted); }
 .tile[data-tile="agent"] .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 6px; margin: 0; padding: 0; list-style: none; }
-.tile[data-tile="agent"] .choice { display: flex; flex-direction: column; min-width: 0; padding: 1px 8px 2px 7px; border-radius: 9px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; font-size: 12.5px; line-height: 1.16; cursor: pointer; transition: background-color .12s, box-shadow .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
+.tile[data-tile="agent"] .choice { display: flex; flex-direction: column; min-width: 0; padding: 1px 8px 2px 7px; border-radius: 9px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink); text-decoration: none; font-size: 12.5px; line-height: 1.16; cursor: pointer; transition: background-color .12s, box-shadow .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
 .tile[data-tile="agent"] .choice .cn { display: flex; align-items: center; gap: 4px; min-width: 0; }
 .tile[data-tile="agent"] .choice .cn b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile[data-tile="agent"] .choice .ct { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile[data-tile="agent"] .choice .tick, .tile[data-tile="agent"] .choice .cur { display: none; }
 .tile[data-tile="agent"] .choice.on { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); cursor: default; }
 .tile[data-tile="agent"] .choice.on .tick { display: inline-grid; place-items: center; flex: none; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; }
-.tile[data-tile="agent"] .choice.on .cur { display: inline; margin-left: auto; flex: none; font: 750 9.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.tile[data-tile="agent"] .choice.on .cur { display: inline; margin-left: auto; flex: none; font: 700 11px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
 .tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov) { background: color-mix(in srgb, var(--accent) 9%, var(--soft)); box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-1px); }
 .tile[data-tile="agent"] .choice:not(.on):is(:active, .prs) { background: color-mix(in srgb, var(--accent) 20%, var(--soft)); box-shadow: inset 0 1px 3px rgba(30,30,90,.22), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 65%, transparent); transform: translateY(0) scale(.98); }
 .tile[data-tile="agent"] .choice:is(.on, :hover, .hov, :active, .prs) .ct { color: color-mix(in srgb, var(--muted) 55%, var(--ink)); }
@@ -241,7 +259,7 @@ export const GRID_CSS = `
 .ugrid .to { color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
 .tile[data-tile="ladder"] .up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); } .tile[data-tile="ladder"] .down { color: color-mix(in srgb, var(--warn) 50%, var(--ink)); }
 .tile[data-tile="ladder"] .dots { flex-wrap: nowrap; gap: 2px; }
-.tile[data-tile="ladder"] .dot { width: 16px; height: 16px; border-radius: 5px; font-size: 9px; }
+.tile[data-tile="ladder"] .dot { width: 16px; height: 16px; border-radius: 5px; font-size: 11px; }
 .tile[data-tile="ladder"] .dot.win { background: #125c33; } .tile[data-tile="ladder"] .dot.loss { background: #9c1c34; } .tile[data-tile="ladder"] .dot.draw { background: #474c66; }
 /* S: the badge beside the rating, the tier and the rank; the button. */
 .ugrid .tile[data-tile="ladder"].s-S .headline .big { font-size: 24px; }
@@ -285,22 +303,22 @@ export const GRID_CSS = `
 /* The rating chart (render 92, owner 2026-11-28 point 8): the tier names in a gutter of their own, left of the
    plot, so they never sit on the line; a big day is a step with its value (ratingChart.ts places it). */
 .tile[data-tile="ladder"] .floors { position: absolute; left: 0; top: 0; bottom: 0; width: 50px; }
-.tile[data-tile="ladder"] .floors > span { position: absolute; right: 5px; transform: translateY(-50%); font-size: 9.5px; font-weight: 750; line-height: 1; white-space: nowrap; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); }
+.tile[data-tile="ladder"] .floors > span { position: absolute; right: 5px; transform: translateY(-50%); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); }
 .tile[data-tile="ladder"] .plot { position: absolute; left: 50px; right: 0; top: 0; bottom: 0; }
 .tile[data-tile="ladder"] .chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .tile[data-tile="ladder"] .enddot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--accent); }
-.tile[data-tile="ladder"] .stepv { position: absolute; font-size: 10px; font-weight: 800; line-height: 14px; padding: 0 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tile[data-tile="ladder"] .stepv { position: absolute; font-size: 11px; font-weight: 700; line-height: 14px; padding: 0 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tile[data-tile="ladder"] .stepv { --tx: 0; --ty: 0; transform: translate(var(--tx), var(--ty)); }
 .tile[data-tile="ladder"] .stepv[data-ax="r"] { --tx: -100%; } .tile[data-tile="ladder"] .stepv[data-ax="c"] { --tx: -50%; }
 .tile[data-tile="ladder"] .stepv[data-ay="b"] { --ty: -100%; } .tile[data-tile="ladder"] .stepv[data-ay="c"] { --ty: -50%; }
 .tile[data-tile="ladder"] .scale { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
 .tile[data-tile="ladder"] .scale li { display: grid; grid-template-columns: 6px 1fr auto 34px; align-items: center; gap: 5px; font-size: 11px; line-height: 1.3; }
 .tile[data-tile="ladder"] .scale li > i { height: 100%; min-height: 12px; border-radius: 3px; background: var(--tc); }
-.tile[data-tile="ladder"] .scale .tn { font-weight: 750; color: color-mix(in srgb, var(--tc) 38%, var(--ink)); }
+.tile[data-tile="ladder"] .scale .tn { font-weight: 700; color: color-mix(in srgb, var(--tc) 38%, var(--ink)); }
 .tile[data-tile="ladder"] .scale .fl { color: var(--muted); font-variant-numeric: tabular-nums; }
 .tile[data-tile="ladder"] .scale .who { display: flex; gap: 2px; align-items: center; justify-content: flex-end; }
 .tile[data-tile="ladder"] .scale .who b { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-.tile[data-tile="ladder"] .scale .who em { font-style: normal; font-size: 9.5px; font-weight: 700; color: var(--muted); }
+.tile[data-tile="ladder"] .scale .who em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); }
 /* Watch live: the arena 9:16, as large as its box allows (a size container). */
 .tile[data-tile="watch"] .body { display: flex; flex-direction: column; gap: 6px; }
 .tile[data-tile="watch"] [data-fact="liveArena"] { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -347,9 +365,15 @@ export const GRID_CSS = `
 .ugrid .tile[data-tile="daily"].s-S .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .ugrid .tile[data-tile="daily"].s-S [data-fact="earnedToday"] > span:not(.big) { font-size: 12.5px; line-height: 1.25; }
 /* Watch live S: the scoreboard as two lines and the turn. */
-.tile[data-tile="watch"].s-S .vsx { font-size: 0; } .tile[data-tile="watch"].s-S .vsx small { font: 700 11px ui-monospace, Menlo, monospace; }
+.tile[data-tile="watch"].s-S .vsx { font-size: 0; } .tile[data-tile="watch"].s-S .vsx small { font: 700 11px var(--sans); }
 .tile[data-tile="watch"].s-S .vs .side .sub { font-size: 11.5px; }
 .tile[data-tile="watch"].s-S footer { justify-content: space-between; align-items: center; }
+/* Watch live S (render session 99): each side's name and health on one line, its bar under them, so the tile fits a
+   191 px unit (1280 px, every tile at S ran 27 px past its box, a size the grid check had not measured). */
+.ugrid .tile[data-tile="watch"].s-S .vs .side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 6px; }
+.ugrid .tile[data-tile="watch"].s-S .vs .side > b { grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ugrid .tile[data-tile="watch"].s-S .vs .side > .sub { grid-column: 2; grid-row: 1; }
+.ugrid .tile[data-tile="watch"].s-S .vs .side > .hp { grid-column: 1 / -1; grid-row: 2; }
 /* Packs (render session 91). M: the packs and how many wait across the
    top (a new player's "open them" line beside them), the guarantee and Open
    a pack below; the fan a little smaller. L: the guarantee one full line. */
@@ -441,7 +465,7 @@ export const GRID_CSS = `
 .ugrid .tile[data-tile="daily"].s-M { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
 .ugrid .tile[data-tile="daily"].s-M .ring { width: 46px; height: 46px; } .ugrid .tile[data-tile="daily"].s-M .ring > span { width: 35px; height: 35px; }
 .ugrid .tile[data-tile="daily"].s-M > .headline { align-self: start; }
-.ugrid .tile[data-tile="daily"].s-M > .body { gap: 5px; justify-content: space-between; }
+.ugrid .tile[data-tile="daily"].s-M > .body { gap: 2px; justify-content: space-between; }
 .ugrid .tile[data-tile="daily"].s-M [data-fact="winSchedule"] { gap: 3px; }
 .ugrid .tile[data-tile="daily"].s-M [data-fact="winSchedule"] .why { display: none; }
 .ugrid .tile[data-tile="daily"].s-M > footer .btn { padding: 6px 11px; font-size: 12.5px; }
@@ -451,14 +475,14 @@ export const GRID_CSS = `
 .ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] { grid-area: 3 / 1 / 4 / 3; }
 .ugrid .tile[data-tile="daily"].s-L .steps li { padding: 3px 8px; font-size: 12px; }
 .ugrid .tile[data-tile="daily"].s-L .steps li b { font-size: 14px; }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] > .sub { font-size: 12.5px; line-height: 1.35; }
-.tile[data-tile="daily"] .paid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 3px 4px; }
+.ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] > .sub { font-size: 12.5px; line-height: 1.25; }
+.tile[data-tile="daily"] .paid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
 .tile[data-tile="daily"] .paid li { display: inline-flex; align-items: baseline; gap: 4px; padding: 1px 7px; border-radius: 8px; background: var(--soft); box-shadow: var(--soft-edge); font-size: 11.5px; line-height: 1.3; white-space: nowrap; }
 .tile[data-tile="daily"] .paid li b { color: color-mix(in srgb, var(--ok) 45%, var(--ink)); }
 .tile[data-tile="daily"] .paid li span { color: var(--muted); }
 .ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] { grid-column: 1 / -1; }
 .tile[data-tile="daily"] .pill.ok { color: color-mix(in srgb, var(--ok) 32%, var(--ink)); }
-.ugrid .tile[data-tile="daily"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 6px; }
+.ugrid .tile[data-tile="daily"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 4px; }
 .ugrid .tile[data-tile="daily"].s-L > header { grid-area: hd; }
 .ugrid .tile[data-tile="daily"].s-L > .headline { grid-area: nm; }
 .ugrid .tile[data-tile="daily"].s-L > footer { grid-area: ft; align-self: start; padding: 0; }
@@ -476,27 +500,28 @@ export const GRID_CSS = `
    second half). Each headline is a word, not a code: the last result
    ("Won", "Cancelled", "Opponent left") or how many alerts are new. */
 .tile:is([data-tile="history"], [data-tile="notif"]) .hl { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl .rw { font-size: 19px; font-weight: 800; letter-spacing: -.01em; line-height: 1.1; }
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl .vs { font-size: 13.5px; font-weight: 650; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile:is([data-tile="history"], [data-tile="notif"]) .hl .rw { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.tile:is([data-tile="history"], [data-tile="notif"]) .hl .vs { font-size: 13.5px; font-weight: 700; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile:is([data-tile="history"], [data-tile="notif"]) .hl .ln { font-size: 12px; line-height: 1.3; }
 .tile:is([data-tile="history"], [data-tile="notif"]) [data-fact="lastResult"], .tile[data-tile="notif"] [data-fact="unread"] { min-width: 0; align-items: center; }
 .ugrid .res.draw, .ugrid .res.void { color: var(--ink); }
 .ugrid .res-art.draw, .ugrid .res-art.void, .ugrid .res-art.empty { background: var(--soft); color: color-mix(in srgb, var(--muted) 60%, var(--ink)); box-shadow: inset 0 0 0 1.5px var(--line); }
 .ugrid .res-art.win { background: linear-gradient(135deg, #1f8a50, #156b5a); } .ugrid .res-art.loss { background: linear-gradient(135deg, #c8364d, #9a2d62); }
-.ugrid .tile[data-tile="history"] .chip.res { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border-radius: 6px; font-size: 11px; font-weight: 800; color: #fff; background: #474c66; box-shadow: none; }
+.ugrid .tile[data-tile="history"] .chip.res { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; background: #474c66; box-shadow: none; }
 .ugrid .tile[data-tile="history"] .chip.res.win { background: #0f5a33; } .ugrid .tile[data-tile="history"] .chip.res.loss { background: #8e1c31; } .ugrid .tile[data-tile="history"] .chip.res.void { background: #474c66; }
 .tile[data-tile="history"] .mh { gap: 2px; }
 .tile[data-tile="history"] .mh li { display: grid; grid-template-columns: 18px minmax(0, 1fr) 30px 44px 54px; align-items: center; column-gap: 7px; padding: 1px 0; font-size: 12.5px; line-height: 1.3; }
 .tile[data-tile="history"] .mh li > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile[data-tile="history"] .mh li .who { font-weight: 600; }
+.tile[data-tile="history"] .mh li .who { font-weight: 700; }
 .tile[data-tile="history"] .mh :is(.cr, .rt, .tm) { text-align: right; font-variant-numeric: tabular-nums; }
 .tile[data-tile="history"] .mh .tm { color: var(--muted); }
 .tile[data-tile="history"] .mh .rt.up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); font-weight: 700; } .tile[data-tile="history"] .mh .rt.down { color: color-mix(in srgb, var(--warn) 45%, var(--ink)); font-weight: 700; }
-.tile[data-tile="history"] .mh li.hd { font: 700 9.5px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+/* The column names in sentence case (render session 99): short words, read as words, and they fit their columns at 11 px. */
+.tile[data-tile="history"] .mh li.hd { font: 700 11px var(--sans); color: var(--muted); }
 .tile[data-tile="history"] .mh li.hd .who { font-weight: 700; }
 .tile[data-tile="history"] .mh li.hd .chip { visibility: hidden; }
 .tile[data-tile="history"] .mh .rp { text-align: right; font-size: 12px; font-weight: 700; text-decoration: none; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
-.tile[data-tile="history"] .mh .rp.nr { color: var(--muted); font-weight: 600; }
+.tile[data-tile="history"] .mh .rp.nr { color: var(--muted); font-weight: 700; }
 .tile[data-tile="history"] .mh a.rp:hover { text-decoration: underline; }
 .tile[data-tile="history"] .pays { list-style: none; margin: 0 0 2px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .tile[data-tile="history"] .pays .chip { flex: none; }
@@ -529,7 +554,7 @@ export const GRID_CSS = `
 /* Notifications. Each alert a link in two lines (what, then the detail and
    when), a dot in its kind's colour, filled while it is new. */
 .tile[data-tile="notif"] .bellart { flex: none; }
-.tile[data-tile="notif"] [data-fact="unread"] .of { font-size: 14px; font-weight: 650; color: var(--muted); }
+.tile[data-tile="notif"] [data-fact="unread"] .of { font-size: 14px; font-weight: 700; color: var(--muted); }
 .ugrid .al li.new::before { display: none; }
 .tile[data-tile="notif"] .al { display: flex; flex-direction: column; gap: 2px; }
 .tile[data-tile="notif"] .al li { display: block; min-width: 0; }
@@ -540,14 +565,14 @@ export const GRID_CSS = `
 .tile[data-tile="notif"] .at > * { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile[data-tile="notif"] .at b { font-size: 12.5px; line-height: 1.25; }
 .tile[data-tile="notif"] .at .sub { font-size: 11.5px; line-height: 1.25; }
-.tile[data-tile="notif"] li:not(.new) .at b { font-weight: 550; color: color-mix(in srgb, var(--muted) 45%, var(--ink)); }
+.tile[data-tile="notif"] li:not(.new) .at b { font-weight: 700; color: color-mix(in srgb, var(--muted) 45%, var(--ink)); }
 .tile[data-tile="notif"] .go { font-size: 12px; font-weight: 700; white-space: nowrap; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
 .tile[data-tile="notif"] .ak { display: block; width: 9px; height: 9px; border-radius: 50%; --k: var(--accent); background: var(--k); }
 .tile[data-tile="notif"] li:not(.new) .ak { background: transparent; box-shadow: inset 0 0 0 1.5px var(--k); }
 .tile[data-tile="notif"] .k-bigPull { --k: #c99a2e; } .tile[data-tile="notif"] .k-dailyPack { --k: var(--ok); } .tile[data-tile="notif"] .k-autoPlayStopped { --k: var(--warn); }
 .tile[data-tile="notif"] .more { font-size: 12px; align-self: flex-start; }
 .tile[data-tile="notif"] [data-fact="alerts"] > .hint { font-size: 12px; line-height: 1.35; margin-top: 4px; }
-.tile[data-tile="notif"] [data-fact="alerts"] .ln1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; font-weight: 650; line-height: 1.3; }
+.tile[data-tile="notif"] [data-fact="alerts"] .ln1 { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; font-size: 13px; font-weight: 700; line-height: 1.3; }
 .tile[data-tile="notif"] [data-fact="alerts"] > .sub { font-size: 12.5px; line-height: 1.35; }
 .tile[data-tile="notif"] .chips { display: flex; flex-wrap: wrap; gap: 4px; }
 .tile[data-tile="notif"] .kf { text-decoration: none; color: var(--ink); cursor: pointer; font-size: 12px; }
@@ -585,18 +610,25 @@ export const GRID_CSS = `
 .ugrid .tile[data-tile="collection"].s-L .mc-m .mcn { font-size: 9.5px; }
 /* My agent's Play style section (the prototype draws only this part of the
    page): the six as choices, the picked one ready to confirm. */
-.ps { margin-bottom: 16px; } .ps h2 .subt { font: 600 13px system-ui, sans-serif; color: var(--muted); margin-left: 6px; }
+.ps { margin-bottom: 16px; } .ps h2 .subt { font: 700 13px var(--sans); color: var(--muted); margin-left: 6px; }
 .ps .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; list-style: none; margin: 10px 0; padding: 0; }
-.ps .opt { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); font: 13px/1.35 system-ui, sans-serif; color: var(--ink); cursor: pointer; }
+.ps .opt { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); font: 13px/1.35 var(--sans); color: var(--ink); cursor: pointer; }
 .ps .opt b { font-size: 14px; } .ps .opt span { flex: 1 1 100%; color: var(--muted); }
-.ps .opt .cur { font: 750 10px ui-monospace, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
+.ps .opt .cur { font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
 .ps .opt:hover { box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent); }
 .ps .opt:active { transform: scale(.99); }
 .ps .opt[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); }
 .ps .confirm { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 9%, var(--soft)); }
 .ps .confirm p { flex: 1 1 100%; margin: 0; }
-.ps .saved { padding: 8px 12px; border-radius: 12px; font-weight: 650; background: color-mix(in srgb, var(--ok) 14%, var(--soft)); color: color-mix(in srgb, var(--ok) 40%, var(--ink)); }
+.ps .saved { padding: 8px 12px; border-radius: 12px; font-weight: 700; background: color-mix(in srgb, var(--ok) 14%, var(--soft)); color: color-mix(in srgb, var(--ok) 40%, var(--ink)); }
 .ps > .btn { margin-top: 10px; }
+/* Prose on the tiles reads at about 1.45 (render session 99, the design review: the wrapped sentences sat at 1.25-1.4,
+   set tile by tile to fit; the fit check holds every tile to its box at this height). One rule for every tile, so it
+   wins over each tile's own line height. A list row's or a match line's one-line metadata keeps its tile's height. */
+.ugrid > .tile :is(.sub, .why, .hint, .of, .plain):not(li *, .vs *, .hl *) { line-height: 1.45 !important; }
+.ugrid .tile[data-tile="ladder"].s-L > .body { row-gap: 4px; }
+/* Collection M and Daily rewards at a 191 px unit have no room for the taller lines (their state sheets measure it). */
+.ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] .sub, .ugrid .tile[data-tile="daily"] :is(.sub, .why) { line-height: 1.3 !important; }
 @media (max-width: ${GRID.phoneMax}px) {
   .ugrid > .tile { padding: 11px 12px; border-radius: 18px; gap: 4px; }
   .ugrid .tile header { gap: 6px; }
@@ -616,6 +648,9 @@ export const GRID_CSS = `
      play style keeps its line above the button. */
   .ugrid .tile[data-tile="agent"].s-S .pill { font-size: 11.5px; padding: 1px 8px; white-space: nowrap; }
   .ugrid .tile[data-tile="agent"].s-S [data-fact="personality"] .lab { letter-spacing: .06em; }
+  /* Watch live's arena on a phone (render session 99): the turn line keeps to one line, so the 1-unit arena keeps its
+     bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
+  .tile[data-tile="watch"] .disc span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Match history S on a phone (render session 94): a new player's line gives way to the button. */
   .ugrid .tile[data-tile="history"].s-S .hl .np { display: none; }
 }
@@ -646,6 +681,7 @@ ${art.defs}
 <script>${art.script}</script>
 <script>${SHELL_SCRIPT}</script>
 <script>${GRID_JS}</script>
+<script>${ONE_PRIMARY_JS}</script>
 <script>
 (() => {
   const S = window.SHELL, D = S.D, st = S.st;
@@ -781,6 +817,7 @@ ${art.defs}
         (S.phone() && st.editing ? '<p class="sub">Sizes apply on a wider screen; here every tile shows its small face.</p>' : '');
       document.querySelectorAll('.tile .edit').forEach((e) => (e.hidden = !st.editing));
       applyStyle(main);
+      onePrimary(document.getElementById('grid'), ${JSON.stringify(PRIMARY_ORDER)});
       layout();
       return;
     }

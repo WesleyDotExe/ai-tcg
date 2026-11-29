@@ -7,6 +7,25 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Season 1 Home against the design review (session 99, fenced off in render/season1/)
+
+Session 99 ran the owner's design review (Part A and Part B) on the Home and fixed its blockers and majors
+(`progress/render/evidence/season1-design-review-s99/review.md`). What still falls short:
+- **Tile text is 11-14 px, not 16 px** (checklist item 11: 80-84% of the board's characters under 14 px). Raising it
+  means fewer facts per size, the owner's call (C3 at the render checkpoint).
+- **Three secondary buttons sample 2.87-2.97:1** at 1x on the lightest glass (a 1.5 px edge at a fractional y; about
+  4.4:1 from the source colours, an estimate). Not measured on a real 2x or 3x screen.
+- **The line-height rule is a blanket `!important`** over every tile's prose, with two exceptions (Daily rewards,
+  Collection M at 191 px) that keep 1.3 because their boxes have no room: a token per text role would be cleaner.
+- **Multi-word uppercase labels** ("Where the ratings sit", "Cards by faction", "Your starter's best"): call C5.
+- **Part B's open items:** new-player jargon on two tiles (Collection's "Secrets", "Prototypes"; the Ladder's "In
+  placement"), a tile's arrow and its button naming the same page differently, three buttons placed beside the
+  headline (call C2), "// HOME" restating the nav (C4), and no error, offline or loading state drawn on any tile.
+- **Wren's Match history M** leaves an empty band between its headline (left) and its list (right).
+- **The pack opening's Part A** (pick row, tear, reveal, summary) has not been run yet: the next hardening pass.
+- **The fit table's sizes:** the grid check measures every tile at S only at 1440 px (Watch live S ran past its box at
+  1280 px and nothing caught it); the review's own fit run covered 1280 / 1024 too. Add those sizes to the grid check.
+
 ## Season 1 packs: the reveal (session 98, fenced off in render/season1/)
 
 Session 98 built the opening's part two and fixed the flash sampler's clock (the page's time ran ahead of the frames
