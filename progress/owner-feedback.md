@@ -5516,3 +5516,20 @@ Render 104:
 6. **Keep: Earned today S puts the next win's pay inside the ring** ("next +5" under "65 of 90").
 7. **Keep: the tally counts what paid nothing apart** ("2 W · 1 L · 3 other").
 Next session: step (c) continues with My agent, then Your agent's cards, Store and Packs, each with the design review.
+
+---
+
+## 2026-11-30 — Owner: render session 105's four calls (My agent built): 1–3 as recommended; Start's play time changes (no "no limit")
+
+Evidence: `progress/render/evidence/season1-agent-tile-s105/`, `season1-play-style-s105/`, `season1-home-grid-s105/`, `season1-step-c-s105/`; the calls in `progress/render/checkpoints.md` (render session 105).
+1. **Keep: My agent S puts the portrait beside the name.**
+2. **Keep: My agent M always shows the play style with Change;** today's record stays at L.
+3. **Keep: L's full reason keeps to two lines** (the whole sentence in its title).
+4. **Change (call 4), Season 1's agent play time.** The owner: there should be **no "no limit" option** for agent play; instead, **play until the day's rewards are done.**
+   - The choices at Start: **until today's rewards are done, 15 min, 30 min, 60 min.** No unlimited choice.
+   - **"Until today's rewards are done" is the default, and Start starts at once** with it (one tap, no menu first); a small line under Start shows the choice and changes it.
+   - When the day's rewards are done, the agent stops: the ring's amber "Done for today" state (already drawn).
+   - While it plays, Agent shows what's left (the time, or the rewards left) and +15 min.
+   - **Not decided:** after the day's rewards are done, whether the owner can still start a 15 / 30 / 60 min session that plays for rating only (no more credits), or the agent is done until midnight. (Recommended to the owner: allow it.)
+   - **Scope:** a Season 1 rule. The render lane shows it now; the server side waits for Season 1's server. **Season 0 is not changed mid-season** (it keeps its current options until it ends).
+Next session: step (c) continues with Your agent's cards (the showcase), then Store and Packs.
