@@ -5491,3 +5491,12 @@ Evidence: `progress/render/evidence/season1-tile-sheet-s101/` and `render/season
 5. **Keep: My agent's ring is still** (no pulse).
 6. **Change: Ladder S shows no coloured tier ladder.** In the owner's words: "the small tile should just show the elo, rank, placement and X to next rank" (read as: the rating, the tier, the place on the ladder, and the points to the next tier; a player still in placement shows the placement count, as the spec has it). M and L keep the tier ladder as drawn.
 Every other tile as drawn on the sheet. Next: render 102's hardening pass, then step (c), building the approved tiles two or three at a time.
+
+---
+
+## 2026-11-29 — Owner: render session 102's two calls (the hardening pass): both as recommended
+
+Evidence: `progress/render/evidence/season1-hardening-s102/` (`review.md`; `packs-before/` and `packs-after/`); the calls in `progress/render/checkpoints.md` (render session 102).
+1. **Keep: the opening's status line as the stage's caption** (inside the room's bottom edge, under the dim during a hit, hidden on screen at the summary but still read by screen readers), not a bar fixed to the screen's foot.
+2. **Keep: two weights in the opening, buttons bold (700)** to match the room's headings.
+Next session: step (c), building the approved tile sheet into the Home two or three tiles at a time, starting with Watch live at L 2×2 in the middle (the arena landscape) and the Ladder (S without the tier ladder), each with the design review.
