@@ -5410,3 +5410,17 @@ The owner: "It looks great!"
 5. **Keep:** the fastest thumb's one counted flash a pack (within the budget and WCAG).
 
 Next session: render 99, the Watch live tile in the new Home; the Prototype takeover (point 3) when the opening is next touched.
+
+---
+
+## 2026-11-29 — Owner: two standing design reviews (Practical UI + WCAG every hardening pass; NN/g heuristics at the checkpoint)
+
+From the owner in chat. Written in our own words, naming the public frameworks; no third-party skill files are copied into the repo.
+1. **Standing rule: every render hardening pass runs a UI review** of the Season 1 Home (recommended board, light and dark, a phone) and the pack opening (pick row, tear, reveal, summary), against Adham Dannaway's *Practical UI* checks and WCAG 2.1 AA, and fixes what it finds:
+   - **Structure:** grouping by space (related things closer than unrelated), one clear visual hierarchy per tile and screen (the eye lands on the headline first), no decorative styling that carries no meaning.
+   - **Consistency and affordance:** the same thing looks and behaves the same everywhere; things that look tappable are tappable, and things that aren't don't look it; colour used with purpose (accent for actions and state, not decoration).
+   - **Accessibility:** text contrast 4.5:1 or more (3:1 for large text), controls and meaningful graphics 3:1 against their background, and nothing carried by colour alone (a shape, word or icon as well).
+   - **Typography:** one sans-serif family; at most two weights in use per screen; no long all-caps text (short labels only); no pure black text; left-aligned body text; body line height about 1.5.
+   - **Evidence:** a blurred "squint" still and a greyscale still of each screen (hierarchy and colour-alone checks), measured contrast values, and a pass / fail / not-assessed line per check in the hardening PR's evidence. Each finding names the element, the measured value, the effect on the person and the fix; findings are ranked blocker, major, minor.
+2. **Standing rule: the checkpoint before the owner flies** (the session before 10 Dec) also runs a review against **Nielsen Norman Group's 10 usability heuristics** (system status; match with the real world; user control and freedom; consistency; error prevention; recognition over recall; flexibility and efficiency; minimalist design; error recovery; help) of **the new player's journey**: landing on Home for the first time, understanding each tile, opening a first pack (pick, tear, reveal), and finding the Store. Findings get a severity (0–4), a priority and a concrete fix; the quick ones are fixed in that session, the rest listed for the owner.
+3. **When adding anything:** before a new screen, control or tile is added, ask in order whether it can be cut, deferred, absorbed into something existing, made a default, or demoted out of the main view; only what survives all five is added.
