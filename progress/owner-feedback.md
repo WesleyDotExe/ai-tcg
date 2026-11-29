@@ -5533,3 +5533,13 @@ Evidence: `progress/render/evidence/season1-agent-tile-s105/`, `season1-play-sty
    - **Not decided:** after the day's rewards are done, whether the owner can still start a 15 / 30 / 60 min session that plays for rating only (no more credits), or the agent is done until midnight. (Recommended to the owner: allow it.)
    - **Scope:** a Season 1 rule. The render lane shows it now; the server side waits for Season 1's server. **Season 0 is not changed mid-season** (it keeps its current options until it ends).
 Next session: step (c) continues with Your agent's cards (the showcase), then Store and Packs.
+
+---
+
+## 2026-11-30 — Owner: the showcase is the owner's chosen cards; L's sixth slot is a sixth card, not set completion
+
+Evidence: `progress/render/evidence/season1-collection-tile-s106/` (render session 106, Your agent's cards).
+1. **Decision: owners choose which cards the showcase highlights** (as recorded 2026-11-29: pinned cards first, the fallback after them).
+2. **Decision: no set-completion ring in L's sixth slot; L shows a sixth card.** The owner's reason: there will be more than one booster set, and the highlighted cards can come from several sets, so a single set's completion % doesn't belong in the showcase. So the showcase shows **1 card at S, 3 at M, 6 at L**, every card the same size, paging as built. "Open the binder" and the new player's "Open packs" leave the sixth slot (the tile's arrow still opens the binder; the Packs tile carries opening packs).
+3. **Not decided:** the header's "49/124" count is a single set's count too; whether it stays, becomes a total of cards owned, or goes.
+4. **Not decided:** how many cards an owner can pin (recorded before as up to five, from when L showed five).
