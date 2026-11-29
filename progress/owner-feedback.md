@@ -5395,3 +5395,18 @@ Next session: render 97, the hardening pass (with point 6, or right after it); t
 2. **Keep:** the edge's character as built (teeth of every size, a deep notch now and then, within about 6 px of the line at the row's size).
 
 Next session: render 98, the opening rework part two (the reveal).
+
+---
+
+## 2026-11-29 — Owner: answers to render session 98 (the pack opening's reveal), all 5 as recommended
+
+The owner: "It looks great!"
+
+**Render session 98** (PR #208, `progress/render/checkpoints.md`, `render/season1/output/pack-pick.html`, `render/season1/PACKS.md` "The reveal", `progress/render/evidence/season1-pack-reveal-s98/`).
+1. **Keep:** one tap a plain card (the tap flies the shown card off and turns the next).
+2. **Keep:** no bloom without a hit; a plain Rare or Mythic, or a Foil, builds and turns to a soft settle.
+3. **Decision: build a Season 1 Prototype takeover**, within the flash budget (at most one counted flash a second, no red, 0 with Reduce flashing), in the cyberpunk virtual-world look, drawing on Season 0's (black, a gold field with rays, PROTOTYPE stamped, the serial counting up, the plate landing). Add it to the flash sampler's runs.
+4. **Decision:** "Open another" on the site goes straight into the next waiting pack's row; when none wait, it reads "Get packs" and goes to the Store.
+5. **Keep:** the fastest thumb's one counted flash a pack (within the budget and WCAG).
+
+Next session: render 99, the Watch live tile in the new Home; the Prototype takeover (point 3) when the opening is next touched.
