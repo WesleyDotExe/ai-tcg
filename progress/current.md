@@ -149,6 +149,18 @@ the desktop. The top bar's pills settled: 4.4-5.7:1 at 2x and 3x (`ci/edge-dpr-c
 `design-review.mjs` averaging a column, now read along a scanline (0 controls under 3:1 on the Home). The owner's
 Ladder S change on the tile sheet (no tier ladder; rating, tier, place, points to the next tier). Tests 220 of 220.
 
+**Render session 103 (step c begun: Watch live and the Ladder from the approved tile sheet, 2026-11-29):** the two
+tiles built into the Home from the sheet's own builders (`render/season1/src/tileSheet.ts` `watchBody` / `ladderBody`,
+wrapped in the Home's frame by `src/homePage.ts`). Watch live L is the grid's own 2x2 in the middle column (columns
+level at 4 / 4 / 4) with **the real 3D arena playing in it** (the arena page in its tile mode, an iframe, landscape; a
+captured replay stands in for the live feed), a pause button the arena follows (WCAG 2.2.2), still mid-match under
+reduced motion; M the arena portrait; S the still with the scoreboard. Ladder S without the ladder, M and L with the
+tier ladder; the chart, form, streak, standings and decks moved to Results (`homeSpec.ts` `PAGE_FACTS`). The arena at a
+narrow tile no longer runs its captions off both edges. Checks: grid `season1-home-grid-s103/` 182 PASS, 0 FAIL, fit
+128 of 128; the new `ci/watch-arena-check.mjs` 24 PASS (plays, pauses, Tab and Enter, reduced motion); ladder states
+`season1-ladder-tile-s103/` 82 PASS; arena 33 PASS; tile sheet 37 PASS; the design review before and after
+(`season1-step-c-s103/review.md`). Tests 222 of 222. Four calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -199,16 +211,18 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
 be there).
 
-Next: **step (c), building the approved tiles into the Home two or three at a time** (the owner approved the tile
-sheet on 2026-11-29: all five calls as recommended, Ladder S without the ladder, already on the sheet). Start with
-Watch live on the 3D arena at L 2x2 in the middle (the arena landscape, board 4 on the sheet) and the Ladder (S as
-changed; the rating chart and form chips move to Results), each with the design review's Part A
-(`render/season1/ci/design-review.mjs`) before and after. Sources: `render/season1/src/tileSheet.ts`, `TILE_SHEET.md`,
-`output/tile-sheet.html`; the Home is `src/homePage.ts`. The showcase pins (owner call 3) need an owner API field the
-snapshot doesn't have: build the fallback order and leave the pin as a stub. Also waiting for the next session that
-touches the opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover within the flash budget,
-and "Open another" to the next waiting pack, else "Get packs" to the Store. Phase 1's step 6 (the music spec) is still
-open. A call only the owner can make goes in the notes as "waiting on owner" and the session moves on.
+Next: **step (c) continues: the next two or three approved tiles into the Home** (render 103 built Watch live and the
+Ladder). Recommended next: Match history (the last result as a banner with both portraits, W / L chips; the per-match
+rows to Results), My agent (the portrait in its state ring, the play styles as six icon cards; play time and deck to
+Agent) and Earned today (the ring of the day's pay steps). Same pattern as render 103: export the sheet's builder as a
+`...Body(size, d)` with `data-fact` on each fact (`data-absent` for "not yet"), add the tile to `FROM_SHEET` in
+`src/homePage.ts`, move its old CSS out of `GRID_CSS`, update `homeSpec.ts` (sizes, `PAGE_FACTS`), the tile's states
+sheet check in `ci/tile-states-check.mjs`, and run the design review (`ci/design-review.mjs`) before and after. Read
+owner-feedback.md first: render 103's four calls may be answered. Also waiting for the next session that touches the
+opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover within the flash budget, and "Open
+another" to the next waiting pack, else "Get packs" to the Store. Phase 1's step 6 (the music spec) is still open. A
+call only the owner can make goes in the notes as "waiting on owner" and the session moves on. Every 5th render
+session is a hardening pass: render 107 (102 was the last).
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to

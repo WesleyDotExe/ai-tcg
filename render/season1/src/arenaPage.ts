@@ -156,6 +156,10 @@ body.tile .hpbar { height: 8px; }
 body.tile .hand { bottom: -48px; transform: translateX(-50%) scale(.6); transform-origin: 50% 100%; }
 body.tile .turnline { font-size: 9px; padding: 2px 8px; }
 body.tile .lbl em { display: none; } body.tile .lbl b { font-size: 12px; }
+/* A narrow tile (Watch live M, 1x2, and every tile on a phone; render 103): the zone captions ran past both edges and
+   the turn line past the frame. The captions go (the cards say it), the turn line keeps to the frame with an ellipsis. */
+body.tile .turnline { max-width: calc(100% - 12px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; box-sizing: border-box; }
+@media (max-width: 300px) { body.tile .lbl { display: none; } body.tile .turnline { letter-spacing: .08em; } }
 
 /* phones: the panel drops under the board as its own tabbed drawer */
 @media (max-width: 900px) {

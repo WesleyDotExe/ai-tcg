@@ -56,7 +56,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 90, ladder: 92, store: 91, packs: 91, collection: 93, daily: 93, notif: 94, history: 94 }[TILE];
+const SESSION = { agent: 90, ladder: 103, store: 91, packs: 91, collection: 93, daily: 93, notif: 94, history: 94 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -136,6 +136,17 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     rating: txt('[data-fact="rating"]'), tier: txt('[data-fact="tier"]'),
     bars: el.querySelectorAll('.body .bar').length, climb: el.querySelector('[data-fact="climb"] .lab')?.textContent ?? '',
     meRow: !!el.querySelector('[data-fact="standings"] li.me'), standings: !!el.querySelector('[data-fact="standings"]'),
+    // The Ladder from the tile sheet (render 103): the tier ladder, the agent's marker on it and its labels.
+    ladders: el.querySelectorAll('[data-fact="tierLadder"] svg.ladr').length,
+    climbText: el.querySelector('[data-fact="climb"]')?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+    ladder: (() => {
+      const svg = el.querySelector('[data-fact="tierLadder"] svg.ladr'); if (!svg) return null;
+      const r = el.getBoundingClientRect(), b = svg.getBoundingClientRect();
+      const labs = [...svg.querySelectorAll('text.mel, text.othl')].map((t) => t.getBoundingClientRect());
+      let overlap = false;
+      for (let i = 0; i < labs.length; i++) for (let j = i + 1; j < labs.length; j++) { const p = labs[i], q = labs[j]; if (p.left < q.right - 0.5 && q.left < p.right - 0.5 && p.top < q.bottom - 0.5 && q.top < p.bottom - 0.5) overlap = true; }
+      return { me: svg.querySelectorAll('g.me').length, you: [...svg.querySelectorAll('text.mel')].map((t) => t.textContent).join('|'), overlap, inside: b.left >= r.left - 0.5 && b.right <= r.right + 0.5 && b.top >= r.top - 0.5 && b.bottom <= r.bottom + 0.5, labsIn: labs.every((q) => q.left >= r.left - 0.5 && q.right <= r.right + 0.5) };
+    })(),
     dotRows,
     button: btn?.textContent.trim() ?? '',
     hero: el.classList.contains('hero'),
@@ -279,11 +290,14 @@ try {
         } else {
           const agree = new Set(row.map((t) => t.rating)).size === 1 && new Set(row.map((t) => t.tier)).size === 1;
           check(agree, `${s}: every size says the same rating and tier ("${row[0].rating}", "${row[0].tier}")`);
+          // Render 103 (the approved tile sheet): the tier ladder is the hero at M and L, none at S (owner 2026-11-29);
+          // the next step says the same at every size; the agent is one marker on the rail; L's names never overlap.
           const ml = row.filter((t) => t.size !== 'S');
-          check(ml.every((t) => t.bars === 1) && new Set(ml.map((t) => t.climb)).size === 1 && row.filter((t) => t.size === 'S').every((t) => t.bars === 0), `${s}: one bar at M and L ("${ml[0]?.climb}"), none at S`);
-          const L = row.filter((t) => t.size === 'L');
-          check(L.every((t) => t.standings && t.meRow), `${s}: L's standings hold the owner's own row`);
-          check(row.every((t) => t.dotRows <= 1), `${s}: the form's dots sit on one line at every size`);
+          check(ml.every((t) => t.ladders === 1) && row.filter((t) => t.size === 'S').every((t) => t.ladders === 0), `${s}: the tier ladder at M and L, none at S`);
+          const key = (x) => (x.match(/\d+|Diamond|Mythic|Platinum|Gold|Silver|Top tier|place/g) || []).join(' ');
+          check(new Set(row.map((t) => key(t.climbText))).size === 1, `${s}: every size names the same next step ("${row.map((t) => t.climbText).join('" / "')}")`);
+          check(ml.every((t) => t.ladder.me === 1 && t.ladder.inside && t.ladder.labsIn && !t.ladder.overlap), `${s}: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("${ml.find((t) => t.size === 'L')?.ladder.you}")`);
+          check(row.every((t) => !t.standings && !t.chart && t.dotRows === 0), `${s}: the chart, the form and the standings are off the tile (moved to Results)`);
           // The rating chart (render 92, owner 2026-11-28 point 8).
           const ch = row.filter((t) => t.chart);
           if (ch.length) {

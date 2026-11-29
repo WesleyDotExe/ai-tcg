@@ -367,6 +367,10 @@ export const RENDER: Record<Fact, Render> = {
     if (!c) return fx("trend", `${lab("Rating, 30 days")}<span>No rated match yet</span>`, "kv");
     return fx("trend", `${lab("Rating, 30 days")}${ratingChartHtml(c, TIER_HEX, esc)}`, "blk");
   },
+  // The tier ladder (render 103, the Ladder's hero on the tile sheet). The
+  // Home draws it with the sheet's own SVG (tileSheet.ts ladderBody); this is
+  // the fact's plain form, for mockup B's record page and the Results page.
+  tierLadder: (d) => fx("tierLadder", `${lab("The tiers")}${tierScale(d)}`, "blk"),
   factionWinRate: (d) => {
     const rows = d.stats.byFaction.filter((f) => f.matches > 0);
     const old = d.stats.factionNotRecorded.matches;
@@ -864,6 +868,12 @@ export function tileFacts(t: TileSpec, size: Size, d: OwnerData, opts?: FactOpts
 /** The spec's facts in a drawn fragment, in order (for the tests). */
 export function factsIn(html: string): Fact[] {
   return [...html.matchAll(/data-fact="(\w+)"/g)].map((m) => m[1] as Fact);
+}
+
+/** The facts a drawn tile says it has no answer for yet (data-absent: the
+ * Ladder's place in placement, its week before it is rated; render 103). */
+export function absentIn(html: string): Fact[] {
+  return [...html.matchAll(/data-absent="([\w ]+)"/g)].flatMap((m) => m[1]!.split(" ") as Fact[]);
 }
 
 export const tileById = (id: string): TileSpec => TILES.find((t) => t.id === id)!;

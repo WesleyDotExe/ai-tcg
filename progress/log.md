@@ -5720,3 +5720,12 @@ blocker (its status line sat under the fold on a phone for the whole opening; no
 body on the desktop). Settled the top bar's pills: 4.4-5.7:1 at 2x and 3x (a measuring artefact at 1x, now fixed in
 `design-review.mjs`). The owner's Ladder S change on the tile sheet. Ran: tests 220 of 220; edge check 40 PASS; pack
 wrapper, tear, reveal and tile sheet checks. Full entry in `progress/render/log.md`. Blocked: nothing.
+
+
+**2026-11-29 — Render session 103 (render lane).** Step (c) begun: Watch live and the Ladder built from the approved
+tile sheet into the Season 1 Home. Watch live L is 2x2 in the middle (columns level at 4 / 4 / 4) with the real 3D
+arena playing in it (the arena page in its tile mode, a captured replay standing in for the live feed), a pause button
+the arena follows, still under reduced motion; the Ladder S without the ladder, M and L with it, its chart, form and
+standings moved to Results. Ran: tests 222 of 222, typecheck clean; grid check `season1-home-grid-s103/` 182 PASS, 0
+FAIL; the new `ci/watch-arena-check.mjs` 24 PASS; ladder states 82 PASS; arena 33 PASS; tile sheet 37 PASS; the design
+review before and after. Full entry in `progress/render/log.md`. Blocked: nothing.

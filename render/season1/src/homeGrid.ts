@@ -11,6 +11,9 @@
 //     two units wide, and as many units high as the arena at that width
 //     (9:16) plus its scoreboard, turn line, lists and button need;
 //   - phones keep the earlier rule: every tile its S face, Watch live its M.
+//   - since render session 103 (owner 2026-11-29, the tile sheet's call 1),
+//     Watch live L is the grid's own L, 2x2, with the 3D arena landscape
+//     across it: every lane of layout C ends level at 1440 px.
 //
 // What this file decides (the session's own calls, written up for the owner
 // in progress/render/checkpoints.md):
@@ -64,7 +67,10 @@ function columnsFor(width, phone, G) {
   return { cols, unit, gap };
 }
 function watchArena(unit, gap, G) {
-  // Watch live L: two units wide; the arena fills the tile's width at 9:16.
+  // The tall Watch live L (renders 86-102): two units wide, the arena 9:16
+  // across the tile's width. Retired from the board in render 103 (the owner
+  // picked L at 2x2, landscape); kept as the record the tile sheet measured
+  // board 1 with.
   const w = 2 * unit + gap - G.padX;
   const h = (w * 16) / 9;
   const need = G.padY + G.watchChrome + h;
@@ -75,7 +81,9 @@ function shapeOf(tile, size, unit, gap, G) {
   if (tile === 'watch') {
     if (size === 'S') return { w: 1, h: 1 };
     if (size === 'M') return { w: 1, h: 2 };
-    return { w: 2, h: watchArena(unit, gap, G).rows };
+    // L: the grid's own L box, 2x2, the arena landscape across it (owner
+    // 2026-11-29, the tile sheet's call 1; render session 103).
+    return { w: 2, h: 2 };
   }
   return size === 'S' ? { w: 1, h: 1 } : size === 'M' ? { w: 2, h: 1 } : { w: 2, h: 2 };
 }

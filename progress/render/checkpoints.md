@@ -7,6 +7,45 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-29 — Render session 103: step (c) begun, Watch live on the real 3D arena and the Ladder — AWAITING FEEDBACK (four small calls)
+
+**Start here:** `render/season1/output/home.html` (open it in a browser: the arena plays in Watch live; the round
+button beside Full screen pauses it). Or the stills: `progress/render/evidence/season1-home-grid-s103/nova-recommended.jpg`
+(the board, columns level), `season1-watch-arena-s103/watch-L-dark-wren.jpg` and `watch-L-reduced-motion.jpg`, then
+`season1-home-grid-s103/nova-all-S.jpg` (Ladder S and Watch S). The review: `season1-step-c-s103/review.md`.
+
+**What it is:** your step (c), the first two tiles from the approved sheet, as your 2026-11-29 entry said.
+- **Watch live:** L is the grid's own 2x2 in the middle, so all three columns end level (4 / 4 / 4). The tile shows
+  **the real Season 1 arena playing**, not a picture: the arena page in its tile mode, landscape across the tile. M is
+  the arena portrait; S the still with the live match's names, health and turn, and Watch. A round button pauses and
+  plays it (it moves by itself, so it needs one); with reduced motion it starts still, mid-match. "1 more match live"
+  stays; the list and the play-by-play are on Watch.
+- **Ladder:** S the rating, the tier, "#1 of 2 ranked", "26 points to Diamond" (no ladder, your point 6); M the tier
+  ladder across the tile; L the ladder with the agents near it named. The chart, form, streak, standings and decks go
+  to Results (your call 2 on the sheet), recorded so nothing is dropped.
+- **Fixed on the way:** Watch S's health numbers were 2.5:1 (now white on a dark backing); the arena at a narrow tile
+  ran its captions off both edges (also visible on the sheet's M still); a sheet style had grown Match history by 4 px.
+
+**Measured:** grid check 182 PASS, 0 FAIL, every tile fits at 1440 / 1280 / 1024 and on a phone; the arena tile check
+24 PASS (it plays, Pause holds it for 3 s, Tab and Enter play it again, reduced motion starts still); the Ladder in
+every rating state 82 PASS; the review: two weights, one family, 0 controls under 3:1, text 4.75:1 lowest, one filled
+button. Tests 222 of 222.
+
+**Calls for you (none blocks; recommendations first):**
+1. **The arena in the tile is a recorded match** (Chiphound's Understudy vs Fluxpunk), while Watch S's scoreboard
+   names the live one (Hive Courier vs Vector Halcyon): the owner API has no live stream yet. Recommended: keep it as
+   the stand-in, and when Season 1's server streams, the tile shows the featured live match in the same arena.
+2. **Ladder S and M have no button**, as the sheet drew them; the arrow opens Results. Recommended: keep (L has Open
+   Results).
+3. **Watch live's Live badge sits in the header at every size** (the sheet's), where the Home had put it beside Watch
+   at S. Recommended: keep.
+4. **The arena loops:** after the result it holds 6 s and starts the match again (a live tile would move to the next
+   featured match instead). Recommended: keep for the prototype.
+
+**Next:** step (c) continues: Match history, My agent and Earned today from the sheet, each with the design review.
+
+---
+
 ## 2026-11-29 — Render session 102: the hardening pass (the design review on the Home and the pack opening) — AWAITING FEEDBACK (two small calls)
 
 **Start here:** `progress/render/evidence/season1-hardening-s102/review.md`, then the opening on a phone before and

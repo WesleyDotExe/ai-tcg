@@ -3,11 +3,11 @@
 // Wren (just signed up) and checks what the owner's 2026-11-23 grid decision
 // and the spec promise:
 //   - the grid: every tile is S 1x1, M 2x1 or L 2x2 units (Watch live S 1x1,
-//     M 1x2, L 2 x the rows its whole 9:16 arena needs), drawn exactly that
+//     M 1x2, L 2x2 since render 103), drawn exactly that
 //     size on square units, every edge on a grid line, no two tiles
 //     overlapping, placed where the layout code (homeGrid.ts) says; the
 //     recommended board has no hole at 1440, 1280 and 1024 px;
-//   - Watch live: its arena is 9:16 and wholly inside the tile at M and L;
+//   - Watch live: the real arena wholly inside the tile, portrait at M, landscape at L;
 //     S has the names, health, the turn, a Live badge and Watch;
 //   - every tile at every size shows the spec's facts, its name, its question
 //     (behind the "?", opening over the tile without resizing it) and one
@@ -118,7 +118,7 @@ const readBoard = (page) => page.evaluate(() => {
     tiles: [...g.querySelectorAll(':scope > .tile')].map((el) => {
       const b = el.querySelector('.body');
       const r = el.getBoundingClientRect();
-      const a = el.querySelector('.arena916');
+      const a = el.querySelector('.arena916, .arena3d');
       const ar = a && a.getBoundingClientRect();
       // What doesn't fit: the tile's own scroll overflow, the body's, and any
       // part of a direct child that ends past the tile's padding box.
@@ -128,8 +128,9 @@ const readBoard = (page) => page.evaluate(() => {
         tile: el.dataset.tile, size: el.dataset.size, lane: el.dataset.lane === undefined ? undefined : Number(el.dataset.lane), x: Number(el.dataset.x), y: Number(el.dataset.y), w: Number(el.dataset.w), h: Number(el.dataset.h),
         left: r.left, top: r.top, width: r.width, height: r.height,
         name: el.querySelector('h3')?.textContent ?? '', question: el.querySelector('.q')?.textContent ?? '',
-        facts: [...el.querySelectorAll('[data-fact]')].map((f) => f.dataset.fact),
-        buttons: [...el.querySelectorAll('footer button')].filter((x) => !x.hidden).map((x) => x.textContent.trim()),
+        facts: [...el.querySelectorAll('[data-fact]')].map((f) => f.dataset.fact).concat([...el.querySelectorAll('[data-absent]')].flatMap((f) => f.dataset.absent.split(' '))),
+        sheet: el.classList.contains('sheet'),
+        buttons: [...el.querySelectorAll('footer button, .foot .btn')].filter((x) => !x.hidden).map((x) => x.textContent.trim()),
         live: !!el.querySelector('[data-live]') && getComputedStyle(el.querySelector('[data-live]')).display !== 'none',
         text: el.innerText,
         overflow: Math.round(Math.max(0, el.scrollHeight - el.clientHeight, b ? b.scrollHeight - b.clientHeight : 0, past)),
@@ -218,7 +219,9 @@ try {
           const want = SPEC[t.tile][t.size];
           if (JSON.stringify([...t.facts].sort()) !== JSON.stringify([...want].sort())) bad.push(`${t.tile} ${t.size} facts ${t.facts.join(',')} != ${want.join(',')}`);
           if (!t.name || !t.question.endsWith('?')) bad.push(`${t.tile} ${t.size} lacks its name or question`);
-          if (t.buttons.length !== 1) bad.push(`${t.tile} ${t.size} has ${t.buttons.length} footer buttons`);
+          // The tiles built from the tile sheet (render 103) keep the sheet's buttons: at most one (Ladder S and M have
+          // none, as the owner approved them; the arrow opens Results).
+          if (t.sheet ? t.buttons.length > 1 : t.buttons.length !== 1) bad.push(`${t.tile} ${t.size} has ${t.buttons.length} footer buttons`);
           if (/undefined|NaN|\bnull\b|(^|\s)—(\s|$)/.test(t.text)) bad.push(`${t.tile} ${t.size} shows a placeholder`);
           ((FIT[t.tile] ??= {})[t.size] ??= new Map()).set(`${owner}@${vw}`, fitOf(t));
           if (!FILL[t.tile]?.[t.size]?.has(`${owner}@${vw}`)) ((FILL[t.tile] ??= {})[t.size] ??= new Map()).set(`${owner}@${vw}`, { band: t.band, spills: t.spills });
@@ -235,14 +238,12 @@ try {
         check(!bad.length, `${label}: every tile shows the spec's facts at its size, its name, its question and one next action${bad.length ? ': ' + bad.join('; ') : ''}`);
         const w = w0(B);
         if (w && w.size !== 'S' && owner === 'nova') {
-          const r = w.arena.w / w.arena.h;
-          check(Math.abs(r - 9 / 16) < 0.01 && w.arena.inside, `${label}: Watch live ${w.size}'s arena is 9:16 (${w.arena.w.toFixed(0)}x${w.arena.h.toFixed(0)}) and wholly inside the tile`);
-          if (w.size === 'L') {
-            const wa = L.watchArena(B.unit, B.gap, G);
-            check(w.h === wa.rows && w.arena.w >= wa.arenaW - 24, `${label}: Watch live L is 2 x ${w.h} units, the rows its whole arena needs at this unit; the arena ${w.arena.w.toFixed(0)}px wide (the tile's width less its padding: ${wa.arenaW}px)`);
-          }
+          // Render 103 (the tile sheet's call 1): the real arena in an iframe; M portrait in its 1x2 box, L the grid's
+          // own 2x2 with the arena landscape across the tile's whole width.
+          check(!!w.arena && w.arena.inside && (w.size === 'M' ? w.arena.h > w.arena.w : w.arena.w >= w.arena.h), `${label}: Watch live ${w.size}'s arena is ${w.size === 'M' ? 'portrait' : 'landscape'} (${w.arena ? w.arena.w.toFixed(0) + 'x' + w.arena.h.toFixed(0) : 'none'}) and wholly inside the tile`);
+          if (w.size === 'L') check(w.w === 2 && w.h === 2 && w.arena.w >= w.width - 2 * 16 - 2, `${label}: Watch live L is 2 x 2 units, the arena across the tile's width (${w.arena.w.toFixed(0)}px of ${w.width.toFixed(0)}px)`);
         }
-        if (w && w.size === 'S' && owner === 'nova') check(w.live && /turn \d+/.test(w.text) && /health/.test(w.text) && w.buttons[0] === 'Watch', `${label}: Watch live S has the names, health, the turn, a Live badge and Watch`);
+        if (w && w.size === 'S' && owner === 'nova') check(w.live && /Turn \d+/.test(w.text) && /\d/.test(w.text.replace(/Turn \d+/, '')) && w.buttons[0] === 'Watch', `${label}: Watch live S has the names, health, the turn, a Live badge and Watch`);
         if (board === 'recommended') {
           const over = B.tiles.filter((t) => t.overflow > 1 || t.sideways > 1);
           if (over.length) { open_++; say(`OPEN ${label}: not every tile fits its box yet (the "tiles in groups" sessions): ${over.map((t) => `${t.tile} ${t.size} by ${fitOf(t)}`).join(', ')}`); }

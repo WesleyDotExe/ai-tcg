@@ -48,10 +48,11 @@ export const FACTS = {
   trend: "the rating chart with the tier floors",
   standings: "the top of the ladder, and where you sit in it",
   factionWinRate: "win rate by deck faction",
+  tierLadder: "the tier ladder, Bronze to Mythic, each band as tall as its span of rating, with your agent on it (L: the agents near it named)",
   // Watch live.
   liveMatch: "the featured live match (players, health, turn)",
-  liveArena: "the arena itself, playing (9:16 at M and L)",
-  alsoLive: "the other live matches",
+  liveArena: "the arena itself, playing (the real Season 1 arena; M 9:16, L landscape across the 2x2 tile); its own HUDs carry both sides' names, health and the turn",
+  alsoLive: "how many other matches are live (the list itself is on Watch)",
   playByPlay: "the play-by-play of the featured match",
   // Packs.
   unopened: "packs you have and haven't opened, and Open a pack",
@@ -141,17 +142,22 @@ export const TILES: TileSpec[] = [
     name: "Ladder",
     replaces: ["ladder", "form"],
     question: "How good is my agent, and is it getting better?",
+    // Render 103 (step c, the approved tile sheet): one job, one hero, the tier
+    // ladder. S the rating, the tier, the place and the points to the next
+    // tier (owner 2026-11-29, four facts by the owner's word); the chart, the
+    // form, the streak, the standings, the decks and the ± move to Results
+    // (PAGE_FACTS, the sheet's call 2).
     sizes: {
-      S: ["rating", "tier", "rank"],
-      M: ["rating", "tier", "rank", "climb", "weekChange", "form"],
-      L: ["rating", "tier", "rank", "climb", "weekChange", "ratingSettled", "form", "streak", "standings", "trend", "factionWinRate"],
+      S: ["rating", "tier", "rank", "climb"],
+      M: ["rating", "tier", "rank", "climb", "tierLadder"],
+      L: ["rating", "tier", "rank", "climb", "tierLadder", "weekChange"],
     },
     newPlayer: {
-      S: "Unrated · 0 of 5 placement matches",
-      M: "Unrated, in placement. 0 of 5 placement matches: your agent gets a rating after its first 5. (No empty chart, no \"±350\".)",
-      L: "As M, the ladder's top as it stands, and the tiers drawn as a scale with the ranked agents on it, so the new player sees where the ratings sit.",
+      S: "Placement · 0 of 5 matches · 5 more to place (no rank yet, no empty chart).",
+      M: "As S, and the tier ladder with \"You start here\" at 1,500.",
+      L: "As M, with the agents on the ladder named beside it, and how placement works: the first 5 matches place it, then it climbs from 1,500.",
     },
-    next: { S: "Open Stats", M: "Open Stats", L: "Open Stats" },
+    next: { S: "the arrow: Open Results", M: "the arrow: Open Results", L: "Open Results (in placement: How placement works)" },
     opens: "stats",
     place: "board",
     status: "decided",
@@ -164,19 +170,19 @@ export const TILES: TileSpec[] = [
     question: "What is playing right now, and can I watch it?",
     sizes: {
       S: ["liveMatch"],
-      M: ["liveMatch", "liveArena"],
-      L: ["liveMatch", "liveArena", "alsoLive", "playByPlay"],
+      M: ["liveArena"],
+      L: ["liveArena", "alsoLive"],
     },
     newPlayer: {
-      S: "The featured match's two names, health and turn (the same for everyone).",
-      M: "The arena playing, 9:16. Under it: \"Your agent's matches show here once you press Start.\"",
-      L: "As M, with the other live matches and the play-by-play.",
+      S: "The featured match's two names, health and turn over a still of the arena (the same for everyone).",
+      M: "The arena itself playing, 9:16, with its pause button.",
+      L: "The arena itself playing, landscape across the 2x2 tile, how many other matches are live, the pause button.",
     },
-    next: { S: "Watch", M: "Full screen", L: "Full screen / switch match" },
+    next: { S: "Watch", M: "Full screen", L: "Full screen" },
     opens: "live",
     place: "board",
     status: "decided",
-    note: "Owner point 13: the actual arena in 9:16 at M and L, basic info at S. Phase 1 step 5 prototypes it. Players' ratings stay on Ladder; the match shows names, factions and health.",
+    note: "Owner point 13: the actual arena at M and L, basic info at S. Since render 103 (the tile sheet's call 1) L is 2x2 with the arena landscape, and the play-by-play and the other matches' list are on Watch. Phase 1 step 5 prototypes it. Players' ratings stay on Ladder; the match shows names, factions and health.",
   },
   {
     id: "packs",
@@ -363,7 +369,21 @@ export const AUDIT_FACTS: Record<string, Fact[]> = {
  * Music). Each has the top bar as its one home. */
 export const TOP_BAR_FACTS: Fact[] = ["credits"];
 
+/** Facts that left the Home for the page behind their tile's arrow (the
+ * tile sheet's call 2, approved 2026-11-29: one hero per tile, nothing
+ * dropped). Each names its page; the page is its one home. */
+export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch">> = {
+  trend: "results", form: "results", streak: "results", standings: "results", factionWinRate: "results", ratingSettled: "results",
+  playByPlay: "watch",
+};
+/** A fact at S whose answer a bigger size carries inside another fact (so
+ * S ⊆ M still holds): Watch live S's names, health and turn are the arena's
+ * own HUDs at M and L. */
+export const CARRIED_BY: Partial<Record<Fact, Fact>> = { liveMatch: "liveArena" };
+/** Off the board: the top bar, or a page. */
+export const offBoard = (f: Fact) => TOP_BAR_FACTS.includes(f) || f in PAGE_FACTS;
+
 /** The tile that shows a fact, at its fullest. */
 export function homeOf(fact: Fact): TileSpec[] {
-  return TILES.filter((t) => t.sizes.L.includes(fact));
+  return TILES.filter((t) => t.sizes.L.includes(fact) || t.sizes.M.includes(fact) || t.sizes.S.includes(fact));
 }

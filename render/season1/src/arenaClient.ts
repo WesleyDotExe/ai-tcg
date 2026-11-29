@@ -63,6 +63,16 @@ let playing = mode === "tile";
 let speed = 1;
 if (params.get("pov") === "p2") pov = "p2";
 if (params.get("play") === "1") playing = true;
+// Embedded in the Season 1 Home's Watch live tile (render session 103,
+// `?mode=tile&embed=home`): the tile's own button pauses and plays it (a
+// message from the parent page, WCAG 2.2.2), it loops after the result holds
+// for a moment (the tile stands in for a live feed), and under reduced motion
+// it does not play by itself: it shows a beat from the middle of the match.
+const embedded = params.get("embed") === "home";
+const reducedMotion = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (mode === "tile" && reducedMotion && params.get("play") !== "1") playing = false;
+/** The pause after the result before an embedded tile starts the match again (ms). */
+const LOOP_HOLD_MS = 6000;
 const $ = (id: string) => document.getElementById(id)!;
 const frameAt = (b: number) => frames[beats[b]!]!;
 
@@ -665,11 +675,26 @@ let timer: number | undefined;
 function schedule() {
   clearTimeout(timer);
   if (!playing) return;
-  if (beat >= beats.length - 1) { playing = false; syncPlay(); return; }
+  if (beat >= beats.length - 1) {
+    if (embedded) { timer = window.setTimeout(() => { show(0, false); schedule(); post(); }, LOOP_HOLD_MS); return; }
+    playing = false; syncPlay(); return;
+  }
   const next = frameAt(beat + 1);
   timer = window.setTimeout(() => { show(beat + 1, true); schedule(); }, beatMs(frameAt(beat), next) / speed);
 }
-function syncPlay() { $("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; $("play").setAttribute("aria-pressed", String(playing)); }
+function syncPlay() { $("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; $("play").setAttribute("aria-pressed", String(playing)); post(); }
+/** Tell the Home tile what the arena is doing (only when embedded). */
+function post() {
+  if (!embedded || parent === window) return;
+  parent.postMessage({ s1: "arena", playing, beat, beats: beats.length, turn: frameAt(beat).turnNumber, reduced: reducedMotion }, "*");
+}
+// The Home tile's controls: { s1: "control", play: true | false }.
+addEventListener("message", (ev) => {
+  const m = ev.data as { s1?: string; play?: boolean } | null;
+  if (!embedded || !m || m.s1 !== "control") return;
+  if (typeof m.play === "boolean") { playing = m.play; if (playing && beat >= beats.length - 1) show(0, false); syncPlay(); schedule(); }
+  else post();
+});
 $("play").onclick = () => { playing = !playing; if (playing && beat >= beats.length - 1) show(0, false); syncPlay(); schedule(); };
 $("prev").onclick = () => { playing = false; syncPlay(); show(beat - 1, false); };
 $("next").onclick = () => { playing = false; syncPlay(); show(beat + 1, true); };
@@ -710,8 +735,10 @@ addEventListener("keydown", (ev) => {
 };
 
 document.body.classList.add(mode);
+if (embedded) document.body.classList.add("embed");
 resize();
-show(0, false);
+// A still tile (reduced motion) shows the match under way, not its empty first beat.
+show(mode === "tile" && !playing ? Math.floor((beats.length - 1) * 0.6) : 0, false);
 syncPlay();
 schedule();
 requestAnimationFrame(animate);
