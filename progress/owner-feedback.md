@@ -5478,3 +5478,16 @@ Evidence: `progress/render/evidence/season1-layout-c-s100/` and `season1-home-gr
 4. **Keep: on a phone the balance shows the number with the coin** (the word in its accessible name), and Music stays in the phone's bar.
 5. **Keep: the new lines only at the sizes with room** ("Your agent builds its deck from these…" at L; "New cards go straight to your agent" at M and L); smaller sizes carry them in the "?".
 Next session: the design-only tile sheet (the 2026-11-29 "every tile gets serious thought" entry, item 5b), including call 1's three Watch live placements and call 3's Store hero.
+
+---
+
+## 2026-11-29 — Owner: the tile sheet (render session 101): all five calls as recommended, and one change to Ladder S
+
+Evidence: `progress/render/evidence/season1-tile-sheet-s101/` and `render/season1/output/tile-sheet.html`; the calls in `progress/render/checkpoints.md` (render session 101). The owner: "I love it."
+1. **Keep: Watch live L at 2×2 in the middle, the arena landscape** (board 4: every column four rows, nothing empty).
+2. **Keep: what leaves the tiles** goes to the page behind each tile's arrow: the Ladder's rating chart and form chips to Results; Match history's per-match rows to Results; My agent's play time and deck to Agent; Packs' last pulls to the binder and the opening's summary.
+3. **Keep: the showcase's cards:** the owner pins up to five (shown first); after them the fallback, best finish, then rarity, then newest. (Answers the "not decided" in the 2026-11-29 tile entry, item 4.)
+4. **Keep: Store L as drawn:** the featured pack on top, a shelf of the other ways to buy under it, every pack one size.
+5. **Keep: My agent's ring is still** (no pulse).
+6. **Change: Ladder S shows no coloured tier ladder.** In the owner's words: "the small tile should just show the elo, rank, placement and X to next rank" (read as: the rating, the tier, the place on the ladder, and the points to the next tier; a player still in placement shows the placement count, as the spec has it). M and L keep the tier ladder as drawn.
+Every other tile as drawn on the sheet. Next: render 102's hardening pass, then step (c), building the approved tiles two or three at a time.
