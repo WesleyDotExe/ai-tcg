@@ -5543,3 +5543,17 @@ Evidence: `progress/render/evidence/season1-collection-tile-s106/` (render sessi
 2. **Decision: no set-completion ring in L's sixth slot; L shows a sixth card.** The owner's reason: there will be more than one booster set, and the highlighted cards can come from several sets, so a single set's completion % doesn't belong in the showcase. So the showcase shows **1 card at S, 3 at M, 6 at L**, every card the same size, paging as built. "Open the binder" and the new player's "Open packs" leave the sixth slot (the tile's arrow still opens the binder; the Packs tile carries opening packs).
 3. **Not decided:** the header's "49/124" count is a single set's count too; whether it stays, becomes a total of cards owned, or goes.
 4. **Not decided:** how many cards an owner can pin (recorded before as up to five, from when L showed five).
+
+---
+
+## 2026-11-30 — Owner: render session 106's calls, the showcase's open points, rating-only play, and the tile's name
+
+Answers the "not decided" items in the entry above and in the 2026-11-30 play-time entry. The owner: "Yes to all."
+1. **Keep (render 106, call 1): the showcase's card is 101 px wide at 1440** so S holds a whole card under its name.
+2. **Keep (call 2): the play-time line beside Start at M and L, under it at S**, reading "Until rewards are done".
+3. **Keep (call 3): +15 min only on a timed session.**
+4. **Decision (call 4): after the day's rewards are done, an owner may still start a 15 / 30 / 60 min session that plays for rating only** (no more credits). The "Done for today" state offers those choices. A Season 1 rule; Season 0 unchanged.
+5. **Decision: the showcase header shows the total cards owned** ("49 cards"), not one set's count ("49/124"); set progress belongs in the binder.
+6. **Decision: an owner can pin up to six cards** (enough to fill L).
+7. **Decision: the tile is renamed "Card showcase"** (was "Your agent's cards"; the owner: "card showcase or something similar"). Its job is showing off the owner's chosen cards; lines on the tile that describe it as the agent's deck pool are updated to match.
+Next: render 107's hardening pass, then Store and Packs; the showcase changes (six at L, the header total, the name, pins up to six) go in with the next session that touches the tile.
