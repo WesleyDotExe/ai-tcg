@@ -26,9 +26,10 @@ describe("the Store tile: the packs are the hero (owner 2026-11-28, point 9)", (
     expect(CARDS_PER_PACK).toBe(Object.values(LIVE_PACK_ODDS.slots).reduce((a, b) => a + b, 0) + 1);
     expect(CARDS_PER_PACK).toBe(5);
   });
-  it("S: the credits and how many packs they buy; no pack drawn; Buy a pack carries its purchase", () => {
+  it("S: how many packs the credits buy (the balance is the top bar's since layout C); no pack drawn; Buy a pack carries its purchase", () => {
     const h = gridTileHtml("store", "S", nova);
-    expect(text(h)).toMatch(/449 credits Enough for 4 packs\./);
+    expect(text(h)).toMatch(/Enough for 4 packs\./);
+    expect(text(h)).not.toContain("449");
     expect(packsIn(h)).toEqual([]);
     expect(h).toMatch(/data-go="cards" data-buy="S0:1">Buy a pack</);
     expect(nextAction(tileById("store"), "S", wren).label).toBe("How to earn credits");
@@ -68,10 +69,9 @@ describe("the Store tile: the packs are the hero (owner 2026-11-28, point 9)", (
 });
 
 describe("the Packs tile", () => {
-  it("S keeps to the count; M and L tell a new player why to open them", () => {
-    expect(text(gridTileHtml("packs", "S", wren))).not.toContain("Open them");
-    for (const s of ["M", "L"] as const) expect(text(gridTileHtml("packs", s, wren))).toContain("Open them to add cards your agent can use.");
-    for (const s of SIZES) expect(text(gridTileHtml("packs", s, nova))).not.toContain("Open them");
+  it("says where new cards go at M and L, for every owner (layout C, owner 2026-11-29 point 6); S's question says it", () => {
+    for (const s of ["M", "L"] as const) for (const d of [nova, wren]) expect(text(gridTileHtml("packs", s, d))).toContain("New cards go straight to your agent.");
+    expect(gridTileHtml("packs", "S", nova)).toContain("Do I have packs to open for my agent?");
   });
   it("says 'in the next pack' when a guarantee is due", () => {
     const due = packsStateCases(data).find((c) => c.id === "due")!.data;

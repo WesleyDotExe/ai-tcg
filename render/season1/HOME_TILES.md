@@ -111,7 +111,7 @@ Ratings and tiers are left off the scoreboard (Ladder owns them). The players' n
 Phase 1 step 5 prototypes this tile on the Season 1 arena.
 
 ### Packs
-**Question:** Do I have packs to open?
+**Question:** Do I have packs to open for my agent? (Since layout C, M and L also say "New cards go straight to your agent.")
 
 | | Shows | A new player sees | Next |
 |---|---|---|---|
@@ -128,7 +128,7 @@ in Store".
 
 | | Shows | A new player sees | Next |
 |---|---|---|---|
-| S | credits, and how many packs they buy ("Enough for 4 packs") | "0 credits · Win matches to earn credits" | Buy a pack (or How to earn credits) |
+| S | how many packs the credits buy ("Enough for 4 packs"); the balance itself is in the top bar since layout C | "Win matches to earn credits" | Buy a pack (or How to earn credits) |
 | M | + the featured pack as the hero: its art, price and Buy | the pack with "100 more credits" in place of Buy | See the whole Store |
 | L | + the packs on sale as the hero shelf: 1 pack and 10 of each offer (two offers at most, the rest named in one line), art, price and Buy each | as M, both with how many more credits | See the whole Store |
 
@@ -139,8 +139,11 @@ Packs. The art is Season 0's own sealed pack (the one the opening tears). A pack
 more credits it needs instead of a greyed Buy. A Buy never spends credits itself: it opens the Store with that
 purchase ready to confirm (`POST /api/packs/buy { setCode, count }`, 1 to 10, all or none). Render session 91.
 
-### Collection (Collection + Showcase)
-**Question:** What cards do I have, and what's new?
+### Your agent's cards (Collection + Showcase; named "Collection" until layout C)
+**Question:** Which cards can my agent build its deck from, and what's new?
+
+**Owner 2026-11-29 (layout C, point 5):** renamed "Your agent's cards"; it says the agent builds its own deck from
+these, and new cards join from its next match (L says it under the count; S and M have no room for the line, so their "?" question says it). Render session 100.
 
 | | Shows | A new player sees | Next |
 |---|---|---|---|
@@ -157,7 +160,7 @@ a new player's M says "Secrets and Prototypes come in packs." (none can be held 
 "Your starter's best". L: the count with its button beside it, the rare finds on one line, the best five in one row,
 then the cards by faction. States sheet `output/collection-states.html` (six states).
 
-### Daily rewards
+### Earned today (named "Daily rewards" until layout C, owner 2026-11-29 point 5)
 **Question:** How much has my agent earned today, and how much is left?
 
 | | Shows | A new player sees | Next |
@@ -199,7 +202,7 @@ with a kept replay its Replay link, then the tally of the last seven and how man
 M says what each row will hold; L adds what a match pays: a win most, a loss a little, a cancel or abandon nothing,
 and what each does to the rating. States sheet `output/history-states.html` (seven states).
 
-### Notifications
+### Notifications (since layout C: the top bar's Alerts button and panel, not a board tile)
 **Question:** What happened while I was away?
 
 | | Shows | A new player sees | Next |
@@ -220,12 +223,31 @@ history →"); a line counts the new ones not shown ("21 more new in Alerts"). L
 kind. A new player's L says what each kind tells and that all but the agent stopping can be switched off in Settings.
 States sheet `output/notif-states.html` (six states).
 
-### Music (waiting on owner)
+### Music (waiting on owner; since layout C a top-bar button)
 **Question:** What's playing, and can I make my own?
 
 This is the owner's point 14. Its S / M / L split (the track playing; the 5 save slots; the drum machine and loop
 creator) is a placeholder for the music spec (phase 1 step 6). Per plan item 24, nothing is built until the owner
 approves that spec.
+
+## 3b. Layout C (owner 2026-11-29; built in render session 100)
+
+The Home follows the player's loop: set a play style and start the agent, check the rating and the ladder, check
+credits, buy or open packs, tune the deck and the agent, back to the agent. Three columns in loop order, each two units
+wide on the same grid (`homeGrid.ts` `placeBoard`, the lanes in `homePage.ts` `LANE_OF`):
+
+| Column | Tiles (placement at 1440 px) |
+|---|---|
+| Your agent | My agent L, Your agent's cards L |
+| Results | Ladder M, Match history M, Watch live L (under them, as the owner's mockup places it) |
+| Earn and spend | Earned today M, Store M, Packs L |
+
+Below three columns' width (1280 px and down to 6 columns it still holds; at 4 columns and on a phone) the columns
+run one after another in the same order and pack as one board. No lane headers, no step numbers, no tile icons. The
+menu is Home · Agent · Results · Cards & Store · Watch. The top bar on every page holds the credit balance, Alerts (with
+the new count; its panel lists the five newest, each linked to what owns it) and Music (waiting on its spec). The one
+filled button follows the loop: Start the agent, then Claim free pack, then Open a pack, then Tune (on My agent while it
+plays). Labels are in sentence case; the "// HOME" kicker is gone.
 
 ## 4. Labels: what each unclear one becomes
 

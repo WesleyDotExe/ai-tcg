@@ -5691,3 +5691,17 @@ pack points; Reduce flashing and reduced motion throughout. Also fixed the flash
 had raced ahead of its frames). Ran it: the browser check 37 PASS, the tear check 75 PASS, tests 1284 of 1284, every
 flash run passes WCAG (Reduce flashing: 0 counted flashes). Details in `progress/render/log.md`; five small calls in
 `progress/render/checkpoints.md`. Blocked: nothing. Next: render 99, the Watch live tile.
+
+**2026-11-29 — Render session 100 (render lane: the owner's 2026-11-22 point 7; the last merged PR, #209, was a render
+slice).** Rearranged the Season 1 Home to the owner's layout C, the player's loop: three columns in loop order (your
+agent / results / earn and spend), placed as the owner's mockup at 1440 px; no lane strips, step numbers or tile icons;
+the menu Home · Agent · Results · Cards & Store · Watch; Alerts (a panel of the newest five) and Music (waiting on its
+spec) as top-bar buttons beside the credit balance on every page; "Earned today" and "Your agent's cards" with their
+lines; the one filled button by loop step (Start, Claim free pack, Open a pack, Tune); no "// HOME"; labels in sentence
+case. Ran it: tests 206 of 206 in `render/season1/`; the grid check 182 PASS, 0 FAIL, every tile fits its box (128 of
+128); every state sheet passes; the design review before and after (`progress/render/evidence/season1-layout-c-s100/`).
+What worked: the column layout is the same packing per column, so every tile's own fit work carried over. What didn't
+first time: the new lines ran the small tiles past their boxes (moved to the sizes with room), the phone's top bar
+overflowed (fixed), and the top bar's pills still sample low from the pixels (in the render debt). Five calls at the
+render checkpoint. Blocked: nothing. Next: render 101, the design-only tile sheet.
+

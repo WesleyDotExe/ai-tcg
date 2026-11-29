@@ -119,6 +119,16 @@ weights, status pills tinted, an 11 px floor, prose at 1.45, the arena's name on
 doubled lines. Grid check `season1-home-grid-s99/` 177 PASS, fit 166 of 166; every state sheet passes. Five calls at
 the render checkpoint.
 
+**Render session 100 (the Home rearranged to layout C, the owner's 2026-11-29 list, 2026-11-29):** three columns in
+loop order, two units each (left My agent L, Your agent's cards L; middle Ladder M, Match history M, Watch live L;
+right Earned today M, Store M, Packs L), placed as the owner's mockup at 1440 px (`render/season1/src/homeGrid.ts`
+`placeBoard`; below 6 columns one board in the same order); no lane strips, numbers or tile icons; the menu Home ·
+Agent · Results · Cards & Store · Watch; Alerts and Music as top-bar buttons with panels beside the credit balance, on
+every page (the Store tile no longer draws the balance); "Earned today", "Your agent's cards"; one filled button by
+loop step (`ONE_PRIMARY_JS`: start, claim, open, tune); no kicker; sentence-case labels. Grid check
+`season1-home-grid-s100/` 182 PASS, 0 FAIL, fit 128 of 128; every state sheet passes; the design review's Part A in
+`season1-layout-c-s100/review.md`. Five calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -166,19 +176,21 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (answers to render 99's five calls may be there).
+as step 0 says. Read owner-feedback.md (answers to render 100's five calls may be there).
 
-Next: **render 100, the Watch live tile in the new Home** (the owner moved it from 99 to 100 on 2026-11-29; phase 3's
-next item; the 2026-11-22 entry's point 13: the actual arena playing, 9:16 at M and L, basic info at S, on the Season 1
-arena prototype in `render/season1/`). Keep render 99's design-review rules on it: one family, 400 / 700, nothing
-under 11 px, secondary buttons outlined, one primary on the board (`ONE_PRIMARY_JS`'s order), and run
-`ci/design-review.mjs` before and after. Also waiting for the next session that touches the opening (owner 2026-11-29,
-answers to render 98): a Season 1 Prototype takeover within the flash budget (point 3, added to the sampler's runs),
-and "Open another" to the next waiting pack, else "Get packs" to the Store (point 4). Keep `ci/pack-reveal-check.mjs` (37 PASS), `ci/pack-tear-check.mjs` (75 PASS)
-and the sampler's `open=` runs green if the pack page is touched. Then new-player states for every tile, then the
-phase 3 checkpoint. Render 102 is the next hardening pass: it runs the design review's Part A on the Home and the pack opening (the owner's standing rule; `ci/design-review.mjs` covers the Home, the opening needs its own stills); other candidates: re-run Season 0's flash audit under the fixed
-sampler clock; the Prototype's takeover if the owner wants one). Phase 1's step 6 (the music spec) is still open. A
-call only the owner can make goes in the notes as "waiting on owner" and the session moves on.
+Next: **render 101, the design-only tile sheet** (owner 2026-11-29, "every tile gets serious thought", step b): every
+board tile (My agent, Your agent's cards, Ladder, Match history, Watch live, Earned today, Store, Packs) drawn at S, M
+and L in layout C, light and dark, starting from the entry's proposals (one job and one hero visual per tile; the
+showcase rule, 1 card at S, 3 at M, 5 at L, more scroll without shrinking; anything that plays by itself for over 5 s
+can be paused, and doesn't move under reduced motion) and anything better argued with stills. **Nothing built**: the
+owner marks it up. Fold in render 100's calls where the owner has answered (Watch live's place and size, Store S's
+hero, Tune). Then step (c): the approved tiles two or three at a time, Watch live on the 3D arena among them, each with
+the design review (`progress/render/design-review.md`, `render/season1/ci/design-review.mjs`). Also waiting for the next
+session that touches the opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover within the
+flash budget, and "Open another" to the next waiting pack, else "Get packs" to the Store. Render 102 is the next
+hardening pass (the design review's Part A on the Home and the pack opening; measure the top bar's pills at 2x). Phase
+1's step 6 (the music spec) is still open. A call only the owner can make goes in the notes as "waiting on owner" and
+the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to

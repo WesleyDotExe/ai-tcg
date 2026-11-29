@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { AUDIT_FACTS, FACTS, LABELS, S0_WIDGETS, TILES, homeOf, type Fact, type Size } from "../src/homeSpec.js";
+import { AUDIT_FACTS, FACTS, LABELS, S0_WIDGETS, TILES, TOP_BAR_FACTS, homeOf, type Fact, type Size } from "../src/homeSpec.js";
 
 const SIZES: Size[] = ["S", "M", "L"];
 const repo = join(import.meta.dirname, "..", "..", "..");
@@ -25,8 +25,8 @@ describe("the Season 1 Home tile spec", () => {
     expect(TILES.find((t) => t.id === "ladder")!.replaces.sort()).toEqual(["form", "ladder"]);
   });
 
-  it("gives every fact exactly one home tile, and no tile shows another tile's fact", () => {
-    for (const f of Object.keys(FACTS) as Fact[]) expect(homeOf(f).map((t) => t.id), f).toHaveLength(1);
+  it("gives every fact exactly one home (a tile, or the top bar since layout C), and no tile shows another tile's fact", () => {
+    for (const f of Object.keys(FACTS) as Fact[]) expect(homeOf(f).map((t) => t.id), f).toHaveLength(TOP_BAR_FACTS.includes(f) ? 0 : 1);
     for (const t of TILES) for (const s of SIZES) for (const f of t.sizes[s]) expect(homeOf(f)[0]!.id, `${t.id} ${s} shows ${f}`).toBe(t.id);
   });
 
@@ -69,7 +69,7 @@ describe("the Season 1 Home tile spec", () => {
     expect(found.size).toBeGreaterThan(3); // the audit did find the owner's duplicates
     for (const name of found) {
       expect(AUDIT_FACTS[name], `the audit's "${name}" has no place in the spec`).toBeDefined();
-      for (const f of AUDIT_FACTS[name]!) expect(homeOf(f), `${name} -> ${f}`).toHaveLength(1);
+      for (const f of AUDIT_FACTS[name]!) expect(homeOf(f), `${name} -> ${f}`).toHaveLength(TOP_BAR_FACTS.includes(f) ? 0 : 1);
     }
   });
 

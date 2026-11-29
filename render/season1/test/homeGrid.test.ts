@@ -87,16 +87,47 @@ describe("placing a board", () => {
     }
   });
 
-  it("packs the recommended board with no hole at 1440, 1280 and 1024 px, the agent and the match first", () => {
-    expect(GRID_RECOMMENDED.slice(0, 2).map((b) => b.tile)).toEqual(["agent", "watch"]);
-    const decided = TILES.filter((t) => t.status === "decided").map((t) => t.id).sort();
+  it("places layout C (owner 2026-11-29): three two-unit columns in loop order at 1440 and 1280 px, the owner's placement", () => {
+    const decided = TILES.filter((t) => t.place === "board").map((t) => t.id).sort();
     expect(GRID_RECOMMENDED.map((b) => b.tile).sort()).toEqual(decided);
-    for (const vw of [1440, 1280, 1024]) {
+    expect(GRID_RECOMMENDED.map((b) => b.lane)).toEqual([...GRID_RECOMMENDED.map((b) => b.lane)].sort()); // kept in lane order
+    for (const vw of [1440, 1280]) {
       const l = layout(GRID_RECOMMENDED, boardWidth(vw));
-      expect(l.holes, `${vw}`).toBe(0);
+      expect(l.laned, `${vw}`).toBe(true);
+      expect(l.inner, `${vw}: no gap inside a column`).toBe(0);
+      const at = (id: string) => l.placed[GRID_RECOMMENDED.findIndex((b) => b.tile === id)]!;
+      // Left: My agent L top left, Your agent's cards L under it.
+      expect(at("agent")).toEqual({ x: 0, y: 0, w: 2, h: 2 });
+      expect(at("collection")).toEqual({ x: 0, y: 2, w: 2, h: 2 });
+      // Middle: Ladder M, Match history M, Watch live L under them.
+      expect(at("ladder")).toEqual({ x: 2, y: 0, w: 2, h: 1 });
+      expect(at("history")).toEqual({ x: 2, y: 1, w: 2, h: 1 });
+      expect(at("watch")).toMatchObject({ x: 2, y: 2, w: 2 });
+      // Right: Earned today M, Store M, Packs L.
+      expect(at("daily")).toEqual({ x: 4, y: 0, w: 2, h: 1 });
+      expect(at("store")).toEqual({ x: 4, y: 1, w: 2, h: 1 });
+      expect(at("packs")).toEqual({ x: 4, y: 2, w: 2, h: 2 });
     }
-    expect(layout(GRID_RECOMMENDED, boardWidth(1440)).rows).toBe(4);
+    // Narrower, the columns run one after another and pack as one board.
+    const n = layout(GRID_RECOMMENDED, boardWidth(1024));
+    expect(n.laned).toBe(false);
+    expect(n.placed[0]).toEqual({ x: 0, y: 0, w: 2, h: 2 });
     for (const s of SIZES) expect(GRID_BOARDS[s]!.every((b) => b.size === s)).toBe(true);
+  });
+
+  it("never puts Alerts or Music on the board (they are top-bar buttons)", () => {
+    for (const b of Object.values(GRID_BOARDS)) expect(b.map((x) => x.tile)).not.toEqual(expect.arrayContaining(["notif"]));
+    for (const b of Object.values(GRID_BOARDS)) for (const x of b) expect(["notif", "music"]).not.toContain(x.tile);
+  });
+
+  it("keeps a laned board's tiles inside their own column, whatever their sizes", () => {
+    const rnd = (() => { let s = 11; return () => ((s = (s * 1103515245 + 12345) % 2 ** 31) / 2 ** 31); })();
+    for (let k = 0; k < 200; k++) {
+      const board = GRID_RECOMMENDED.map((b) => ({ ...b, size: SIZES[Math.floor(rnd() * 3)]! }));
+      const l = layout(board, boardWidth(1440));
+      // (A lone S beside nothing leaves a gap in its column: allowed; the check is that no tile leaves its column.)
+      l.placed.forEach((p, i) => { expect(p.x).toBeGreaterThanOrEqual(board[i]!.lane! * 2); expect(p.x + p.w).toBeLessThanOrEqual(board[i]!.lane! * 2 + 2); });
+    }
   });
 });
 
@@ -115,7 +146,8 @@ describe("the Season 1 Home page (B on the grid)", () => {
     for (const t of TILES) for (const s of SIZES) for (const d of [nova, wren]) {
       const h = gridTileHtml(t.id, s, d);
       expect([...factsIn(h)].sort(), `${t.id} ${s}`).toEqual([...t.sizes[s]].sort());
-      expect(/<footer>([\s\S]*?)<\/footer>/.exec(h)![1]!.match(/<button/g), `${t.id} ${s}`).toHaveLength(1);
+      // One next action (My agent's hidden Tune aside: the loop's last step, shown only when it is the one).
+      expect(/<footer>([\s\S]*?)<\/footer>/.exec(h)![1]!.replace(/<button[^>]*data-step="tune" hidden>Tune<\/button>/, "").match(/<button/g), `${t.id} ${s}`).toHaveLength(1);
       expect(h).toContain('class="qb"');
     }
   });

@@ -31,12 +31,12 @@
 
 import { ICONS, esc, icon } from "../../src/site/siteModel.js";
 import { TILES, type Size } from "./homeSpec.js";
-import { CARDS_PER_PACK, featured, homeArt, nextAction, tileFacts, type HomeData, type OwnerData } from "./homeFacts.js";
+import { CARDS_PER_PACK, featured, homeArt, nextAction, tileById, tileFacts, type HomeData, type OwnerData } from "./homeFacts.js";
 import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
-import { OPEN_LABEL, PLACES, SHELL_SCRIPT, boardsWith, editControls, mockStrip, opensOf, ownersPayload, payloadJson, type Board } from "./homeShell.js";
+import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
 
-const TILE_ICON: Record<string, string> = { agent: ICONS.match, ladder: ICONS.trophy, watch: ICONS.eye, packs: ICONS.spark, store: ICONS.store, collection: ICONS.col, daily: ICONS.stats, history: ICONS.list, notif: ICONS.bell, music: '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>' };
+const MUSIC_ICON = '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>';
 const svg = (paths: string, size = 18) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
 // No hero tile: every tile on Home is the same light (or dark) glass. Watch
 // live went first (owner 2026-11-25, point 11; only its arena keeps the neon
@@ -49,30 +49,69 @@ const HERO = new Set<string>();
 // Daily rewards (render session 93): the next win's pay sits under the day's total.
 const HEAD_FACTS: Record<string, number> = { ladder: 3, daily: 2 };
 
-/** The recommended first board on the grid. Chosen so it packs with no hole
- * at 6 columns (1280-1440 px) and at 4 (900-1180 px), with the agent and
- * the match first (homeGrid.test.ts holds it to that): 4 rows at 6
- * columns. Watch live is M by default: at L it is taller than a laptop
- * screen (5 units, 1154 px at 1440 px wide); Edit board offers it. */
+/** Layout C (owner 2026-11-29, "the Home follows the player's loop"). The
+ * loop: set a play style and start the agent -> check the rating and the
+ * ladder -> check credits -> buy or open packs -> tune the deck and the
+ * agent -> back to the agent. Three columns in loop order, each two units
+ * wide on the same uniform grid: left your agent, middle results, right earn
+ * and spend. Watch live sits in the middle column under Ladder and Match
+ * history, where the owner's mockup places it at 1440 px (the decision's
+ * list names it with the agent's column; the placement is followed and the
+ * difference asked at the render checkpoint). Alerts and Music are not on
+ * the board: they are top-bar buttons beside the credit balance. */
+export const LANES = ["Your agent", "Results", "Earn and spend"] as const;
+export const LANE_OF: Record<string, number> = { agent: 0, collection: 0, ladder: 1, history: 1, watch: 1, daily: 2, store: 2, packs: 2 };
+/** The tiles on the board (the rest live in the top bar). */
+export const BOARD_TILES = TILES.filter((t) => t.place === "board").map((t) => t.id);
+/** The owner's placement at 1440 px. */
 export const GRID_RECOMMENDED: Board = [
-  { tile: "agent", size: "L" },
-  { tile: "watch", size: "M" },
-  { tile: "ladder", size: "L" },
-  { tile: "store", size: "M" },
-  { tile: "daily", size: "S" },
-  { tile: "collection", size: "L" },
-  { tile: "packs", size: "L" },
-  { tile: "history", size: "M" },
-  { tile: "notif", size: "S" },
+  { tile: "agent", size: "L", lane: 0 },
+  { tile: "collection", size: "L", lane: 0 },
+  { tile: "ladder", size: "M", lane: 1 },
+  { tile: "history", size: "M", lane: 1 },
+  { tile: "watch", size: "L", lane: 1 },
+  { tile: "daily", size: "M", lane: 2 },
+  { tile: "store", size: "M", lane: 2 },
+  { tile: "packs", size: "L", lane: 2 },
 ];
-export const GRID_BOARDS = boardsWith(GRID_RECOMMENDED);
+const allAt = (size: Size): Board => GRID_RECOMMENDED.map((b) => ({ ...b, size }));
+export const GRID_BOARDS: Record<string, Board> = { recommended: GRID_RECOMMENDED, S: allAt("S"), M: allAt("M"), L: allAt("L") };
+
+/** The menu (owner 2026-11-29, layout C point 3): Home · Agent · Results ·
+ * Cards & Store · Watch. Each page holds what its tiles open; the pages
+ * themselves are later work (this prototype draws Home). */
+export const PLACES_C = [
+  { id: "home", name: "Home", icon: "home", holds: ["your tiles, in the loop's order"], from: [] as string[] },
+  { id: "agent", name: "Agent", icon: "match", holds: ["Start / Stop and play time", "the play style and the deck", "connect or add an agent"], from: ["agent"] },
+  { id: "results", name: "Results", icon: "trophy", holds: ["the ladder and your place", "your rating, form and stats", "match history, replays and logs", "today's earnings"], from: ["ladder", "history", "daily"] },
+  { id: "cards", name: "Cards & Store", icon: "col", holds: ["Packs: open the packs you have", "Store: buy packs and cosmetics", "Your agent's cards: the binder, salvage and crafting"], from: ["packs", "store", "collection"] },
+  { id: "watch", name: "Watch", icon: "eye", holds: ["the featured match, full screen", "every live match", "play-by-play and chat"], from: ["watch"] },
+] as const;
+/** Where each tile's arrow goes on the new menu. */
+export const OPENS_C: Record<string, string> = { agent: "agent", collection: "cards", ladder: "results", history: "results", watch: "watch", daily: "results", store: "cards", packs: "cards", notif: "alerts", music: "home" };
+export const OPEN_LABEL_C: Record<string, string> = { agent: "Open Agent", ladder: "Open Results", history: "Open match history in Results", watch: "Open Watch", packs: "Open Packs in Cards & Store", store: "Open Store in Cards & Store", collection: "Open your agent's cards in Cards & Store", daily: "Open earnings in Results", notif: "Open all alerts", music: "Music (waiting on owner)" };
+/** An alert's link to a tile not on Home goes to its page (the shell's map). */
+export const ALERT_TO_C: Record<string, string> = { packs: "cards", history: "results", collection: "cards", agent: "agent" };
+/** The older pages a tile's action named, on the new menu (homeFacts is
+ * shared with mockup B's record page, which keeps its own words). */
+const RETARGET: Record<string, string> = { ladder: "results" };
+const RELABEL: Record<string, string> = { "Open Stats": "Open Results", "Earnings in Stats": "Earnings in Results" };
 
 /** One tile, drawn at one size for one owner (B's anatomy, plus Watch
  * live's Live badge at S). */
 export function gridTileHtml(tileId: string, size: Size, d: OwnerData): string {
   const t = TILES.find((x) => x.id === tileId)!;
-  const act = nextAction(t, size, d);
-  const opens = opensOf(t.id);
+  const act0 = nextAction(t, size, d);
+  const act = { ...act0, label: RELABEL[act0.label] ?? act0.label, to: t.id === "history" && act0.to === "agent" && d.matches.total ? "results" : RETARGET[act0.to] ?? act0.to };
+  const opens = OPENS_C[t.id] ?? "home";
+  // The loop's step this tile's filled button is (owner 2026-11-29, point
+  // 6: start the agent, then claim the free pack, then open packs, then tune
+  // the agent). A filled button on any other tile is not a loop step: the
+  // page shows it as an ordinary button (ONE_PRIMARY_JS).
+  const step = act.primary ? ({ agent: "start", daily: "claim", packs: "open" } as Record<string, string>)[t.id] : undefined;
+  // Tune: the last step, on My agent while it plays (its action is Stop).
+  // Drawn hidden; the page shows it only when no earlier step is waiting.
+  const tune = t.id === "agent" && act0.label === "Stop" ? `<button type="button" class="btn pri tune" data-go="agent" data-step="tune" hidden>Tune</button>` : "";
   const waiting = t.status === "waiting on owner";
   const facts = tileFacts(t, size, d);
   const isAct = (f: string) => f.startsWith('<div class="fx act"');
@@ -86,33 +125,40 @@ export function gridTileHtml(tileId: string, size: Size, d: OwnerData): string {
   // (a 1-unit header has no room for it), none at M (the arena is live).
   const live = t.id === "watch" && featured(d) ? `<span class="pill live sm" data-live>Live</span>` : "";
   return `<article class="tile s-${size}${HERO.has(t.id) ? " hero" : ""}${waiting ? " waiting" : ""}" data-tile="${t.id}" data-size="${size}" style="--c:${tone}" aria-labelledby="h-${t.id}">` +
-    `<header><span class="ic">${svg(TILE_ICON[t.id] ?? ICONS.spark)}</span><h3 id="h-${t.id}">${esc(t.name)}</h3>${size === "L" ? live : ""}` +
+    `<header><h3 id="h-${t.id}">${esc(t.name)}</h3>${size === "L" ? live : ""}` +
     `<button type="button" class="qb" aria-expanded="false" aria-controls="q-${t.id}" aria-label="What is ${esc(t.name)} for?">?</button>` +
-    (waiting ? `<span class="wo">Waiting on owner</span>` : `<a class="open" href="#/${opens}" data-go="${opens}" aria-label="${esc(OPEN_LABEL[t.id] ?? "Open")}">${svg(ICONS.arrow, 16)}</a>`) +
+    (waiting ? `<span class="wo">Waiting on owner</span>` : `<a class="open" href="#/${opens}" data-go="${opens}" aria-label="${esc(OPEN_LABEL_C[t.id] ?? "Open")}">${svg(ICONS.arrow, 16)}</a>`) +
     editControls(t.name, size) + `</header>` +
     `<p class="q" id="q-${t.id}">${esc(t.question)}</p>` +
     `<div class="headline">${art}${head ?? ""}</div>` +
     `<div class="body">${body.join("")}</div>` +
-    `<footer>${size === "S" ? live : ""}${facts.some(isAct) ? facts.filter(isAct).join("") : `<button type="button" class="btn ${act.primary ? "pri" : ""}" data-go="${act.to}"${act.buy ? ` data-buy="${esc(act.buy)}"` : ""}${act.disabled ? " disabled" : ""}>${esc(act.label)}</button>`}</footer>` +
+    `<footer>${size === "S" ? live : ""}${facts.some(isAct) ? facts.filter(isAct).join("").replace('class="btn pri"', 'class="btn pri" data-step="start"') + tune : `<button type="button" class="btn ${act.primary ? "pri" : ""}" data-go="${act.to}"${step ? ` data-step="${step}"` : ""}${act.buy ? ` data-buy="${esc(act.buy)}"` : ""}${act.disabled ? " disabled" : ""}>${esc(act.label)}</button>`}</footer>` +
     `</article>`;
 }
 
 /** One primary action on the Home (render session 99, the owner's design
- * review: "one primary action per view stands out"). Each tile still says
- * what its own best next step is (homeFacts' nextAction), but when several
- * tiles want the filled button at once (a new player saw five), only the
- * one the owner most needs now keeps it: starting the agent first (nothing
- * else happens until it plays), then a free pack waiting to be claimed (the
- * next one can't come until it is), then packs to open, then watching. The
- * rest become ordinary buttons with the same words and the same place.
- * Plain JavaScript: the page embeds it and the tests evaluate it. */
-export const PRIMARY_ORDER = ["agent", "daily", "packs", "collection", "history", "watch", "store", "ladder", "notif", "music"];
+ * review: "one primary action per view stands out"), and since layout C
+ * (owner 2026-11-29, point 6) it follows the loop: start the agent, then
+ * claim the free pack, then open packs, then tune the agent. The first step
+ * that is waiting keeps the filled button; a filled button on any other tile
+ * (Watch, Match history's "Start your agent", "Open packs" on the cards) is
+ * not a loop step and becomes an ordinary button with the same words and
+ * place. Tune is drawn hidden on My agent while it plays and shown only when
+ * no earlier step waits. Plain JavaScript: the page embeds it and the tests
+ * evaluate it. Returns the step kept. */
+export const PRIMARY_ORDER = ["start", "claim", "open", "tune"];
 export const ONE_PRIMARY_JS = `function onePrimary(root, order) {
   const all = Array.from(root.querySelectorAll('.tile footer .btn.pri'));
-  const rank = (b) => { const i = order.indexOf(b.closest('.tile').dataset.tile); return i < 0 ? order.length : i; };
-  const keep = all.slice().sort((a, b) => rank(a) - rank(b))[0];
-  for (const b of all) if (b !== keep) { b.classList.remove('pri'); b.dataset.wasPrimary = ''; }
-  return keep ? keep.closest('.tile').dataset.tile : null;
+  const rank = (b) => { const i = order.indexOf(b.dataset.step); return i < 0 ? order.length : i; };
+  const waiting = all.filter((b) => !b.hidden && b.dataset.step && b.dataset.step !== 'tune' && rank(b) < order.length);
+  const tune = all.find((b) => b.dataset.step === 'tune');
+  const keep = waiting.length ? waiting.slice().sort((a, b) => rank(a) - rank(b))[0] : tune || null;
+  for (const b of all) {
+    if (b === keep) { b.hidden = false; continue; }
+    if (b.dataset.step === 'tune') { b.hidden = true; continue; }
+    b.classList.remove('pri'); b.dataset.wasPrimary = '';
+  }
+  return keep ? keep.dataset.step : null;
 }`;
 
 /** The grid and each size's anatomy, on top of B's look. */
@@ -446,8 +492,9 @@ export const GRID_CSS = `
 .ugrid .tile[data-tile="collection"].s-L .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; }
 .ugrid .tile[data-tile="collection"].s-L .mcard.mc-m { width: 100%; }
 .ugrid .tile[data-tile="collection"] .lab { white-space: nowrap; }
-.ugrid .tile[data-tile="collection"].s-L .bars { gap: 2px; }
-.ugrid .tile[data-tile="collection"].s-L .bars li { grid-template-columns: 58px 1fr auto; font-size: 12px; line-height: 1.3; }
+.ugrid .tile[data-tile="collection"].s-L .bars { gap: 0; }
+/* (Render session 100: the rows 2 px tighter each, room for the line on the agent's deck at a 191 px unit.) */
+.ugrid .tile[data-tile="collection"].s-L .bars li { grid-template-columns: 58px 1fr auto; font-size: 12px; line-height: 1.2; }
 /* Daily rewards. Today's pay as one row of steps; a paid step keeps its
    words at full contrast, muted with a tick (it was faded to 55%). */
 .tile[data-tile="daily"] .steps { flex-wrap: nowrap; gap: 4px; }
@@ -629,6 +676,52 @@ export const GRID_CSS = `
 .ugrid .tile[data-tile="ladder"].s-L > .body { row-gap: 4px; }
 /* Collection M and Daily rewards at a 191 px unit have no room for the taller lines (their state sheets measure it). */
 .ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] .sub, .ugrid .tile[data-tile="daily"] :is(.sub, .why) { line-height: 1.3 !important; }
+/* Layout C (owner 2026-11-29). Labels in sentence case (render 99's call 5): the words as written, no capitals by
+   CSS, no tracking; "Current" too. No tile icons (point 2): the name leads the header. */
+.ugrid .lab, .pop .lab { text-transform: none; letter-spacing: 0; font-size: 12px; }
+.tile[data-tile="agent"] .choice.on .cur, .ps .opt .cur { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
+.ugrid .tile header h3 { margin-left: 2px; }
+/* Your agent's cards: the line on the agent's deck runs the tile's width under the count (L had wrapped it into three
+   lines beside the button and run 36 px past the box at 1280 px). */
+/* L: the line on the agent's deck under the count; the body's rows 4 px closer to make its room at a 191 px unit. */
+.ugrid .tile[data-tile="collection"] [data-fact="completion"] .own { flex-basis: 100%; font-size: 12px; line-height: 1.3 !important; color: var(--muted); }
+.ugrid .tile[data-tile="collection"].s-L > .body { row-gap: 3px; }
+.ugrid .tile[data-tile="collection"].s-L { row-gap: 3px; }
+/* S: a smaller ring, so "your starter deck" keeps to one line under a two-line name. */
+.ugrid .tile[data-tile="collection"].s-S .ring { width: 40px; height: 40px; } .ugrid .tile[data-tile="collection"].s-S .ring > span { width: 30px; height: 30px; }
+/* A long name ("Your agent's cards") wraps to a second line in a one-unit header rather than being cut. */
+.ugrid .s-S header h3, .ugrid .tile[data-tile="watch"].s-M header h3 { white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
+/* The top bar on every page (point 4): the credit balance, Alerts with the new count, Music, Settings, the account.
+   Alerts and Music are buttons that open a panel under them. */
+.topnav .right { gap: 6px; }
+.tbp { position: relative; }
+.tbb { display: inline-flex; align-items: center; gap: 5px; height: 36px; min-width: 36px; justify-content: center; padding: 0 10px; border: 0; border-radius: 999px; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); font: 700 13px var(--sans); cursor: pointer; }
+.tbb:hover { background: color-mix(in srgb, var(--accent) 10%, var(--soft)); }
+.tbb:focus-visible, .wallet:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbb[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 16%, var(--soft)); box-shadow: inset 0 0 0 1.5px var(--accent); }
+.tbb b { background: color-mix(in srgb, var(--live) 78%, #000); color: #fff; border-radius: 999px; padding: 0 6px; font-size: 11px; line-height: 17px; }
+/* The balance and the two buttons carry the secondary buttons' outline (render 99: 3:1 or more against the bar). */
+.topnav .wallet { box-shadow: inset 0 0 0 1.5px var(--edge); }
+.pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 340px; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: var(--glass); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); box-shadow: 0 14px 40px rgba(30,30,90,.24), inset 0 0 0 1px var(--glass-edge); text-align: left; }
+:root[data-theme="dark"] .pop { background: color-mix(in srgb, var(--glass) 70%, #0b0f24); }
+.pop[hidden] { display: none; }
+.pop .pop-tile { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; background: none; box-shadow: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; min-height: 0; height: auto; }
+.pop .pop-tile .bellart { width: 38px; height: 38px; }
+.pop p { margin: 0; } .pop .sub { line-height: 1.45; }
+.pop > .btn { align-self: flex-start; }
+.tile footer .btn[hidden] { display: none; }
+@media (max-width: 1180px) { .topnav .wallet .pp { display: none; } .topnav .brand small { display: none; } }
+@media (max-width: ${GRID.phoneMax}px) {
+  .topnav .right .wallet { display: inline-flex; padding: 6px 10px; font-size: 13px; }
+  .topnav .wallet .cw-p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .topnav .right { gap: 4px; }
+  .topnav .right .nav.set { padding: 6px; }
+  .topnav .acct { width: 30px; height: 30px; }
+  .places .nav { white-space: normal; text-align: center; line-height: 1.15; min-width: 0; }
+  .tbb { height: 32px; min-width: 32px; padding: 0 8px; }
+  .tbp { position: static; }
+  .pop { position: fixed; left: 14px; right: 14px; top: 58px; width: auto; }
+}
 @media (max-width: ${GRID.phoneMax}px) {
   .ugrid > .tile { padding: 11px 12px; border-radius: 18px; gap: 4px; }
   .ugrid .tile header { gap: 6px; }
@@ -651,6 +744,9 @@ export const GRID_CSS = `
   /* Watch live's arena on a phone (render session 99): the turn line keeps to one line, so the 1-unit arena keeps its
      bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
   .tile[data-tile="watch"] .disc span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* Layout C on a phone (render session 100): a two-line name ("Your agent's cards") sits tighter. */
+  .ugrid .s-S header h3 { line-height: 1.05; }
+  .ugrid .tile[data-tile="collection"].s-S { gap: 2px; }
   /* Match history S on a phone (render session 94): a new player's line gives way to the button. */
   .ugrid .tile[data-tile="history"].s-S .hl .np { display: none; }
 }
@@ -659,17 +755,24 @@ export const GRID_CSS = `
 export function homePage(data: HomeData): string {
   // Each owner's play styles and the agent's own (the My agent page's
   // Play style step reads them; the tiles are drawn on the server side).
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK }));
-  const pages = PLACES.map((p) => ({ ...p, from: [...p.from].map((id) => TILES.find((t) => t.id === id)!.name) }));
+  // The top bar's Alerts panel (layout C point 4: Notifications leaves the
+  // board): the new count and the five newest alerts, each a link to the
+  // tile or page that owns it, drawn by the same facts as the old tile.
+  const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d) }));
+  // Only the board's tiles are drawn on Home (ownersPayload draws every
+  // tile; Alerts and Music are the top bar's).
+  for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
+  const pages = PLACES_C.map((p) => ({ ...p, from: [...p.from].map((id) => TILES.find((t) => t.id === id)!.name) }));
   const art = homeArt();
-  const payload = payloadJson({ owners, boards: GRID_BOARDS, pages, takenAt: data.takenAt, theme: "light", tz: Object.values(data.owners)[0]!.daily.timeZone, grid: GRID });
-  const places = PLACES.map((p) => `<a href="#/${p.id}" data-go="${p.id}" class="nav">${icon(p.icon as keyof typeof ICONS, 18)}<span>${p.name}</span></a>`).join("");
+  const payload = payloadJson({ owners, boards: GRID_BOARDS, pages, takenAt: data.takenAt, theme: "light", tz: Object.values(data.owners)[0]!.daily.timeZone, grid: GRID, lanes: GRID.lanes, to: ALERT_TO_C });
+  const places = PLACES_C.map((p) => `<a href="#/${p.id}" data-go="${p.id}" class="nav">${icon(p.icon as keyof typeof ICONS, 18)}<span>${esc(p.name)}</span></a>`).join("");
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Season 1 Home</title>
 <style>
 ${bCss(art)}
 ${GRID_CSS}</style></head><body>
-${mockStrip("Season 1 Home · phase 2 prototype (prototype controls, not part of the design)", owners, data.takenAt, "light")}
+${mockStrip("Season 1 Home · layout C prototype (prototype controls, not part of the design)", owners, data.takenAt, "light")}
 <header class="topnav" aria-label="Main">
   <a class="brand" href="#/home" data-go="home"><b>AI·TCG</b><small>SEASON 1</small></a>
   <nav class="places" aria-label="Places">${places}</nav>
@@ -772,13 +875,32 @@ ${art.defs}
     const f = document.querySelector('.buy .saved, .buy #buy-ok, .buy #buy-no');
     if (f && f.focus) f.focus({ preventScroll: true });
   });
+  // The top bar on every page (layout C, owner 2026-11-29 point 4): the
+  // credit balance, then Alerts (with the new count) and Music as buttons,
+  // then Settings and the account. Alerts and Music open a panel under their
+  // button; Escape, a click elsewhere or following a link closes it.
+  const pop = (id, label, btn, body) => '<div class="tbp"><button type="button" class="tbb' + (id === 'alerts' ? ' bell' : '') + '" id="' + id + '-b" aria-expanded="false" aria-controls="' + id + '-p" aria-label="' + label + '">' + btn + '</button><div class="pop" id="' + id + '-p" role="region" aria-label="' + label.replace(/,.*$/, '') + '" hidden>' + body + '</div></div>';
   function right(p) {
     const o = D.owners[st.owner];
     const gear = '<a href="#/settings" data-go="settings" class="nav set" aria-label="Settings">${icon("gear", 18).replace(/'/g, "\\'")}<span>Settings</span></a>';
     const acct = '<span class="acct" title="' + o.name + '">' + o.shell.initial + '</span>';
-    if (p === 'home') return gear + acct;
-    return '<a class="wallet" href="#/cards" data-go="cards"><i class="coin" aria-hidden="true"></i>' + o.shell.credits + ' credits · ' + o.shell.packPoints + ' pack points</a><a class="bell" href="#/alerts" data-go="alerts" aria-label="Alerts, ' + o.shell.unread + ' new">Alerts' + (o.shell.unread ? ' <b>' + o.shell.unread + '</b>' : '') + '</a>' + gear + acct;
+    const n = o.shell.unread;
+    const wallet = '<a class="wallet" href="#/cards" data-go="cards" aria-label="' + n0(o.shell.credits) + ' credits and ' + n0(o.shell.packPoints) + ' pack points: open Cards & Store"><i class="coin" aria-hidden="true"></i><span>' + n0(o.shell.credits) + '<span class="cw-p"> credits</span></span><span class="pp"> · ' + n0(o.shell.packPoints) + ' pack points</span></a>';
+    const alerts = pop('alerts', 'Alerts, ' + n + ' new', '${svg(ICONS.bell, 18).replace(/'/g, "\\'")}' + (n ? '<b>' + n + '</b>' : ''), '<div class="tile pop-tile" data-tile="notif">' + ex().alerts + '</div><a class="btn" href="#/alerts" data-go="alerts">All alerts</a>');
+    const music = pop('music', 'Music', '${svg(MUSIC_ICON, 18).replace(/'/g, "\\'")}', '<p class="pop-t"><b>Music</b></p><p class="sub">The music player and the loop maker are waiting on the owner&#39;s music spec. They come here when it is approved.</p>');
+    return wallet + alerts + music + gear + acct;
   }
+  const closePops = (except) => document.querySelectorAll('.tbp').forEach((w) => { if (w === except) return; const b = w.querySelector('.tbb'), q = w.querySelector('.pop'); if (!q.hidden) { q.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.tbb');
+    if (b) { const w = b.closest('.tbp'), q = w.querySelector('.pop'), on = q.hidden; closePops(w); q.hidden = !on; b.setAttribute('aria-expanded', String(on)); if (on) { const f = q.querySelector('a, button'); if (f) f.focus({ preventScroll: true }); } return; }
+    if (!e.target.closest('.pop') || e.target.closest('a, button')) closePops(null);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = [...document.querySelectorAll('.tbp')].find((w) => !w.querySelector('.pop').hidden);
+    if (open) { closePops(null); open.querySelector('.tbb').focus(); }
+  });
   // Place every tile on the grid (the same code the tests run).
   function layout() {
     const g = document.getElementById('grid');
@@ -788,8 +910,9 @@ ${art.defs}
     g.style.setProperty('--cols', c.cols); g.style.setProperty('--unit', c.unit + 'px'); g.style.setProperty('--g', c.gap + 'px');
     g.dataset.cols = c.cols; g.dataset.unit = c.unit;
     const tiles = [...g.querySelectorAll(':scope > .tile')];
-    const shapes = tiles.map((t) => shapeOf(t.dataset.tile, t.dataset.size, c.unit, c.gap, D.grid));
-    const p = packBoard(shapes, c.cols);
+    const shapes = tiles.map((t, i) => ({ ...shapeOf(t.dataset.tile, t.dataset.size, c.unit, c.gap, D.grid), lane: st.board[i] ? st.board[i].lane : undefined }));
+    const p = placeBoard(shapes, c.cols, D.grid);
+    g.dataset.laned = p.laned; g.dataset.inner = p.inner;
     tiles.forEach((t, i) => {
       const q = p.placed[i];
       t.style.gridColumn = (q.x + 1) + ' / span ' + q.w; t.style.gridRow = (q.y + 1) + ' / span ' + q.h;
@@ -812,17 +935,18 @@ ${art.defs}
     if (p === 'home') {
       const hour = Number(new Date(D.takenAt).toLocaleString('en-AU', { hour: 'numeric', hourCycle: 'h23', timeZone: D.tz }));
       const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
-      main.innerHTML = '<div class="top"><div><span class="kick">// home</span><h1>' + greet + ', ' + o.name + '</h1></div><span class="sp"></span><button type="button" class="btn" id="edit" aria-pressed="' + st.editing + '">' + (st.editing ? 'Done' : 'Edit board') + '</button></div>' +
+      main.innerHTML = '<div class="top"><div><h1>' + greet + ', ' + o.name + '</h1></div><span class="sp"></span><button type="button" class="btn" id="edit" aria-pressed="' + st.editing + '">' + (st.editing ? 'Done' : 'Edit board') + '</button></div>' +
         '<section class="ugrid' + (st.editing ? ' editing' : '') + '" id="grid" aria-label="Your tiles">' + st.board.map((b) => o.tiles[b.tile][S.sizeOn(b)]).join('') + '</section>' +
         (S.phone() && st.editing ? '<p class="sub">Sizes apply on a wider screen; here every tile shows its small face.</p>' : '');
       document.querySelectorAll('.tile .edit').forEach((e) => (e.hidden = !st.editing));
       applyStyle(main);
+      main.querySelectorAll('.tile').forEach((t, i) => { if (st.board[i]) t.dataset.lane = st.board[i].lane; });
       onePrimary(document.getElementById('grid'), ${JSON.stringify(PRIMARY_ORDER)});
       layout();
       return;
     }
     const title = S.titleOf(p);
-    main.innerHTML = '<div class="top"><div><span class="kick">// ' + p + '</span><h1>' + title + '</h1></div></div>' + (p === 'agent' ? stylePanel() : '') + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));
+    main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + (p === 'agent' ? stylePanel() : '') + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.qb');

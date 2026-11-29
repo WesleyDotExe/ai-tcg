@@ -58,7 +58,7 @@ export const FACTS = {
   guarantee: "how soon a Full Art and a Mythic are guaranteed",
   lastPulls: "the cards from your last packs",
   // Store.
-  credits: "credits to spend",
+  credits: "credits to spend (since layout C, owner 2026-11-29: the top bar's balance, on every page; no tile draws it)",
   affordable: "how many packs the credits buy",
   buyPacks: "packs for sale as the hero, pictures with prices and Buy (M: the featured pack; L: the packs on sale as a shelf)",
   // Collection.
@@ -105,6 +105,9 @@ export interface TileSpec {
   next: Record<Size, string>;
   /** The page its open arrow goes to (Season 0's page ids). */
   opens: string;
+  /** Where it lives (owner 2026-11-29, layout C): on the board, or in the
+   * top bar (Alerts and Music, as buttons beside the credit balance). */
+  place: "board" | "top bar";
   /** Decided by the owner's notes, or waiting on the owner (never guessed). */
   status: "decided" | "waiting on owner";
   /** Why, in one line, when it is not obvious. */
@@ -129,6 +132,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Start / Stop", M: "Start / Stop (then: give it time), change the play style", L: "Start / Stop, choose a play style, pick a deck" },
     opens: "match",
+    place: "board",
     status: "decided",
     note: "Owner phase 2: \"the agent tile (My agent + Agent controls)\". Rating moves to Ladder; the agent's name is shown here only. S shows four facts, one over the three-fact rule: the owner asked for the current play style at S (2026-11-27, note 6).",
   },
@@ -149,6 +153,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Open Stats", M: "Open Stats", L: "Open Stats" },
     opens: "stats",
+    place: "board",
     status: "decided",
     note: "Owner phase 2: \"the Ladder tile (Rating & form merged in)\". The one place for the rating, tier, rank and form. Render 89 merged placement + next tier into one bar (climb: only one of them is ever true) and around you + top of the ladder into one list (standings: with few ranked agents they were the same rows twice).",
   },
@@ -169,6 +174,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Watch", M: "Full screen", L: "Full screen / switch match" },
     opens: "live",
+    place: "board",
     status: "decided",
     note: "Owner point 13: the actual arena in 9:16 at M and L, basic info at S. Phase 1 step 5 prototypes it. Players' ratings stay on Ladder; the match shows names, factions and health.",
   },
@@ -176,7 +182,7 @@ export const TILES: TileSpec[] = [
     id: "packs",
     name: "Packs",
     replaces: ["packs"],
-    question: "Do I have packs to open?",
+    question: "Do I have packs to open for my agent?",
     sizes: {
       S: ["unopened"],
       M: ["unopened", "guarantee"],
@@ -189,6 +195,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Open a pack", M: "Open a pack", L: "Open a pack" },
     opens: "store",
+    place: "board",
     status: "decided",
     note: "Owner 2026-11-22 (replaces render 82 call 2): Packs keeps only the packs you have and haven't opened. Each pack action has one home: claim in Daily rewards, open in Packs, buy in Store.",
   },
@@ -198,25 +205,26 @@ export const TILES: TileSpec[] = [
     replaces: ["store"],
     question: "What can I spend my credits on?",
     sizes: {
-      S: ["credits", "affordable"],
-      M: ["credits", "affordable", "buyPacks"],
-      L: ["credits", "affordable", "buyPacks"],
+      S: ["affordable"],
+      M: ["affordable", "buyPacks"],
+      L: ["affordable", "buyPacks"],
     },
     newPlayer: {
-      S: "0 credits · \"Win matches to earn credits\"",
+      S: "\"Win matches to earn credits\" (the balance itself is in the top bar)",
       M: "The featured pack as the hero (its art, price, Buy greyed with how many more credits it needs) and \"Win matches to earn credits\" (not \"100 credits short\").",
       L: "As M, the packs on sale as a shelf (1 pack and 10), each with its art, price and Buy, and See the whole Store.",
     },
     next: { S: "Buy", M: "Buy", L: "Buy" },
     opens: "store",
+    place: "board",
     status: "decided",
-    note: "Owner 2026-11-28, point 9 (replaces the tile part of 2026-11-22 point 3): the tile's hero is the extra packs, not the cosmetics. S: credits and how many packs they buy; M: the featured pack as the hero (art, price, Buy) and what the credits buy; L: the packs on sale as the hero shelf (art, price, Buy each) and See the whole Store. The cosmetics (arenas, card backs, boasts, coins, avatars, this month's collection as one row) stay in the Store page. Claim stays in Daily rewards, open in Packs. A Buy opens the Store with that purchase ready to confirm.",
+    note: "Owner 2026-11-28, point 9 (replaces the tile part of 2026-11-22 point 3): the tile's hero is the extra packs, not the cosmetics. S: credits and how many packs they buy; M: the featured pack as the hero (art, price, Buy) and what the credits buy; L: the packs on sale as the hero shelf (art, price, Buy each) and See the whole Store. The cosmetics (arenas, card backs, boasts, coins, avatars, this month's collection as one row) stay in the Store page. Claim stays in Daily rewards, open in Packs. A Buy opens the Store with that purchase ready to confirm. Owner 2026-11-29 (layout C, point 4): the credit balance moves to the top bar, so the tile keeps what the credits buy, never the balance.",
   },
   {
     id: "collection",
-    name: "Collection",
+    name: "Your agent's cards",
     replaces: ["collection", "showcase"],
-    question: "What cards do I have, and what's new?",
+    question: "Which cards can my agent build its deck from, and what's new?",
     sizes: {
       S: ["completion"],
       M: ["completion", "chase", "bestCards"],
@@ -229,12 +237,13 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Open Collection", M: "Open Collection (or Open packs, when packs wait and none were opened)", L: "Filter the binder" },
     opens: "collection",
+    place: "board",
     status: "decided",
     note: "Owner observation 17: \"No packs opened yet\" next to 3 waiting packs. Showcase folds in as the M/L best cards; last pulls live in Packs.",
   },
   {
     id: "daily",
-    name: "Daily rewards",
+    name: "Earned today",
     replaces: ["daily"],
     question: "How much has my agent earned today, and how much is left?",
     sizes: {
@@ -249,6 +258,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Claim free pack (when one waits), else Open Stats", M: "Claim free pack, else Open Stats", L: "Claim free pack, else Open Stats" },
     opens: "stats",
+    place: "board",
     status: "decided",
     note: "Owner 2026-11-22 (replaces render 82 call 2): the free daily pack is claimed here (\"Claim free pack\"); a claimed pack lands in Packs. Owner phase 2 groups \"Collection and Daily rewards\" for the build, not as one tile.",
   },
@@ -269,6 +279,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Open the last match", M: "Replay", L: "Replay / All matches" },
     opens: "match",
+    place: "board",
     status: "decided",
     note: "Season 0's M lists 6 and overflows by 423 px (audit); the spec's M is the last 3. Render session 94: the headline is the last match, so the list is the matches before it (M three, L six), never the headline again.",
   },
@@ -289,6 +300,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Open the latest", M: "Open an alert / Mark all read", L: "Filter by kind" },
     opens: "bell",
+    place: "top bar",
     status: "decided",
     note: "Alerts link to the tile or page that owns the thing (a result to Match history, the free pack to Daily rewards); they don't repeat the agent's name when the owner has one agent. Render session 94: S's alerts are the newest new one in a few words (\"Latest\"); M lists the newest three, L five, each in two lines.",
   },
@@ -309,6 +321,7 @@ export const TILES: TileSpec[] = [
     },
     next: { S: "Play / pause", M: "Pick a slot", L: "Make a loop" },
     opens: "music",
+    place: "top bar",
     status: "waiting on owner",
     note: "Owner point 14 and plan item 24: spec first, built only after the owner approves it. The S / M / L split here is a placeholder for that spec.",
   },
@@ -344,6 +357,11 @@ export const AUDIT_FACTS: Record<string, Fact[]> = {
   "credits from wins today": ["earnedToday"],
   "rank (#n)": ["rank"],
 };
+
+/** Facts the top bar shows on every page instead of a tile (owner
+ * 2026-11-29, layout C point 4: the credit balance moves beside Alerts and
+ * Music). Each has the top bar as its one home. */
+export const TOP_BAR_FACTS: Fact[] = ["credits"];
 
 /** The tile that shows a fact, at its fullest. */
 export function homeOf(fact: Fact): TileSpec[] {

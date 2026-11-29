@@ -71,15 +71,16 @@ const payload = JSON.parse(/<script id="data" type="application\/json">([\s\S]*?
 const G = payload.grid;
 // The layout code, from the page itself (the same text the tests evaluate).
 const gridJs = /<script>(\s*function columnsFor[\s\S]*?)<\/script>/.exec(html)[1];
-const L = new Function(`${gridJs}; return { columnsFor, watchArena, shapeOf, packBoard };`)();
+const L = new Function(`${gridJs}; return { columnsFor, watchArena, shapeOf, packBoard, placeBoard };`)();
 const specSrc = readFileSync(join(season1, 'src', 'homeSpec.ts'), 'utf8');
 const SPEC = {};
 for (const m of specSrc.matchAll(/id: "(\w+)",\s*name: "[^"]+",[\s\S]*?sizes: \{\s*S: \[([^\]]*)\],\s*M: \[([^\]]*)\],\s*L: \[([^\]]*)\]/g)) {
   const list = (s) => [...s.matchAll(/"(\w+)"/g)].map((x) => x[1]);
   SPEC[m[1]] = { S: list(m[2]), M: list(m[3]), L: list(m[4]) };
 }
-const OPENS = { agent: 'agent', ladder: 'ladder', watch: 'watch', packs: 'cards', store: 'cards', collection: 'cards', daily: 'ladder', history: 'agent', notif: 'alerts' };
-const PLACES = 'Home,My agent,Watch,Cards,Ladder';
+// Layout C (owner 2026-11-29): the menu and where each tile's arrow goes.
+const OPENS = { agent: 'agent', ladder: 'results', watch: 'watch', packs: 'cards', store: 'cards', collection: 'cards', daily: 'results', history: 'results' };
+const PLACES = 'Home,Agent,Results,Cards & Store,Watch';
 
 async function loadPlaywright() {
   const tries = [process.env.PW_CORE && pathToFileURL(resolve(process.env.PW_CORE)).href, 'playwright-core', 'playwright', '/opt/node-tools/node_modules/playwright/index.mjs', '/opt/node-tools/node_modules/playwright-core/index.mjs', '/opt/node22/lib/node_modules/playwright/index.js'].filter(Boolean);
@@ -124,11 +125,11 @@ const readBoard = (page) => page.evaluate(() => {
       const pb = parseFloat(getComputedStyle(el).paddingBottom);
       const past = Math.max(0, ...[...el.children].filter((c) => !c.classList.contains('q') && getComputedStyle(c).display !== 'none').map((c) => c.getBoundingClientRect().bottom - (r.bottom - pb)));
       return {
-        tile: el.dataset.tile, size: el.dataset.size, x: Number(el.dataset.x), y: Number(el.dataset.y), w: Number(el.dataset.w), h: Number(el.dataset.h),
+        tile: el.dataset.tile, size: el.dataset.size, lane: el.dataset.lane === undefined ? undefined : Number(el.dataset.lane), x: Number(el.dataset.x), y: Number(el.dataset.y), w: Number(el.dataset.w), h: Number(el.dataset.h),
         left: r.left, top: r.top, width: r.width, height: r.height,
         name: el.querySelector('h3')?.textContent ?? '', question: el.querySelector('.q')?.textContent ?? '',
         facts: [...el.querySelectorAll('[data-fact]')].map((f) => f.dataset.fact),
-        buttons: [...el.querySelectorAll('footer button')].map((x) => x.textContent.trim()),
+        buttons: [...el.querySelectorAll('footer button')].filter((x) => !x.hidden).map((x) => x.textContent.trim()),
         live: !!el.querySelector('[data-live]') && getComputedStyle(el.querySelector('[data-live]')).display !== 'none',
         text: el.innerText,
         overflow: Math.round(Math.max(0, el.scrollHeight - el.clientHeight, b ? b.scrollHeight - b.clientHeight : 0, past)),
@@ -170,7 +171,7 @@ const readBoard = (page) => page.evaluate(() => {
 function gridChecks(B, label, wantNoHoles) {
   const bad = [];
   const shapes = B.tiles.map((t) => L.shapeOf(t.tile, t.size, B.unit, B.gap, G));
-  const pk = L.packBoard(shapes, B.cols);
+  const pk = L.placeBoard(shapes.map((x, i) => ({ ...x, lane: B.tiles[i].lane })), B.cols, G);
   B.tiles.forEach((t, i) => {
     const s = shapes[i], q = pk.placed[i];
     if (t.w !== s.w || t.h !== s.h) bad.push(`${t.tile} ${t.size} is ${t.w}x${t.h}, want ${s.w}x${s.h}`);
@@ -186,7 +187,12 @@ function gridChecks(B, label, wantNoHoles) {
     if (a.left < b.left + b.width - 1 && b.left < a.left + a.width - 1 && a.top < b.top + b.height - 1 && b.top < a.top + a.height - 1) ov.push(`${a.tile}/${b.tile}`);
   }
   check(!bad.length && !ov.length, `${label}: every tile its shape on the ${B.cols}-column grid (unit ${B.unit}px, square), on its grid lines, where the layout code says, none overlapping${bad.length || ov.length ? ': ' + [...bad, ...ov].join('; ') : ''}`);
-  if (wantNoHoles) check(B.holes === 0 && pk.holes === 0, `${label}: the recommended board has no hole (${B.rows} rows)`);
+  // Layout C: with three columns' room, each column packs with no gap inside it (the space under a shorter column is
+  // the layout's, not a hole); narrower, the columns run on as one board and the gaps are reported.
+  if (wantNoHoles) {
+    if (pk.laned) check(pk.inner === 0 && B.tiles.every((t) => t.x >= t.lane * 2 && t.x + t.w <= t.lane * 2 + 2), `${label}: three columns in loop order, each tile in its own, no gap inside a column (columns ${pk.lanes.join(' / ')} rows)`);
+    else say(`(layout) ${label}: one board in loop order, ${pk.holes} empty cells`);
+  }
 }
 
 const w0 = (B) => B.tiles.find((t) => t.tile === 'watch');
@@ -265,8 +271,29 @@ try {
   const theme = await page.evaluate(() => ({ t: document.documentElement.dataset.theme, bg: getComputedStyle(document.querySelector('.tile:not(.hero)')).backgroundColor }));
   check(theme.t === 'light', `light by default (${theme.t}; a tile's glass ${theme.bg})`);
   const nav = await page.$$eval('.topnav .nav', (xs) => xs.map((x) => (x.querySelector('span') ?? x).textContent.trim()));
-  check(nav.length === 6 && nav.slice(0, 5).join(',') === PLACES && nav[5] === 'Settings', `the top bar: five places, then Settings (${nav.join(' | ')})`);
-  check(await page.$$eval('.topnav .wallet, .topnav .bell', (x) => x.length) === 0, 'Home has no wallet or bell (Store and Notifications own them)');
+  check(nav.length === 6 && nav.slice(0, 5).join(',') === PLACES && nav[5] === 'Settings', `the top bar: Home · Agent · Results · Cards & Store · Watch, then Settings (${nav.join(' | ')})`);
+  // Layout C point 4: the credit balance, Alerts (with the new count) and Music in the top bar, on Home too; neither
+  // Notifications nor Music is a tile; no tile icons; no "// HOME" kicker; labels in sentence case.
+  const tb = await page.evaluate(() => ({ wallet: document.querySelector('.topnav .wallet')?.textContent.trim() ?? '', alerts: document.querySelector('#alerts-b')?.getAttribute('aria-label') ?? '', count: document.querySelector('#alerts-b b')?.textContent ?? '', music: !!document.querySelector('#music-b'), tiles: [...document.querySelectorAll('#grid > .tile')].map((t) => t.dataset.tile), icons: document.querySelectorAll('#grid .tile header .ic').length, kick: document.querySelectorAll('.kick').length, caps: [...document.querySelectorAll('#grid .lab')].filter((l) => getComputedStyle(l).textTransform !== 'none').length, labs: document.querySelectorAll('#grid .lab').length }));
+  check(/^449 credits/.test(tb.wallet) && tb.alerts === `Alerts, ${data.owners.nova.notifications.unread} new` && tb.count === String(data.owners.nova.notifications.unread) && tb.music, `the top bar on Home: the balance ("${tb.wallet}"), Alerts ("${tb.alerts}", badge ${tb.count}) and Music`);
+  check(!tb.tiles.includes('notif') && !tb.tiles.includes('music') && tb.tiles.length === 8, `Notifications and Music are not on the board (${tb.tiles.join(', ')})`);
+  check(tb.icons === 0 && tb.kick === 0 && tb.caps === 0 && tb.labs > 5, `no tile icons, no kicker, every label in sentence case (${tb.icons} icons, ${tb.kick} kickers, ${tb.caps} of ${tb.labs} labels capitalised by CSS)`);
+  // Alerts opens its panel under the button: the five newest, each a link; Escape closes it and focus returns.
+  await page.click('#alerts-b');
+  const ap = await page.evaluate(() => { const p = document.getElementById('alerts-p'); const r = p.getBoundingClientRect(); return { open: !p.hidden && r.height > 40, exp: document.getElementById('alerts-b').getAttribute('aria-expanded'), links: p.querySelectorAll('.alink').length, all: !!p.querySelector('a[href="#/alerts"]'), inView: r.left >= 0 && r.right <= innerWidth, focusIn: p.contains(document.activeElement) }; });
+  check(ap.open && ap.exp === 'true' && ap.links >= 1 && ap.links <= 5 && ap.all && ap.inView && ap.focusIn, `Alerts opens its panel: ${ap.links} alerts as links and All alerts, on screen, focus inside (${JSON.stringify(ap)})`);
+  await shot(page, 'nova-alerts-open', false);
+  await page.keyboard.press('Escape');
+  const ac = await page.evaluate(() => ({ hidden: document.getElementById('alerts-p').hidden, focus: document.activeElement?.id }));
+  check(ac.hidden && ac.focus === 'alerts-b', `Escape closes it and focus returns to the button (${JSON.stringify(ac)})`);
+  await page.click('#music-b');
+  const mp = await page.evaluate(() => ({ text: document.getElementById('music-p').textContent, alerts: document.getElementById('alerts-p').hidden }));
+  check(/waiting on the owner/.test(mp.text) && mp.alerts, `Music opens its panel: waiting on the music spec ("${mp.text.slice(0, 60)}...")`);
+  await page.mouse.click(700, 500);
+  check(await page.evaluate(() => document.getElementById('music-p').hidden), 'a click elsewhere closes it');
+  // The one filled button follows the loop (point 6): Nova's agent plays and a free pack waits -> Claim free pack.
+  const pri = await page.$$eval('#grid .tile footer .btn.pri', (xs) => xs.filter((b) => !b.hidden).map((b) => b.closest('.tile').dataset.tile + ':' + b.textContent.trim()));
+  check(pri.length === 1 && pri[0] === 'daily:Claim free pack', `one filled button, the loop's first waiting step: ${pri.join(', ')}`);
   // The "?" opens over the tile without resizing it.
   const before = await page.$eval('.tile[data-tile="ladder"]', (e) => e.getBoundingClientRect().height);
   await page.click('.tile[data-tile="ladder"] .qb');
@@ -332,11 +359,11 @@ try {
     if (h !== `#/${want}`) arrows.push(`${tile} -> ${h} (want #/${want})`);
   }
   check(!arrows.length, `every tile's arrow opens its page${arrows.length ? ': ' + arrows.join(', ') : ''}`);
-  for (const p of ['agent', 'watch', 'cards', 'ladder']) {
+  for (const p of ['agent', 'watch', 'cards', 'results']) {
     await page.goto(PAGE + `?owner=nova#/${p}`);
     await page.waitForSelector('main .pg');
     const t = await page.evaluate(() => ({ h1: document.querySelector('main h1').textContent, wallet: !!document.querySelector('.topnav .wallet'), bell: !!document.querySelector('.topnav .bell'), cur: document.querySelector('.places .nav[aria-current="page"] span')?.textContent.trim() }));
-    check(t.wallet && t.bell && t.cur === t.h1, `${t.h1}: the wallet and the bell are in the top bar, and the bar marks the page`);
+    check(t.wallet && t.bell && t.cur === t.h1, `${t.h1}: the balance and Alerts are in the top bar, and the bar marks the page`);
   }
   await page.context().close();
   const dark = await open({ width: 1440, height: 900 }, '?owner=wren&theme=dark');

@@ -71,7 +71,7 @@ const TYPE_JS = () => {
 // Controls' non-text contrast: the control's own fill (or, for a ghost, its
 // edge) against the glass a few px outside it, from the pixels.
 const CONTROLS_JS = async () => {
-  const items = [...document.querySelectorAll('.tile footer .btn, .tile footer button, .tile .qb, .tile .open, .tile .to, .topnav .nav, .topnav .wallet, .topnav .bell')]
+  const items = [...document.querySelectorAll('.tile footer .btn, .tile footer button, .tile .qb, .tile .open, .tile .to, .topnav .nav, .topnav .wallet, .topnav .bell, .topnav .tbb')]
     .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && getComputedStyle(e).visibility !== 'hidden'; });
   return items.map((e, i) => { const r = e.getBoundingClientRect(); const cs = getComputedStyle(e); const ghost = e.matches('.qb') || (cs.backgroundColor === 'rgba(0, 0, 0, 0)' && cs.backgroundImage === 'none'); return { ghost, glyph: cs.color, disabled: e.disabled === true, pri: e.classList.contains('pri'), i, cls: e.className, tile: e.closest('.tile')?.dataset.tile ?? 'topbar', label: (e.textContent.trim() || e.getAttribute('aria-label') || '').slice(0, 24), x: r.left, y: r.top, w: r.width, h: r.height, link: !e.matches('button, .btn') && e.matches('.to') }; });
 };
@@ -100,7 +100,15 @@ async function controlContrast(page) {
       if (t.ghost) { const m = t.glyph.match(/[\d.]+/g).map(Number); return { ...t, kind: 'glyph', cr: cr(0.2126 * lin(m[0]) + 0.7152 * lin(m[1]) + 0.0722 * lin(m[2]), outside) }; }
       const y0 = Math.round(y), y1 = Math.round(y + t.h) - 1;
       const rows = [0, 1, 2, 4].map((k) => (lum(t.x + 6, y0 + k, t.w - 12, 1) + lum(t.x + 6, y1 - k, t.w - 12, 1)) / 2);
-      return { ...t, kind: t.pri ? 'fill' : 'edge', cr: Math.max(...rows.map((v) => cr(v, outside))) };
+      // Render session 100: a round control's top and bottom rows lie mostly
+      // outside its curve (the top bar's 36 px pills read 1.7:1 with the same
+      // outline the tiles' buttons read 3.7:1 with), so its left and right
+      // edges at mid-height are read too, against the glass beside it; the
+      // best of the two is the edge.
+      const x0 = Math.round(t.x), x1 = Math.round(t.x + t.w) - 1, my = y + t.h / 4, mh = t.h / 2;
+      const side = (lum(x0 - 6, my, 3, mh) + lum(x1 + 4, my, 3, mh)) / 2;
+      const cols = [0, 1, 2].map((k) => (lum(x0 + k, my, 1, mh) + lum(x1 - k, my, 1, mh)) / 2);
+      return { ...t, kind: t.pri ? 'fill' : 'edge', cr: Math.max(...rows.map((v) => cr(v, outside)), ...cols.map((v) => cr(v, side))) };
     });
   }, { png, items });
 }
@@ -169,7 +177,7 @@ try {
     say(`  controls' edge against the glass: ${ctl.filter((c) => c.cr !== null).length} measured (secondary edges ${edges.length ? `${edges[0].toFixed(2)}-${edges.at(-1).toFixed(2)}, median ${edges[edges.length >> 1].toFixed(2)}` : 'none'}), ${weak.length} under 3:1${weak.length ? ': ' + weak.slice(0, 12).map((c) => `${c.tile} "${c.label}" (${c.kind}) ${c.cr.toFixed(2)}`).join('; ') : ''}`);
     const cx = await contrast(tall.page, '#grid > .tile');
     await tall.ctx.close();
-    const prim = await page.evaluate(() => [...document.querySelectorAll('#grid .tile footer .btn.pri')].map((b) => `${b.closest('.tile').dataset.tile} "${b.textContent.trim()}"`));
+    const prim = await page.evaluate(() => [...document.querySelectorAll('#grid .tile footer .btn.pri')].filter((b) => !b.hidden).map((b) => `${b.closest('.tile').dataset.tile} "${b.textContent.trim()}"`));
     say(`  filled primary buttons on the board: ${prim.length} (${prim.join(', ') || 'none'})`);
     const lowT = cx.perTile.filter((p) => p.worst < 4.5);
     say(`  text contrast (pixels): lowest ${cx.worst.toFixed(2)} (${cx.who}); tiles under 4.5:1: ${lowT.map((p) => `${p.tile} ${p.size} ${p.worst.toFixed(2)} ${p.who}`).join('; ') || 'none'}`);

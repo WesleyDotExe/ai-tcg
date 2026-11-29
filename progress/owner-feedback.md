@@ -5435,7 +5435,7 @@ Follows the entry above (two standing design reviews). The owner asked to use th
 
 ---
 
-## 2026-11-29 — Owner: the Home follows the player's loop (layout C, with the owner's edits); render 99's calls 1, 4 and 5
+## 2026-11-29 — Owner: the Home follows the player's loop (layout C, with the owner's edits); render 99's calls 1, 4 and 5 (HANDLED 2026-11-29, render session 100: items 1-7 built on `render/season1/output/home.html`: three columns in loop order placed as the mockup at 1440 px (`homeGrid.ts` `placeBoard`), no lane strips, numbers or tile icons, the menu Home · Agent · Results · Cards & Store · Watch, Alerts and Music as top-bar buttons beside the balance on every page, the two renames with their lines, the one filled button by loop step (start, claim, open, tune), no kicker, sentence-case labels; item 8: the design review's Part A on the result, `progress/render/evidence/season1-layout-c-s100/review.md`; grid check `season1-home-grid-s100/` 182 PASS, fit 128 of 128. Five calls with stills at the render checkpoint (Watch live L's weight and the empty space under the outer columns; the Tune button; Store S without the balance; the phone's bar; the new lines on small tiles). Watch live untouched, as item 8 says)
 
 Evidence: render 99's review (`progress/render/evidence/season1-design-review-s99/`), then an owner-reviewed mockup outside the repo of three Home alternatives. The owner picked C, marked edits on it and approved the list below as **a starting point: a step in the right direction that can be improved further.**
 **The loop the Home follows** (the owner's flow): set a play style and start the agent → check the rating and the ladder → check credits → buy or open packs → tune the deck and the agent → back to the agent. The agent plays while the owner is away, so a visit is: see what happened, spend, tune, leave.
@@ -5450,7 +5450,7 @@ Evidence: render 99's review (`progress/render/evidence/season1-design-review-s9
 
 ---
 
-## 2026-11-29 — Owner: every tile gets serious thought (one job, one hero visual); the showcase rule; a tile sheet before building
+## 2026-11-29 — Owner: every tile gets serious thought (one job, one hero visual); the showcase rule; a tile sheet before building (READ 2026-11-29, render session 100: step (a) done (layout C, the entry above); step (b), the design-only tile sheet, is the next render session's work; points 1-3 are standing rules for it and for step (c))
 
 Follows the entry above (the Home follows the player's loop, layout C). The owner: each tile needs serious thought, not just showing the information but being useful and aesthetic at the same time.
 1. **Decision: every tile has one job and one hero visual.** The facts support the visual; the tile is not a list of facts in a box. A tile gets a better hero, never extra data.

@@ -48,6 +48,9 @@ export const GRID = {
   /** Watch live L, around the arena: header, scoreboard, the also-live and
    * play-by-play lists, the button, and the gaps between them. */
   watchChrome: 318,
+  /** Layout C's lanes (owner 2026-11-29): three, each two units wide. */
+  lanes: 3,
+  laneW: 2,
 } as const;
 
 /** The layout code the page runs (plain JavaScript; no imports). */
@@ -97,18 +100,44 @@ function packBoard(items, cols) {
   for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) if (!(taken[j] && taken[j][i])) holes++;
   return { placed: out, rows, holes };
 }
+function placeBoard(items, cols, G) {
+  // Layout C (owner 2026-11-29, "the Home follows the player's loop"): with
+  // room for three two-unit columns, each tile stacks in its own lane (its
+  // column in loop order: your agent, results, earn and spend), packed in
+  // that lane as the board does (first free spot, row by row, two units
+  // wide). Narrower, the lanes run one after another in the same loop order
+  // and pack as one board. holes counts every empty cell up to the last row;
+  // inner counts only the empty cells above a lane's own last tile (a gap
+  // inside a lane, never the space under a shorter one).
+  const lanes = Math.floor(cols / G.laneW);
+  const laned = lanes >= G.lanes && items.every((it) => it.lane != null);
+  if (!laned) { const p = packBoard(items, cols); return { ...p, inner: p.holes, laned: false, lanes: [] }; }
+  const out = new Array(items.length);
+  let rows = 0, inner = 0;
+  const heights = [];
+  for (let k = 0; k < G.lanes; k++) {
+    const idx = items.map((it, i) => (it.lane === k ? i : -1)).filter((i) => i >= 0);
+    const p = packBoard(idx.map((i) => items[i]), G.laneW);
+    idx.forEach((i, j) => { const q = p.placed[j]; out[i] = { x: q.x + k * G.laneW, y: q.y, w: q.w, h: q.h }; });
+    rows = Math.max(rows, p.rows); inner += p.holes; heights.push(p.rows);
+  }
+  const used = out.reduce((n, q) => n + q.w * q.h, 0);
+  return { placed: out, rows, holes: rows * cols - used, inner, laned: true, lanes: heights };
+}
 `;
 
 export interface Columns { cols: number; unit: number; gap: number }
 export interface Shape { w: number; h: number }
 export interface Placed { x: number; y: number; w: number; h: number }
 export interface Packing { placed: Placed[]; rows: number; holes: number }
+export interface LanePacking extends Packing { inner: number; laned: boolean; lanes: number[] }
 
-const api = new Function(`${GRID_JS}; return { columnsFor, watchArena, shapeOf, packBoard };`)() as {
+const api = new Function(`${GRID_JS}; return { columnsFor, watchArena, shapeOf, packBoard, placeBoard };`)() as {
   columnsFor(width: number, phone: boolean, G: typeof GRID): Columns;
   watchArena(unit: number, gap: number, G: typeof GRID): { rows: number; arenaW: number; arenaH: number; tileH: number };
   shapeOf(tile: string, size: Size, unit: number, gap: number, G: typeof GRID): Shape;
   packBoard(items: Shape[], cols: number): Packing;
+  placeBoard(items: (Shape & { lane?: number })[], cols: number, G: typeof GRID): LanePacking;
 };
 
 /** How many columns and how big a unit, for a board this wide. */
@@ -119,12 +148,14 @@ export const watchArena = (unit: number, gap: number = GRID.gap) => api.watchAre
 export const shapeOf = (tile: string, size: Size, unit: number, gap: number = GRID.gap): Shape => api.shapeOf(tile, size, unit, gap, GRID);
 /** Place a board's tiles on the grid. */
 export const packBoard = (items: Shape[], cols: number): Packing => api.packBoard(items, cols);
+/** Place a board in its lanes when three fit (layout C), else as one board. */
+export const placeBoard = (items: (Shape & { lane?: number })[], cols: number): LanePacking => api.placeBoard(items, cols, GRID);
 
 /** A whole board laid out at a board width (what the page does). */
-export function layout(board: { tile: string; size: Size }[], width: number, phone = false) {
+export function layout(board: { tile: string; size: Size; lane?: number }[], width: number, phone = false) {
   const c = columnsFor(width, phone);
   const shapes = board.map((b) => shapeOf(b.tile, b.size, c.unit, c.gap));
-  return { ...c, ...packBoard(shapes, c.cols), shapes };
+  return { ...c, ...placeBoard(shapes.map((s, i) => ({ ...s, lane: board[i]!.lane })), c.cols), shapes };
 }
 
 /** The board's width for a window this wide (main's padding and its cap;
