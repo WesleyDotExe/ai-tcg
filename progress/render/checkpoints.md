@@ -7,6 +7,44 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-29 — Render session 101: the design-only tile sheet (step b) — AWAITING FEEDBACK (five calls)
+
+**Start here:** `render/season1/output/tile-sheet.html` (Light / Dark at the top). Or the stills in
+`progress/render/evidence/season1-tile-sheet-s101/`: `agent-light.jpg`, `collection-light.jpg`, `ladder-light.jpg`,
+`history-light.jpg`, `watch-light.jpg`, `daily-light.jpg`, `store-light.jpg`, `packs-light.jpg` (and each `-dark`),
+then `watch-placements-light.jpg`. The write-up: `render/season1/TILE_SHEET.md`.
+
+**What it is:** your step (b). Every board tile of layout C at S, M and L, light and dark, for Nova and Wren, each with
+one job and one hero (your proposals were the starting point; all eight kept their proposed hero). Nothing is built
+into the Home: mark it up, and step (c) builds the approved tiles two or three at a time.
+
+**Measured:** `check.txt` 37 PASS, 0 FAIL: every tile inside its box in both themes (80 with the boards); Your agent's
+cards shows 1 / 3 / 5 cards, all 110 px wide, drawn with Season 0's own faces; the Store's packs one size at every size;
+the showcase pages after 4 s, not while hovered or paused, never under reduced motion; each board's columns as printed.
+
+**Calls for you (none blocks; recommendations first):**
+1. **Watch live: L at 2x2 in the middle, the arena landscape** (board 4). Every column 4 rows, nothing empty. The arena
+   stills show the 9:16 frame is about half night above and below the board; at 2x2 the same board shows with its cards
+   at the same size. Board 1 (9:16 in the middle) leaves the middle 6 rows to the sides' 4, board 2 (M) a 1x2 hole,
+   board 3 (left column) 8 / 2 / 4. Recommended: 4.
+2. **What leaves the tiles** (one hero each): the Ladder's 30-day rating chart (your point 8, built in render 92) and
+   the form chips go to Results; Match history's per-match rows go to Results; My agent's play time and deck go to
+   Agent; Packs' last pulls go to the binder and the opening's summary. Recommended: yes to all four (nothing is
+   dropped, each lands on the page behind the tile's arrow).
+3. **Which cards the showcase shows:** until you pin some, the sheet's fallback is the best finish first, then the
+   rarity, then the newest. Recommended: let the owner pin up to five (shown first), the fallback after them.
+4. **Store L:** the featured pack (as at M) on top, and under it a shelf of the other ways to buy (10 of the new set,
+   1 and 10 of Season Zero), every pack one size, three a page. Your proposal was a shelf alone; a shelf alone left
+   the tile's lower half empty. Recommended: as drawn. (Season 1's set has no price yet: the stand-in is 100.)
+5. **My agent's ring is still:** red with "Live" while playing, green when ready, amber when stopped; no pulse, so it
+   needs no pause control. Recommended: keep it still.
+
+**Next:** render 102 is the hardening pass (the design review's Part A on the Home and the pack opening; the top bar's
+pills at 2x). Then step (c) with your marks: the approved tiles two or three at a time, Watch live on the 3D arena
+among them.
+
+---
+
 ## 2026-11-29 — Render session 100: the Season 1 Home in layout C (the player's loop) — AWAITING FEEDBACK (five small calls)
 
 **Start here:** `render/season1/output/home.html` (Owner Wren, then Nova; Light / Dark; a phone width; open Alerts and

@@ -7,17 +7,37 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Season 1 tile sheet (session 101, design only, fenced off in render/season1/)
+
+Session 101 drew every board tile at S / M / L as a design sheet (`render/season1/TILE_SHEET.md`). What falls short:
+- **It is a sheet, not the Home.** None of it is in `output/home.html`; the Home's tiles are still render 100's. Step
+  (c) builds the approved tiles; until then the sheet and the Home disagree on purpose.
+- **Text contrast is not measured on the sheet.** `ci/contrast.mjs` reads the Home tile's structure (headline, body,
+  footer); the sheet's tiles are laid out differently. The design review runs per tile when each is built.
+- **Watch live's stills are a captured replay**, not the live match the scoreboard names (the page says so). The
+  arena tile on the Home must run the live view (or the replay of the featured match), not a still.
+- **The board previews are drawn at CSS zoom 0.4**, where the card faces' container-query text sizes misread; they are
+  layout stills, not tile stills (the tile rows above them are the tiles).
+- **The showcase's cards are a fallback order** (finish, rarity, newest) until the owner decides on pins (call 3);
+  the owner API has no "pinned cards" field yet.
+- **Season 1's first set has no price**; the Store's shelf uses Season 0's 100 as a stand-in and draws the waiting
+  packs as Season 0's (the snapshot's packs are S0).
+- **The pager has no visible prev / next buttons**: wheel, swipe and the arrow keys page it, plus its own pause. A
+  touch user without a swipe habit sees only the pause and the page count. Decide with the owner when it is built.
+
 ## The Season 1 Home in layout C (session 100, fenced off in render/season1/)
 
 Session 100 rearranged the Home to the owner's layout C (`progress/render/evidence/season1-layout-c-s100/review.md`).
 What falls short now:
 - **The middle column is 7 rows to the sides' 4 at 1440 px** (Watch live L's 5 units under Ladder and Match history):
   1,154 px of empty page under the outer columns, and the arena outweighs the loop's first step in the squint still.
-  Built as the owner's mockup placed it; call 1 at the render checkpoint.
+  Built as the owner's mockup placed it; the tile sheet (render 101) measures four placements and recommends Watch
+  live L at 2x2 (4 / 4 / 4 rows), waiting on the owner's mark.
 - **The top bar's pills (balance, Alerts, Music) measure 1.9-2.5:1 from the pixels** with the tile buttons' exact
   outline and fill (which measure 3.6-3.9:1). Likely the 1x sampling of a 1.5 px edge on a round pill at fractional x;
   not proven. Measure at 2x, or from source, before calling it a pass.
-- **Store S has no hero since the balance left it** (51% empty band, OPEN in `fill.txt`): the tile sheet's work.
+- **Store S has no hero since the balance left it** (51% empty band, OPEN in `fill.txt`): the tile sheet (render 101)
+  draws its hero (the Crest pack large with its price); built in step (c).
 - **Below 6 columns there are no columns**: at 1024 px and on a phone the loop's tiles run on as one board (2 empty
   cells at 1024). Whether the 4-column board should keep two columns of the loop is undecided.
 - **Tune is drawn hidden in the markup** and shown by script: with scripts off a playing agent's tile shows only Stop

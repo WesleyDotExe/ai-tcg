@@ -1,0 +1,791 @@
+// The Season 1 Home's design-only tile sheet (render session 101; the owner's
+// 2026-11-29 entry "every tile gets serious thought", step (b)).
+//
+// Every board tile of layout C drawn at S, M and L, light and dark, for the
+// two owners in the snapshot (Nova, weeks in; Wren, just signed up), each
+// redesigned around one job and one hero visual:
+//
+//   My agent             the agent's portrait in a ring that says what it is doing
+//   Your agent's cards   the showcase: 1 card at S, 3 at M, 5 at L, one card size
+//   Ladder               the tier ladder with the agent (and its neighbours) on it
+//   Match history        the last result as a banner, the ones before as chips
+//   Watch live           the arena itself (stills of the real 3D arena)
+//   Earned today         a ring built from the day's pay steps, filling to 90
+//   Store                the pack art large with its price; L a shelf of packs
+//   Packs                the stack of sealed packs with the count on it
+//
+// and the owner's call 1 from render 100: Watch live at L in the middle, at
+// M, in the left column, and the session's recommended fourth, each as a
+// whole board with its column heights measured.
+//
+// NOTHING HERE IS BUILT INTO THE HOME. This is a sheet for the owner to mark
+// up (the entry's step (b)); the approved tiles are built two or three at a
+// time afterwards (step (c)). The sheet draws from the same snapshot of the
+// Season 0 owner API the Home uses (mockup/data/home-data.json), so every
+// number on it is a real answer, and the cards are Season 0's own faces
+// (output/card-face.js, the same packFaceHtml the reveal draws).
+//
+// Pure: data in, an HTML string out. Fenced off: nothing outside
+// render/season1/ imports it.
+
+import { FACTION_HEX, esc } from "../../src/site/siteModel.js";
+import { TIER_HEX } from "../../src/site/siteStanding.js";
+import { FACE_CSS } from "../../src/site/siteFaces.js";
+import { avatarSvg } from "../../src/avatar.js";
+import { cardFaceOf } from "../../src/packOpening.js";
+import { agentState, climbOf, dayMost, featured, homeArt, isPlaced, placementOf, resultOf, sealedPack, when, type HomeData, type OwnerData } from "./homeFacts.js";
+import { bCss } from "./homeMockupB.js";
+import { packCss, packHtml } from "./packWrapper.js";
+
+export type Size = "S" | "M" | "L";
+export const SHEET_TILES = ["agent", "collection", "ladder", "history", "watch", "daily", "store", "packs"] as const;
+export type SheetTile = (typeof SHEET_TILES)[number];
+export const TILE_NAME: Record<SheetTile, string> = { agent: "My agent", collection: "Your agent's cards", ladder: "Ladder", history: "Match history", watch: "Watch live", daily: "Earned today", store: "Store", packs: "Packs" };
+
+/** The grid the sheet draws on: the 1440 px Home's unit and gap. */
+export const SHEET_UNIT = 218;
+export const SHEET_GAP = 16;
+
+/** The showcase rule (owner 2026-11-29, point 2): how many of a row of things
+ * each size shows. The thing keeps its size at every size of tile. */
+export const SHOW_PER: Record<Size, number> = { S: 1, M: 3, L: 5 };
+/** The shelf (Store) shows 1 pack at S, the featured pack at M, and at L the
+ * featured pack plus 3 more on a shelf, every pack one size. */
+export const SHELF_PER: Record<Size, number> = { S: 1, M: 1, L: 4 };
+/** Anything that plays by itself pauses after this long at most (WCAG 2.2.2
+ * asks for a pause control on motion over 5 s; the dwell per page is 4 s). */
+export const AUTO_DWELL_MS = 4000;
+
+/** A card's width at a unit: S's box (the unit less the padding and the
+ * header) holds one card's height; M and L reuse the same size. */
+export const cardW = (unit: number) => Math.floor((unit - 64) / 1.4);
+
+/* ------------------------------------------------------------ helpers */
+
+const n0 = (x: number) => Math.round(x).toLocaleString("en-AU");
+const signed = (x: number) => (Math.round(x) > 0 ? `+${Math.round(x)}` : Math.round(x) < 0 ? `−${Math.abs(Math.round(x))}` : "0");
+const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+
+const FINISH_TO_REVEAL: Record<string, string> = { standard: "plain", foil: "foil", fullArt: "fullArt", altArt: "altArt", glitch: "glitch", gold: "gold", prototype: "prototype" };
+const FINISH_RANK: Record<string, number> = { standard: 0, foil: 1, altArt: 2, fullArt: 3, glitch: 4, gold: 5, prototype: 6 };
+const RARITY_RANK: Record<string, number> = { Common: 0, Uncommon: 1, Rare: 2, Mythic: 3 };
+
+export interface ShowCard { cardId: string; name: string; finish: string; rarity: string; acquiredAt: string }
+
+/** Which cards the showcase shows (the owner hasn't decided: their own
+ * picks, or a fallback). The sheet's fallback, until an owner pins cards:
+ * the best finish first, then the rarity, then the newest. */
+export function showcaseCards(d: OwnerData): ShowCard[] {
+  return d.collection.cards.map((c) => {
+    const copies = (c.copies ?? []) as { finish: string; acquiredAt?: string }[];
+    const best = [...copies].sort((a, b) => (FINISH_RANK[b.finish] ?? 0) - (FINISH_RANK[a.finish] ?? 0))[0];
+    const newest = copies.map((x) => x.acquiredAt ?? "").sort().pop() ?? "";
+    return { cardId: c.cardId, name: c.name, rarity: c.rarity, finish: best?.finish ?? "standard", acquiredAt: newest };
+  }).sort((a, b) => (FINISH_RANK[b.finish] ?? 0) - (FINISH_RANK[a.finish] ?? 0) || (RARITY_RANK[b.rarity] ?? 0) - (RARITY_RANK[a.rarity] ?? 0) || b.acquiredAt.localeCompare(a.acquiredAt));
+}
+
+/** The card objects the face bundle draws (packFaceHtml's input). */
+export function faceCards(cards: ShowCard[]) {
+  return cards.map((c, i) => ({ cardId: c.cardId, finish: c.finish, reveal: FINISH_TO_REVEAL[c.finish] ?? "plain", collectorNumber: `S0-${String(i + 1).padStart(3, "0")}`, face: cardFaceOf({ cardId: c.cardId, name: c.name, rarity: c.rarity as never }) }));
+}
+
+/** A tile's frame: the name, the "?" and the arrow (layout C: no icons). */
+function frame(tile: SheetTile, size: Size, inner: string, extra = "", headExtra = ""): string {
+  return `<article class="tile ts s-${size}" data-tile="${tile}" data-size="${size}"${extra} aria-label="${esc(TILE_NAME[tile])}, ${size}">` +
+    `<header><h3>${esc(TILE_NAME[tile])}</h3>${headExtra}<button type="button" class="qb" aria-label="What is ${esc(TILE_NAME[tile])} for?">?</button>` +
+    `<a class="open" href="#" aria-label="Open ${esc(TILE_NAME[tile])}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></header>` +
+    `<div class="tb">${inner}</div></article>`;
+}
+const btn = (label: string, primary = false, cls = "") => `<button type="button" class="btn${primary ? " pri" : ""}${cls ? " " + cls : ""}">${esc(label)}</button>`;
+const pill = (label: string, tone: string) => `<span class="pill2 ${tone}">${esc(label)}</span>`;
+
+/** The pause control a self-playing row carries (WCAG 2.2.2). */
+const pauseBtn = `<button type="button" class="pz" aria-pressed="false" aria-label="Pause"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M4 3l9 5-9 5z" fill="currentColor"/></svg></button>`;
+
+/** A row of things that pages through by itself (the showcase rule): `per`
+ * things a page, each the same size at every size of tile. Wheel, trackpad,
+ * a swipe and the arrow keys page it; it stops on hover, focus and
+ * touch, has a pause button, and never moves under reduced motion. */
+function pager(kind: "show" | "shelf", per: number, items: string[], layout: string): string {
+  const pages: string[][] = [];
+  for (let i = 0; i < items.length; i += per) pages.push(items.slice(i, i + per));
+  const n = pages.length;
+  return `<div class="pager ${kind} ${layout}" data-per="${per}" data-pages="${n}" data-items="${items.length}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${kind === "show" ? "Showcase" : "Shelf"}, ${plural(items.length, "item")}">` +
+    `<div class="track">${pages.map((p, i) => `<div class="pgp" aria-hidden="${i ? "true" : "false"}">${p.join("")}</div>`).join("")}</div>` +
+    (n > 1 ? `<div class="pctl">${pauseBtn}<span class="pnum">1/${n}</span></div>` : "") +
+    `</div>`;
+}
+
+/* --------------------------------------------------------- My agent */
+
+const STYLE_ICON: Record<string, string> = {
+  calculator: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M15 11h1M8 15h2M12 15h0M15 15h1M8 18h2M12 18h4"/>',
+  rusher: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  controller: '<circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="2"/>',
+  tempo: '<path d="M3 17c3-8 6-8 9 0s6 8 9 0"/><path d="M3 9h3M18 9h3"/>',
+  fortress: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/>',
+  gambler: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/>',
+};
+const STYLE_TAG: Record<string, string> = { calculator: "the best move each turn", rusher: "goes for health, fast", controller: "answers threats, plays long", tempo: "the wider board, first", fortress: "tough units, safe trades", gambler: "risky, hard to read" };
+
+function portrait(d: OwnerData, px: number): string {
+  const a = agentState(d);
+  const name = d.play.connectedAgent?.name ?? "No agent";
+  return `<span class="port ${a.tone}" style="--px:${px}px" aria-hidden="true"><span class="pring"></span><span class="pimg">${avatarSvg(name)}</span>${a.tone === "live" ? `<span class="plive">Live</span>` : ""}</span>`;
+}
+
+function agentTile(size: Size, d: OwnerData): string {
+  const a = agentState(d);
+  const name = d.play.connectedAgent?.name ?? "No agent yet";
+  const w = d.daily.wins.length, l = d.daily.losses;
+  const style = d.play.playStyles.find((p) => p.id === d.play.connectedAgent?.playStyle) ?? d.play.playStyles[0]!;
+  const action = btn(a.action, a.action !== "Stop", "act");
+  const tune = a.action === "Stop" ? btn("Tune", false, "act") : "";
+  const tone = a.tone === "live" ? "live" : a.tone === "ok" ? "ok" : a.tone === "warn" ? "warn" : "off";
+  if (size === "S") {
+    return frame("agent", "S", `<div class="ag-s">${portrait(d, 78)}<div class="ag-who"><b class="nm" title="${esc(name)}">${esc(name)}</b>${pill(a.label, tone)}</div></div><div class="foot">${action}</div>`);
+  }
+  if (size === "M") {
+    return frame("agent", "M", `<div class="ag-m">${portrait(d, 154)}<div class="ag-side"><b class="nm big2" title="${esc(name)}">${esc(name)}</b>${pill(a.label, tone)}<p class="why">${esc(a.short)}</p>` +
+      (d.matches.total ? `<p class="kv"><span>Today</span><b>${w} won · ${l} lost</b></p>` : `<p class="kv"><span>Play style</span><b>${esc(style.name)}</b></p>`) +
+      `<div class="foot">${action}${tune}</div></div></div>`);
+  }
+  const styles = d.play.playStyles.map((p) => {
+    const cur = p.id === style.id;
+    return `<button type="button" class="sty${cur ? " cur" : ""}" aria-pressed="${cur}" title="${esc(p.summary)}"><span class="si"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STYLE_ICON[p.id] ?? ""}</svg></span><b>${esc(p.name)}</b><small>${esc(STYLE_TAG[p.id] ?? p.summary)}</small>${cur ? `<i class="cur-tag">Current</i>` : ""}</button>`;
+  }).join("");
+  return frame("agent", "L", `<div class="ag-l">${portrait(d, 132)}<div class="ag-side"><b class="nm big2" title="${esc(name)}">${esc(name)}</b>${pill(a.label, tone)}<p class="why">${esc(a.why)}</p>` +
+    (d.matches.total ? `<p class="kv"><span>Today</span><b>${w} won · ${l} lost</b></p>` : "") + `<div class="foot">${action}${tune}</div></div></div>` +
+    `<div class="styles-h"><b>Play style</b><small>Changes how it plays, from its next match.</small></div><div class="stys">${styles}</div>`);
+}
+
+/* ------------------------------------------------ Your agent's cards */
+
+function cardSlot(i: number): string {
+  return `<div class="cslot" data-card="${i}"><div class="cface" data-i="${i}"></div></div>`;
+}
+
+function collectionTile(size: Size, d: OwnerData): string {
+  const cards = showcaseCards(d);
+  const base = d.collection.sets[0]!.base;
+  const owned = d.collection.distinctCards;
+  const pct = Math.round((100 * base.held) / base.total);
+  const slots = cards.map((_, i) => cardSlot(i));
+  const head = `<span class="cnt" title="${owned} of ${base.total} cards">${owned}<small>/${base.total}</small></span>`;
+  const opened = d.collection.recentPulls.length > 0;
+  const note = `<p class="why cl-note">${opened ? "Your agent builds its deck from these; new cards join from its next match." : `Starter cards. The ${plural(d.packs.unopened.length, "pack")} waiting add more.`}</p>`;
+  if (size === "S") return frame("collection", "S", pager("show", 1, slots, "lrow"), ` data-show="${cards.length}"`);
+  if (size === "M") return frame("collection", "M", pager("show", 3, slots, "lrow"), ` data-show="${cards.length}"`, head);
+  const panel = `<div class="cpanel"><span class="ringc" style="--p:${pct}"><b>${pct}%</b></span><small>${owned} of ${base.total} in the set</small>${btn(opened ? "Open the binder" : "Open packs", !opened)}</div>`;
+  return frame("collection", "L", `<div class="cl-wrap">${pager("show", 5, slots, "lgrid")}${panel}</div>${note}`, ` data-show="${cards.length}"`, head);
+}
+
+/* ------------------------------------------------------------- Ladder */
+
+/** The ladder's span: the tiers' floors with a margin, and every agent on it. */
+function ladderSpan(d: OwnerData) {
+  const floors = d.ladder.tiers.filter((t) => t.from !== null).map((t) => t.from!) ;
+  const ratings = d.ladder.standings.map((s) => s.rating);
+  const lo = Math.min(floors[0]! - 150, ...ratings.map((r) => r - 40));
+  const hi = Math.max(floors[floors.length - 1]! + 150, ...ratings.map((r) => r + 40));
+  return { lo, hi };
+}
+
+/** The tier ladder as an SVG: a rail of tier bands (each in its colour, its
+ * height its span of rating), the agent's marker, and at L the agents near
+ * it. `dir` v (vertical, top = Mythic) or h (horizontal, right = Mythic). */
+function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "min" | "names"): string {
+  const { lo, hi } = ladderSpan(d);
+  const len = dir === "v" ? h : w;
+  const pos = (r: number) => ((r - lo) / (hi - lo)) * len;
+  const at = (r: number) => (dir === "v" ? h - pos(r) : pos(r));
+  const tiers = d.ladder.tiers.map((t, i, all) => ({ tier: t.tier, from: t.from ?? lo, to: all[i + 1]?.from ?? hi }));
+  const railW = dir === "v" ? (detail === "names" ? 22 : 18) : 22;
+  const railX = dir === "v" ? (detail === "names" ? 64 : 4) : 0;
+  const railY = dir === "h" ? h - 38 : 0;
+  const bands = tiers.map((t) => {
+    const a = at(t.from), b = at(t.to);
+    const c = TIER_HEX[t.tier] ?? "#9aa0b8";
+    const r = dir === "v" ? `<rect x="${railX}" y="${b.toFixed(1)}" width="${railW}" height="${(a - b).toFixed(1)}" fill="${c}"/>` : `<rect x="${a.toFixed(1)}" y="${railY}" width="${(b - a).toFixed(1)}" height="${railW}" fill="${c}"/>`;
+    const mid = (a + b) / 2;
+    const label = detail === "names" && dir === "v" ? `<text x="${railX - 8}" y="${(mid + 4).toFixed(1)}" text-anchor="end" class="tl">${esc(t.tier)}</text>` : dir === "h" ? `<text x="${mid.toFixed(1)}" y="${h - 4}" text-anchor="middle" class="tl">${esc(t.tier)}</text>` : "";
+    return r + label;
+  }).join("");
+  const sep = tiers.slice(1).map((t) => (dir === "v" ? `<rect x="${railX}" y="${(at(t.from) - 0.75).toFixed(1)}" width="${railW}" height="1.5" class="sep"/>` : `<rect x="${(at(t.from) - 0.75).toFixed(1)}" y="${railY}" width="1.5" height="${railW}" class="sep"/>`)).join("");
+  const placed = isPlaced(d);
+  const me = placed ? d.rating.rating.rating : 1500;
+  const others = detail === "names" ? d.ladder.standings.filter((s) => s.ownerName !== d.ladder.you.ownerName) : [];
+  // The dots, and (vertical, with names) their labels, spread so no two
+  // labels overlap (a thin leader joins a moved label to its dot).
+  const pts = [
+    ...others.map((s) => ({ r: s.rating, cls: "oth", label: `${s.ownerName} · ${n0(s.rating)}` })),
+    { r: me, cls: placed ? "me" : "me start", label: placed ? `You · ${n0(me)}` : "You start here · 1,500" },
+  ];
+  const dots = pts.map((q) => {
+    const p = at(q.r);
+    return dir === "v" ? `<g class="${q.cls}"><circle cx="${railX + railW / 2}" cy="${p.toFixed(1)}" r="${q.cls.startsWith("me") ? 9 : 5}"/></g>` : `<g class="${q.cls}"><circle cx="${p.toFixed(1)}" cy="${railY + railW / 2}" r="${q.cls.startsWith("me") ? 9 : 5}"/></g>`;
+  }).join("");
+  let labels = "";
+  if (dir === "v" && detail === "names") {
+    const ls = pts.map((q) => ({ ...q, y: at(q.r) + 4, y0: at(q.r) })).sort((a, b) => a.y - b.y);
+    for (let i = 1; i < ls.length; i++) if (ls[i]!.y - ls[i - 1]!.y < 16) ls[i]!.y = ls[i - 1]!.y + 16;
+    const over = ls.length ? ls[ls.length - 1]!.y - (h - 4) : 0;
+    if (over > 0) for (const l of ls) l.y -= over;
+    const lx = railX + railW + 14;
+    labels = ls.map((l) => `${Math.abs(l.y - 4 - l.y0) > 2 ? `<path class="lead" d="M${railX + railW + 3} ${l.y0.toFixed(1)} L${lx - 3} ${(l.y - 4).toFixed(1)}"/>` : ""}<text x="${lx}" y="${l.y.toFixed(1)}" class="${l.cls.startsWith("me") ? "mel" : "othl"}">${esc(l.label)}</text>`).join("");
+  } else if (dir === "h") {
+    const p = at(me);
+    labels = `<text x="${Math.min(w - 4, Math.max(4, p)).toFixed(1)}" y="${railY - 8}" text-anchor="${p < 30 ? "start" : p > w - 30 ? "end" : "middle"}" class="mel">${placed ? "You" : "You start here"}</text>`;
+  }
+  const label = placed ? `the tiers from Bronze to Mythic; your agent at ${n0(me)}, ${d.rating.rating.tier}` : "the tiers from Bronze to Mythic; your agent starts at 1,500 once placed";
+  return `<svg class="ladr ${dir}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">${bands}${sep}${dots}${labels}</svg>`;
+}
+
+function ladderTile(size: Size, d: OwnerData): string {
+  const placed = isPlaced(d);
+  const r = d.rating.rating;
+  const c = climbOf(d);
+  const p = placementOf(d);
+  const tier = placed ? r.tier : "Placement";
+  const tc = TIER_HEX[tier] ?? "#7b84a8";
+  const rank = d.ladder.you.rank;
+  const ranked = d.ladder.standings.filter((x) => x.rank !== null).length;
+  const head = placed
+    ? `<b class="rt">${n0(r.rating)}</b><span class="tier" style="--tc:${tc}">${esc(tier)}</span>`
+    : `<b class="rt sm">Placement</b><span class="tier" style="--tc:${tc}">${p.done} of ${p.of} matches</span>`;
+  const next = c.kind === "next" ? `${c.points} to ${c.next}` : c.kind === "top" ? "Top tier" : `${p.of - p.done} more to place`;
+  if (size === "S") return frame("ladder", "S", `<div class="ld-s">${ladderSvg(d, 26, 150, "v", "min")}<div class="ld-n">${head}${rank ? `<span class="rk">#${rank} of ${ranked}</span>` : ""}<small>${esc(next)}</small></div></div>`);
+  if (size === "M") return frame("ladder", "M", `<div class="ld-m"><div class="ld-top"><div>${head}</div><div class="ld-r">${rank ? `<b>#${rank}</b><small>of ${ranked} ranked</small>` : ""}<small>${esc(next)}</small></div></div>${ladderSvg(d, 420, 84, "h", "min")}</div>`);
+  const week = d.stats.rating.weekChange;
+  return frame("ladder", "L", `<div class="ld-l">${ladderSvg(d, 236, 372, "v", "names")}<div class="ld-n">${head}${rank ? `<span class="rk">#${rank} of ${ranked} ranked</span>` : ""}<p class="kv"><span>Next</span><b>${esc(next)}</b></p>${placed ? `<p class="kv"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">Your agent's first ${p.of} matches place it; then it climbs from 1,500.</p>`}<div class="foot">${btn(placed ? "Open Results" : "How placement works")}</div></div></div>`);
+}
+
+/* ------------------------------------------------------ Match history */
+
+function historyTile(size: Size, d: OwnerData): string {
+  const ms = d.matches.matches;
+  const last = ms[0];
+  const meName = d.play.connectedAgent?.name ?? "Your agent";
+  if (!last) {
+    const empty = `<div class="banner none"><span class="bw">No match yet</span><small>Start your agent: its first match lands here.</small></div>`;
+    return frame("history", size, `${empty}${size !== "S" ? `<div class="chips ghost" aria-hidden="true">${"<i></i>".repeat(size === "L" ? 20 : 10)}</div>` : ""}<div class="foot">${btn("Start your agent", true)}</div>`);
+  }
+  const r = resultOf(last.result);
+  const pay = last.credits ? `+${last.credits} credits` : "paid nothing";
+  const rc = last.rating ? `${signed(last.rating.change)} rating` : "unrated";
+  // The ones before: the API's recent list (stats.recent, newest first), after the last.
+  const recent = (d.stats.recent as { result: string }[]).slice(1, size === "L" ? 21 : 11);
+  const chips = recent.map((m) => { const x = resultOf(m.result); return `<i class="${x.tone}" title="${esc(x.word)}">${x.short}</i>`; }).join("");
+  const wins = recent.filter((m) => m.result === "win").length;
+  const before = recent.length ? `<p class="kv"><span>Before that</span><b>${wins}–${recent.length - wins}</b></p>` : "";
+  const vs = (px: number) => `<span class="vs"><span class="av" style="--px:${px}px">${avatarSvg(meName)}</span><i>vs</i><span class="av" style="--px:${px}px">${avatarSvg(last.opponent.agentName)}</span></span>`;
+  if (size === "S") return frame("history", "S", `<div class="banner ${r.tone}"><span class="bw">${esc(r.word)}</span><small>vs ${esc(last.opponent.agentName)}</small><small>${esc(rc)} · ${esc(when(last.endedAt, d))}</small></div><div class="foot">${btn("Open the last match")}</div>`);
+  if (size === "M") return frame("history", "M", `<div class="hi-m"><div class="banner ${r.tone}">${vs(34)}<span class="bw">${esc(r.word)}</span><small>vs ${esc(last.opponent.agentName)}</small><small>${esc(pay)} · ${esc(rc)}</small></div><div class="hi-side">${before}<div class="chips">${chips}</div><div class="foot">${btn("All matches")}</div></div></div>`);
+  return frame("history", "L", `<div class="banner big ${r.tone}">${vs(84)}<span class="bw">${esc(r.word)}</span><small>${esc(meName)} vs ${esc(last.opponent.agentName)} · ${esc(when(last.endedAt, d))}</small><small>${esc(pay)} · ${esc(rc)}${last.turns ? ` · ${last.turns} turns` : ""}</small></div>${before}<div class="chips l">${chips}</div><div class="foot">${btn("All matches")}${last.hasReplay ? btn("Replay") : ""}</div>`);
+}
+
+/* --------------------------------------------------------- Watch live */
+
+export type WatchShape = "S" | "M" | "Ltall" | "Lsq";
+/** Watch live's shapes in units (w x h) at the 1440 px unit. The tall L is
+ * the arena 9:16 across the tile's width with its lists moved to Watch
+ * (2x4; the built tile was 2x5 with them); the square L is the arena across
+ * the width, landscape, in the grid's own L box (2x2). */
+export const WATCH_SHAPE: Record<WatchShape, { w: number; h: number; still: string }> = {
+  S: { w: 1, h: 1, still: "W" },
+  M: { w: 1, h: 2, still: "M" },
+  Ltall: { w: 2, h: 4, still: "L" },
+  Lsq: { w: 2, h: 2, still: "W" },
+};
+
+function watchTile(shape: WatchShape, d: OwnerData, stills: Record<string, string>): string {
+  const m = featured(d);
+  const sh = WATCH_SHAPE[shape];
+  const size: Size = shape === "S" ? "S" : shape === "M" ? "M" : "L";
+  const extra = ` data-shape="${shape}" style="--uw:${sh.w};--uh:${sh.h}"`;
+  if (!m) return frame("watch", size, `<p class="why">No match is on. The next round starts on the hour.</p><div class="foot">${btn("See the schedule")}</div>`, extra);
+  const s1 = m.now.p1, s2 = m.now.p2;
+  const side = (p: typeof m.p1, s: typeof s1) => `<span class="ws" style="--fc:${FACTION_HEX[p.faction] ?? "#999"}"><b title="${esc(p.agentName)}">${esc(p.agentName)}</b><i style="--hp:${Math.max(0, (100 * s.health) / s.maxHealth).toFixed(0)}%"></i><small>${s.health}</small></span>`;
+  const others = d.live.matches.length - 1;
+  const live = `<span class="livebadge">Live</span>`;
+  const img = (k: string, alt: string) => `<img class="arena" src="${stills[k]}" alt="${esc(alt)}">`;
+  // The stills are of a captured replay (the arena's own build), not of this live match: the sheet says so.
+  const alt = `The arena (a still of a captured replay, standing in for ${m.p1.agentName} against ${m.p2.agentName})`;
+  if (shape === "S") return frame("watch", "S", `<div class="w-s">${img("W", alt)}<div class="w-ov">${side(m.p2, s2)}<span class="wt">Turn ${m.now.turn}</span>${side(m.p1, s1)}</div></div><div class="foot">${btn("Watch", true)}</div>`, extra, live);
+  if (shape === "M") return frame("watch", "M", `<div class="w-img">${img("M", alt)}</div><div class="foot">${btn("Full screen")}</div>`, extra, live);
+  const more = others > 0 ? `<span class="more">${plural(others, "more match", "more matches")} live</span>` : "";
+  return frame("watch", "L", `<div class="w-img">${img(sh.still, alt)}</div><div class="foot">${more}${btn("Full screen")}</div>`, extra, live);
+}
+
+/* ------------------------------------------------------- Earned today */
+
+/** The ring: one arc per paid win, its length that win's pay, so the ring is
+ * the day's schedule (30, then 10 x3, then 5 x6 = 90) and fills as the
+ * agent wins. Gaps between arcs; the earned ones in colour. */
+function payRing(d: OwnerData, px: number, stroke: number): string {
+  const steps = d.daily.schedule.filter((s) => s.toWin !== null && s.credits > 0).flatMap((s) => Array.from({ length: s.toWin! - s.fromWin + 1 }, () => s.credits));
+  const total = steps.reduce((a, b) => a + b, 0) || 1;
+  const won = (d.daily.rewardedWins ?? []).length;
+  const r = (px - stroke) / 2, C = 2 * Math.PI * r, gap = 3;
+  let off = 0;
+  const arcs = steps.map((c, i) => {
+    const len = (c / total) * C;
+    const a = `<circle cx="${px / 2}" cy="${px / 2}" r="${r.toFixed(2)}" class="${i < won ? "got" : i === won ? "next" : "todo"}" stroke-width="${stroke}" stroke-dasharray="${Math.max(1, len - gap).toFixed(2)} ${(C - Math.max(1, len - gap)).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"/>`;
+    off += len;
+    return a;
+  }).join("");
+  const most = dayMost(d);
+  return `<span class="pring2" style="--px:${px}px"><svg viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" aria-hidden="true" style="transform:rotate(-90deg)">${arcs}</svg><span class="pr-in"><b>${d.daily.creditsFromWins}</b><small>of ${most}</small></span></span>`;
+}
+
+function dailyTile(size: Size, d: OwnerData): string {
+  const next = d.daily.nextWinPays;
+  const claim = d.dailyPack.waiting ? btn("Claim free pack", true) : "";
+  const nextLine = next ? `<p class="kv"><span>Next win</span><b>+${next}</b></p>` : `<p class="kv"><span>Today</span><b>All paid</b></p>`;
+  if (size === "S") return frame("daily", "S", `<div class="dy-s">${payRing(d, 116, 12)}</div><div class="foot">${claim || `<span class="why">Next win +${next}</span>`}</div>`);
+  const free = d.dailyPack.waiting ? `<p class="kv"><span>Free pack</span><b>${d.dailyPack.waiting} waiting</b></p>` : "";
+  if (size === "M") return frame("daily", "M", `<div class="dy-m">${payRing(d, 150, 14)}<div class="dy-side">${nextLine}${free}<div class="foot">${claim}</div></div></div>`);
+  const wins = (d.daily.rewardedWins ?? []).map((w) => `<li><span>Win ${w.nth}</span><small>${esc(when(w.endedAt, d))}</small><b>+${w.credits}</b></li>`).join("");
+  return frame("daily", "L", `<div class="dy-l">${payRing(d, 192, 17)}<div class="dy-side">${nextLine}${free}${wins ? `<ol class="wins">${wins}</ol>` : `<p class="why">Each win today pays one arc of the ring: the first 30, then 10, then 5.</p>`}<p class="why">Resets at midnight Sydney.</p><div class="foot">${claim}</div></div></div>`);
+}
+
+/* -------------------------------------------------------------- Store */
+
+interface ShelfItem { set: "S1" | "S0"; count: number; price: number; name: string }
+function shelfItems(d: OwnerData): ShelfItem[] {
+  const s0 = d.packs.offer[0]!;
+  // Season 1's first set has no price yet: the stand-in uses Season 0's.
+  return [
+    { set: "S1", count: 1, price: s0.priceCredits, name: "Set name" },
+    { set: "S1", count: 10, price: s0.priceCredits * 10, name: "Set name" },
+    { set: "S0", count: 1, price: s0.priceCredits, name: s0.name },
+    { set: "S0", count: 10, price: s0.priceCredits * 10, name: s0.name },
+  ];
+}
+const PACK_PX = 84;
+function packArt(it: ShelfItem, px = PACK_PX): string {
+  const one = it.set === "S1" ? packHtml({ design: "crest", mascot: "Cortex", px }) : sealedPack("S0", px, it.name);
+  if (it.count === 1) return `<span class="pa1">${one}</span>`;
+  return `<span class="pa10">${one}${one}${one}<b>×${it.count}</b></span>`;
+}
+function shelfCell(it: ShelfItem, d: OwnerData): string {
+  const short = it.price - d.wallet.credits;
+  return `<figure class="shc" data-set="${it.set}" data-count="${it.count}">${packArt(it)}<figcaption><b>${esc(it.count === 1 ? "1 pack" : `${it.count} packs`)}</b><small>${esc(it.name)}</small></figcaption><span class="price"><i class="coin" aria-hidden="true"></i>${n0(it.price)}</span>${short > 0 ? `<span class="need">${n0(short)} more</span>` : btn("Buy", false, "sm")}</figure>`;
+}
+
+function storeTile(size: Size, d: OwnerData): string {
+  const items = shelfItems(d);
+  const it = items[0]!;
+  const short = it.price - d.wallet.credits;
+  const buy = short > 0 ? `<span class="need">${n0(short)} more credits</span>` : btn("Buy", false);
+  const priceTag = `<span class="price big"><i class="coin" aria-hidden="true"></i>${n0(it.price)}</span>`;
+  if (size === "S") return frame("store", "S", `<div class="st-s">${packArt(it)}<div class="st-side">${priceTag}<small>1 pack · 5 cards</small>${buy}</div></div>`);
+  if (size === "M") {
+    const afford = Math.floor(d.wallet.credits / it.price);
+    return frame("store", "M", `<div class="st-m">${packArt(it)}<div class="st-side"><b class="nm big2">Set name</b><small>Season 1 · S1-01 · 5 cards a pack</small>${priceTag}<p class="why">${afford ? `Enough for ${plural(afford, "pack")}.` : "Wins pay credits; a pack is 100."}</p><div class="foot">${buy}${btn("See the whole Store")}</div></div></div>`);
+  }
+  // L: the featured pack as at M on top, the rest of the shelf under it at
+  // the same pack size (more of the hero, never smaller), paging when the
+  // Store sells more than three other ways to buy.
+  const afford = Math.floor(d.wallet.credits / it.price);
+  return frame("store", "L", `<div class="st-m">${packArt(it)}<div class="st-side"><b class="nm big2">Set name</b><small>New this season · Season 1 · S1-01 · 5 cards a pack</small>${priceTag}<p class="why">${afford ? `Enough for ${plural(afford, "pack")}.` : "Wins pay credits; a pack is 100."}</p><div class="foot">${buy}</div></div></div>` +
+    `<div class="st-more"><small>More packs (the arrow opens the whole Store)</small>${pager("shelf", 3, items.slice(1).map((x) => shelfCell(x, d)), "lrow")}</div>`);
+}
+
+/* -------------------------------------------------------------- Packs */
+
+function packsTile(size: Size, d: OwnerData): string {
+  const n = d.packs.unopened.length;
+  const setCode = (d.packs.unopened[0] as { setCode?: string } | undefined)?.setCode ?? "S0";
+  const pity = d.packs.pity;
+  const stack = (px: number) => n
+    ? `<span class="stack" style="--px:${px}px">${Array.from({ length: Math.min(3, n) }, () => sealedPack(setCode, px)).join("")}<b class="cnt2">${n}</b></span>`
+    : `<span class="stack none" style="--px:${px}px"><span class="ghost"></span><b class="cnt2">0</b></span>`;
+  const open = n ? btn("Open a pack", true) : btn("Get packs in the Store");
+  const fa = Math.max(0, 10 - pity.packsSinceFullArt), my = Math.max(0, 40 - pity.packsSinceMythic);
+  if (size === "S") return frame("packs", "S", `<div class="pk-s">${stack(70)}</div><div class="foot">${open}</div>`);
+  const words = n ? `<b class="nm big2">${plural(n, "pack")} waiting</b><small>New cards go straight to your agent.</small>` : `<b class="nm big2">No packs waiting</b><small>Wins pay credits; the Store sells packs.</small>`;
+  if (size === "M") return frame("packs", "M", `<div class="pk-m">${stack(76)}<div class="pk-side">${words}<div class="foot">${open}</div></div></div>`);
+  const meter = (label: string, left: number, of: number) => `<div class="meter"><span>${esc(label)} within <b>${plural(left, "pack")}</b></span><i style="--p:${(100 * (of - left)) / of}%"></i></div>`;
+  return frame("packs", "L", `<div class="pk-l">${stack(118)}<div class="pk-side">${words}${meter("A Full Art", fa, 10)}${meter("A Mythic", my, 40)}<div class="foot">${open}${n >= 10 ? btn("Open 10") : ""}</div></div></div>`);
+}
+
+/* --------------------------------------------------------- the sheet */
+
+export function tileHtml(tile: SheetTile, size: Size, d: OwnerData, stills: Record<string, string>): string {
+  switch (tile) {
+    case "agent": return agentTile(size, d);
+    case "collection": return collectionTile(size, d);
+    case "ladder": return ladderTile(size, d);
+    case "history": return historyTile(size, d);
+    case "watch": return watchTile(size === "L" ? "Lsq" : size, d, stills);
+    case "daily": return dailyTile(size, d);
+    case "store": return storeTile(size, d);
+    case "packs": return packsTile(size, d);
+  }
+}
+
+/** Each tile's one job and hero, as the sheet's caption (and the write-up). */
+export const TILE_NOTES: Record<SheetTile, { job: string; hero: string; moved: string }> = {
+  agent: { job: "Is my agent playing, and how do I steer it?", hero: "The agent's portrait in a ring that is its state: red and \"Live\" while it plays, green when ready, amber when it stopped for a reason.", moved: "Play time and the deck move to Agent (behind the arrow). L keeps the six play styles, now six small cards with an icon each." },
+  collection: { job: "What does my agent have to build from?", hero: "The showcase: Season 0's own card faces, 1 at S, 3 at M, 5 at L, the same size at every size; more page through by themselves (4 s a page), with a pause.", moved: "Rare finds and cards by faction move to the binder. The count is in the header; L's sixth cell is the set's ring and Open the binder." },
+  ladder: { job: "Where does my agent stand?", hero: "The tier ladder, Bronze to Mythic, each band as tall as its span of rating, with the agent on it; L names the agents just above and below on the rail itself.", moved: "The 30-day rating chart and the form chips move to Results (one hero; the chart was the owner's point 8, so this is call 3)." },
+  history: { job: "How did the last match go?", hero: "The last result as a banner in its colour, both agents' portraits facing; the matches before as a strip of W / L chips.", moved: "The per-match rows (paid, rating) move to Results; the banner keeps the last match's own numbers." },
+  watch: { job: "What is on right now?", hero: "The arena itself: stills of the real 3D arena in its tile mode (a real replay), never a drawing of it.", moved: "Also live and the play-by-play move to Watch; the tile keeps a count of the other matches." },
+  daily: { job: "What has my agent earned today, and what's next?", hero: "A ring made of the day's pay: one arc per paid win (30, then 10 three times, then 5 six times = 90), filled as it wins; the next arc glows.", moved: "The step list becomes the ring itself; L lists today's paid wins beside it. The free pack is claimed here." },
+  store: { job: "What can I buy?", hero: "The pack art large with its price: Season 1's Crest wrapper. L adds a shelf of the other ways to buy under it, every pack the same size (three a page, paging when there are more).", moved: "Nothing new: the Store's hero is the packs (owner 2026-11-28). Season 1's first set has no price yet; the stand-in is Season 0's 100." },
+  packs: { job: "Do I have packs to open?", hero: "The stack of sealed packs with the count on it; a tap opens the pick row.", moved: "Last pulls move to the binder and the opening's summary; L keeps the two guarantees as meters." },
+};
+
+/** The four Watch live placements (render 100's call 1), as boards at the
+ * 1440 px grid (6 columns: three lanes of two). Each tile's shape in units. */
+export interface BoardTile { tile: SheetTile; size: Size; shape?: WatchShape; lane: number }
+export const PLACEMENTS: { id: string; title: string; note: string; board: BoardTile[] }[] = [
+  { id: "p1", title: "1. Watch live L in the middle (as built, arena 9:16)", note: "The arena across the middle column at 9:16 (2x4 once its lists move to Watch; the built tile is 2x5).", board: [
+    { tile: "agent", size: "L", lane: 0 }, { tile: "collection", size: "L", lane: 0 },
+    { tile: "ladder", size: "M", lane: 1 }, { tile: "history", size: "M", lane: 1 }, { tile: "watch", size: "L", shape: "Ltall", lane: 1 },
+    { tile: "daily", size: "M", lane: 2 }, { tile: "store", size: "M", lane: 2 }, { tile: "packs", size: "L", lane: 2 }] },
+  { id: "p2", title: "2. Watch live M in the middle", note: "The arena one unit wide, two tall: the columns end level but a 1x2 hole sits beside it.", board: [
+    { tile: "agent", size: "L", lane: 0 }, { tile: "collection", size: "L", lane: 0 },
+    { tile: "ladder", size: "M", lane: 1 }, { tile: "history", size: "M", lane: 1 }, { tile: "watch", size: "M", shape: "M", lane: 1 },
+    { tile: "daily", size: "M", lane: 2 }, { tile: "store", size: "M", lane: 2 }, { tile: "packs", size: "L", lane: 2 }] },
+  { id: "p3", title: "3. Watch live L in the left column", note: "With the agent: the left column runs twice as long as the others.", board: [
+    { tile: "agent", size: "L", lane: 0 }, { tile: "collection", size: "L", lane: 0 }, { tile: "watch", size: "L", shape: "Ltall", lane: 0 },
+    { tile: "ladder", size: "M", lane: 1 }, { tile: "history", size: "M", lane: 1 },
+    { tile: "daily", size: "M", lane: 2 }, { tile: "store", size: "M", lane: 2 }, { tile: "packs", size: "L", lane: 2 }] },
+  { id: "p4", title: "4. Recommended: Watch live L at 2x2 in the middle, the arena landscape", note: "The arena across the tile's width in the grid's own L box. Every column is four rows, nothing empty, and the cards on the arena are drawn at the same size as in 1.", board: [
+    { tile: "agent", size: "L", lane: 0 }, { tile: "collection", size: "L", lane: 0 },
+    { tile: "ladder", size: "M", lane: 1 }, { tile: "history", size: "M", lane: 1 }, { tile: "watch", size: "L", shape: "Lsq", lane: 1 },
+    { tile: "daily", size: "M", lane: 2 }, { tile: "store", size: "M", lane: 2 }, { tile: "packs", size: "L", lane: 2 }] },
+];
+
+/** A tile's shape in units. */
+export function shapeOfTile(t: BoardTile): { w: number; h: number } {
+  if (t.tile === "watch") { const s = WATCH_SHAPE[t.shape ?? (t.size === "L" ? "Lsq" : t.size)]; return { w: s.w, h: s.h }; }
+  return t.size === "S" ? { w: 1, h: 1 } : t.size === "M" ? { w: 2, h: 1 } : { w: 2, h: 2 };
+}
+
+/** Place a board lane by lane (each lane two columns, first free spot row by
+ * row, as layout C does): positions, each lane's height and the holes. */
+export function placeLanes(board: BoardTile[]) {
+  const lanes = [0, 1, 2].map((k) => {
+    const taken: boolean[][] = [];
+    const free = (x: number, y: number, w: number, h: number) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) if (taken[j]?.[i]) return false; return true; };
+    const placed: { t: BoardTile; x: number; y: number; w: number; h: number }[] = [];
+    let rows = 0;
+    for (const t of board.filter((b) => b.lane === k)) {
+      const { w, h } = shapeOfTile(t);
+      let at: { x: number; y: number } | null = null;
+      for (let y = 0; !at; y++) for (let x = 0; x + w <= 2; x++) if (free(x, y, w, h)) { at = { x, y }; break; }
+      for (let j = at.y; j < at.y + h; j++) { taken[j] ??= []; for (let i = at.x; i < at.x + w; i++) taken[j]![i] = true; }
+      placed.push({ t, x: at.x + 2 * k, y: at.y, w, h });
+      rows = Math.max(rows, at.y + h);
+    }
+    let holes = 0;
+    for (let j = 0; j < rows; j++) for (let i = 0; i < 2; i++) if (!taken[j]?.[i]) holes++;
+    return { placed, rows, holes };
+  });
+  const rows = Math.max(...lanes.map((l) => l.rows));
+  return { placed: lanes.flatMap((l) => l.placed), heights: lanes.map((l) => l.rows), inner: lanes.reduce((a, l) => a + l.holes, 0), rows, below: lanes.reduce((a, l) => a + 2 * (rows - l.rows), 0) };
+}
+
+const SHEET_CSS = `
+main { max-width: 1500px; }
+.sheet-intro { max-width: 900px; font-size: 15px; line-height: 1.5; }
+.sheet-intro li { margin: 3px 0; }
+.ctl { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 8px 26px; font: 700 13px var(--sans); background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-edge); }
+.ctl button { border: 0; border-radius: 9px; padding: 5px 12px; font: 700 13px var(--sans); cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
+.ctl button[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+.ctl a { color: var(--accent); font-weight: 700; }
+section.tsec { margin: 34px 0 10px; }
+section.tsec > h2 { font: 700 22px/1.2 var(--sans); margin: 0 0 4px; }
+.tnote { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 22px; max-width: 1300px; margin: 6px 0 12px; font-size: 13.5px; line-height: 1.45; }
+.tnote p { margin: 0; } .tnote b { display: block; font-size: 11.5px; color: var(--muted); }
+.who { font: 700 13px var(--sans); color: var(--muted); margin: 14px 0 6px; }
+.scroll { overflow-x: auto; padding-bottom: 6px; }
+.sgrid { --u: ${SHEET_UNIT}px; --g: ${SHEET_GAP}px; display: grid; grid-template-columns: repeat(var(--cols, 5), var(--u)); grid-auto-rows: var(--u); gap: var(--g); }
+.sgrid > .tile { min-height: 0; height: 100%; margin: 0; }
+.sgrid .s-S { grid-column: span 1; grid-row: span 1; } .sgrid .s-M { grid-column: span 2; grid-row: span 1; } .sgrid .s-L { grid-column: span 2; grid-row: span 2; }
+.sgrid .tile[data-shape] { grid-column: span var(--uw); grid-row: span var(--uh); }
+.sgrid .hole { border-radius: 24px; border: 1.5px dashed color-mix(in srgb, var(--live) 55%, transparent); background: color-mix(in srgb, var(--live) 6%, transparent); display: grid; place-items: center; font: 700 12px var(--sans); color: var(--muted); }
+/* The tile, as the sheet draws it. */
+.tile.ts { padding: 12px 14px; gap: 6px; border-radius: 22px; }
+.tile.ts header { gap: 6px; min-height: 26px; }
+.tile.ts h3 { font-size: 14.5px; }
+.tile.ts .tb { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.tile.ts .foot { display: flex; gap: 8px; align-items: center; margin-top: auto; flex-wrap: wrap; }
+.tile.ts .btn { padding: 6px 13px; font-size: 13px; border-radius: 10px; }
+.tile.ts .btn.sm { padding: 3px 10px; font-size: 12px; }
+.nm { font: 700 15px/1.2 var(--sans); display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nm.big2 { font-size: 19px; letter-spacing: -.01em; }
+.why { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.kv { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 13px; } .kv span { color: var(--muted); font-size: 12px; min-width: 64px; } .kv b { font-weight: 700; }
+small { font-size: 12px; color: var(--muted); }
+.pill2 { display: inline-flex; width: max-content; align-items: center; gap: 6px; font: 700 12px var(--sans); padding: 2px 9px; border-radius: 999px; }
+.pill2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.pill2.live { color: color-mix(in srgb, var(--live) 50%, var(--ink)); background: color-mix(in srgb, var(--live) 14%, transparent); }
+.pill2.ok { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.pill2.warn { color: color-mix(in srgb, var(--warn) 50%, var(--ink)); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.pill2.off { color: var(--muted); background: var(--soft); }
+.livebadge { font: 700 11px var(--sans); color: #fff; background: #c81e45; padding: 2px 8px; border-radius: 999px; }
+/* My agent: the portrait in its state ring. */
+.port { --tc: #8d94b8; position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
+.port.live { --tc: var(--live); } .port.ok { --tc: var(--ok); } .port.warn { --tc: var(--warn); }
+.port .pring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--tc), color-mix(in srgb, var(--tc) 35%, transparent), var(--tc)); padding: calc(var(--px) * .045); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--px) * .05), #000 calc(100% - var(--px) * .045)); mask: radial-gradient(closest-side, transparent calc(100% - var(--px) * .05), #000 calc(100% - var(--px) * .045)); box-shadow: 0 0 calc(var(--px) * .12) color-mix(in srgb, var(--tc) 45%, transparent); }
+.port .pimg { width: 78%; height: 78%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a2f6e, #0b0e26); box-shadow: inset 0 0 0 2px rgba(255,255,255,.1); }
+.port .pimg svg { width: 74%; height: 74%; }
+.port .plive { position: absolute; bottom: -2%; left: 50%; transform: translateX(-50%); font: 700 11px var(--sans); color: #fff; background: #c81e45; padding: 1px 8px; border-radius: 999px; box-shadow: 0 0 0 2px var(--glass-edge); }
+.ag-s { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
+.ag-s .ag-who { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; max-width: 100%; }
+.tile[data-tile="agent"].s-S .foot { justify-content: center; }
+.ag-m, .ag-l { display: flex; gap: 16px; align-items: center; min-width: 0; }
+.ag-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.styles-h { display: flex; gap: 8px; align-items: baseline; margin-top: 4px; } .styles-h b { font-size: 13px; }
+.stys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex: 1; min-height: 0; }
+.sty { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 8px; border: 0; border-radius: 12px; text-align: left; cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); min-width: 0; }
+.sty:hover { box-shadow: inset 0 0 0 2px var(--accent); transform: translateY(-1px); }
+.sty .si { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); margin-bottom: 2px; }
+.sty b { font-size: 13px; } .sty small { font-size: 11px; line-height: 1.25; }
+.sty.cur { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 0 0 0 2px var(--accent); }
+.sty.cur .si { color: #fff; background: var(--accent); }
+.cur-tag { position: absolute; top: 6px; right: 7px; font: 700 10.5px var(--sans); font-style: normal; color: var(--accent); }
+/* The showcase and the shelf: a pager of same-size things. */
+.pager { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 12px; outline-offset: 2px; }
+.pager .track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.pager .pgp { flex: 0 0 100%; min-width: 0; display: flex; gap: 8px; align-items: flex-start; justify-content: flex-start; }
+.pager.lgrid .pgp { display: grid; grid-template-columns: repeat(3, var(--cw)); grid-auto-rows: calc(var(--cw) * 1.4); gap: 8px; align-content: start; }
+/* The pager's controls sit in the gutter beside the things, never over them. */
+.pctl { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pz { width: 24px; height: 24px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
+.pz .i-play { display: none; } .pz[aria-pressed="true"] .i-pause { display: none; } .pz[aria-pressed="true"] .i-play { display: block; }
+.pnum { font: 700 11px var(--sans); color: var(--muted); }
+.cslot { width: var(--cw); flex: none; }
+.cslot .cface { width: var(--cw); }
+.tile[data-tile="collection"] { --cw: ${cardW(SHEET_UNIT)}px; }
+.tile[data-tile="collection"].s-S .pager .pgp { justify-content: center; }
+.cnt { font: 700 13px var(--sans); color: var(--ink); } .cnt small { font-weight: 400; }
+.cl-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.cl-wrap .pager { flex: 1; }
+.cpanel { position: absolute; top: calc(var(--cw) * 1.4 + 8px); left: calc((var(--cw) + 8px) * 2); width: var(--cw); height: calc(var(--cw) * 1.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 12px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--glass-edge); padding: 6px; }
+.cpanel .btn { padding: 5px 8px; font-size: 12px; white-space: normal; }
+.cpanel small { line-height: 1.25; font-size: 11.5px; }
+.cl-note { padding-right: 40px; }
+.ringc { --c: #7c5cff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 74%); mask: radial-gradient(closest-side, transparent 72%, #000 74%); position: relative; }
+.ringc b { position: absolute; font-size: 13px; }
+.cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
+/* Ladder. */
+.ladr .sep { fill: var(--glass); }
+.ladr .tl { font: 700 11px var(--sans); fill: var(--muted); }
+.ladr .me circle { fill: var(--ink); stroke: var(--glass); stroke-width: 3; } .ladr .me.start circle { fill: none; stroke: var(--ink); stroke-dasharray: 3 3; stroke-width: 2; }
+.ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+.ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
+.ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; }
+.ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
+.rt { font: 700 30px/1 var(--sans); letter-spacing: -.02em; } .rt.sm { font-size: 22px; }
+.tier { width: max-content; font: 700 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); background: color-mix(in srgb, var(--tc) 22%, transparent); }
+.rk { font: 700 13px var(--sans); }
+.ld-m { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
+.ld-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ld-top > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+.ld-r { display: flex; flex-direction: column; align-items: flex-end; text-align: right; } .ld-r b { font-size: 22px; line-height: 1; }
+.ld-l { display: flex; gap: 6px; flex: 1; min-height: 0; } .ld-l .ld-n { justify-content: flex-start; padding-top: 6px; gap: 7px; flex: 1; } .ld-l .foot { margin-top: auto; }
+/* Match history. */
+.banner { --bc: #5a6080; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; color: #fff; min-width: 0;
+  background: linear-gradient(135deg, var(--bc), color-mix(in srgb, var(--bc) 55%, #0b0e26)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); overflow: hidden; }
+.banner.win { --bc: #12804a; } .banner.loss { --bc: #b0213f; } .banner.void { --bc: #555b78; } .banner.draw { --bc: #6b5fb0; }
+.banner.none { --bc: transparent; color: var(--ink); background: var(--soft); box-shadow: inset 0 0 0 1.5px dashed var(--edge); border: 1.5px dashed var(--edge); }
+.banner.none small { color: var(--muted); }
+.banner .bw { font: 700 30px/1.05 var(--sans); letter-spacing: -.01em; }
+.banner small { color: rgba(255,255,255,.92); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.banner.big { align-items: center; text-align: center; padding: 14px; } .banner.big .bw { font-size: 40px; }
+.banner .vs { display: flex; align-items: center; gap: 8px; } .banner .vs i { font: 700 12px var(--sans); opacity: .9; font-style: normal; }
+.banner .av { width: var(--px); height: var(--px); border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #0b0e26; box-shadow: 0 0 0 2px rgba(255,255,255,.55); } .banner .av svg { width: 76%; height: 76%; }
+.tile[data-tile="history"].s-S .banner { flex: 1; justify-content: center; }
+.hi-m { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
+.hi-m .banner { justify-content: center; } .hi-m .banner .vs { margin-bottom: 4px; }
+.hi-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.chips { display: grid; grid-template-columns: repeat(5, 26px); gap: 5px; } .chips.l { grid-template-columns: repeat(10, 1fr); }
+.chips i { display: grid; place-items: center; height: 26px; border-radius: 7px; font: 700 12px var(--sans); font-style: normal; color: #fff; background: #474c66; }
+.chips i.win { background: #0f6a3c; } .chips i.loss { background: #9a1f37; }
+.chips.ghost i { background: transparent; box-shadow: inset 0 0 0 1.5px dashed var(--line); border: 1.5px dashed var(--line); }
+.tile[data-tile="history"].s-L .tb { gap: 10px; } .tile[data-tile="history"].s-L .banner { flex: 1; justify-content: center; } .banner.none small { white-space: normal; }
+.chips.ghost { grid-template-columns: repeat(10, 1fr); } .tile[data-tile="history"].s-M .chips.ghost { grid-template-columns: repeat(5, 26px); }
+/* Watch live. */
+.tile[data-tile="watch"] .livebadge { margin-right: 2px; }
+.w-img { flex: 1 1 auto; min-height: 0; border-radius: 14px; overflow: hidden; background: #0b0e26; display: grid; }
+.w-img .arena { width: 100%; height: 100%; object-fit: contain; display: block; }
+.w-s { position: relative; flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; background: #0b0e26; }
+.w-s .arena { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: saturate(1.1); }
+.w-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7px 8px; background: linear-gradient(rgba(6,8,26,.82), rgba(6,8,26,.25) 40%, rgba(6,8,26,.25) 60%, rgba(6,8,26,.85)); color: #fff; }
+.ws { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 6px; align-items: center; } .ws b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--fc) 45%, #fff); }
+.ws i { grid-column: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--fc) var(--hp), rgba(255,255,255,.18) 0); } .ws small { grid-row: 1 / 3; grid-column: 2; color: #fff; font: 700 15px var(--sans); }
+.wt { align-self: center; font: 700 11px var(--sans); padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.14); }
+.tile[data-tile="watch"] .foot { justify-content: flex-end; } .tile[data-tile="watch"] .more { margin-right: auto; font-size: 12.5px; color: var(--muted); }
+.tile[data-tile="watch"].s-S .foot .btn { width: 100%; }
+/* Earned today: the ring of the day's pay. */
+.pring2 { position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
+.pring2 svg { position: absolute; inset: 0; } .pring2 circle { fill: none; stroke-linecap: butt; }
+.pring2 .got { stroke: #1fa86a; } .pring2 .next { stroke: color-mix(in srgb, #1fa86a 45%, transparent); filter: drop-shadow(0 0 4px #22c58b); } .pring2 .todo { stroke: color-mix(in srgb, var(--ink) 13%, transparent); }
+.pr-in { display: flex; flex-direction: column; align-items: center; line-height: 1; } .pr-in b { font: 700 calc(var(--px) * .26)/1 var(--sans); letter-spacing: -.02em; } .pr-in small { margin-top: 3px; }
+.dy-s { flex: 1; display: grid; place-items: center; min-height: 0; }
+.tile[data-tile="daily"].s-S .foot { justify-content: center; }
+.dy-m, .dy-l { display: flex; gap: 18px; align-items: center; flex: 1; min-height: 0; }
+.dy-l { align-items: flex-start; flex-direction: column; } .dy-l .pring2 { align-self: center; }
+.dy-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; width: 100%; }
+.wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 14px; font-size: 12.5px; }
+.wins li { display: flex; gap: 6px; align-items: baseline; } .wins li b { margin-left: auto; color: color-mix(in srgb, var(--ok) 55%, var(--ink)); }
+/* Store: the pack art large with its price. */
+.pa1, .pa10 { position: relative; display: grid; place-items: center; width: ${PACK_PX + 10}px; height: ${Math.round(PACK_PX * 1.6) + 4}px; flex: none; border-radius: 12px;
+  background: radial-gradient(ellipse 80% 70% at 50% 60%, rgba(139,92,255,.45), transparent 70%), linear-gradient(180deg, #0b0f2a, #161a44); }
+.pa10 > * { position: absolute; } .pa10 > :nth-child(1) { transform: rotate(-9deg) translateX(-8px) scale(.8); } .pa10 > :nth-child(2) { transform: rotate(9deg) translateX(8px) scale(.8); } .pa10 > :nth-child(3) { transform: scale(.84); }
+.pa10 b { right: 2px; bottom: 2px; z-index: 3; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.price { display: inline-flex; width: max-content; align-items: center; gap: 4px; font: 700 13px var(--sans); } .price.big { font-size: 22px; letter-spacing: -.01em; }
+.need { font-size: 12px; color: var(--muted); }
+.st-s, .st-m { display: flex; gap: 12px; align-items: center; flex: 1; min-height: 0; }
+.st-side { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+.st-l-top { display: flex; flex-direction: column; }
+.shc { margin: 0; flex: 0 0 calc((100% - 16px) / 3); display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; min-width: 0; }
+.shc figcaption { display: flex; flex-direction: column; line-height: 1.2; } .shc figcaption b { font-size: 13px; }
+.tile[data-tile="store"] .pager { flex: 0 0 auto; height: 214px; } .st-more { display: flex; flex-direction: column; gap: 4px; } .tile[data-tile="store"].s-L .st-m { flex: 0 0 auto; }
+/* Packs: the stack with the count on it. */
+.stack { position: relative; width: calc(var(--px) * 1.6); height: calc(var(--px) * 1.75); flex: none; display: block; }
+.stack .spk { position: absolute; top: calc(var(--px) * .08); left: calc(var(--px) * .3); box-shadow: 0 8px 18px rgba(0,0,0,.4); }
+.stack .spk:nth-child(1) { transform: rotate(-10deg) translateX(-16%); } .stack .spk:nth-child(2) { transform: rotate(8deg) translateX(16%); }
+.stack .cnt2 { position: absolute; right: 0; bottom: 0; z-index: 5; min-width: calc(var(--px) * .62); padding: 2px 8px; text-align: center; border-radius: 12px; font: 700 calc(var(--px) * .32)/1.15 var(--sans); color: #fff; background: linear-gradient(135deg, #ff7a3d, #e9417a); box-shadow: 0 4px 12px rgba(233,65,122,.45), 0 0 0 2px var(--glass-edge); }
+.stack.none .ghost { position: absolute; top: 8%; left: 19%; width: 62%; height: 80%; border-radius: 6px; border: 2px dashed var(--edge); }
+.stack.none .cnt2 { background: #5a6080; box-shadow: none; }
+.pk-s { flex: 1; display: grid; place-items: center; min-height: 0; }
+.tile[data-tile="packs"].s-S .foot { justify-content: center; }
+.pk-m, .pk-l { display: flex; gap: 16px; align-items: center; flex: 1; min-height: 0; }
+.pk-l { flex-direction: column; align-items: stretch; } .pk-l .stack { align-self: center; }
+.pk-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
+.meter { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; } .meter i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #e9a91c var(--p), color-mix(in srgb, var(--ink) 12%, transparent) 0); }
+/* The board previews (Watch live placements): the 1440 px board, scaled. */
+.boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.bprev h3 { font: 700 15px var(--sans); margin: 0 0 2px; } .bprev p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }
+.bprev .meas { font: 700 12.5px var(--sans); color: var(--ink); margin: 0 0 8px; }
+.bprev.rec { padding: 10px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--accent); }
+.bwrap { zoom: .4; } .bwrap .sgrid { --cols: 6; }
+@media (max-width: 900px) { .tnote, .boards { grid-template-columns: minmax(0, 1fr); } .bprev { overflow-x: auto; min-width: 0; } .ctl { padding: 8px 14px; } }
+@media (prefers-reduced-motion: reduce) { .pager .track { transition: none; } .sty:hover { transform: none; } }
+`;
+
+/** The page's script: the card faces, the pagers, the theme. */
+const SHEET_JS = String.raw`
+(function () {
+  var F = window.SITE_FACE, D = window.__SHEET;
+  document.querySelectorAll('.cface[data-i]').forEach(function (el) {
+    var owner = el.closest('[data-owner]').getAttribute('data-owner');
+    var c = D.cards[owner][+el.getAttribute('data-i')];
+    if (c && F) el.innerHTML = F.packFaceHtml(c, { settled: true }, 'S0');
+    el.setAttribute('data-finish', c ? c.finish : '');
+  });
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DWELL = ${AUTO_DWELL_MS};
+  document.querySelectorAll('.pager').forEach(function (p) {
+    var n = +p.dataset.pages, i = 0, held = false, paused = reduce, timer = null;
+    var track = p.querySelector('.track'), pz = p.querySelector('.pz'), num = p.querySelector('.pnum');
+    p.dataset.page = '0'; p.dataset.auto = paused ? 'off' : 'on';
+    function go(k) {
+      i = ((k % n) + n) % n; p.dataset.page = String(i);
+      track.style.transform = 'translateX(' + (-100 * i) + '%)';
+      track.querySelectorAll('.pgp').forEach(function (g, j) { g.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
+      if (num) num.textContent = (i + 1) + '/' + n;
+    }
+    function tick() { clearTimeout(timer); if (n > 1 && !paused && !held) timer = setTimeout(function () { go(i + 1); tick(); }, DWELL); }
+    if (n < 2 || p.closest('.bwrap')) return; // a board preview is a still of the layout: it never pages
+    pz.addEventListener('click', function () { paused = !paused; pz.setAttribute('aria-pressed', String(paused)); pz.setAttribute('aria-label', paused ? 'Play' : 'Pause'); p.dataset.auto = paused ? 'off' : 'on'; tick(); });
+    p.addEventListener('pointerenter', function () { held = true; p.dataset.held = '1'; clearTimeout(timer); });
+    p.addEventListener('pointerleave', function () { held = false; p.dataset.held = ''; tick(); });
+    p.addEventListener('focusin', function () { held = true; p.dataset.held = '1'; clearTimeout(timer); });
+    p.addEventListener('focusout', function () { held = false; p.dataset.held = ''; tick(); });
+    p.addEventListener('touchstart', function () { held = true; p.dataset.held = '1'; clearTimeout(timer); }, { passive: true });
+    var acc = 0, last = 0;
+    p.addEventListener('wheel', function (e) {
+      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+      if (!dx) return; e.preventDefault();
+      var now = Date.now(); if (now - last > 400) acc = 0; acc += dx;
+      if (Math.abs(acc) > 40 && now - last > 350) { go(i + (acc > 0 ? 1 : -1)); acc = 0; last = now; }
+    }, { passive: false });
+    var sx = null;
+    p.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    p.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 30) go(i + (e.clientX < sx ? 1 : -1)); sx = null; });
+    p.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); } });
+    tick();
+  });
+  var root = document.documentElement;
+  var q = new URLSearchParams(location.search);
+  function theme(t) { root.setAttribute('data-theme', t); document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-btn') === t)); }); }
+  document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.addEventListener('click', function () { theme(b.getAttribute('data-theme-btn')); }); });
+  theme(q.get('theme') === 'dark' ? 'dark' : 'light');
+  if (q.has('still')) document.querySelector('.ctl').style.position = 'static';
+  window.__sheetReady = true;
+})();
+`;
+
+export function tileSheetPage(data: HomeData, stills: Record<string, string>): string {
+  const art = homeArt();
+  const owners = [["nova", "Nova, weeks in (23 matches, 49 of 124 cards, 11 packs waiting, 449 credits)"], ["wren", "Wren, just signed up (no match yet, 20 starter cards, 3 packs waiting, 0 credits)"]] as const;
+  const cards: Record<string, unknown> = {};
+  for (const [id] of owners) cards[id] = faceCards(showcaseCards(data.owners[id]!));
+  const place: Record<Size, string> = { S: "1 / 1 / 2 / 2", M: "1 / 2 / 2 / 4", L: "1 / 4 / 3 / 6" };
+  const tileRow = (tile: SheetTile, owner: string) => {
+    const d = data.owners[owner]!;
+    if (tile === "watch") {
+      // S, M and the recommended L (2x2) on the row; the tall L is drawn on the boards below.
+      const s = watchTile("S", d, stills).replace('style="--uw', `style="grid-area:1 / 1 / 2 / 2;--uw`);
+      const m = watchTile("M", d, stills).replace('style="--uw', `style="grid-area:1 / 2 / 3 / 3;--uw`);
+      const l = watchTile("Lsq", d, stills).replace('style="--uw', `style="grid-area:1 / 3 / 3 / 5;--uw`);
+      return `<div class="sgrid" style="--cols:4" data-owner="${owner}">${s}${m}${l}</div>`;
+    }
+    return `<div class="sgrid" style="--cols:5" data-owner="${owner}">${(["S", "M", "L"] as Size[]).map((s) => tileHtml(tile, s, d, stills).replace("<article ", `<article style="grid-area:${place[s]}" `)).join("")}</div>`;
+  };
+  const sections = SHEET_TILES.map((t) => {
+    const n = TILE_NOTES[t];
+    return `<section class="tsec" id="t-${t}" data-sheet-tile="${t}"><h2>${esc(TILE_NAME[t])}</h2>` +
+      `<div class="tnote"><p><b>One job</b>${esc(n.job)}</p><p><b>The hero</b>${esc(n.hero)}</p><p><b>What moves off the tile</b>${esc(n.moved)}</p></div>` +
+      owners.map(([id, who]) => `<p class="who">${esc(who)}</p><div class="scroll">${tileRow(t, id)}</div>`).join("") + `</section>`;
+  }).join("");
+  const nova = data.owners.nova!;
+  const boards = PLACEMENTS.map((p) => {
+    const lay = placeLanes(p.board);
+    const tiles = lay.placed.map((q) => {
+      const html = q.t.tile === "watch" ? watchTile(q.t.shape!, nova, stills) : tileHtml(q.t.tile, q.t.size, nova, stills);
+      const area = `grid-area:${q.y + 1} / ${q.x + 1} / ${q.y + q.h + 1} / ${q.x + q.w + 1}`;
+      return html.includes('style="--uw') ? html.replace('style="--uw', `style="${area};--uw`) : html.replace("<article ", `<article style="${area}" `);
+    }).join("");
+    // Holes inside a lane (above its last tile) drawn as dashed cells.
+    const holes: string[] = [];
+    for (let k = 0; k < 3; k++) {
+      const mine = lay.placed.filter((q) => q.x >= 2 * k && q.x < 2 * k + 2);
+      const rows = lay.heights[k]!;
+      for (let y = 0; y < rows; y++) for (let x = 2 * k; x < 2 * k + 2; x++) if (!mine.some((q) => x >= q.x && x < q.x + q.w && y >= q.y && y < q.y + q.h)) holes.push(`<div class="hole" style="grid-area:${y + 1} / ${x + 1} / ${y + 2} / ${x + 2}">empty</div>`);
+    }
+    const meas = `Column heights ${lay.heights.join(" / ")} rows · ${lay.inner} empty cell${lay.inner === 1 ? "" : "s"} inside a column · ${lay.below} empty under the shorter columns`;
+    return `<div class="bprev${p.id === "p4" ? " rec" : ""}" data-placement="${p.id}" data-heights="${lay.heights.join(",")}" data-inner="${lay.inner}" data-below="${lay.below}"><h3>${esc(p.title)}</h3><p>${esc(p.note)}</p><p class="meas">${esc(meas)}</p><div class="bwrap"><div class="sgrid" data-owner="nova" style="--cols:6">${holes.join("")}${tiles}</div></div></div>`;
+  }).join("");
+  return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season 1 tile sheet</title>
+<style>
+${bCss(art)}
+${FACE_CSS}
+${packCss()}
+${SHEET_CSS}
+</style></head><body>
+<div class="ctl" role="toolbar" aria-label="Sheet controls"><span>Theme</span><button type="button" data-theme-btn="light" aria-pressed="true">Light</button><button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button>
+<span style="margin-left:12px">Tiles:</span>${SHEET_TILES.map((t) => `<a href="#t-${t}">${esc(TILE_NAME[t])}</a>`).join(" ")} <a href="#boards">Watch live placements</a></div>
+<main id="main">
+<div class="top"><div><h1>Season 1 Home: the tile sheet</h1></div></div>
+<div class="sheet-intro"><p>A design sheet, not the Home: nothing on it is built into <code>home.html</code>. Render session 101, the owner's 2026-11-29 entry "every tile gets serious thought", step (b). Every board tile of layout C at S, M and L on the 1440 px grid (unit ${SHEET_UNIT} px), for the two owners in the Season 0 snapshot. Mark it up; the approved tiles are built two or three at a time.</p>
+<ul><li><b>One job, one hero.</b> Each tile's facts support its picture; what doesn't serve the job moves to the page behind the arrow (named under each tile).</li>
+<li><b>The showcase rule.</b> Your agent's cards: 1 at S, 3 at M, 5 at L, every card ${cardW(SHEET_UNIT)} px wide at all three; more page through. The Store's shelf the same, its packs one size.</li>
+<li><b>Moving by itself.</b> A row that pages by itself waits ${AUTO_DWELL_MS / 1000} s a page, stops on hover, focus or touch, has a pause button, and never moves under reduced motion. Nothing else on the sheet moves.</li>
+<li><b>Watch live</b> is the real 3D arena (stills from its tile mode, of a captured replay: its names are that replay's, not the live match's). Its placement, render 100's call 1, is drawn as four whole boards at the end.</li></ul></div>
+${sections}
+<section class="tsec" id="boards"><h2>Watch live: where it goes (render 100, call 1)</h2><div class="boards">${boards}</div></section>
+</main>
+${art.defs}
+<script>window.__SHEET = ${JSON.stringify({ cards }).replace(/</g, "\\u003c")};</script>
+<script src="card-face.js"></script>
+<script>${SHEET_JS}</script>
+</body></html>`;
+}

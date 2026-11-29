@@ -158,3 +158,12 @@ glass and the text's contrast from the pixels, and how many filled primary butto
 `review.md` beside its output judges. The Home keeps one filled primary (`ONE_PRIMARY_JS` in `src/homePage.ts`).
 
     node render/season1/ci/design-review.mjs progress/render/evidence/season1-design-review-s99/after
+
+## The tile sheet (render session 101, design only)
+
+Every board tile of layout C at S / M / L, light and dark, for the owner to mark up before the tiles are built
+(the owner's 2026-11-29 step (b)). Nothing on it is built into the Home. See `TILE_SHEET.md`.
+
+    node render/season1/ci/arena-stills.mjs          # the real arena's stills, once
+    npx tsx season1/mockup/buildTileSheet.ts         # (in render/) -> season1/output/tile-sheet.html
+    node render/season1/ci/tile-sheet-check.mjs      # -> progress/render/evidence/season1-tile-sheet-s101/

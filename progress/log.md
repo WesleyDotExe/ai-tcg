@@ -5705,3 +5705,10 @@ first time: the new lines ran the small tiles past their boxes (moved to the siz
 overflowed (fixed), and the top bar's pills still sample low from the pixels (in the render debt). Five calls at the
 render checkpoint. Blocked: nothing. Next: render 101, the design-only tile sheet.
 
+**2026-11-29 — Render session 101 (render lane).** The design-only tile sheet (owner 2026-11-29, step (b)):
+`render/season1/output/tile-sheet.html`, every board tile of layout C at S / M / L for both snapshot owners, light and
+dark, one job and one hero each, nothing built into the Home. Ran: `season1/` tests 219 of 219; the browser check
+`progress/render/evidence/season1-tile-sheet-s101/check.txt` 37 PASS, 0 FAIL. Watch live's four placements measured;
+the recommended 2x2 landscape board is level at 4 / 4 / 4. Five calls at the render checkpoint. Full entry in
+`progress/render/log.md`. Blocked: nothing.
+

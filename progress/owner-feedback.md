@@ -5450,7 +5450,7 @@ Evidence: render 99's review (`progress/render/evidence/season1-design-review-s9
 
 ---
 
-## 2026-11-29 — Owner: every tile gets serious thought (one job, one hero visual); the showcase rule; a tile sheet before building (READ 2026-11-29, render session 100: step (a) done (layout C, the entry above); step (b), the design-only tile sheet, is the next render session's work; points 1-3 are standing rules for it and for step (c))
+## 2026-11-29 — Owner: every tile gets serious thought (one job, one hero visual); the showcase rule; a tile sheet before building (READ 2026-11-29, render session 100: step (a) done (layout C, the entry above). Step (b) HANDLED 2026-11-29, render session 101: the design-only tile sheet, `render/season1/output/tile-sheet.html` and `render/season1/TILE_SHEET.md`: all eight board tiles at S / M / L, light and dark, for Nova and Wren, each with one job and one hero (every proposal in point 4 kept as the hero); the showcase 1 / 3 / 5 at one card width with Season 0's faces, paging every 4 s with a pause, stopping on hover / focus / touch, still under reduced motion (points 2 and 3); nothing built into the Home; checked `progress/render/evidence/season1-tile-sheet-s101/check.txt` 37 PASS. Five calls at the render checkpoint. Points 1-3 stay standing rules for step (c))
 
 Follows the entry above (the Home follows the player's loop, layout C). The owner: each tile needs serious thought, not just showing the information but being useful and aesthetic at the same time.
 1. **Decision: every tile has one job and one hero visual.** The facts support the visual; the tile is not a list of facts in a box. A tile gets a better hero, never extra data.
@@ -5469,7 +5469,7 @@ Follows the entry above (the Home follows the player's loop, layout C). The owne
 
 ---
 
-## 2026-11-29 — Owner: render session 100's five calls (layout C built): all five as recommended
+## 2026-11-29 — Owner: render session 100's five calls (layout C built): all five as recommended (HANDLED 2026-11-29, render session 101: 2, 4 and 5 kept as built, nothing to change. 1: the tile sheet draws Watch live at L in the middle, at M, and in the left column as whole boards, plus a fourth, L at 2x2 with the arena landscape, the columns measured (`placements.txt`: 4/6/4, 4/4/4 with a 1x2 hole, 8/2/4, and 4/4/4 with nothing empty); the fourth recommended at the render checkpoint. 3: Store's hero drawn on the sheet (the Crest pack large with its price; at L a shelf at one pack size), to be built in step (c))
 
 Evidence: `progress/render/evidence/season1-layout-c-s100/` and `season1-home-grid-s100/`; the calls in `progress/render/checkpoints.md` (render session 100). The owner: "That is better!"
 1. **Keep: Watch live L in the middle column for now.** The tile sheet (next session) draws it at L in the middle, at M, and in the left column, side by side, for the owner to choose; it also fixes the middle column running 7 rows to the sides' 4.
