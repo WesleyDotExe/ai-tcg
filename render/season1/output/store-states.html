@@ -356,7 +356,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 @keyframes stamp { from { opacity: 0; transform: scale(2.4) rotate(-8deg); } }
 @keyframes zdart { 50% { filter: hue-rotate(40deg) brightness(1.2); } }
 
-/* The showcase and the shelf (render 106 on the Home): a pager of same-size things, shared by Your agent's cards and
+/* The showcase and the shelf (render 106 on the Home): a pager of same-size things, shared by the Card showcase and
    (next) the Store's shelf. */
 .pager { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 12px; outline-offset: 2px; }
 .pager .track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
@@ -370,29 +370,21 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 @media (prefers-reduced-motion: reduce) { .pager .track { transition: none; } }
 
 
-/* Your agent's cards (render 106 on the Home): the showcase is the hero. One card width at every size, from the grid's
+/* The Card showcase (render 106 on the Home; render 107 renamed, owner 2026-11-30): the showcase is the hero. One card width at every size, from the grid's
    unit: the card is as tall as S's box under its two-line header (unit - CARD_INSET), so M and L draw the same card. */
 .cslot { width: var(--cw); flex: none; }
 .cslot .cface { width: var(--cw); }
 .tile[data-tile="collection"] { --cw: calc((var(--unit, 218px) - 76px) / 1.4); }
 .cnt { font: 700 13px var(--sans); color: var(--ink); } .cnt small { font-weight: 400; }
 .cl-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
-.cpanel { position: absolute; top: calc(var(--cw) * 1.4 + 8px); left: calc((100% - var(--pg-gut) - 3 * var(--cw) - 16px) / 2 + 2 * (var(--cw) + 8px)); width: var(--cw); height: calc(var(--cw) * 1.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 12px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--glass-edge); padding: 6px; }
-.cpanel .btn { padding: 5px 8px; font-size: 12px; white-space: normal; }
-.cpanel small { line-height: 1.25; font-size: 11.5px; }
-/* The ring scales with the card, so the cell holds the ring, the count and a two-line button at a 191 px unit. */
-.cpanel .ringc { width: calc(var(--cw) * .5); height: calc(var(--cw) * .5); flex: none; }
 .cl-note { padding-right: 40px; }
-.ringc { --c: #7c5cff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 74%); mask: radial-gradient(closest-side, transparent 72%, #000 74%); position: relative; }
-.ringc b { position: absolute; font-size: 13px; }
-.cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
 .cslot { border-radius: calc(var(--cw) * .05); }
 .cl-show { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; }
 .cl-show .pager { min-width: 0; }
 .cl-wrap .cl-show, .cl-wrap .pager { flex: 1; }
 .tile[data-tile="collection"].s-S .pager .pgp { justify-content: center; }
 /* M and L (render 106, the design review): the cards centred in the room left of the pager's control gutter, not
-   hugging the left with an empty band on the right; L's sixth cell follows the grid's third column. */
+   hugging the left with an empty band on the right. Render 107: L shows six cards (owner 2026-11-30), no set ring. */
 .tile[data-tile="collection"] { --pg-gut: 30px; }
 .tile[data-tile="collection"]:is(.s-M, .s-L) .pager .pgp { justify-content: center; padding-right: var(--pg-gut); box-sizing: border-box; }
 
@@ -536,7 +528,12 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .hi-m .banner { justify-content: center; }
 .hi-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .hi-l { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; } .hi-l .banner { flex: 1 1 auto; min-height: 0; justify-content: center; }
-.hi-s.new { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; } .hi-s.new .banner { flex: 1 0 auto; justify-content: center; } .hi-m.new .banner .bw { font-size: 24px; }
+.hi-s.new { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; } .hi-s.new .banner { flex: 1 0 auto; justify-content: center; }
+/* Render 107 (the design review, phone): a new player's S word was 28 px over three lines, the largest type on the
+   phone's Home, outweighing My agent's Start (the loop's first step). It is a status, not a result: 20 px, two lines. */
+.hi-s.new .banner .bw { font-size: 20px; line-height: 1.15; }
+/* S keeps the word alone on screen (the button under it says what to do); the line stays for screen readers. */
+.tile .tb .hi-s.new .banner small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hi-m.new .banner .bw { font-size: 24px; }
 .hi-l.new .banner { flex: 1 0 auto; }
 .strip { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .chips { display: grid; grid-template-columns: repeat(5, 26px); gap: 5px; } .chips.l { grid-template-columns: repeat(10, minmax(0, 1fr)); }
@@ -803,7 +800,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .lab, .pop .lab { text-transform: none; letter-spacing: 0; font-size: 12px; }
 .tile[data-tile="agent"] .choice.on .cur, .ps .opt .cur { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
 .ugrid .tile header h3 { margin-left: 2px; }
-/* A long name ("Your agent's cards") wraps to a second line in a one-unit header rather than being cut. */
+/* A long name ("Card showcase" at a 191 px unit) wraps to a second line in a one-unit header rather than being cut. */
 .ugrid .s-S header h3, .ugrid .tile[data-tile="watch"].s-M header h3 { white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
 /* The top bar on every page (point 4): the credit balance, Alerts with the new count, Music, Settings, the account.
    Alerts and Music are buttons that open a panel under them. */
@@ -851,7 +848,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
      the rating, the tier and the rank, so each takes one line. */
   /* Watch live's arena on a phone (render session 99): the turn line keeps to one line, so the 1-unit arena keeps its
      bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
-  /* Layout C on a phone (render session 100): a two-line name ("Your agent's cards") sits tighter. */
+  /* Layout C on a phone (render session 100): a two-line name ("Card showcase") sits tighter. */
   .ugrid .s-S header h3 { line-height: 1.05; }
   /* Match history S on a phone (render session 94): a new player's line gives way to the button. */
 }

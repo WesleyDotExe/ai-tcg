@@ -7,9 +7,12 @@
 // paid wins and credits left today) and +15 min.
 //
 // A Season 1 rule, drawn by the render lane now; the server side waits for
-// Season 1's server. Season 0 keeps its own options until it ends. Not decided
-// (waiting on owner): whether, after the day's rewards are done, a 15 / 30 /
-// 60 min session can still play for rating only.
+// Season 1's server. Season 0 keeps its own options until it ends.
+//
+// After the day's rewards are done (owner 2026-11-30, render 106's call 4,
+// decided: "allow it"), an owner may still start a 15, 30 or 60 min session
+// that plays for rating only (no more credits). "Done for today" offers those
+// three under Start; there is no "until rewards are done" then (they are).
 //
 // The snapshot is Season 0's owner API, so its answers are read in Season 1's
 // terms: an allowance of minutes is a timed session; auto-play on with no
@@ -30,6 +33,14 @@ export const PLAY_TIME_CHOICES: { id: PlayTimeId; label: string; short: string }
   { id: "60", label: "60 min", short: "For 60 min" },
 ];
 export const DEFAULT_PLAY_TIME: PlayTimeId = "rewards";
+/** After the day's rewards are done: the timed choices only, each for rating only (owner 2026-11-30, call 4). The
+ * shortest is the default, so one tap on Start never commits an owner to an hour. */
+export const RATING_ONLY_CHOICES: { id: Exclude<PlayTimeId, "rewards">; label: string; short: string }[] = [
+  { id: "15", label: "15 min, for rating only", short: "15 min, rating only" },
+  { id: "30", label: "30 min, for rating only", short: "30 min, rating only" },
+  { id: "60", label: "60 min, for rating only", short: "60 min, rating only" },
+];
+export const DEFAULT_RATING_ONLY: PlayTimeId = "15";
 /** What +15 min adds while it plays. */
 export const ADD_MINUTES = 15;
 
@@ -53,6 +64,8 @@ export interface PlayTimeNow {
   left: string;
   /** +15 min is offered while it plays (a timed session that hasn't run out). */
   canAdd: boolean;
+  /** Today's rewards are done: a session now plays for rating only (no credits), timed only. */
+  ratingOnly: boolean;
 }
 
 export function playTimeNow(d: OwnerData): PlayTimeNow {
@@ -62,17 +75,23 @@ export function playTimeNow(d: OwnerData): PlayTimeNow {
   const rewardsLine = r.wins ? `${r.wins} paid win${r.wins === 1 ? "" : "s"} left today: ${r.credits} credits` : "Every paid win today is in";
   if (ap.on && al && al.state !== "done") {
     const choice = (["15", "30", "60"] as const).find((m) => Number(m) === al.totalMinutes) ?? "60";
-    const left = al.state === "waiting" ? `${al.totalMinutes} min, from its first match` : al.state === "finishing" ? "Time's up: this match plays to the end" : `${al.minutesLeft} min left of ${al.totalMinutes}`;
-    return { choice, state: "playing", left, canAdd: al.state !== "finishing" };
+    const left = (al.state === "waiting" ? `${al.totalMinutes} min, from its first match` : al.state === "finishing" ? "Time's up: this match plays to the end" : `${al.minutesLeft} min left of ${al.totalMinutes}`);
+    return { choice, state: "playing", left, canAdd: al.state !== "finishing", ratingOnly: done };
   }
-  if (ap.on) return { choice: "rewards", state: done ? "done" : "playing", left: rewardsLine, canAdd: false };
-  return { choice: DEFAULT_PLAY_TIME, state: done ? "done" : "ready", left: rewardsLine, canAdd: false };
+  if (ap.on) return { choice: "rewards", state: done ? "done" : "playing", left: rewardsLine, canAdd: false, ratingOnly: done };
+  return { choice: done ? DEFAULT_RATING_ONLY : DEFAULT_PLAY_TIME, state: done ? "done" : "ready", left: rewardsLine, canAdd: false, ratingOnly: done };
+}
+
+/** The choices Start offers now: the four, or after the day's rewards the three for rating only. */
+export function startChoices(now: PlayTimeNow) {
+  return now.ratingOnly ? RATING_ONLY_CHOICES : PLAY_TIME_CHOICES;
 }
 
 /** The small line under Start (a native select: one tap opens the choices, on a phone the system's own list). */
 export function startChoiceHtml(d: OwnerData, esc: (s: string) => string): string {
   const now = playTimeNow(d);
-  if (now.state !== "ready") return "";
-  const opts = PLAY_TIME_CHOICES.map((c) => `<option value="${c.id}"${c.id === now.choice ? " selected" : ""}>${esc(c.short)}</option>`).join("");
+  // Ready, or done for today and stopped (Start then plays for rating only). Never while it plays.
+  if (now.state === "playing" || (now.state === "done" && d.play.autoPlay.on)) return "";
+  const opts = startChoices(now).map((c) => `<option value="${c.id}"${c.id === now.choice ? " selected" : ""}>${esc(c.short)}</option>`).join("");
   return `<label class="ptl" title="How long it plays when you press Start"><span class="vh">Plays</span><select data-playtime aria-label="How long it plays when you press Start">${opts}</select></label>`;
 }

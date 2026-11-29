@@ -56,7 +56,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 106, ladder: 103, store: 91, packs: 91, collection: 106, daily: 104, notif: 94, history: 104 }[TILE];
+const SESSION = { agent: 106, ladder: 103, store: 91, packs: 91, collection: 107, daily: 104, notif: 94, history: 107 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -194,8 +194,10 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
       };
     })(),
     cnt: (el.querySelector('header [data-fact="completion"]')?.textContent ?? '').replace(/\s+/g, ''),
-    ringPct: el.querySelector('.cpanel .ringc b')?.textContent.trim() ?? '',
-    panelBtn: el.querySelector('.cpanel .btn')?.textContent.trim() ?? '',
+    // Render 107 (owner 2026-11-30): no sixth cell; the tile's name, its buttons, and the cards marked pinned.
+    ringAny: !!el.querySelector('.cpanel, .ringc'), anyBtn: el.querySelectorAll('.tb .btn').length,
+    name: el.querySelector('header h3')?.textContent.trim() ?? '',
+    pinnedNames: [...el.querySelectorAll('.cslot[data-pinned]')].map((c) => c.getAttribute('aria-label')),
     priBtns: el.querySelectorAll('.btn.pri').length,
     earned: txt('[data-fact="earnedToday"] .big'), nextPays: txt('[data-fact="nextWinPays"] b'),
     freePill: txt('[data-fact="freePack"] .pill'), claimed: /claimed/.test(txt('[data-fact="freePack"]')),
@@ -214,7 +216,7 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     claim: [...el.querySelectorAll('.foot .btn')].filter((b) => /Claim free pack/.test(b.textContent)).map((b) => (b.classList.contains('pri') ? 'pri' : 'plain') + ':' + (b.dataset.step ?? '')).join(','),
     freeText: (el.querySelector('[data-fact="freePack"]')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
     paidLis: el.querySelectorAll('[data-fact="paidToday"] li').length, steps: el.querySelectorAll('[data-fact="winSchedule"]').length,
-    banner: (() => { const b = el.querySelector('.banner[data-fact="lastResult"]'); if (!b) return null; const q = b.getBoundingClientRect(); return { word: b.querySelector('.bw').textContent.trim(), tone: [...b.classList].find((c) => ['win', 'loss', 'draw', 'void', 'none'].includes(c)), inside: q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1, cut: [...b.querySelectorAll('small')].some((x) => x.scrollWidth > x.clientWidth + 1 && !x.title) }; })(),
+    banner: (() => { const b = el.querySelector('.banner[data-fact="lastResult"]'); if (!b) return null; const q = b.getBoundingClientRect(); return { word: b.querySelector('.bw').textContent.trim(), tone: [...b.classList].find((c) => ['win', 'loss', 'draw', 'void', 'none'].includes(c)), inside: q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1, cut: [...b.querySelectorAll('small')].filter((x) => x.getBoundingClientRect().width > 1).some((x) => x.scrollWidth > x.clientWidth + 1 && !x.title) }; })(),
     chipsShown: [...el.querySelectorAll('.chips:not(.ghost) i')].map((i) => i.textContent.trim()),
     chipsIn: [...el.querySelectorAll('.chips i')].every((c) => { const q = c.getBoundingClientRect(); return q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1; }),
     replayBtn: [...el.querySelectorAll('.foot .btn')].filter((b) => b.textContent.trim() === 'Replay').length,
@@ -322,21 +324,24 @@ try {
           check(row.filter((t) => t.size === 'S').every((t) => !t.why), `${s}: S keeps to the count (no sentence)`);
           check(row.every((t) => t.fanOut <= 1), `${s}: the fanned packs stay inside the tile at every size`);
         } else if (TILE === 'collection') {
-          // Render 106 (the approved tile sheet): the showcase is the hero; one card width at every size.
+          // Render 106 (the approved tile sheet): the showcase is the hero; one card width at every size. Render 107
+          // (owner 2026-11-30): "Card showcase", 1 / 3 / 6, the total cards owned in the header, the owner's pins first.
           const e = row[0].expect;
-          const per = { S: 1, M: 3, L: 5 };
-          check(row.every((t) => t.show && t.show.per === per[t.size] && t.show.items === e.pages.S && t.show.shown === Math.min(per[t.size], t.show.items) && t.show.pages === e.pages[t.size]), `${s}: the showcase shows 1 / 3 / 5 a page at S / M / L (${row.map((t) => `${t.size} ${t.show?.shown} of ${t.show?.items}, ${t.show?.pages} page${t.show?.pages === 1 ? '' : 's'}`).join('; ')})`);
+          const per = { S: 1, M: 3, L: 6 };
+          check(row.every((t) => t.name === 'Card showcase'), `${s}: the tile is named "Card showcase" at every size`);
+          check(row.every((t) => t.show && t.show.per === per[t.size] && t.show.items === e.pages.S && t.show.shown === Math.min(per[t.size], t.show.items) && t.show.pages === e.pages[t.size]), `${s}: the showcase shows 1 / 3 / 6 a page at S / M / L (${row.map((t) => `${t.size} ${t.show?.shown} of ${t.show?.items}, ${t.show?.pages} page${t.show?.pages === 1 ? '' : 's'}`).join('; ')})`);
           for (const u of units) {
             const ws = row.filter((t) => t.unit === u).flatMap((t) => t.show.w);
             check(ws.length && Math.max(...ws) - Math.min(...ws) <= 0.5, `${s}, unit ${u}px: one card width at every size (${Math.min(...ws)}-${Math.max(...ws)} px)`);
           }
-          check(row.every((t) => t.show.inside && t.show.panelClear && t.show.ctlClear), `${s}: every shown card inside the tile, under the header; the pause control and L's sixth cell clear of the cards`);
+          check(row.every((t) => t.show.inside && t.show.ctlClear), `${s}: every shown card inside the tile, under the header; the pause control clear of the cards`);
           check(row.every((t) => t.show.drawn === t.show.shown), `${s}: every shown card is drawn with its printed face (the site's face bundle)`);
-          check(row.every((t) => t.show.first === e.first && t.show.named), `${s}: the showcase starts with "${e.first}" at every size; each card is named (role img), its face a picture`);
+          const firstName = e.first + (e.pins ? ', pinned' : '');
+          check(row.every((t) => t.show.first === firstName && t.show.named), `${s}: the showcase starts with "${firstName}" at every size; each card is named (role img), its face a picture`);
+          check(row.filter((t) => t.size === 'L').every((t) => t.pinnedNames.length === e.pins && t.pinnedNames.join('|') === e.pinNames.map((n) => n + ', pinned').join('|')), `${s}: the owner's pins lead, in order (${e.pins} of up to 6: ${e.pinNames.join(', ') || 'none sent'})`);
           check(row.every((t) => t.show.pause === (t.show.pages > 1)), `${s}: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page`);
-          check(row.every((t) => (t.size === 'S' ? t.cnt === '' : t.cnt === `${e.held}/${e.total}`)), `${s}: the count in the header at M and L ("${e.held}/${e.total}"), none at S`);
-          const L = row.filter((t) => t.size === 'L');
-          check(L.every((t) => t.ringPct === `${e.pct}%` && /^Open (the binder|packs)$/.test(t.panelBtn) && t.show.panelFit), `${s}: L's sixth cell is the set's ring (${e.pct}%) and "${L[0]?.panelBtn}", all inside the cell`);
+          check(row.every((t) => (t.size === 'S' ? t.cnt === '' : t.cnt === `${e.owned}cards`)), `${s}: the total cards owned in the header at M and L ("${e.owned} cards"), none at S`);
+          check(row.every((t) => !t.ringAny && t.anyBtn === 0), `${s}: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)`);
           check(row.every((t) => t.show.ctlIn), `${s}: the pause control and the page count sit inside the showcase`);
           check(row.every((t) => t.priBtns === 0 && t.binderRows === 0), `${s}: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's`);
         } else if (TILE === 'daily') {

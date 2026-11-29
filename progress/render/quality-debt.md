@@ -7,19 +7,31 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The hardening pass (session 107): the Card showcase, rating-only play, Part A
+
+Session 107 ran Part A on the Home and the opening and built the owner's 2026-11-30 decisions
+(`progress/render/evidence/season1-hardening-s107/review.md`). What falls short:
+- **Pins are a field the Season 1 API must add** (`collection.pinned`, card ids, up to six): the snapshot has none,
+  so the Home shows the fallback; only the states sheet's two made-up cases show pins. The binder, where pins would be
+  made, is a stub page.
+- **A pinned card isn't marked on its face** (screen readers hear ", pinned"; L's line says it): call 2.
+- **Rating-only play is drawn, not real**: Start does nothing in the prototype, and the server side (no credits after
+  the day's rewards, a rating-only session timed) waits for Season 1's server.
+- **Tile text is still 11-14 px** (the owner's C3 at render 99) and the opening's summary chips 10-11 px.
+- **The full-page stills show a band** where the fixed background stops in the capture; a real screen doesn't, but
+  every review's stills carry it (a viewport-by-viewport capture would remove it).
+- **Two of the eight board tiles are still render 100's**: Store and Packs (next session).
+
 ## Step (c) continues (session 106): Your agent's cards; Start's play time
 
 Session 106 built Your agent's cards and Season 1's play time (`progress/render/evidence/season1-step-c-s106/review.md`).
 What falls short:
 - **Two of the eight board tiles are still render 100's**: Store and Packs (next session, with the shared pager).
-- **The showcase can't show the owner's pins**: the API has no pinned cards; the order is the fallback (finish,
-  rarity, newest). The card faces are Season 0's placeholder art.
+- **The card faces are Season 0's placeholder art.** (Session 107: pins built on a Season 1 field; see above.)
 - **The cards are 101 px at 1440** (the sheet's 110): the faces' small print is under 8 px at 1280 (82 px wide); it is
   a picture of the card (named for screen readers), but a person can't read a card's text on the tile.
 - **Start / Stop and +15 min do nothing real in the prototype** (no server); the play-time choice lives in the page's
   memory only. "Paid wins left" is read from Season 0's day schedule; Season 1's rewards may differ.
-- **After the day's rewards are done, whether a rating-only session is allowed is waiting on the owner** (shown as
-  "Done for today", no choice).
 - **The pager's hover-to-hold and swipe were not tried on a real phone**; only headless Chromium.
 
 ## Step (c) continues (session 105): My agent from the tile sheet

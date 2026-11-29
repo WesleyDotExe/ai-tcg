@@ -198,6 +198,16 @@ default, 15 / 30 / 60 min; Start starts at once, a line by Start changes it; Age
 (`season1-step-c-s106/review.md`). Tests 1322 of 1322. Four calls at the render checkpoint (call 4 is the owner's open
 question: a rating-only session after the day's rewards).
 
+**Render session 107 (the hardening pass; the owner's 2026-11-30 decisions, 2026-11-30):** the design review's Part A
+on the Home and the pack opening (`progress/render/evidence/season1-hardening-s107/review.md`), and the owner's
+decisions on built work: the tile is **"Card showcase"** (`render/season1/src/tileSheet.ts`): the owner's pins first
+(up to six, `PIN_MAX`; `collection.pinned` is a Season 1 field the API doesn't send yet), then the best finishes; 1 /
+3 / 6 at S / M / L, no set ring, no button; the header the total cards owned ("49 cards"). **"Done for today" offers 15
+/ 30 / 60 min for rating only** (`src/playTime.ts` `RATING_ONLY_CHOICES`, 15 chosen; Agent's Play time the same).
+Review fix: a new player's Match history S word 20 px (it outweighed Start on a phone). Checks: grid 182 PASS fit
+128/128; showcase states 146; play time 17; agent 156; history 59; tile sheet 37; render suite 1324 of 1324. Three
+small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -248,18 +258,15 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
 be there).
 
-Next: **step (c) finishes with Store and Packs** (render 103-106 built Watch live, Ladder, Match history, Earned today,
-My agent and Your agent's cards). But **render 107 is the hardening pass** (every 5th render session; 102 was the
-last): run `progress/render/design-review.md` Part A on the Home and on the pack opening, and deepen what
-`progress/render/quality-debt.md` lists (the showcase's small print at 1280, the pager on a touch device, the Agent
-page's deck). Then render 108: Store and Packs from the sheet (`storeBody` / `packsBody` from `storeTile` /
-`packsTile`, the Store's L shelf on the shared pager `PAGER_JS` with `SHELF_PER`, `FROM_SHEET`, move the old CSS out of
-`GRID_CSS`, `homeSpec.ts` (comments outside `sizes`), the tests, the states sheets and their checks, the design review
-before and after). Read owner-feedback.md first: render 106's four calls may be answered (call 4 decides whether a
-rating-only session follows "Done for today"). Also waiting for the next session that touches the opening (owner
-2026-11-29, answers to render 98): a Season 1 Prototype takeover within the flash budget, and "Open another" to the
-next waiting pack, else "Get packs" to the Store. Phase 1's step 6 (the music spec) is still open. A call only the
-owner can make goes in the notes as "waiting on owner" and the session moves on.
+Next: **render 108, step (c) finishes with Store and Packs** (render 103-106 built Watch live, Ladder, Match
+history, Earned today, My agent and the Card showcase; render 107 was the hardening pass): `storeBody` / `packsBody`
+from `storeTile` / `packsTile`, the Store's L shelf on the shared pager `PAGER_JS` with `SHELF_PER`, add both to
+`FROM_SHEET`, move the old CSS out of `GRID_CSS`, `homeSpec.ts` (comments outside `sizes`), the tests, the states
+sheets and their checks, the design review before and after. Read owner-feedback.md first: render 107's three calls
+may be answered. Also waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98):
+a Season 1 Prototype takeover within the flash budget, and "Open another" to the next waiting pack, else "Get packs"
+to the Store. Phase 1's step 6 (the music spec) is still open. The next render hardening pass is render 112. A call
+only the owner can make goes in the notes as "waiting on owner" and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to

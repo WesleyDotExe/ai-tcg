@@ -1,7 +1,8 @@
 // Season 1's play time on the Home prototype (owner 2026-11-30, render 105's call 4; render session 106), in headless
 // Chromium: Start starts at once with the default (until today's rewards are done) and a small line under it shows and
 // changes the choice; no "no limit" anywhere; the choice made under Start is the one the Agent page's Play time section
-// marks; while it plays, Agent says what's left (Nova: the paid wins left today); done for today has no choice.
+// marks; while it plays, Agent says what's left (Nova: the paid wins left today); done for today offers 15 / 30 / 60 min
+// for rating only (render 107, the owner's 2026-11-30 decision).
 // Fails on any miss. Writes check.txt and a still to progress/render/evidence/season1-play-time-s106/ (or the folder given).
 //
 //   node render/season1/ci/play-time-check.mjs [outDir]
@@ -49,6 +50,23 @@ try {
     const left = await page.evaluate(() => document.querySelector('.pt')?.innerText.replace(/\s+/g, ' ') ?? '');
     check(/Plays until today's rewards are done\. \d+ paid wins? left today: \d+ credits/.test(left), `${width}px, Nova: Agent says what's left ("${left.replace('Play time ', '')}")`);
     if (width === 1440) await page.screenshot({ path: join(OUT, 'agent-play-time-nova.jpg'), type: 'jpeg', quality: 75 });
+    await page.close();
+  }
+  // Render 107 (owner 2026-11-30, call 4 decided): after the day's rewards, Start offers 15 / 30 / 60 min for rating
+  // only, 15 chosen; never "until rewards are done" (they are). The Home's snapshot has no such owner, so the agent
+  // states sheet's "maxed" case is read, at every size and unit.
+  {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(pathToFileURL(join(season1, 'output', 'agent-states.html')).href);
+    await page.waitForTimeout(300);
+    const got = await page.evaluate(() => [...document.querySelectorAll('section.case[data-case="maxed"] .tile')].map((t) => {
+      const s = t.querySelector('select[data-playtime]'); const r = t.getBoundingClientRect(); const q = s?.getBoundingClientRect();
+      return { size: t.dataset.size, opts: s ? [...s.options].map((o) => o.textContent) : [], value: s?.value ?? null, inside: !!q && q.left >= r.left && q.right <= r.right && q.bottom <= r.bottom, pill: t.querySelector('.pill2')?.textContent.trim() ?? '' };
+    }));
+    check(got.length >= 3 && got.every((g) => g.opts.join('|') === '15 min, rating only|30 min, rating only|60 min, rating only' && g.value === '15'), `Done for today: every size offers 15 / 30 / 60 min for rating only, 15 chosen, no "until rewards are done" (${got.length} tiles; ${got[0]?.opts.join(' | ')})`);
+    check(got.every((g) => g.inside && g.pill === 'Done for today'), `Done for today: the choice sits inside the tile at every size and unit, beside the amber "Done for today" pill`);
+    await page.locator('section.case[data-case="maxed"]').first().screenshot({ path: join(OUT, 'done-for-today-rating-only.jpg'), type: 'jpeg', quality: 78 });
     await page.close();
   }
   check(!errors.length, `no page errors${errors.length ? ': ' + errors.join(' | ') : ''}`);

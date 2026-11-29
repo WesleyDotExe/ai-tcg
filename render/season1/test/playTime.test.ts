@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { gridTileHtml, homePage } from "../src/homePage.js";
 import { agentState, type HomeData } from "../src/homeFacts.js";
 import { agentStateCases } from "../src/agentStates.js";
-import { DEFAULT_PLAY_TIME, PLAY_TIME_CHOICES, playTimeNow, rewardsLeft } from "../src/playTime.js";
+import { DEFAULT_PLAY_TIME, PLAY_TIME_CHOICES, playTimeNow, rewardsLeft, startChoices } from "../src/playTime.js";
 import type { Size } from "../src/homeSpec.js";
 
 const data = JSON.parse(readFileSync(join(import.meta.dirname, "..", "mockup", "data", "home-data.json"), "utf8")) as HomeData;
@@ -34,18 +34,31 @@ describe("Season 1's play time", () => {
     for (const [id, d] of Object.entries(cases)) for (const s of SIZES) {
       const h = gridTileHtml("agent", s, d), st = agentState(d), now = playTimeNow(d);
       const sel = selects(h);
-      const wantLine = st.action === "Start" && !!d.play.connectedAgent && now.state === "ready";
+      const wantLine = st.action === "Start" && !!d.play.connectedAgent && (now.state === "ready" || (now.state === "done" && !d.play.autoPlay.on));
       expect(sel.length, `${id} ${s}`).toBe(wantLine ? 1 : 0);
-      if (wantLine) {
+      if (wantLine && now.state === "ready") {
         expect(sel[0]!.map((o) => o.id), `${id} ${s}`).toEqual(["rewards", "15", "30", "60"]);
         expect(sel[0]!.filter((o) => o.on).map((o) => o.id), `${id} ${s}`).toEqual(["rewards"]);
         expect(h, `${id} ${s}`).toMatch(/data-step="start"[^>]*>Start<\/button><label class="ptl"/);
       }
     }
   });
-  it("done for today: no choice under Start (whether it may still play for rating only waits on the owner)", () => {
-    expect(playTimeNow(cases.maxed!).state).toBe("done");
-    for (const s of SIZES) expect(selects(gridTileHtml("agent", s, cases.maxed!)).length).toBe(0);
+  it("done for today: Start offers 15 / 30 / 60 min for rating only, 15 chosen, no \"until rewards are done\" (owner 2026-11-30, call 4)", () => {
+    const now = playTimeNow(cases.maxed!);
+    expect(now.state).toBe("done");
+    expect(now.ratingOnly).toBe(true);
+    expect(startChoices(now).map((c) => c.id)).toEqual(["15", "30", "60"]);
+    for (const c of startChoices(now)) expect(c.label).toMatch(/for rating only$/);
+    for (const s of SIZES) {
+      const sel = selects(gridTileHtml("agent", s, cases.maxed!));
+      expect(sel.length, s).toBe(1);
+      expect(sel[0]!.map((o) => o.id), s).toEqual(["15", "30", "60"]);
+      expect(sel[0]!.filter((o) => o.on).map((o) => o.id), s).toEqual(["15"]);
+    }
+    expect(agentState(cases.maxed!).why).toMatch(/rating only/);
+    // Before the day's rewards are done nothing is rating only.
+    expect(playTimeNow(data.owners.wren!).ratingOnly).toBe(false);
+    expect(startChoices(playTimeNow(data.owners.wren!)).map((c) => c.id)).toEqual(["rewards", "15", "30", "60"]);
   });
   it("while it plays, says what's left: the minutes of a timed session (with +15 min), or the paid wins left today", () => {
     const running = playTimeNow(cases.running!);

@@ -7,6 +7,37 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-30 — Render session 107: the hardening pass; the Card showcase and rating-only play (the owner's 2026-11-30 decisions) — AWAITING FEEDBACK (three small calls)
+
+**What it delivered.** The design review's Part A on the Home and the pack opening (the hardening pass every 5th
+render session), and the owner's 2026-11-30 decisions on what's already built. The tile is **"Card showcase"**: the
+owner's pinned cards first (up to six, in their order), then the best finishes; **1 / 3 / 6** at S / M / L, no set
+ring; the header holds the **total cards owned** ("49 cards"). **"Done for today"** now offers 15 / 30 / 60 min **for
+rating only** under Start (and on Agent). One design-review major fixed: a new player's Match history S on a phone
+("No match yet" at 28 px over three lines outweighed Start). Open `render/season1/output/home.html` (All L for the
+showcase), `output/collection-states.html` (the two pinned states) and `output/agent-states.html` ("Today's rewards
+all earned").
+
+**Evidence.** `progress/render/evidence/season1-hardening-s107/review.md` (before / after stills, the measures, the
+checks): render suite 1324 of 1324; grid 182 PASS fit 128/128; showcase states 146 PASS; play time 17 PASS; agent
+156; history 59; the tile sheet 37; every other states sheet passes.
+
+**Strong:** the showcase is the owner's now (pins honoured, up to six, a stale pin skipped), and the Home's loop has
+no dead end after the day's rewards. **Thin:** pins are a field the Season 1 API must add (`collection.pinned`), and a
+pinned card isn't marked on its face (call 2); Start still does nothing in the prototype; Store and Packs are render
+100's until next session.
+
+**Calls (each has a recommendation; nothing waits on them):**
+1. **Rating-only play defaults to 15 min** (the shortest), so one tap on Start after the day's rewards never commits
+   an owner to an hour; 30 and 60 are one tap away in the line under Start. *Recommend keep.*
+2. **A pinned card has no mark on the tile** (screen readers hear ", pinned"; L's line says "Your 2 pinned cards
+   first"). A small pin badge in the card's corner would show it, over the printed face. *Recommend leave it off:
+   the owner chose the pins, and the binder is where pins are made and shown.*
+3. **"49 cards" counts different cards** (as the binder does), not copies (105 for Nova); the copies are in the
+   header's title. *Recommend keep.*
+
+---
+
 ## 2026-11-30 — Render session 106: step (c) continues, Your agent's cards (the showcase); Start's play time — AWAITING FEEDBACK (four small calls)
 
 **What it delivered.** Your agent's cards built into the Home from the sheet's own builder (`render/season1/src/

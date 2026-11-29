@@ -41,7 +41,7 @@ import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type
 import { GRID, GRID_JS } from "./homeGrid.js";
 import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
-import { ADD_MINUTES, PLAY_TIME_CHOICES, playTimeNow } from "./playTime.js";
+import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
 
 /** Step (c) (owner 2026-11-29, "every tile gets serious thought"): the tiles
  * built from the approved tile sheet (tileSheet.ts), two or three a session.
@@ -141,7 +141,7 @@ export const PLACES_C = [
   { id: "home", name: "Home", icon: "home", holds: ["your tiles, in the loop's order"], from: [] as string[] },
   { id: "agent", name: "Agent", icon: "match", holds: ["Start / Stop and play time", "the play style and the deck", "connect or add an agent"], from: ["agent"] },
   { id: "results", name: "Results", icon: "trophy", holds: ["the ladder and your place", "your rating, form and stats", "match history, replays and logs", "today's earnings"], from: ["ladder", "history", "daily"] },
-  { id: "cards", name: "Cards & Store", icon: "col", holds: ["Packs: open the packs you have", "Store: buy packs and cosmetics", "Your agent's cards: the binder, salvage and crafting"], from: ["packs", "store", "collection"] },
+  { id: "cards", name: "Cards & Store", icon: "col", holds: ["Packs: open the packs you have", "Store: buy packs and cosmetics", "The binder: every card, pins for the Card showcase, salvage and crafting"], from: ["packs", "store", "collection"] },
   { id: "watch", name: "Watch", icon: "eye", holds: ["the featured match, full screen", "every live match", "play-by-play and chat"], from: ["watch"] },
 ] as const;
 /** Where each tile's arrow goes on the new menu. */
@@ -465,7 +465,7 @@ ${DAILY_CSS}
 .ugrid .lab, .pop .lab { text-transform: none; letter-spacing: 0; font-size: 12px; }
 .tile[data-tile="agent"] .choice.on .cur, .ps .opt .cur { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
 .ugrid .tile header h3 { margin-left: 2px; }
-/* A long name ("Your agent's cards") wraps to a second line in a one-unit header rather than being cut. */
+/* A long name ("Card showcase" at a 191 px unit) wraps to a second line in a one-unit header rather than being cut. */
 .ugrid .s-S header h3, .ugrid .tile[data-tile="watch"].s-M header h3 { white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
 /* The top bar on every page (point 4): the credit balance, Alerts with the new count, Music, Settings, the account.
    Alerts and Music are buttons that open a panel under them. */
@@ -513,7 +513,7 @@ ${DAILY_CSS}
      the rating, the tier and the rank, so each takes one line. */
   /* Watch live's arena on a phone (render session 99): the turn line keeps to one line, so the 1-unit arena keeps its
      bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
-  /* Layout C on a phone (render session 100): a two-line name ("Your agent's cards") sits tighter. */
+  /* Layout C on a phone (render session 100): a two-line name ("Card showcase") sits tighter. */
   .ugrid .s-S header h3 { line-height: 1.05; }
   /* Match history S on a phone (render session 94): a new player's line gives way to the button. */
 }
@@ -526,7 +526,7 @@ export function homePage(data: HomeData): string {
   // board): the new count and the five newest alerts, each a link to the
   // tile or page that owns it, drawn by the same facts as the old tile.
   const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), playTime: { ...playTimeNow(d), choices: PLAY_TIME_CHOICES, add: ADD_MINUTES } }));
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
   for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
@@ -606,15 +606,19 @@ ${art.defs}
   // this section says what's left and offers +15 min on a timed session. st.playTime keeps the choice per owner;
   // st.added the minutes added in this prototype (the site sends them to the server).
   st.playTime = {}; st.added = {};
-  const ptNow = () => st.playTime[st.owner] || ex().playTime.choice;
+  // A choice kept from before must still be on offer (after the day's rewards, "until rewards are done" is not).
+  const ptNow = () => { const c = st.playTime[st.owner], p = ex().playTime; return p.choices.some((x) => x.id === c) ? c : p.choice; };
   const ptLabel = (id) => (ex().playTime.choices.find((c) => c.id === id) || ex().playTime.choices[0]).label;
   function applyPlayTime(root) { root.querySelectorAll('select[data-playtime]').forEach((x) => { x.value = ptNow(); }); }
   function timePanel() {
     const x = ex(), p = x.playTime;
     if (!x.agent) return '';
     let body;
-    if (p.state === 'done') body = '<p class="sub"><b>Done for today.</b> Every paid win today is in, so it stopped. It can play again after midnight.</p>';
-    else if (p.state === 'playing') {
+    // Done for today (owner 2026-11-30, call 4): it may still play 15 / 30 / 60 min for rating only (no credits).
+    if (p.state === 'done') {
+      const opts = p.choices.map((c) => '<li><button type="button" class="opt' + (c.id === ptNow() ? ' now' : '') + '" data-pt="' + c.id + '" aria-pressed="' + (c.id === ptNow()) + '"><b>' + escH(c.label) + '</b></button></li>').join('');
+      body = '<p class="sub"><b>Done for today.</b> Every paid win today is in, so it stopped. It can still play for rating only: no more credits today, and its rating moves as normal. Credits come back at midnight.</p><ul class="opts pt-opts">' + opts + '</ul>';
+    } else if (p.state === 'playing') {
       const added = st.added[st.owner] || 0;
       body = '<p class="sub"><b>' + (p.choice === 'rewards' ? 'Plays until today&#39;s rewards are done.' : 'Plays for ' + escH(ptLabel(p.choice)) + '.') + '</b> ' + escH(p.left) + (added ? ' (+' + added + ' min added)' : '') + '</p>' +
         (p.canAdd ? '<button type="button" class="btn" id="pt-add">+' + p.add + ' min</button>' : '');
@@ -751,7 +755,7 @@ ${art.defs}
       main.querySelectorAll('.tile').forEach((t, i) => { if (st.board[i]) t.dataset.lane = st.board[i].lane; });
       onePrimary(document.getElementById('grid'), ${JSON.stringify(PRIMARY_ORDER)});
       layout();
-      // Your agent's cards (render 106): the showcase's faces from the owner's card list, then its pager.
+      // The Card showcase (render 106; renamed render 107): the showcase's faces from the owner's card list, then its pager.
       S1_PAGER.faces(main, () => ex().cards);
       S1_PAGER.init(main);
       return;

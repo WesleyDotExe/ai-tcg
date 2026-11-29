@@ -17,28 +17,36 @@ const fact = (tile: string, size: Size, d: typeof nova, f: string) => text(tileF
 const daily = (id: string) => dailyStateCases(data).find((c) => c.id === id)!.data;
 const coll = (id: string) => collectionStateCases(data).find((c) => c.id === id)!.data;
 
-describe("Your agent's cards (render 106, from the approved tile sheet)", () => {
+describe("the Card showcase (render 106, from the approved tile sheet; render 107, the owner's 2026-11-30 decisions)", () => {
   const slots = (h: string) => [...h.matchAll(/<div class="cslot" data-card="(\d+)"(?: title="([^"]*)")?/g)];
   it("shows exactly the spec's facts at each size, in every state: the showcase, and the count at M and L", () => {
     const t = tileById("collection");
     for (const c of collectionStateCases(data)) for (const s of SIZES) expect(factsIn(gridTileHtml("collection", s, c.data)).sort(), `${c.id} ${s}`).toEqual([...t.sizes[s]].sort());
   });
-  it("the count is in the header at M and L (the set's held of total), not at S", () => {
+  it("is named Card showcase (owner 2026-11-30, point 7)", () => {
+    for (const s of SIZES) expect(gridTileHtml("collection", s, nova)).toMatch(/<h3[^>]*>Card showcase<\/h3>/);
+    expect(gridTileHtml("collection", "L", nova)).not.toMatch(/agent builds its deck/i);
+  });
+  it("the header holds the total cards owned at M and L (\"49 cards\"), never one set's count; not at S", () => {
     for (const c of collectionStateCases(data)) {
       const e = collectionExpect(c.data);
-      for (const s of ["M", "L"] as Size[]) expect(gridTileHtml("collection", s, c.data), `${c.id} ${s}`).toMatch(new RegExp(`<header>.*<span class="cnt" data-fact="completion"[^>]*>${e.held}<small>/${e.total}</small></span>.*</header>`));
+      for (const s of ["M", "L"] as Size[]) {
+        const h = gridTileHtml("collection", s, c.data);
+        expect(h, `${c.id} ${s}`).toMatch(new RegExp(`<header>.*<span class="cnt" data-fact="completion"[^>]*>${e.owned} cards</span>.*</header>`));
+        expect(h, `${c.id} ${s}`).not.toMatch(/\/124|of 124/);
+      }
       expect(gridTileHtml("collection", "S", c.data), c.id).not.toContain('class="cnt"');
     }
   });
-  it("the showcase: every card once, in the showcase's order, 1 / 3 / 5 a page, paging when there are more", () => {
+  it("the showcase: every card once, in the showcase's order, 1 / 3 / 6 a page, paging when there are more", () => {
     for (const c of collectionStateCases(data)) {
       const e = collectionExpect(c.data);
       for (const s of SIZES) {
         const h = gridTileHtml("collection", s, c.data), got = slots(h);
         expect(got.length, `${c.id} ${s}`).toBe(c.data.collection.cards.length);
         expect(got.map((m) => +m[1]!), `${c.id} ${s}`).toEqual(got.map((_, i) => i));
-        expect(got[0]?.[2] ?? "", `${c.id} ${s}`).toBe(e.first.replace(/'/g, "&#39;"));
-        expect(h, `${c.id} ${s}`).toContain(`data-per="${{ S: 1, M: 3, L: 5 }[s]}" data-pages="${e.pages[s]}"`);
+        expect(got[0]?.[2] ?? "", `${c.id} ${s}`).toBe(e.first.replace(/'/g, "&#39;") + (e.pins ? ", pinned" : ""));
+        expect(h, `${c.id} ${s}`).toContain(`data-per="${{ S: 1, M: 3, L: 6 }[s]}" data-pages="${e.pages[s]}"`);
         // A pager with more than one page has its pause button (WCAG 2.2.2); one page has none.
         expect(h.includes('class="pz"'), `${c.id} ${s}`).toBe(e.pages[s] > 1);
       }
@@ -46,15 +54,29 @@ describe("Your agent's cards (render 106, from the approved tile sheet)", () => 
     // The made-up Prototype comes first (the best finish), then the Gold.
     expect(slots(gridTileHtml("collection", "M", coll("five-factions"))).slice(0, 2).map((m) => m[2])).toEqual(["Patient Zero", "Prime Aegis"]);
   });
-  it("L's sixth cell: the set's ring and Open the binder (Open packs for a new player with packs waiting); no filled button", () => {
+  it("L shows a sixth card, not the set's ring (owner 2026-11-30, point 2); no button on the tile", () => {
     for (const c of collectionStateCases(data)) {
       const e = collectionExpect(c.data), h = gridTileHtml("collection", "L", c.data);
-      expect(h, c.id).toContain(`<b>${e.pct}%</b>`);
-      const fresh = !c.data.collection.recentPulls.length && c.data.packs.unopened.length > 0;
-      expect(h, c.id).toContain(`data-go="cards">${fresh ? "Open packs" : "Open the binder"}</button>`);
-      for (const s of SIZES) expect(gridTileHtml("collection", s, c.data), `${c.id} ${s}`).not.toContain("btn pri");
+      expect(h, c.id).not.toMatch(/ringc|cpanel|% of the set/);
+      expect(h, c.id).not.toMatch(/<button[^>]*class="btn/);
+      expect(slots(h).length >= e.l, c.id).toBe(true);
     }
-    expect(text(gridTileHtml("collection", "L", wren))).toContain("Starter cards. The 3 packs waiting add more.");
+    expect(text(gridTileHtml("collection", "L", wren))).toContain("Starter cards for now. The 3 packs waiting add more.");
+    expect(text(gridTileHtml("collection", "L", nova))).toContain("Pin up to 6 cards in the binder");
+  });
+  it("the owner's pins lead, in their order, up to six; a pin not held is skipped (owner 2026-11-30, points 1 and 6)", () => {
+    const two = coll("pinned-two"), max = coll("pinned-max");
+    const e2 = collectionExpect(two), e6 = collectionExpect(max);
+    expect(e2.pins).toBe(2);
+    expect(e6.pins).toBe(6);
+    const names = (h: string) => slots(h).map((m) => m[2]);
+    const byId = (d: typeof nova) => new Map(d.collection.cards.map((c) => [c.cardId, c.name]));
+    expect(names(gridTileHtml("collection", "L", two)).slice(0, 2)).toEqual(two.collection.pinned!.map((id) => byId(two).get(id) + ", pinned"));
+    const held = max.collection.pinned!.filter((id) => byId(max).has(id)).slice(0, 6);
+    expect(names(gridTileHtml("collection", "L", max)).slice(0, 7)).toEqual([...held.map((id) => byId(max).get(id) + ", pinned"), expect.not.stringContaining("pinned")]);
+    expect(text(gridTileHtml("collection", "L", two))).toContain("Your 2 pinned cards first");
+    // Without pins (Season 0's API) the fallback leads, nothing marked pinned.
+    expect(gridTileHtml("collection", "L", nova)).not.toContain("data-pinned");
   });
   it("rare finds and cards by faction are the binder's, not the tile's", () => {
     for (const c of collectionStateCases(data)) for (const s of SIZES) {

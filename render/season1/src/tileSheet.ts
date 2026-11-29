@@ -6,7 +6,7 @@
 // redesigned around one job and one hero visual:
 //
 //   My agent             the agent's portrait in a ring that says what it is doing
-//   Your agent's cards   the showcase: 1 card at S, 3 at M, 5 at L, one card size
+//   Card showcase        the owner's chosen cards: 1 at S, 3 at M, 6 at L, one card size
 //   Ladder               the tier ladder with the agent (and its neighbours) on it
 //   Match history        the last result as a banner, the ones before as chips
 //   Watch live           the arena itself (stills of the real 3D arena)
@@ -43,7 +43,7 @@ import { startChoiceHtml } from "./playTime.js";
 export type Size = "S" | "M" | "L";
 export const SHEET_TILES = ["agent", "collection", "ladder", "history", "watch", "daily", "store", "packs"] as const;
 export type SheetTile = (typeof SHEET_TILES)[number];
-export const TILE_NAME: Record<SheetTile, string> = { agent: "My agent", collection: "Your agent's cards", ladder: "Ladder", history: "Match history", watch: "Watch live", daily: "Earned today", store: "Store", packs: "Packs" };
+export const TILE_NAME: Record<SheetTile, string> = { agent: "My agent", collection: "Card showcase", ladder: "Ladder", history: "Match history", watch: "Watch live", daily: "Earned today", store: "Store", packs: "Packs" };
 
 /** The grid the sheet draws on: the 1440 px Home's unit and gap. */
 export const SHEET_UNIT = 218;
@@ -51,7 +51,9 @@ export const SHEET_GAP = 16;
 
 /** The showcase rule (owner 2026-11-29, point 2): how many of a row of things
  * each size shows. The thing keeps its size at every size of tile. */
-export const SHOW_PER: Record<Size, number> = { S: 1, M: 3, L: 5 };
+export const SHOW_PER: Record<Size, number> = { S: 1, M: 3, L: 6 };
+/** How many cards an owner can pin to the showcase (owner 2026-11-30, point 6: enough to fill L). */
+export const PIN_MAX = 6;
 /** The shelf (Store) shows 1 pack at S, the featured pack at M, and at L the
  * featured pack plus 3 more on a shelf, every pack one size. */
 export const SHELF_PER: Record<Size, number> = { S: 1, M: 1, L: 4 };
@@ -61,9 +63,11 @@ export const AUTO_DWELL_MS = 4000;
 
 /** A card's width at a unit: S's box (the unit less the padding and the
  * header) holds one card's height; M and L reuse the same size. Render 106:
- * the Home's S header wraps "Your agent's cards" to two lines (layout C's rule:
+ * the Home's S header wrapped "Your agent's cards" to two lines (layout C's rule:
  * a long name wraps, never cut), 10 px taller than the sheet's one line, so the
- * card is the unit less 76 px tall (it was 64: S cut the card's foot at 191 px). */
+ * card is the unit less 76 px tall (it was 64: S cut the card's foot at 191 px).
+ * Render 107: the tile is "Card showcase" now (owner 2026-11-30), which may
+ * still wrap at a 191 px unit, and the owner kept the 101 px card (call 1). */
 export const CARD_INSET = 76;
 export const cardW = (unit: number) => Math.floor((unit - CARD_INSET) / 1.4);
 
@@ -77,12 +81,23 @@ const FINISH_TO_REVEAL: Record<string, string> = { standard: "plain", foil: "foi
 const FINISH_RANK: Record<string, number> = { standard: 0, foil: 1, altArt: 2, fullArt: 3, glitch: 4, gold: 5, prototype: 6 };
 const RARITY_RANK: Record<string, number> = { Common: 0, Uncommon: 1, Rare: 2, Mythic: 3 };
 
-export interface ShowCard { cardId: string; name: string; finish: string; rarity: string; acquiredAt: string }
+export interface ShowCard { cardId: string; name: string; finish: string; rarity: string; acquiredAt: string; pinned?: boolean }
 
-/** Which cards the showcase shows (the owner hasn't decided: their own
- * picks, or a fallback). The sheet's fallback, until an owner pins cards:
- * the best finish first, then the rarity, then the newest. */
+/** Which cards the showcase shows (owner 2026-11-30: the owner's chosen
+ * cards). The cards the owner pinned first, in their order, up to PIN_MAX
+ * (six); then the fallback: the best finish, the rarity, the newest. A pin
+ * the owner no longer holds is skipped. `collection.pinned` is a Season 1
+ * field (a list of card ids) the owner API doesn't send yet: without it the
+ * showcase is the fallback alone. */
 export function showcaseCards(d: OwnerData): ShowCard[] {
+  const all = fallbackCards(d);
+  const byId = new Map(all.map((c) => [c.cardId, c]));
+  const pins = [...new Set(d.collection.pinned ?? [])].map((id) => byId.get(id)).filter((c): c is ShowCard => !!c).slice(0, PIN_MAX);
+  const pinned = new Set(pins.map((c) => c.cardId));
+  return [...pins.map((c) => ({ ...c, pinned: true })), ...all.filter((c) => !pinned.has(c.cardId))];
+}
+
+function fallbackCards(d: OwnerData): ShowCard[] {
   return d.collection.cards.map((c) => {
     const copies = (c.copies ?? []) as { finish: string; acquiredAt?: string }[];
     const best = [...copies].sort((a, b) => (FINISH_RANK[b.finish] ?? 0) - (FINISH_RANK[a.finish] ?? 0))[0];
@@ -191,49 +206,50 @@ function agentTile(size: Size, d: OwnerData): string {
   return frame("agent", size, agentBody(size, d).replace(' class="btn pri tune" data-go="agent" data-step="tune" hidden>', ' class="btn tune" data-go="agent" data-step="tune">'));
 }
 
-/* ------------------------------------------------ Your agent's cards */
+/* ----------------------------------------------------- Card showcase */
 
 function cardSlot(i: number, c?: ShowCard): string {
   // The slot names its card (role="img"); the printed face is a picture of it, drawn by the page.
-  return `<div class="cslot" data-card="${i}"${c ? ` title="${esc(c.name)}" role="img" aria-label="${esc(c.name)}"` : ""}><div class="cface" data-i="${i}" aria-hidden="true"></div></div>`;
+  const name = c ? `${c.name}${c.pinned ? ", pinned" : ""}` : "";
+  return `<div class="cslot" data-card="${i}"${c ? ` title="${esc(name)}" role="img" aria-label="${esc(name)}"${c.pinned ? " data-pinned" : ""}` : ""}><div class="cface" data-i="${i}" aria-hidden="true"></div></div>`;
 }
 
-/** The count in Your agent's cards' header at M and L (the set's held of total). */
+/** The cards an owner holds in all, every set (owner 2026-11-30, point 5: the total, "49 cards"; a set's progress is
+ * the binder's). Different cards, as the binder counts them; the copies are in the title. */
+export function cardsOwned(d: OwnerData): { cards: number; copies: number } {
+  return { cards: d.collection.distinctCards ?? d.collection.cards.length, copies: d.collection.cards.reduce((a, c) => a + (c.owned ?? 1), 0) };
+}
+
+/** The count in the Card showcase's header at M and L: the total cards owned. */
 export function collectionHead(size: Size, d: OwnerData): string {
   if (size === "S") return "";
-  const base = d.collection.sets[0]!.base;
-  return `<span class="cnt" data-fact="completion" title="${base.held} of ${base.total} cards in the set">${base.held}<small>/${base.total}</small></span>`;
+  const o = cardsOwned(d);
+  return `<span class="cnt" data-fact="completion" title="${o.cards} different cards, ${o.copies} copies in all">${plural(o.cards, "card")}</span>`;
 }
 
-/** Your agent's cards at one size (render 106: the sheet's frame and the Home's both wrap it). One job, what does my
- * agent have to build from: the showcase is the hero, Season 0's own card faces, 1 at S, 3 at M, 5 at L, one card
- * width at every size (--cw, from the grid's unit); more page through by themselves (AUTO_DWELL_MS a page) with a
- * pause, stopping on hover, focus and touch, still under reduced motion (the owner's showcase rule, WCAG 2.2.2). The
- * order: the owner's pins (when the site has them), else the best finish, the rarity, the newest (showcaseCards). The
- * slots are empty: the page fills each .cface from its card list with the site's face bundle (SITE_FACE). The count is
- * the header's (collectionHead); L's sixth cell is the set's ring and Open the binder. Rare finds and cards by faction
- * are the binder's (PAGE_FACTS, "cards"). */
+/** The Card showcase at one size (render 106; render 107: the owner's 2026-11-30 decisions). One job, show off the
+ * owner's chosen cards: Season 0's own card faces, 1 at S, 3 at M, 6 at L, one card width at every size (--cw, from
+ * the grid's unit); more page through by themselves (AUTO_DWELL_MS a page) with a pause, stopping on hover, focus and
+ * touch, still under reduced motion (the owner's showcase rule, WCAG 2.2.2). The order: the owner's pins (up to six),
+ * then the best finish, the rarity, the newest (showcaseCards). The slots are empty: the page fills each .cface from
+ * its card list with the site's face bundle (SITE_FACE). The header holds the total cards owned (collectionHead); a
+ * set's progress, rare finds and cards by faction are the binder's (PAGE_FACTS, "cards"), behind the tile's arrow. */
 export function collectionBody(size: Size, d: OwnerData): string {
   const cards = showcaseCards(d);
-  const base = d.collection.sets[0]!.base;
-  const pct = Math.round((100 * base.held) / base.total);
   const slots = cards.map((c, i) => cardSlot(i, c));
   const show = (per: number, layout: string) => `<div class="cl-show" data-fact="bestCards" data-show="${cards.length}">${pager("show", per, slots, layout)}</div>`;
   if (size === "S") return show(SHOW_PER.S, "lrow");
   if (size === "M") return show(SHOW_PER.M, "lrow");
   const opened = d.collection.recentPulls.length > 0;
   const waiting = d.packs.unopened.length;
-  const note = `<p class="why cl-note">${opened || !waiting ? "Your agent builds its deck from these; new cards join from its next match." : `Starter cards. The ${plural(waiting, "pack")} waiting add more.`}</p>`;
-  const panel = `<div class="cpanel"><span class="ringc" style="--p:${pct}" role="img" aria-label="${pct}% of the set"><b>${pct}%</b></span><small title="${base.held} of ${base.total} cards in the set">${base.held} of ${base.total}</small>` +
-    (opened || !waiting ? btn("Open the binder", false, "", "cards") : btn("Open packs", false, "", "cards")) + `</div>`;
-  return `<div class="cl-wrap">${show(SHOW_PER.L, "lgrid")}${panel}</div>${note}`;
+  const pins = cards.filter((c) => c.pinned).length;
+  const note = `<p class="why cl-note">${!opened && waiting ? `Starter cards for now. The ${plural(waiting, "pack")} waiting add more.` : pins ? `Your ${plural(pins, "pinned card")} first, then your best finishes.${pins < PIN_MAX ? ` Pin up to ${PIN_MAX} in the binder.` : ""}` : `Your best finishes first. Pin up to ${PIN_MAX} cards in the binder to choose what shows here.`}</p>`;
+  return `<div class="cl-wrap">${show(SHOW_PER.L, "lgrid")}</div>${note}`;
 }
 
 function collectionTile(size: Size, d: OwnerData): string {
   const n = showcaseCards(d).length;
-  // The sheet draws L's button filled for a new player (it is the next step there; the Home's loop owns its one fill).
-  const body = collectionBody(size, d).replace('class="btn" data-go="cards">Open packs', 'class="btn pri" data-go="cards">Open packs');
-  return frame("collection", size, body, ` data-show="${n}"`, collectionHead(size, d));
+  return frame("collection", size, collectionBody(size, d), ` data-show="${n}"`, collectionHead(size, d));
 }
 
 /* ------------------------------------------------------------- Ladder */
@@ -578,7 +594,7 @@ export function tileHtml(tile: SheetTile, size: Size, d: OwnerData, stills: Reco
 /** Each tile's one job and hero, as the sheet's caption (and the write-up). */
 export const TILE_NOTES: Record<SheetTile, { job: string; hero: string; moved: string }> = {
   agent: { job: "Is my agent playing, and how do I steer it?", hero: "The agent's portrait in a ring that is its state: red and \"Live\" while it plays, green when ready, amber when it stopped for a reason.", moved: "Play time and the deck move to Agent (behind the arrow). L keeps the six play styles, now six small cards with an icon each." },
-  collection: { job: "What does my agent have to build from?", hero: "The showcase: Season 0's own card faces, 1 at S, 3 at M, 5 at L, the same size at every size; more page through by themselves (4 s a page), with a pause.", moved: "Rare finds and cards by faction move to the binder. The count is in the header; L's sixth cell is the set's ring and Open the binder." },
+  collection: { job: "Which cards am I showing off?", hero: "The showcase: the owner's chosen cards (up to six pinned, then the best finishes) as Season 0's own card faces, 1 at S, 3 at M, 6 at L, the same size at every size; more page through by themselves (4 s a page), with a pause.", moved: "A set's progress, rare finds and cards by faction move to the binder. The header holds the total cards owned (owner 2026-11-30)." },
   ladder: { job: "Where does my agent stand?", hero: "The tier ladder, Bronze to Mythic, each band as tall as its span of rating, with the agent on it; L names the agents just above and below on the rail itself. S has no ladder (owner 2026-11-29): the rating, the tier, the place and the points to the next tier.", moved: "The 30-day rating chart and the form chips move to Results (one hero; the chart was the owner's point 8, so this is call 3)." },
   history: { job: "How did the last match go?", hero: "The last result as a banner in its colour, both agents' portraits facing; the matches before as a strip of W / L chips.", moved: "The per-match rows (paid, rating) move to Results; the banner keeps the last match's own numbers." },
   watch: { job: "What is on right now?", hero: "The arena itself: stills of the real 3D arena in its tile mode (a real replay), never a drawing of it.", moved: "Also live and the play-by-play move to Watch; the tile keeps a count of the other matches." },
@@ -681,7 +697,7 @@ export const WATCH_CSS = `
 `;
 
 export const PAGER_CSS = `
-/* The showcase and the shelf (render 106 on the Home): a pager of same-size things, shared by Your agent's cards and
+/* The showcase and the shelf (render 106 on the Home): a pager of same-size things, shared by the Card showcase and
    (next) the Store's shelf. */
 .pager { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 12px; outline-offset: 2px; }
 .pager .track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
@@ -696,29 +712,21 @@ export const PAGER_CSS = `
 `;
 
 export const COLLECTION_CSS = `
-/* Your agent's cards (render 106 on the Home): the showcase is the hero. One card width at every size, from the grid's
+/* The Card showcase (render 106 on the Home; render 107 renamed, owner 2026-11-30): the showcase is the hero. One card width at every size, from the grid's
    unit: the card is as tall as S's box under its two-line header (unit - CARD_INSET), so M and L draw the same card. */
 .cslot { width: var(--cw); flex: none; }
 .cslot .cface { width: var(--cw); }
 .tile[data-tile="collection"] { --cw: calc((var(--unit, ${SHEET_UNIT}px) - ${CARD_INSET}px) / 1.4); }
 .cnt { font: 700 13px var(--sans); color: var(--ink); } .cnt small { font-weight: 400; }
 .cl-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
-.cpanel { position: absolute; top: calc(var(--cw) * 1.4 + 8px); left: calc((100% - var(--pg-gut) - 3 * var(--cw) - 16px) / 2 + 2 * (var(--cw) + 8px)); width: var(--cw); height: calc(var(--cw) * 1.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 12px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--glass-edge); padding: 6px; }
-.cpanel .btn { padding: 5px 8px; font-size: 12px; white-space: normal; }
-.cpanel small { line-height: 1.25; font-size: 11.5px; }
-/* The ring scales with the card, so the cell holds the ring, the count and a two-line button at a 191 px unit. */
-.cpanel .ringc { width: calc(var(--cw) * .5); height: calc(var(--cw) * .5); flex: none; }
 .cl-note { padding-right: 40px; }
-.ringc { --c: #7c5cff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 74%); mask: radial-gradient(closest-side, transparent 72%, #000 74%); position: relative; }
-.ringc b { position: absolute; font-size: 13px; }
-.cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
 .cslot { border-radius: calc(var(--cw) * .05); }
 .cl-show { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; }
 .cl-show .pager { min-width: 0; }
 .cl-wrap .cl-show, .cl-wrap .pager { flex: 1; }
 .tile[data-tile="collection"].s-S .pager .pgp { justify-content: center; }
 /* M and L (render 106, the design review): the cards centred in the room left of the pager's control gutter, not
-   hugging the left with an empty band on the right; L's sixth cell follows the grid's third column. */
+   hugging the left with an empty band on the right. Render 107: L shows six cards (owner 2026-11-30), no set ring. */
 .tile[data-tile="collection"] { --pg-gut: 30px; }
 .tile[data-tile="collection"]:is(.s-M, .s-L) .pager .pgp { justify-content: center; padding-right: var(--pg-gut); box-sizing: border-box; }
 `;
@@ -825,7 +833,12 @@ export const HISTORY_CSS = `
 .hi-m .banner { justify-content: center; }
 .hi-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
 .hi-l { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; } .hi-l .banner { flex: 1 1 auto; min-height: 0; justify-content: center; }
-.hi-s.new { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; } .hi-s.new .banner { flex: 1 0 auto; justify-content: center; } .hi-m.new .banner .bw { font-size: 24px; }
+.hi-s.new { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; } .hi-s.new .banner { flex: 1 0 auto; justify-content: center; }
+/* Render 107 (the design review, phone): a new player's S word was 28 px over three lines, the largest type on the
+   phone's Home, outweighing My agent's Start (the loop's first step). It is a status, not a result: 20 px, two lines. */
+.hi-s.new .banner .bw { font-size: 20px; line-height: 1.15; }
+/* S keeps the word alone on screen (the button under it says what to do); the line stays for screen readers. */
+.tile .tb .hi-s.new .banner small { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .hi-m.new .banner .bw { font-size: 24px; }
 .hi-l.new .banner { flex: 1 0 auto; }
 .strip { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .chips { display: grid; grid-template-columns: repeat(5, 26px); gap: 5px; } .chips.l { grid-template-columns: repeat(10, minmax(0, 1fr)); }
@@ -1070,7 +1083,7 @@ ${SHEET_CSS}
 <div class="top"><div><h1>Season 1 Home: the tile sheet</h1></div></div>
 <div class="sheet-intro"><p>A design sheet, not the Home: nothing on it is built into <code>home.html</code>. Render session 101, the owner's 2026-11-29 entry "every tile gets serious thought", step (b). Every board tile of layout C at S, M and L on the 1440 px grid (unit ${SHEET_UNIT} px), for the two owners in the Season 0 snapshot. Mark it up; the approved tiles are built two or three at a time.</p>
 <ul><li><b>One job, one hero.</b> Each tile's facts support its picture; what doesn't serve the job moves to the page behind the arrow (named under each tile).</li>
-<li><b>The showcase rule.</b> Your agent's cards: 1 at S, 3 at M, 5 at L, every card ${cardW(SHEET_UNIT)} px wide at all three; more page through. The Store's shelf the same, its packs one size.</li>
+<li><b>The showcase rule.</b> Card showcase: 1 at S, 3 at M, 6 at L, every card ${cardW(SHEET_UNIT)} px wide at all three; more page through. The Store's shelf the same, its packs one size.</li>
 <li><b>Moving by itself.</b> A row that pages by itself waits ${AUTO_DWELL_MS / 1000} s a page, stops on hover, focus or touch, has a pause button, and never moves under reduced motion. Nothing else on the sheet moves.</li>
 <li><b>Watch live</b> is the real 3D arena (stills from its tile mode, of a captured replay: its names are that replay's, not the live match's). Its placement, render 100's call 1, is drawn as four whole boards at the end.</li></ul></div>
 ${sections}
