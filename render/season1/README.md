@@ -148,3 +148,13 @@ takeover, from the stack the tear leaves. Written up in `PACKS.md`, "The reveal"
   `flash/sample.ts --runs open=0@best[:reduced]` (the whole opening to the summary; the clock now paused, see FLASH.md).
 
     node render/season1/ci/pack-reveal-check.mjs          # -> progress/render/evidence/season1-pack-reveal-s98/
+
+## The design review (render session 99)
+
+The owner's standing review (`progress/render/design-review.md`) gets its evidence from one script: the Home's eleven
+screens (Nova and Wren, light and dark, 1440 px and a phone, plus all S / M / L) as stills, squint and greyscale
+stills, the type as computed (families, weights, sizes, uppercase, line height), each control's edge against the
+glass and the text's contrast from the pixels, and how many filled primary buttons the board shows. It reports;
+`review.md` beside its output judges. The Home keeps one filled primary (`ONE_PRIMARY_JS` in `src/homePage.ts`).
+
+    node render/season1/ci/design-review.mjs progress/render/evidence/season1-design-review-s99/after
