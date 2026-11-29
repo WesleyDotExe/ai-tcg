@@ -1,0 +1,65 @@
+
+=== light ===
+PASS unit 191px, served: S, M and L fit their boxes, nothing spills
+PASS unit 191px, new: S, M and L fit their boxes, nothing spills
+PASS unit 191px, first: S, M and L fit their boxes, nothing spills
+PASS unit 191px, every-result: S, M and L fit their boxes, nothing spills
+PASS unit 191px, two-agents: S, M and L fit their boxes, nothing spills
+PASS unit 191px, losing-day: S, M and L fit their boxes, nothing spills
+PASS unit 191px, long-names: S, M and L fit their boxes, nothing spills
+PASS unit 218px, served: S, M and L fit their boxes, nothing spills
+PASS unit 218px, new: S, M and L fit their boxes, nothing spills
+PASS unit 218px, first: S, M and L fit their boxes, nothing spills
+PASS unit 218px, every-result: S, M and L fit their boxes, nothing spills
+PASS unit 218px, two-agents: S, M and L fit their boxes, nothing spills
+PASS unit 218px, losing-day: S, M and L fit their boxes, nothing spills
+PASS unit 218px, long-names: S, M and L fit their boxes, nothing spills
+PASS unit 231px, served: S, M and L fit their boxes, nothing spills
+PASS unit 231px, new: S, M and L fit their boxes, nothing spills
+PASS unit 231px, first: S, M and L fit their boxes, nothing spills
+PASS unit 231px, every-result: S, M and L fit their boxes, nothing spills
+PASS unit 231px, two-agents: S, M and L fit their boxes, nothing spills
+PASS unit 231px, losing-day: S, M and L fit their boxes, nothing spills
+PASS unit 231px, long-names: S, M and L fit their boxes, nothing spills
+PASS served: every size leads with the last match as a win banner ("Won"), inside the tile, no line cut without its title
+PASS served: the matches before it as chips, never the last again: S none, M 5, L 5 (L W W W W), inside the tile
+PASS served: L has Replay only when the last match's replay was kept (0), M and S none
+PASS served: no per-match rows on the tile (they moved to Results)
+PASS new: every size leads with the last match as a none banner ("No match yet"), inside the tile, no line cut without its title
+PASS new: the matches before it as chips, never the last again: S none, M 0, L 0 (none), inside the tile
+PASS new: L has Replay only when the last match's replay was kept (0), M and S none
+PASS new: no per-match rows on the tile (they moved to Results)
+PASS first: every size leads with the last match as a win banner ("Won"), inside the tile, no line cut without its title
+PASS first: the matches before it as chips, never the last again: S none, M 0, L 0 (none), inside the tile
+PASS first: L has Replay only when the last match's replay was kept (1), M and S none
+PASS first: no per-match rows on the tile (they moved to Results)
+PASS every-result: every size leads with the last match as a void banner ("Cancelled"), inside the tile, no line cut without its title
+PASS every-result: the matches before it as chips, never the last again: S none, M 5, L 6 (A D A L W W), inside the tile
+PASS every-result: L has Replay only when the last match's replay was kept (1), M and S none
+PASS every-result: no per-match rows on the tile (they moved to Results)
+PASS two-agents: every size leads with the last match as a win banner ("Won"), inside the tile, no line cut without its title
+PASS two-agents: the matches before it as chips, never the last again: S none, M 5, L 5 (L W W W W), inside the tile
+PASS two-agents: L has Replay only when the last match's replay was kept (0), M and S none
+PASS two-agents: no per-match rows on the tile (they moved to Results)
+PASS losing-day: every size leads with the last match as a loss banner ("Lost"), inside the tile, no line cut without its title
+PASS losing-day: the matches before it as chips, never the last again: S none, M 5, L 6 (L L L L L L), inside the tile
+PASS losing-day: L has Replay only when the last match's replay was kept (1), M and S none
+PASS losing-day: no per-match rows on the tile (they moved to Results)
+PASS long-names: every size leads with the last match as a win banner ("Won"), inside the tile, no line cut without its title
+PASS long-names: the matches before it as chips, never the last again: S none, M 3, L 3 (L A W), inside the tile
+PASS long-names: L has Replay only when the last match's replay was kept (1), M and S none
+PASS long-names: no per-match rows on the tile (they moved to Results)
+PASS light: no tile is the hero panel (63 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, matchStrip "Before that")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, matchStrip "Before that")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, matchStrip "Before that")
+
+=== dark ===
+PASS dark: no tile is the hero panel (63 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.3:1, lastResult "Won")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.4:1, lastResult "Won")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.3:1, lastResult "Start your agent: its first ")
+PASS no page errors
+PASS no outside requests
+
+59 PASS, 0 FAIL

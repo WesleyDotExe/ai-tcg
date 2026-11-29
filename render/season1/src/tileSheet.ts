@@ -38,6 +38,7 @@ import { cardFaceOf } from "../../src/packOpening.js";
 import { TICK, agentState, climbOf, dayMost, featured, homeArt, isPlaced, placementOf, resultOf, sealedPack, styleTag, when, type HomeData, type OwnerData } from "./homeFacts.js";
 import { bCss } from "./homeMockupB.js";
 import { packCss, packHtml } from "./packWrapper.js";
+import { startChoiceHtml } from "./playTime.js";
 
 export type Size = "S" | "M" | "L";
 export const SHEET_TILES = ["agent", "collection", "ladder", "history", "watch", "daily", "store", "packs"] as const;
@@ -59,8 +60,12 @@ export const SHELF_PER: Record<Size, number> = { S: 1, M: 1, L: 4 };
 export const AUTO_DWELL_MS = 4000;
 
 /** A card's width at a unit: S's box (the unit less the padding and the
- * header) holds one card's height; M and L reuse the same size. */
-export const cardW = (unit: number) => Math.floor((unit - 64) / 1.4);
+ * header) holds one card's height; M and L reuse the same size. Render 106:
+ * the Home's S header wraps "Your agent's cards" to two lines (layout C's rule:
+ * a long name wraps, never cut), 10 px taller than the sheet's one line, so the
+ * card is the unit less 76 px tall (it was 64: S cut the card's foot at 191 px). */
+export const CARD_INSET = 76;
+export const cardW = (unit: number) => Math.floor((unit - CARD_INSET) / 1.4);
 
 /* ------------------------------------------------------------ helpers */
 
@@ -154,7 +159,7 @@ export function agentBody(size: Size, d: OwnerData): string {
   const tone = a.tone;
   const action = a.action === "Stop"
     ? `<button type="button" class="btn">Stop</button><button type="button" class="btn pri tune" data-go="agent" data-step="tune" hidden>Tune</button>`
-    : `<button type="button" class="btn pri" data-step="start"${ag ? "" : ' data-go="agent"'}>${esc(a.action)}</button>`;
+    : `<button type="button" class="btn pri" data-step="start"${ag ? "" : ' data-go="agent"'}>${esc(a.action)}</button>${ag ? startChoiceHtml(d, esc) : ""}`;
   const foot = `<div class="foot" data-fact="startStop">${action}</div>`;
   const nm = `<p class="ag-nm" data-fact="agentName"><b class="big nm${name.length > 16 ? " long" : ""}" title="${esc(name)}">${esc(name)}</b></p>`;
   const why = size === "S" ? "" : size === "M" ? a.short : a.why;
@@ -188,23 +193,47 @@ function agentTile(size: Size, d: OwnerData): string {
 
 /* ------------------------------------------------ Your agent's cards */
 
-function cardSlot(i: number): string {
-  return `<div class="cslot" data-card="${i}"><div class="cface" data-i="${i}"></div></div>`;
+function cardSlot(i: number, c?: ShowCard): string {
+  // The slot names its card (role="img"); the printed face is a picture of it, drawn by the page.
+  return `<div class="cslot" data-card="${i}"${c ? ` title="${esc(c.name)}" role="img" aria-label="${esc(c.name)}"` : ""}><div class="cface" data-i="${i}" aria-hidden="true"></div></div>`;
+}
+
+/** The count in Your agent's cards' header at M and L (the set's held of total). */
+export function collectionHead(size: Size, d: OwnerData): string {
+  if (size === "S") return "";
+  const base = d.collection.sets[0]!.base;
+  return `<span class="cnt" data-fact="completion" title="${base.held} of ${base.total} cards in the set">${base.held}<small>/${base.total}</small></span>`;
+}
+
+/** Your agent's cards at one size (render 106: the sheet's frame and the Home's both wrap it). One job, what does my
+ * agent have to build from: the showcase is the hero, Season 0's own card faces, 1 at S, 3 at M, 5 at L, one card
+ * width at every size (--cw, from the grid's unit); more page through by themselves (AUTO_DWELL_MS a page) with a
+ * pause, stopping on hover, focus and touch, still under reduced motion (the owner's showcase rule, WCAG 2.2.2). The
+ * order: the owner's pins (when the site has them), else the best finish, the rarity, the newest (showcaseCards). The
+ * slots are empty: the page fills each .cface from its card list with the site's face bundle (SITE_FACE). The count is
+ * the header's (collectionHead); L's sixth cell is the set's ring and Open the binder. Rare finds and cards by faction
+ * are the binder's (PAGE_FACTS, "cards"). */
+export function collectionBody(size: Size, d: OwnerData): string {
+  const cards = showcaseCards(d);
+  const base = d.collection.sets[0]!.base;
+  const pct = Math.round((100 * base.held) / base.total);
+  const slots = cards.map((c, i) => cardSlot(i, c));
+  const show = (per: number, layout: string) => `<div class="cl-show" data-fact="bestCards" data-show="${cards.length}">${pager("show", per, slots, layout)}</div>`;
+  if (size === "S") return show(SHOW_PER.S, "lrow");
+  if (size === "M") return show(SHOW_PER.M, "lrow");
+  const opened = d.collection.recentPulls.length > 0;
+  const waiting = d.packs.unopened.length;
+  const note = `<p class="why cl-note">${opened || !waiting ? "Your agent builds its deck from these; new cards join from its next match." : `Starter cards. The ${plural(waiting, "pack")} waiting add more.`}</p>`;
+  const panel = `<div class="cpanel"><span class="ringc" style="--p:${pct}" role="img" aria-label="${pct}% of the set"><b>${pct}%</b></span><small title="${base.held} of ${base.total} cards in the set">${base.held} of ${base.total}</small>` +
+    (opened || !waiting ? btn("Open the binder", false, "", "cards") : btn("Open packs", false, "", "cards")) + `</div>`;
+  return `<div class="cl-wrap">${show(SHOW_PER.L, "lgrid")}${panel}</div>${note}`;
 }
 
 function collectionTile(size: Size, d: OwnerData): string {
-  const cards = showcaseCards(d);
-  const base = d.collection.sets[0]!.base;
-  const owned = d.collection.distinctCards;
-  const pct = Math.round((100 * base.held) / base.total);
-  const slots = cards.map((_, i) => cardSlot(i));
-  const head = `<span class="cnt" title="${owned} of ${base.total} cards">${owned}<small>/${base.total}</small></span>`;
-  const opened = d.collection.recentPulls.length > 0;
-  const note = `<p class="why cl-note">${opened ? "Your agent builds its deck from these; new cards join from its next match." : `Starter cards. The ${plural(d.packs.unopened.length, "pack")} waiting add more.`}</p>`;
-  if (size === "S") return frame("collection", "S", pager("show", 1, slots, "lrow"), ` data-show="${cards.length}"`);
-  if (size === "M") return frame("collection", "M", pager("show", 3, slots, "lrow"), ` data-show="${cards.length}"`, head);
-  const panel = `<div class="cpanel"><span class="ringc" style="--p:${pct}"><b>${pct}%</b></span><small>${owned} of ${base.total} in the set</small>${btn(opened ? "Open the binder" : "Open packs", !opened)}</div>`;
-  return frame("collection", "L", `<div class="cl-wrap">${pager("show", 5, slots, "lgrid")}${panel}</div>${note}`, ` data-show="${cards.length}"`, head);
+  const n = showcaseCards(d).length;
+  // The sheet draws L's button filled for a new player (it is the next step there; the Home's loop owns its one fill).
+  const body = collectionBody(size, d).replace('class="btn" data-go="cards">Open packs', 'class="btn pri" data-go="cards">Open packs');
+  return frame("collection", size, body, ` data-show="${n}"`, collectionHead(size, d));
 }
 
 /* ------------------------------------------------------------- Ladder */
@@ -651,6 +680,49 @@ export const WATCH_CSS = `
 .tile[data-tile="watch"].s-S .foot .btn { width: 100%; }
 `;
 
+export const PAGER_CSS = `
+/* The showcase and the shelf (render 106 on the Home): a pager of same-size things, shared by Your agent's cards and
+   (next) the Store's shelf. */
+.pager { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 12px; outline-offset: 2px; }
+.pager .track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
+.pager .pgp { flex: 0 0 100%; min-width: 0; display: flex; gap: 8px; align-items: flex-start; justify-content: flex-start; }
+.pager.lgrid .pgp { display: grid; grid-template-columns: repeat(3, var(--cw)); grid-auto-rows: calc(var(--cw) * 1.4); gap: 8px; align-content: start; }
+/* The pager's controls sit in the gutter beside the things, never over them. */
+.pctl { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.pz { width: 24px; height: 24px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
+.pz .i-play { display: none; } .pz[aria-pressed="true"] .i-pause { display: none; } .pz[aria-pressed="true"] .i-play { display: block; }
+.pnum { font: 700 11px var(--sans); color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .pager .track { transition: none; } }
+`;
+
+export const COLLECTION_CSS = `
+/* Your agent's cards (render 106 on the Home): the showcase is the hero. One card width at every size, from the grid's
+   unit: the card is as tall as S's box under its two-line header (unit - CARD_INSET), so M and L draw the same card. */
+.cslot { width: var(--cw); flex: none; }
+.cslot .cface { width: var(--cw); }
+.tile[data-tile="collection"] { --cw: calc((var(--unit, ${SHEET_UNIT}px) - ${CARD_INSET}px) / 1.4); }
+.cnt { font: 700 13px var(--sans); color: var(--ink); } .cnt small { font-weight: 400; }
+.cl-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
+.cpanel { position: absolute; top: calc(var(--cw) * 1.4 + 8px); left: calc((100% - var(--pg-gut) - 3 * var(--cw) - 16px) / 2 + 2 * (var(--cw) + 8px)); width: var(--cw); height: calc(var(--cw) * 1.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 12px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--glass-edge); padding: 6px; }
+.cpanel .btn { padding: 5px 8px; font-size: 12px; white-space: normal; }
+.cpanel small { line-height: 1.25; font-size: 11.5px; }
+/* The ring scales with the card, so the cell holds the ring, the count and a two-line button at a 191 px unit. */
+.cpanel .ringc { width: calc(var(--cw) * .5); height: calc(var(--cw) * .5); flex: none; }
+.cl-note { padding-right: 40px; }
+.ringc { --c: #7c5cff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 74%); mask: radial-gradient(closest-side, transparent 72%, #000 74%); position: relative; }
+.ringc b { position: absolute; font-size: 13px; }
+.cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
+.cslot { border-radius: calc(var(--cw) * .05); }
+.cl-show { flex: 1 1 auto; min-height: 0; min-width: 0; display: flex; }
+.cl-show .pager { min-width: 0; }
+.cl-wrap .cl-show, .cl-wrap .pager { flex: 1; }
+.tile[data-tile="collection"].s-S .pager .pgp { justify-content: center; }
+/* M and L (render 106, the design review): the cards centred in the room left of the pager's control gutter, not
+   hugging the left with an empty band on the right; L's sixth cell follows the grid's third column. */
+.tile[data-tile="collection"] { --pg-gut: 30px; }
+.tile[data-tile="collection"]:is(.s-M, .s-L) .pager .pgp { justify-content: center; padding-right: var(--pg-gut); box-sizing: border-box; }
+`;
+
 export const AGENT_CSS = `
 /* My agent (render 105 on the Home): the portrait in its state ring is the hero. Its size is a share of the grid's
    unit (--unit), so it fits the tile at 191, 218 and 231 px alike. The ring is still (owner 2026-11-29, call 5). */
@@ -683,6 +755,21 @@ export const AGENT_CSS = `
 .ag-s .ag-st { align-items: center; } .ag-s .pill2 { font-size: 11.5px; padding: 0 8px; }
 .ag-s .ag-ps { justify-content: center; font-size: 12.5px; gap: 5px; max-width: 100%; } .tile[data-tile="agent"] .ag-s .ag-ps span { min-width: 0; font-size: 12px; }
 .tile[data-tile="agent"].s-S .foot { justify-content: center; margin-top: 0; }
+/* Start's play time (owner 2026-11-30, call 4): a small line under Start shows the choice (until today's rewards are
+   done, by default) and changes it; Start itself starts at once. A native select: one tap, the system's list on a phone. */
+/* S: the line under Start, the tile 3 px tighter and the portrait smaller to make its room at a 191 px unit. M and L:
+   the line beside Start (under the state), so L's six cards keep their two-line tags. */
+.tile[data-tile="agent"] .foot:has(.ptl) { flex-wrap: nowrap; align-items: center; gap: 6px; }
+.tile[data-tile="agent"] .foot:has(.ptl) .btn { flex: none; }
+.tile[data-tile="agent"].s-S .foot:has(.ptl) { flex-direction: column; gap: 0; }
+.tile[data-tile="agent"].s-S:has(.ptl) .ag-s { gap: 3px; } .tile[data-tile="agent"].s-S:has(.ptl) .ag-s .port { --px: calc(var(--unit, 218px) * .22); }
+.tile[data-tile="agent"].s-S .ptl select { min-height: 22px; padding: 0 14px 0 2px; font-size: 11.5px; background-position: calc(100% - 7px) 55%, calc(100% - 3px) 55%; }
+.tile[data-tile="agent"] .ptl { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; position: relative; }
+.tile[data-tile="agent"] .ptl select { appearance: none; -webkit-appearance: none; max-width: 100%; min-height: 24px; margin: 0; padding: 2px 18px 2px 4px; border: 0; border-radius: 8px; background: transparent; font: 400 12px var(--sans); color: var(--muted); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 9px) 55%, calc(100% - 5px) 55%; background-size: 4px 4px; background-repeat: no-repeat; }
+.tile[data-tile="agent"] .ptl select:hover { color: var(--ink); background-color: var(--soft); }
+.tile[data-tile="agent"] .ptl select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tile[data-tile="agent"] .ptl option { color: #111; background: #fff; }
 .tile[data-tile="agent"].s-S .foot .btn { padding: 5px 14px; }
 /* M: the portrait as tall as the tile allows, the name, state, style and buttons beside it. */
 .ag-m, .ag-top { display: flex; gap: 14px; align-items: center; min-width: 0; }
@@ -809,30 +896,8 @@ small { font-size: 12px; color: var(--muted); }
 .pill2.warn { color: color-mix(in srgb, var(--warn) 50%, var(--ink)); background: color-mix(in srgb, var(--warn) 16%, transparent); }
 .pill2.off { color: var(--muted); background: var(--soft); }
 .livebadge { font: 700 11px var(--sans); color: #fff; background: #c81e45; padding: 2px 8px; border-radius: 999px; }
-/* The showcase and the shelf: a pager of same-size things. */
-.pager { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 12px; outline-offset: 2px; }
-.pager .track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
-.pager .pgp { flex: 0 0 100%; min-width: 0; display: flex; gap: 8px; align-items: flex-start; justify-content: flex-start; }
-.pager.lgrid .pgp { display: grid; grid-template-columns: repeat(3, var(--cw)); grid-auto-rows: calc(var(--cw) * 1.4); gap: 8px; align-content: start; }
-/* The pager's controls sit in the gutter beside the things, never over them. */
-.pctl { position: absolute; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
-.pz { width: 24px; height: 24px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
-.pz .i-play { display: none; } .pz[aria-pressed="true"] .i-pause { display: none; } .pz[aria-pressed="true"] .i-play { display: block; }
-.pnum { font: 700 11px var(--sans); color: var(--muted); }
-.cslot { width: var(--cw); flex: none; }
-.cslot .cface { width: var(--cw); }
-.tile[data-tile="collection"] { --cw: ${cardW(SHEET_UNIT)}px; }
-.tile[data-tile="collection"].s-S .pager .pgp { justify-content: center; }
-.cnt { font: 700 13px var(--sans); color: var(--ink); } .cnt small { font-weight: 400; }
-.cl-wrap { position: relative; flex: 1; min-height: 0; display: flex; }
-.cl-wrap .pager { flex: 1; }
-.cpanel { position: absolute; top: calc(var(--cw) * 1.4 + 8px); left: calc((var(--cw) + 8px) * 2); width: var(--cw); height: calc(var(--cw) * 1.4); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; border-radius: 12px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--glass-edge); padding: 6px; }
-.cpanel .btn { padding: 5px 8px; font-size: 12px; white-space: normal; }
-.cpanel small { line-height: 1.25; font-size: 11.5px; }
-.cl-note { padding-right: 40px; }
-.ringc { --c: #7c5cff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 74%); mask: radial-gradient(closest-side, transparent 72%, #000 74%); position: relative; }
-.ringc b { position: absolute; font-size: 13px; }
-.cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
+${PAGER_CSS}
+${COLLECTION_CSS}
 ${LADDER_CSS}
 ${AGENT_CSS}
 ${HISTORY_CSS}
@@ -874,49 +939,72 @@ ${DAILY_CSS}
 @media (prefers-reduced-motion: reduce) { .pager .track { transition: none; } .sty:hover { transform: none; } }
 `;
 
+/** The pagers and the card faces, shared by the sheet and the Home (render 106): window.S1_PAGER.faces(root, cardsOf)
+ * fills every empty .cface[data-i] under root from its list (cardsOf(el), the card objects faceCards makes) with the
+ * site's face bundle (window.SITE_FACE); .init(root) starts every pager under root. A pager waits AUTO_DWELL_MS a page,
+ * stops on hover, focus and touch, has a pause button, pages by wheel, swipe and the arrow keys, and never moves by
+ * itself under reduced motion. The Home redraws its board, so a pager whose element has left the page stops. */
+export const PAGER_JS = String.raw`
+window.S1_PAGER = (function () {
+  var DWELL = ${AUTO_DWELL_MS};
+  function faces(root, cardsOf) {
+    var F = window.SITE_FACE;
+    root.querySelectorAll('.cface[data-i]').forEach(function (el) {
+      if (el.dataset.drawn) return;
+      var list = cardsOf(el) || [];
+      var c = list[+el.getAttribute('data-i')];
+      if (c && F) { el.innerHTML = F.packFaceHtml(c, { settled: true }, 'S0'); el.dataset.drawn = '1'; }
+      el.setAttribute('data-finish', c ? c.finish : '');
+    });
+  }
+  function init(root) {
+    var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    root.querySelectorAll('.pager').forEach(function (p) {
+      if (p.dataset.ready) return;
+      p.dataset.ready = '1';
+      var n = +p.dataset.pages, i = 0, held = false, paused = reduce, timer = null;
+      var track = p.querySelector('.track'), pz = p.querySelector('.pz'), num = p.querySelector('.pnum');
+      p.dataset.page = '0'; p.dataset.auto = paused ? 'off' : 'on';
+      function go(k) {
+        i = ((k % n) + n) % n; p.dataset.page = String(i);
+        track.style.transform = 'translateX(' + (-100 * i) + '%)';
+        track.querySelectorAll('.pgp').forEach(function (g, j) { g.setAttribute('aria-hidden', j === i ? 'false' : 'true'); if (j === i) g.removeAttribute('inert'); else g.setAttribute('inert', ''); });
+        if (num) num.textContent = (i + 1) + '/' + n;
+      }
+      function tick() { clearTimeout(timer); if (n > 1 && !paused && !held) timer = setTimeout(function () { if (!p.isConnected) return; go(i + 1); tick(); }, DWELL); }
+      if (n < 2 || p.closest('.bwrap')) return; // a board preview is a still of the layout: it never pages
+      track.querySelectorAll('.pgp').forEach(function (g, j) { if (j) g.setAttribute('inert', ''); });
+      pz.addEventListener('click', function () { paused = !paused; pz.setAttribute('aria-pressed', String(paused)); pz.setAttribute('aria-label', paused ? 'Play' : 'Pause'); p.dataset.auto = paused ? 'off' : 'on'; tick(); });
+      function hold(on) { held = on; p.dataset.held = on ? '1' : ''; if (on) clearTimeout(timer); else tick(); }
+      p.addEventListener('pointerenter', function () { hold(true); });
+      p.addEventListener('pointerleave', function () { hold(false); });
+      p.addEventListener('focusin', function () { hold(true); });
+      p.addEventListener('focusout', function () { hold(false); });
+      p.addEventListener('touchstart', function () { hold(true); }, { passive: true });
+      var acc = 0, last = 0;
+      p.addEventListener('wheel', function (e) {
+        var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+        if (!dx) return; e.preventDefault();
+        var now = Date.now(); if (now - last > 400) acc = 0; acc += dx;
+        if (Math.abs(acc) > 40 && now - last > 350) { go(i + (acc > 0 ? 1 : -1)); acc = 0; last = now; }
+      }, { passive: false });
+      var sx = null;
+      p.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+      p.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 30) go(i + (e.clientX < sx ? 1 : -1)); sx = null; });
+      p.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); } });
+      tick();
+    });
+  }
+  return { faces: faces, init: init };
+})();
+`;
+
 /** The page's script: the card faces, the pagers, the theme. */
 const SHEET_JS = String.raw`
 (function () {
-  var F = window.SITE_FACE, D = window.__SHEET;
-  document.querySelectorAll('.cface[data-i]').forEach(function (el) {
-    var owner = el.closest('[data-owner]').getAttribute('data-owner');
-    var c = D.cards[owner][+el.getAttribute('data-i')];
-    if (c && F) el.innerHTML = F.packFaceHtml(c, { settled: true }, 'S0');
-    el.setAttribute('data-finish', c ? c.finish : '');
-  });
-  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var DWELL = ${AUTO_DWELL_MS};
-  document.querySelectorAll('.pager').forEach(function (p) {
-    var n = +p.dataset.pages, i = 0, held = false, paused = reduce, timer = null;
-    var track = p.querySelector('.track'), pz = p.querySelector('.pz'), num = p.querySelector('.pnum');
-    p.dataset.page = '0'; p.dataset.auto = paused ? 'off' : 'on';
-    function go(k) {
-      i = ((k % n) + n) % n; p.dataset.page = String(i);
-      track.style.transform = 'translateX(' + (-100 * i) + '%)';
-      track.querySelectorAll('.pgp').forEach(function (g, j) { g.setAttribute('aria-hidden', j === i ? 'false' : 'true'); });
-      if (num) num.textContent = (i + 1) + '/' + n;
-    }
-    function tick() { clearTimeout(timer); if (n > 1 && !paused && !held) timer = setTimeout(function () { go(i + 1); tick(); }, DWELL); }
-    if (n < 2 || p.closest('.bwrap')) return; // a board preview is a still of the layout: it never pages
-    pz.addEventListener('click', function () { paused = !paused; pz.setAttribute('aria-pressed', String(paused)); pz.setAttribute('aria-label', paused ? 'Play' : 'Pause'); p.dataset.auto = paused ? 'off' : 'on'; tick(); });
-    p.addEventListener('pointerenter', function () { held = true; p.dataset.held = '1'; clearTimeout(timer); });
-    p.addEventListener('pointerleave', function () { held = false; p.dataset.held = ''; tick(); });
-    p.addEventListener('focusin', function () { held = true; p.dataset.held = '1'; clearTimeout(timer); });
-    p.addEventListener('focusout', function () { held = false; p.dataset.held = ''; tick(); });
-    p.addEventListener('touchstart', function () { held = true; p.dataset.held = '1'; clearTimeout(timer); }, { passive: true });
-    var acc = 0, last = 0;
-    p.addEventListener('wheel', function (e) {
-      var dx = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
-      if (!dx) return; e.preventDefault();
-      var now = Date.now(); if (now - last > 400) acc = 0; acc += dx;
-      if (Math.abs(acc) > 40 && now - last > 350) { go(i + (acc > 0 ? 1 : -1)); acc = 0; last = now; }
-    }, { passive: false });
-    var sx = null;
-    p.addEventListener('pointerdown', function (e) { sx = e.clientX; });
-    p.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 30) go(i + (e.clientX < sx ? 1 : -1)); sx = null; });
-    p.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { go(i + 1); e.preventDefault(); } if (e.key === 'ArrowLeft') { go(i - 1); e.preventDefault(); } });
-    tick();
-  });
+  var D = window.__SHEET;
+  S1_PAGER.faces(document, function (el) { return D.cards[el.closest('[data-owner]').getAttribute('data-owner')]; });
+  S1_PAGER.init(document);
   var root = document.documentElement;
   var q = new URLSearchParams(location.search);
   function theme(t) { root.setAttribute('data-theme', t); document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-btn') === t)); }); }
@@ -991,6 +1079,7 @@ ${sections}
 ${art.defs}
 <script>window.__SHEET = ${JSON.stringify({ cards }).replace(/</g, "\\u003c")};</script>
 <script src="card-face.js"></script>
+<script>${PAGER_JS}</script>
 <script>${SHEET_JS}</script>
 </body></html>`;
 }

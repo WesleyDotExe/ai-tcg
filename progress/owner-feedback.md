@@ -5519,7 +5519,7 @@ Next session: step (c) continues with My agent, then Your agent's cards, Store a
 
 ---
 
-## 2026-11-30 — Owner: render session 105's four calls (My agent built): 1–3 as recommended; Start's play time changes (no "no limit")
+## 2026-11-30 — Owner: render session 105's four calls (My agent built): 1–3 as recommended; Start's play time changes (no "no limit") (HANDLED 2026-11-30, render session 106: 1-3 kept as built, nothing to change. 4 built for the render lane: `render/season1/src/playTime.ts`; no "no limit"; until today's rewards are done (the default), 15, 30, 60 min; Start starts at once; a small line by Start shows and changes the choice (under Start at S, beside it at M and L, call 2); when the day's rewards are done My agent shows "Done for today" and no choice; Agent's Play time section shows the choice, what's left while it plays, and +15 min on a timed session (call 3); checked by `ci/play-time-check.mjs`, `progress/render/evidence/season1-play-time-s106/check.txt` 15 PASS. The undecided point (a rating-only session after the day's rewards) is not built or guessed: asked again at the render checkpoint, call 4. Season 0 unchanged. The next step done as written: Your agent's cards, `season1-step-c-s106/review.md`)
 
 Evidence: `progress/render/evidence/season1-agent-tile-s105/`, `season1-play-style-s105/`, `season1-home-grid-s105/`, `season1-step-c-s105/`; the calls in `progress/render/checkpoints.md` (render session 105).
 1. **Keep: My agent S puts the portrait beside the name.**

@@ -39,15 +39,18 @@ import { CARDS_PER_PACK, featured, homeArt, nextAction, tileById, tileFacts, typ
 import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
-import { AGENT_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, WATCH_CSS, agentBody, dailyBody, historyBody, ladderBody, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
+import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
+import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
+import { ADD_MINUTES, PLAY_TIME_CHOICES, playTimeNow } from "./playTime.js";
 
 /** Step (c) (owner 2026-11-29, "every tile gets serious thought"): the tiles
  * built from the approved tile sheet (tileSheet.ts), two or three a session.
  * Render 103: Watch live and the Ladder; render 104: Match history and
- * Earned today; render 105: My agent. Their insides are the sheet's own
+ * Earned today; render 105: My agent; render 106: Your agent's cards (the
+ * showcase, its faces filled by the page). Their insides are the sheet's own
  * builders; the Home wraps them in its own header (the "?", the arrow, Edit
  * board) and its shell follows their buttons' data-go. */
-export const FROM_SHEET = new Set<string>(["watch", "ladder", "history", "daily", "agent"]);
+export const FROM_SHEET = new Set<string>(["watch", "ladder", "history", "daily", "agent", "collection"]);
 /** The real Season 1 arena the Watch live tile embeds (a page built by
  * src/build.ts, beside home.html in output/): a captured replay standing in
  * for the live feed until Season 1 streams one. */
@@ -70,7 +73,8 @@ function sheetTileHtml(tileId: string, size: Size, d: OwnerData): string {
   const opens = OPENS_C[t.id] ?? "home";
   const tone = B_TONE[t.id] ?? "#8b5cff";
   let inner = t.id === "watch" ? watchBody((size === "L" ? "Lsq" : size) as WatchShape, d, homeMedia)
-    : t.id === "history" ? historyBody(size, d) : t.id === "agent" ? agentBody(size, d) : t.id === "daily" ? dailyBody(size, d) : ladderBody(size, d);
+    : t.id === "history" ? historyBody(size, d) : t.id === "agent" ? agentBody(size, d) : t.id === "daily" ? dailyBody(size, d)
+    : t.id === "collection" ? collectionBody(size, d) : ladderBody(size, d);
   if (t.id === "watch" && size !== "S" && featured(d)) inner = inner.replace(/(<button type="button" class="btn"[^>]*>Full screen<\/button>)/, `${ARENA_PAUSE}$1`);
   // One filled button on the board, by the loop (render 99/100): a filled
   // button that is not a loop step (the sheet's Watch) is an ordinary button
@@ -80,7 +84,7 @@ function sheetTileHtml(tileId: string, size: Size, d: OwnerData): string {
   // The sheet draws the Live badge in the header at every size.
   const live = t.id === "watch" && featured(d) ? `<span class="pill live sm" data-live>Live</span>` : "";
   return `<article class="tile sheet s-${size}" data-tile="${t.id}" data-size="${size}" style="--c:${tone}" aria-labelledby="h-${t.id}">` +
-    `<header><h3 id="h-${t.id}">${esc(t.name)}</h3>${live}` +
+    `<header><h3 id="h-${t.id}">${esc(t.name)}</h3>${live}${t.id === "collection" ? collectionHead(size, d) : ""}` +
     `<button type="button" class="qb" aria-expanded="false" aria-controls="q-${t.id}" aria-label="What is ${esc(t.name)} for?">?</button>` +
     `<a class="open" href="#/${opens}" data-go="${opens}" aria-label="${esc(OPEN_LABEL_C[t.id] ?? "Open")}">${svg(ICONS.arrow, 16)}</a>` +
     editControls(t.name, size) + `</header>` +
@@ -217,6 +221,9 @@ export const ONE_PRIMARY_JS = `function onePrimary(root, order) {
 
 /** The grid and each size's anatomy, on top of B's look. */
 export const GRID_CSS = `
+${FACE_CSS}
+${PAGER_CSS}
+${COLLECTION_CSS}
 ${AGENT_CSS}
 ${LADDER_CSS}
 ${WATCH_CSS}
@@ -355,57 +362,8 @@ ${DAILY_CSS}
 .ugrid .tile[data-tile="store"].s-L [data-fact="buyPacks"] { align-self: stretch; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
 .ugrid .tile[data-tile="store"].s-L .pshelf { flex: 1 1 auto; }
 .ugrid .tile[data-tile="store"].s-L .pb.shelf .pb-art { min-height: 0; }
-/* Collection and Daily rewards (render session 93, phase 2 group 4). The
-   headline is the number and its label ("49 of 124 cards", "65 of 90
-   credits from wins today"); the ring beside it is the share, so the bar
-   shows at L only. */
-.tile[data-tile="collection"] :is([data-fact="completion"], [data-fact="earnedToday"]) { column-gap: 6px; row-gap: 1px; align-items: baseline; }
-.tile[data-tile="collection"] .of { font-size: 12.5px; line-height: 1.25; color: var(--muted); }
-.ugrid .tile[data-tile="collection"]:is(.s-S, .s-M) :is([data-fact="completion"], [data-fact="earnedToday"]) .bar { display: none; }
-.ugrid .tile[data-tile="collection"]:is(.s-S, .s-M) .of { flex: 1 1 100%; }
-.ugrid .tile[data-tile="collection"].s-S .headline .big { font-size: 26px; }
-.ugrid .tile[data-tile="collection"].s-S .ring { width: 44px; height: 44px; } .ugrid .tile[data-tile="collection"].s-S .ring > span { width: 33px; height: 33px; }
-.ugrid .tile[data-tile="collection"].s-M .headline .big { font-size: 28px; }
-.ugrid .tile[data-tile="collection"].s-M .headline { gap: 10px; }
-/* Collection. The rare finds as two short lines; the best cards sized to
-   the unit at M (three) and to the width at L (five in a row). */
-.tile[data-tile="collection"] .chs { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12.5px; line-height: 1.3; }
-.tile[data-tile="collection"] .ch { white-space: nowrap; }
-.tile[data-tile="collection"] .cards { display: flex; gap: 5px; }
-.ugrid .tile[data-tile="collection"].s-M { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr) auto; grid-template-areas: "hd hd" "hl bc" "ch bc" "ft bc"; }
-.ugrid .tile[data-tile="collection"].s-M > header { grid-area: hd; }
-.ugrid .tile[data-tile="collection"].s-M > .headline { grid-area: hl; grid-row: auto; grid-column: auto; align-self: start; }
-.ugrid .tile[data-tile="collection"].s-M > .body { display: contents; }
-.ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] { grid-area: ch; align-self: start; }
-.ugrid .tile[data-tile="collection"].s-M .chs { flex-direction: column; }
-.ugrid .tile[data-tile="collection"].s-M [data-fact="bestCards"] { grid-area: bc; align-self: center; gap: 4px; }
-.ugrid .tile[data-tile="collection"].s-M .mcard.mc-m { width: calc(var(--unit, 200px) * .29); }
-.ugrid .tile[data-tile="collection"].s-M .mc-m .mcn { font-size: 8.5px; } .ugrid .tile[data-tile="collection"].s-M .mc-m .mcs { font-size: 8px; }
-.ugrid .tile[data-tile="collection"].s-M > footer { grid-area: ft; grid-row: auto; grid-column: auto; justify-content: flex-start; align-self: end; }
-.ugrid .tile[data-tile="collection"].s-M > footer .btn { padding: 6px 11px; font-size: 12.5px; }
-.ugrid .tile[data-tile="collection"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 6px; }
-.ugrid .tile[data-tile="collection"].s-L > header { grid-area: hd; }
-.ugrid .tile[data-tile="collection"].s-L > .headline { grid-area: nm; }
-.ugrid .tile[data-tile="collection"].s-L > footer { grid-area: ft; align-self: center; padding: 0; }
-.ugrid .tile[data-tile="collection"].s-L > footer .btn { padding: 6px 11px; font-size: 12.5px; }
-.ugrid .tile[data-tile="collection"].s-L > .body { grid-area: bd; gap: 7px 14px; }
-.ugrid .tile[data-tile="collection"].s-L [data-fact="chase"] { grid-column: 1 / -1; flex-direction: row; align-items: baseline; gap: 8px; }
-.ugrid .tile[data-tile="collection"].s-L [data-fact="binder"] { grid-column: 1 / -1; gap: 3px; }
-.ugrid .tile[data-tile="collection"].s-L .cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; width: 100%; }
-.ugrid .tile[data-tile="collection"].s-L .mcard.mc-m { width: 100%; }
-.ugrid .tile[data-tile="collection"] .lab { white-space: nowrap; }
-.ugrid .tile[data-tile="collection"].s-L .bars { gap: 0; }
-/* (Render session 100: the rows 2 px tighter each, room for the line on the agent's deck at a 191 px unit.) */
-.ugrid .tile[data-tile="collection"].s-L .bars li { grid-template-columns: 58px 1fr auto; font-size: 12px; line-height: 1.2; }
 /* Daily rewards. Today's pay as one row of steps; a paid step keeps its
    words at full contrast, muted with a tick (it was faded to 55%). */
-/* A phone's S (render session 93): the unit is narrower; the ring shrinks
-   so "First win pays 30" keeps to one line. */
-@media (max-width: ${GRID.phoneMax}px) {
-  .ugrid .tile[data-tile="collection"].s-S .ring { width: 38px; height: 38px; }
-  .ugrid .tile[data-tile="collection"].s-S .ring > span { width: 29px; height: 29px; }
-  .ugrid .tile[data-tile="collection"].s-S .headline { gap: 7px; }
-}
 /* Match history and Notifications (render session 94, phase 2 group 4's
    second half). Each headline is a word, not a code: the last result
    ("Won", "Cancelled", "Opponent left") or how many alerts are new. */
@@ -484,7 +442,6 @@ ${DAILY_CSS}
 .ugrid .mcard .mcn, .ugrid .mcard .mcs { position: relative; z-index: 2; overflow-wrap: break-word; hyphens: auto; }
 .ugrid .mcard .mcs { opacity: 1; color: #d9def0; }
 .ugrid .mcard .mcc, .ugrid .mcard .mcf { z-index: 2; background: rgba(0,0,0,.74); }
-.ugrid .tile[data-tile="collection"].s-L .mc-m .mcn { font-size: 9.5px; }
 /* My agent's Play style section (the prototype draws only this part of the
    page): the six as choices, the picked one ready to confirm. */
 .ps { margin-bottom: 16px; } .ps h2 .subt { font: 700 13px var(--sans); color: var(--muted); margin-left: 6px; }
@@ -503,21 +460,11 @@ ${DAILY_CSS}
    set tile by tile to fit; the fit check holds every tile to its box at this height). One rule for every tile, so it
    wins over each tile's own line height. A list row's or a match line's one-line metadata keeps its tile's height. */
 .ugrid > .tile :is(.sub, .why, .hint, .of, .plain):not(li *, .vs *, .hl *) { line-height: 1.45 !important; }
-/* Collection M and Daily rewards at a 191 px unit have no room for the taller lines (their state sheets measure it). */
-.ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] .sub { line-height: 1.3 !important; }
 /* Layout C (owner 2026-11-29). Labels in sentence case (render 99's call 5): the words as written, no capitals by
    CSS, no tracking; "Current" too. No tile icons (point 2): the name leads the header. */
 .ugrid .lab, .pop .lab { text-transform: none; letter-spacing: 0; font-size: 12px; }
 .tile[data-tile="agent"] .choice.on .cur, .ps .opt .cur { text-transform: none; letter-spacing: 0; font-size: 11.5px; }
 .ugrid .tile header h3 { margin-left: 2px; }
-/* Your agent's cards: the line on the agent's deck runs the tile's width under the count (L had wrapped it into three
-   lines beside the button and run 36 px past the box at 1280 px). */
-/* L: the line on the agent's deck under the count; the body's rows 4 px closer to make its room at a 191 px unit. */
-.ugrid .tile[data-tile="collection"] [data-fact="completion"] .own { flex-basis: 100%; font-size: 12px; line-height: 1.3 !important; color: var(--muted); }
-.ugrid .tile[data-tile="collection"].s-L > .body { row-gap: 3px; }
-.ugrid .tile[data-tile="collection"].s-L { row-gap: 3px; }
-/* S: a smaller ring, so "your starter deck" keeps to one line under a two-line name. */
-.ugrid .tile[data-tile="collection"].s-S .ring { width: 40px; height: 40px; } .ugrid .tile[data-tile="collection"].s-S .ring > span { width: 30px; height: 30px; }
 /* A long name ("Your agent's cards") wraps to a second line in a one-unit header rather than being cut. */
 .ugrid .s-S header h3, .ugrid .tile[data-tile="watch"].s-M header h3 { white-space: normal; overflow-wrap: anywhere; line-height: 1.15; }
 /* The top bar on every page (point 4): the credit balance, Alerts with the new count, Music, Settings, the account.
@@ -568,7 +515,6 @@ ${DAILY_CSS}
      bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
   /* Layout C on a phone (render session 100): a two-line name ("Your agent's cards") sits tighter. */
   .ugrid .s-S header h3 { line-height: 1.05; }
-  .ugrid .tile[data-tile="collection"].s-S { gap: 2px; }
   /* Match history S on a phone (render session 94): a new player's line gives way to the button. */
 }
 `;
@@ -580,7 +526,7 @@ export function homePage(data: HomeData): string {
   // board): the new count and the five newest alerts, each a link to the
   // tile or page that owns it, drawn by the same facts as the old tile.
   const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d) }));
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), playTime: { ...playTimeNow(d), choices: PLAY_TIME_CHOICES, add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
   for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
@@ -606,6 +552,8 @@ ${art.defs}
 <script>${SHELL_SCRIPT}</script>
 <script>${GRID_JS}</script>
 <script>${ONE_PRIMARY_JS}</script>
+<script>${FACE_SCRIPT}</script>
+<script>${PAGER_JS}</script>
 <script>
 (() => {
   const S = window.SHELL, D = S.D, st = S.st;
@@ -653,6 +601,44 @@ ${art.defs}
       : (st.saved ? '' : '<p class="sub">' + escH(styleById(now).name) + ' is its play style now. Pick another to change it.</p>');
     return '<section class="pg ps" id="playstyle" aria-labelledby="ps-h"><h2 id="ps-h">Play style <span class="subt">personality</span></h2><p class="sub">It changes how ' + escH(x.agent.name) + ' plays, from its next match.</p><ul class="opts">' + opts + '</ul>' + ask + msg + '<button type="button" class="btn" data-go="home">Back to Home</button></section>';
   }
+  // Play time (owner 2026-11-30, call 4: Season 1 has no "no limit"). Start starts at once with the choice under it
+  // (until today's rewards are done, by default); the line under Start and this section change it. While it plays,
+  // this section says what's left and offers +15 min on a timed session. st.playTime keeps the choice per owner;
+  // st.added the minutes added in this prototype (the site sends them to the server).
+  st.playTime = {}; st.added = {};
+  const ptNow = () => st.playTime[st.owner] || ex().playTime.choice;
+  const ptLabel = (id) => (ex().playTime.choices.find((c) => c.id === id) || ex().playTime.choices[0]).label;
+  function applyPlayTime(root) { root.querySelectorAll('select[data-playtime]').forEach((x) => { x.value = ptNow(); }); }
+  function timePanel() {
+    const x = ex(), p = x.playTime;
+    if (!x.agent) return '';
+    let body;
+    if (p.state === 'done') body = '<p class="sub"><b>Done for today.</b> Every paid win today is in, so it stopped. It can play again after midnight.</p>';
+    else if (p.state === 'playing') {
+      const added = st.added[st.owner] || 0;
+      body = '<p class="sub"><b>' + (p.choice === 'rewards' ? 'Plays until today&#39;s rewards are done.' : 'Plays for ' + escH(ptLabel(p.choice)) + '.') + '</b> ' + escH(p.left) + (added ? ' (+' + added + ' min added)' : '') + '</p>' +
+        (p.canAdd ? '<button type="button" class="btn" id="pt-add">+' + p.add + ' min</button>' : '');
+    } else {
+      const opts = p.choices.map((c) => '<li><button type="button" class="opt' + (c.id === ptNow() ? ' now' : '') + '" data-pt="' + c.id + '" aria-pressed="' + (c.id === ptNow()) + '"><b>' + escH(c.label) + '</b>' + (c.id === 'rewards' ? '<span>' + escH(p.left) + '</span>' : '') + '</button></li>').join('');
+      body = '<p class="sub">How long it plays when you press Start. Start begins at once with this choice.</p><ul class="opts pt-opts">' + opts + '</ul>';
+    }
+    return '<section class="pg ps pt" id="playtime" aria-labelledby="pt-h"><h2 id="pt-h">Play time</h2>' + body + '</section>';
+  }
+  document.addEventListener('change', (e) => {
+    const x = e.target.closest('select[data-playtime]');
+    if (!x) return;
+    st.playTime[st.owner] = x.value;
+    applyPlayTime(document);
+  });
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-pt], #pt-add');
+    if (!t) return;
+    if (t.dataset.pt) st.playTime[st.owner] = t.dataset.pt;
+    else st.added[st.owner] = (st.added[st.owner] || 0) + ex().playTime.add;
+    draw();
+    const f = document.querySelector(t.id === 'pt-add' ? '#pt-add' : '.pt [aria-pressed="true"]');
+    if (f) f.focus({ preventScroll: true });
+  });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-style], [data-pick], #ps-ok, #ps-keep');
     if (!t) return;
@@ -761,13 +747,17 @@ ${art.defs}
         (S.phone() && st.editing ? '<p class="sub">Sizes apply on a wider screen; here every tile shows its small face.</p>' : '');
       document.querySelectorAll('.tile .edit').forEach((e) => (e.hidden = !st.editing));
       applyStyle(main);
+      applyPlayTime(main);
       main.querySelectorAll('.tile').forEach((t, i) => { if (st.board[i]) t.dataset.lane = st.board[i].lane; });
       onePrimary(document.getElementById('grid'), ${JSON.stringify(PRIMARY_ORDER)});
       layout();
+      // Your agent's cards (render 106): the showcase's faces from the owner's card list, then its pager.
+      S1_PAGER.faces(main, () => ex().cards);
+      S1_PAGER.init(main);
       return;
     }
     const title = S.titleOf(p);
-    main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + (p === 'agent' ? stylePanel() : '') + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));
+    main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + (p === 'agent' ? timePanel() + stylePanel() : '') + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.qb');

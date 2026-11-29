@@ -14,6 +14,8 @@ import { homeArt, type OwnerData } from "./homeFacts.js";
 import { bCss } from "./homeMockupB.js";
 import { GRID } from "./homeGrid.js";
 import { GRID_CSS, gridTileHtml } from "./homePage.js";
+import { PAGER_JS } from "./tileSheet.js";
+import { FACE_SCRIPT } from "../../src/site/siteFaces.js";
 
 /** `expect` (render session 93) carries what the API's answer says the
  * tile must show, for the browser check to hold the drawn tile to.
@@ -38,14 +40,17 @@ export const from = (base: OwnerData, f: (d: OwnerData) => void): OwnerData => {
   return d;
 };
 
-export function statesSheet(o: { tile: string; title: string; session: number; cases: StateCase[]; note: (c: StateCase) => string }): string {
+/** `cards` (render 106, Your agent's cards): the card list a case's tiles draw their faces from (the showcase's slots
+ * are empty until the page fills them with the site's face bundle, as the Home does); the sheet then carries the face
+ * script and the pagers. */
+export function statesSheet(o: { tile: string; title: string; session: number; cases: StateCase[]; note: (c: StateCase) => string; cards?: (c: StateCase) => unknown[] }): string {
   const art = homeArt();
   const sections = STATE_UNITS.map(({ screen, unit }) =>
     `<h2>Unit ${unit}px (the grid at ${screen} px wide)</h2>` +
     o.cases.map((c) => {
       // S at column 1, M at 2-3, L at 4-5 (rows 1-2): the grid's own shapes.
       const place: Record<Size, string> = { S: "1 / 1 / 2 / 2", M: "1 / 2 / 2 / 4", L: "1 / 4 / 3 / 6" };
-      return `<section class="case" data-case="${c.id}" data-unit="${unit}" data-credits="${c.data.wallet.credits}" data-offers="${esc(JSON.stringify(c.data.packs.offer))}"${c.expect ? ` data-expect="${esc(JSON.stringify(c.expect))}"` : ""}><h3>${esc(c.name)} <small>${esc(o.note(c))}</small></h3>` +
+      return `<section class="case" data-case="${c.id}" data-ci="${o.cases.indexOf(c)}" data-unit="${unit}" data-credits="${c.data.wallet.credits}" data-offers="${esc(JSON.stringify(c.data.packs.offer))}"${c.expect ? ` data-expect="${esc(JSON.stringify(c.expect))}"` : ""}><h3>${esc(c.name)} <small>${esc(o.note(c))}</small></h3>` +
         `<div class="ugrid" style="--cols:5;--unit:${unit}px;--g:${GRID.gap}px">` +
         SIZES.map((s) => (c.pose ?? ((h: string) => h))(gridTileHtml(o.tile, s, c.data)).replace(`style="--c:`, `style="grid-area:${place[s]};--c:`)).join("") +
         `</div></section>`;
@@ -65,5 +70,9 @@ h2 { font: 800 18px system-ui, sans-serif; margin: 28px 0 6px; }
 ${sections}</main>
 ${art.defs}
 <script>${art.script}</script>
+${o.cards ? `<script>window.__CARDS = ${JSON.stringify(o.cases.map(o.cards)).replace(/</g, "\\u003c")};</script>
+<script>${FACE_SCRIPT}</script>
+<script>${PAGER_JS}</script>
+<script>S1_PAGER.faces(document, (el) => window.__CARDS[+el.closest("[data-ci]").dataset.ci]); S1_PAGER.init(document);</script>` : ""}
 </body></html>`;
 }

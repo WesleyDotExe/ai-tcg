@@ -23,7 +23,9 @@ describe("the showcase rule", () => {
       expect(3 * w + 2 * 8 + 26, `M at ${unit}`).toBeLessThanOrEqual(2 * unit + 16 - 28);
       expect(2 * h + 8, `L at ${unit}`).toBeLessThanOrEqual(2 * unit + 16 - 24 - 26 - 6 - 20);
     }
-    expect(cardW(SHEET_UNIT)).toBe(110);
+    // Render 106: the Home's S header wraps "Your agent's cards" to two lines (38 px), so S's box is 10 px shorter.
+    for (const unit of [191, 218, 231]) expect(cardW(unit) * 1.4, `S at ${unit} under a two-line header`).toBeLessThanOrEqual(unit - 28 - 38 - 6);
+    expect(cardW(SHEET_UNIT)).toBe(101);
   });
   it("pages the showcase in the size's count, the same cards in the same order at every size", () => {
     for (const d of [nova, wren]) {

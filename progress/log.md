@@ -5750,3 +5750,13 @@ Agent with its style ready to confirm. Play time (+15 min) and the deck moved to
 suite 1315 of 1315), typecheck clean; agent states 156 PASS; the play-style flow 21 PASS; grid check
 `season1-home-grid-s105/` 182 PASS, 0 FAIL, fit 128 of 128; the other states sheets and the tile sheet pass; the design
 review before and after (six findings fixed). Full entry in `progress/render/log.md`. Blocked: nothing.
+
+**2026-11-30 — Render session 106 (render lane).** Step (c) continues: Your agent's cards built from the approved tile
+sheet into the Season 1 Home: the showcase of Season 0's printed card faces, 1 / 3 / 5 at S / M / L at one card width,
+paging every 4 s with a pause, still under reduced motion; the count in the header; L's sixth cell the set's ring and
+Open the binder; rare finds and cards by faction moved to the binder. And the owner's call 4: Season 1's play time
+without "no limit" (until today's rewards are done by default, or 15 / 30 / 60 min; Start starts at once; a line by
+Start changes it; Agent's Play time section shows what's left and +15 min). Ran: render suite 1322 of 1322, typecheck
+clean; cards states 100 PASS, agent states 156 PASS, play time 15 PASS, grid 182 PASS 0 FAIL fit 128/128; the design
+review before and after (five findings fixed). Full entry in `progress/render/log.md`. Blocked: nothing.
+
