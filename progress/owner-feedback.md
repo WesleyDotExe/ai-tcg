@@ -5447,3 +5447,22 @@ Evidence: render 99's review (`progress/render/evidence/season1-design-review-s9
 6. **Decision: the one filled button follows the loop:** start the agent, then claim the free pack, then open packs, then tune the agent. This answers render 99's call 1. Packs says where new cards go ("New cards go straight to your agent"), so the loop closes.
 7. **Decision: render 99's call 4: cut the "// HOME" kicker. Call 5: labels in sentence case.** Calls 2 (buttons beside a headline) and 3 (16 px tile text): not decided.
 8. **Next session: rearrange the Home to this layout first; Watch live on the 3D arena follows it** (so it isn't built into a layout that's about to move). Run the design review (`progress/render/design-review.md`) on the result. Improvements beyond this list come back as calls with stills, not silent changes.
+
+---
+
+## 2026-11-29 — Owner: every tile gets serious thought (one job, one hero visual); the showcase rule; a tile sheet before building
+
+Follows the entry above (the Home follows the player's loop, layout C). The owner: each tile needs serious thought, not just showing the information but being useful and aesthetic at the same time.
+1. **Decision: every tile has one job and one hero visual.** The facts support the visual; the tile is not a list of facts in a box. A tile gets a better hero, never extra data.
+2. **Decision: the showcase rule (the owner's example).** A card showcase shows its cards large enough to see: **1 card at S, 3 at M, 5 at L.** More cards than fit scroll through (with the mouse or trackpad, or playing through by themselves) **without reducing the card size.** The same rule holds for any tile with a row of things (the Store's shelf at L, for one): the hero keeps its size; a bigger tile shows more of it, never smaller.
+3. **Moving by itself (accessibility):** anything that plays through on its own for more than 5 seconds can be paused (WCAG 2.2.2): it stops on hover, focus or touch, has a pause control, and doesn't move at all under reduced motion.
+4. **Proposals for the tile sheet, not decisions** (the session draws them; the owner decides):
+   - My agent: the agent's portrait large with a live playing / ready state; the six play styles as six small cards with an icon each, so they read as choices.
+   - Your agent's cards: the showcase (1 / 3 / 5); which cards it shows (the owner's own picks, or a fallback such as the newest and rarest) is not decided.
+   - Watch live: the arena itself (already decided).
+   - Ladder: the tier ladder drawn with the agent marked on it and the rating beside it; L adds the players just above and below.
+   - Match history: the last result as a big win or loss banner with both agents, then a strip of W / L chips for the ones before.
+   - Earned today: a ring filling towards the day's 90 credits, with the next win's pay.
+   - Store: the pack art large with its price; L a shelf of packs that scrolls like the showcase.
+   - Packs: the stack of sealed packs with the count on it; a tap opens the existing pick row.
+5. **Decision: the order.** (a) Next session: rearrange the Home to layout C (the entry above). (b) The session after: **a design-only tile sheet**: every tile drawn at S, M and L in layout C, light and dark, with the proposals above as its starting point and anything better argued with stills; nothing built; the owner marks it up. (c) Then sessions build the approved tiles two or three at a time; Watch live on the 3D arena is one of them. Each runs the design review (`progress/render/design-review.md`).
