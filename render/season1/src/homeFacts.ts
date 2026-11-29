@@ -415,8 +415,11 @@ export const RENDER: Record<Fact, Render> = {
     const n = d.packs.unopened.length;
     // S keeps to the count (render session 91: the sentence ran 25-110 px
     // past a new player's S); M and L say why to open them.
-    const why = size !== "S" && !hasMatches(d) ? `<span class="sub why">Open them to add cards your agent can use.</span>` : "";
-    return fx("unopened", n ? `${big(n0(n))}<span>${n === 1 ? "pack" : "packs"} waiting</span>${why}` : `<span>No packs waiting.</span>`, "row wrap");
+    // Layout C (owner 2026-11-29, point 6): Packs says where new cards go,
+    // so the loop closes (open packs -> the agent's cards -> its next match).
+    // (M and L: S has no room for the line at a 191 px unit; its "?" question says it.)
+    const why = size === "S" ? "" : `<span class="sub why goes">New cards go straight to your agent.</span>`;
+    return fx("unopened", n ? `${big(n0(n))}<span>${n === 1 ? "pack" : "packs"} waiting</span>${why}` : `<span>No packs waiting.</span>${why}`, "row wrap");
   },
   guarantee: (d) => {
     const { fullArtAfter, mythicAfter } = LIVE_PACK_ODDS.pity;
@@ -467,7 +470,13 @@ export const RENDER: Record<Fact, Render> = {
     // The share is the ring at S and M (the ring's label says it); L adds it in words beside the bar.
     // A new player's M: "Your starter's best" over the cards says it.
     const what = starter && size !== "M" ? `<span class="of">your starter deck</span>` : "";
-    return fx("completion", `${big(n0(b.held))}<span class="of" aria-label="of ${n0(b.total)} cards, ${pct}%">of ${n0(b.total)} cards${size === "L" ? ` · ${pct}%` : ""}</span>${what}<span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span>`, "row wrap");
+    // Layout C (owner 2026-11-29, point 5): "Your agent's cards" says the
+    // agent builds its own deck from these, and new cards join from its next
+    // match.
+    // L says it under the count; S and M have no room for a line (measured: it pushed M's rare finds under its
+    // button), so their "?" question says it.
+    const deckLine = size === "L" ? `<span class="sub plain own">Your agent builds its deck from these; new cards join from its next match.</span>` : "";
+    return fx("completion", `${big(n0(b.held))}<span class="of" aria-label="of ${n0(b.total)} cards, ${pct}%">of ${n0(b.total)} cards${size === "L" ? ` · ${pct}%` : ""}</span>${what}<span class="bar" aria-hidden="true"><i style="width:${pct}%"></i></span>${deckLine}`, "row wrap");
   },
   chase: (d, size) => {
     const s = d.collection.sets[0]!;

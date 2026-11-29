@@ -10,37 +10,52 @@ import type { HomeData } from "../src/homeFacts.js";
 const data = JSON.parse(readFileSync(join(import.meta.dirname, "..", "mockup", "data", "home-data.json"), "utf8")) as HomeData;
 const onePrimary = new Function(`${ONE_PRIMARY_JS}; return onePrimary;`)() as (root: unknown, order: string[]) => string | null;
 
-/** A stand-in for the grid: buttons that know their tile and their classes. */
-function board(tiles: [tile: string, primary: boolean][]) {
-  const buttons = tiles.map(([tile, pri]) => {
-    const cls = new Set(pri ? ["btn", "pri"] : ["btn"]);
+/** A stand-in for the grid: filled buttons that know their loop step (or
+ * none), their classes and whether they are hidden. */
+function board(btns: [step: string | undefined, hidden?: boolean][]) {
+  const buttons = btns.map(([step, hidden]) => {
+    const cls = new Set(["btn", "pri"]);
     return {
-      tile, dataset: {} as Record<string, string>,
+      hidden: !!hidden, dataset: (step ? { step } : {}) as Record<string, string>,
       classList: { remove: (c: string) => cls.delete(c), contains: (c: string) => cls.has(c) },
-      closest: () => ({ dataset: { tile } }),
-      get pri() { return cls.has("pri"); },
+      get pri() { return cls.has("pri") && !this.hidden; },
     };
   });
-  return { buttons, root: { querySelectorAll: () => buttons.filter((b) => b.pri) } };
+  return { buttons, root: { querySelectorAll: () => buttons.slice() } };
 }
 
-describe("one primary action on the Home (render session 99)", () => {
-  it("keeps the filled button on the tile the owner most needs now and plains the rest", () => {
-    const { buttons, root } = board([["watch", true], ["daily", true], ["packs", true], ["ladder", false]]);
-    expect(onePrimary(root, PRIMARY_ORDER)).toBe("daily");
-    expect(buttons.filter((b) => b.pri).map((b) => b.tile)).toEqual(["daily"]);
-    expect(buttons.find((b) => b.tile === "watch")!.dataset.wasPrimary).toBe("");
+describe("one primary action on the Home, in the loop's order (render 99; layout C, owner 2026-11-29 point 6)", () => {
+  it("orders the steps start, claim, open, tune", () => {
+    expect(PRIMARY_ORDER).toEqual(["start", "claim", "open", "tune"]);
   });
-  it("puts starting the agent first: a new player's five filled buttons become one", () => {
-    const { buttons, root } = board([["agent", true], ["watch", true], ["daily", true], ["collection", true], ["packs", true], ["history", true]]);
-    expect(onePrimary(root, PRIMARY_ORDER)).toBe("agent");
+  it("starts the agent first: a new player's filled buttons become one", () => {
+    const { buttons, root } = board([[undefined], ["claim"], ["start"], ["open"], [undefined]]);
+    expect(onePrimary(root, PRIMARY_ORDER)).toBe("start");
+    expect(buttons.filter((b) => b.pri).map((b) => b.dataset.step)).toEqual(["start"]);
+    expect(buttons[0]!.dataset.wasPrimary).toBe("");
+  });
+  it("then claims the free pack, then opens packs; Tune stays hidden while an earlier step waits", () => {
+    const a = board([["open"], ["claim"], ["tune", true], [undefined]]);
+    expect(onePrimary(a.root, PRIMARY_ORDER)).toBe("claim");
+    expect(a.buttons[2]!.hidden).toBe(true);
+    const b = board([["open"], ["tune", true]]);
+    expect(onePrimary(b.root, PRIMARY_ORDER)).toBe("open");
+  });
+  it("shows Tune when nothing earlier waits; a filled button that is no loop step is plained", () => {
+    const { buttons, root } = board([[undefined], ["tune", true]]);
+    expect(onePrimary(root, PRIMARY_ORDER)).toBe("tune");
+    expect(buttons[1]!.hidden).toBe(false);
     expect(buttons.filter((b) => b.pri)).toHaveLength(1);
+    expect(onePrimary(board([[undefined]]).root, PRIMARY_ORDER)).toBeNull();
   });
-  it("leaves a board with one or no primary alone", () => {
-    expect(onePrimary(board([["ladder", false]]).root, PRIMARY_ORDER)).toBeNull();
-    const one = board([["watch", true]]);
-    expect(onePrimary(one.root, PRIMARY_ORDER)).toBe("watch");
-    expect(one.buttons[0]!.pri).toBe(true);
+  it("marks each tile's filled button with its step, and draws Tune only on a playing agent", () => {
+    const nova = data.owners.nova!, wren = data.owners.wren!;
+    expect(gridTileHtml("agent", "S", wren)).toContain('data-step="start"');
+    expect(gridTileHtml("agent", "S", wren)).not.toContain('data-step="tune"');
+    expect(gridTileHtml("agent", "S", nova)).toMatch(/<button[^>]*data-step="tune" hidden>Tune<\/button>/);
+    expect(gridTileHtml("daily", "M", nova)).toContain('data-step="claim"');
+    expect(gridTileHtml("packs", "L", nova)).toContain('data-step="open"');
+    expect(gridTileHtml("watch", "L", nova)).not.toContain("data-step");
   });
   it("the page runs it on every draw of the Home", () => {
     const html = homePage(data);

@@ -7,6 +7,27 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Season 1 Home in layout C (session 100, fenced off in render/season1/)
+
+Session 100 rearranged the Home to the owner's layout C (`progress/render/evidence/season1-layout-c-s100/review.md`).
+What falls short now:
+- **The middle column is 7 rows to the sides' 4 at 1440 px** (Watch live L's 5 units under Ladder and Match history):
+  1,154 px of empty page under the outer columns, and the arena outweighs the loop's first step in the squint still.
+  Built as the owner's mockup placed it; call 1 at the render checkpoint.
+- **The top bar's pills (balance, Alerts, Music) measure 1.9-2.5:1 from the pixels** with the tile buttons' exact
+  outline and fill (which measure 3.6-3.9:1). Likely the 1x sampling of a 1.5 px edge on a round pill at fractional x;
+  not proven. Measure at 2x, or from source, before calling it a pass.
+- **Store S has no hero since the balance left it** (51% empty band, OPEN in `fill.txt`): the tile sheet's work.
+- **Below 6 columns there are no columns**: at 1024 px and on a phone the loop's tiles run on as one board (2 empty
+  cells at 1024). Whether the 4-column board should keep two columns of the loop is undecided.
+- **Tune is drawn hidden in the markup** and shown by script: with scripts off a playing agent's tile shows only Stop
+  (fine), but the decision lives in `ONE_PRIMARY_JS`, not in the data. When the Home is served, the server should mark
+  the step.
+- **The alerts panel reuses the old Notifications tile's facts** inside a `.tile` wrapper for their CSS; a panel of its
+  own (and the Alerts page behind "All alerts") is still a stub.
+- **The page names in Season 0's facts** ("Open Stats", "Earnings in Stats") are relabelled in `homePage.ts`
+  (`RELABEL`), because mockup B's record page shares `homeFacts.ts`; one source of names would be cleaner.
+
 ## The Season 1 Home against the design review (session 99, fenced off in render/season1/)
 
 Session 99 ran the owner's design review (Part A and Part B) on the Home and fixed its blockers and majors
@@ -17,10 +38,9 @@ Session 99 ran the owner's design review (Part A and Part B) on the Home and fix
   4.4:1 from the source colours, an estimate). Not measured on a real 2x or 3x screen.
 - **The line-height rule is a blanket `!important`** over every tile's prose, with two exceptions (Daily rewards,
   Collection M at 191 px) that keep 1.3 because their boxes have no room: a token per text role would be cleaner.
-- **Multi-word uppercase labels** ("Where the ratings sit", "Cards by faction", "Your starter's best"): call C5.
 - **Part B's open items:** new-player jargon on two tiles (Collection's "Secrets", "Prototypes"; the Ladder's "In
   placement"), a tile's arrow and its button naming the same page differently, three buttons placed beside the
-  headline (call C2), "// HOME" restating the nav (C4), and no error, offline or loading state drawn on any tile.
+  headline (call C2), and no error, offline or loading state drawn on any tile.
 - **Wren's Match history M** leaves an empty band between its headline (left) and its list (right).
 - **The pack opening's Part A** (pick row, tear, reveal, summary) has not been run yet: the next hardening pass.
 - **The fit table's sizes:** the grid check measures every tile at S only at 1440 px (Watch live S ran past its box at

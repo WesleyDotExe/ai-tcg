@@ -233,7 +233,8 @@ try {
           if (posed.length) check(posed.every((t) => t.poses.hov !== t.poses.rest && t.poses.prs !== t.poses.rest && t.poses.prs !== t.poses.hov), `${s}: a hovered and a pressed choice each look different from a resting one, and from each other (${posed.length} tiles)`);
         } else if (TILE === 'store') {
           const offers = row[0].offers, wallet = row[0].wallet;
-          check(new Set(row.map((t) => t.credits)).size === 1 && row[0].credits === wallet.toLocaleString('en-AU'), `${s}: every size says the same credits ("${row[0].credits}")`);
+          // Layout C (owner 2026-11-29, point 4): the balance is the top bar's; no size draws it.
+          check(row.every((t) => t.credits === ''), `${s}: no size draws the credit balance (the top bar has it)`);
           check(row.every((t) => !t.cosmetic), `${s}: no cosmetic on the tile at any size (the packs are the hero)`);
           const M = row.filter((t) => t.size === 'M'), L = row.filter((t) => t.size === 'L'), S = row.filter((t) => t.size === 'S');
           const shown = offers.slice(0, 2);

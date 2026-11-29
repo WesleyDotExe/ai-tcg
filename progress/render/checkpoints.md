@@ -7,6 +7,42 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-29 — Render session 100: the Season 1 Home in layout C (the player's loop) — AWAITING FEEDBACK (five small calls)
+
+**Start here:** `render/season1/output/home.html` (Owner Wren, then Nova; Light / Dark; a phone width; open Alerts and
+Music in the top bar), or side by side in `progress/render/evidence/season1-layout-c-s100/`: `before/wren-1440-light.jpg`
+against `after/wren-1440-light.jpg`, and each one's `-squint` still. The write-up, with the owner's list item by item,
+the check table and the calls: `review.md` in that folder.
+
+**What changed (your 2026-11-29 list, items 1-8):** three columns in loop order (your agent / results / earn and spend),
+placed as your mockup at 1440 px; no lane strips, step numbers or tile icons; the menu Home · Agent · Results · Cards &
+Store · Watch; Alerts (with a panel of the newest five) and Music (waiting on its spec) in the top bar beside the credit
+balance, on every page; "Earned today" and "Your agent's cards" with their lines; the one filled button follows the
+loop (Start, then Claim free pack, then Open a pack, then Tune); no "// HOME"; labels in sentence case.
+
+**Measured:** grid check 182 PASS, 0 FAIL (every tile its shape and column, the top bar, both panels, the loop's
+button); every tile fits its box, 128 of 128 renders; every state sheet passes (agent 104, ladder 115, store 74, packs
+52, collection 46, daily 58, history 59, notif 58), play styles 21; one filled button on all eleven review screens;
+longest uppercase run 0 (was 10-21).
+
+**Calls for you (none blocks; recommendations first):**
+1. **Watch live L in the middle column** is the page's heaviest thing (before the agent's Start) and makes the middle
+   column 7 rows to the sides' 4, leaving the space under them empty. Built as your mockup placed it. Keep for now
+   (recommended: the tile sheet next session can draw it at L in the middle, at M, and in the left column side by side),
+   or change it now?
+2. **Tune:** the loop's last filled button needed a button; My agent's own action while it plays is Stop, so a "Tune"
+   button (to Agent) sits beside Stop, shown only when nothing earlier waits. Keep (recommended), or no filled button
+   once the agent plays and nothing waits?
+3. **Store S without the balance** is now "Enough for 4 packs" and a button, with a lot of empty glass (51%). Leave it
+   to the tile sheet's Store (the pack art large, its price)? Recommended: yes.
+4. **On a phone the balance shows "449" with the coin** (the word in its accessible name) so everything fits in 390 px.
+   Keep (recommended), or drop Music from the phone's bar until its spec exists?
+5. **The new lines on small tiles:** "Your agent builds its deck from these; new cards join from its next match" shows
+   at L only, "New cards go straight to your agent" at M and L; the smaller sizes carry it in the "?" question (the
+   lines ran those tiles 11-50 px past their boxes). Keep (recommended), or shorten another line to make room?
+
+---
+
 ## 2026-11-29 — Render session 99: the design review on the Season 1 Home — AWAITING FEEDBACK (five small calls)
 
 **Start here:** `render/season1/output/home.html` (Owner Wren, then Nova; Light / Dark; a phone width), or side by side

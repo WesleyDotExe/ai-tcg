@@ -21,7 +21,8 @@ describe("the Collection tile", () => {
   it("the held count is the headline number at every size; the share in words at L only", () => {
     for (const s of SIZES) expect(gridTileHtml("collection", s, nova)).toMatch(/<b class="big">49<\/b><span class="of"[^>]*>of 124 cards/);
     expect(fact("collection", "S", nova, "completion")).toBe("49 of 124 cards");
-    expect(fact("collection", "L", nova, "completion")).toBe("49 of 124 cards · 40%");
+    expect(fact("collection", "M", nova, "completion")).toBe("49 of 124 cards");
+    expect(fact("collection", "L", nova, "completion")).toBe("49 of 124 cards · 40% Your agent builds its deck from these; new cards join from its next match.");
   });
   it("a new player: the starter named at S and L; at M the cards' label says it and the rare finds say where they come from", () => {
     expect(fact("collection", "S", wren, "completion")).toContain("your starter deck");

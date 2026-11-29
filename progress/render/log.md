@@ -7297,3 +7297,29 @@ sheets caught what the Home's own board didn't. **Thin:** the tiles' body text i
 buttons sample just under 3:1 at 1x on the lightest glass (a 1.5 px line at a fractional y); the pack opening's Part A
 waits for the next hardening pass. **Blocked:** nothing; five calls at the render checkpoint. **Next:** render 100, the
 Watch live tile in the new Home.
+
+## 2026-11-29 — Render session 100: the Season 1 Home rearranged to layout C (the owner's 2026-11-29 list)
+
+Lane: render (the owner's 2026-11-22 point 7: every scheduled session is a render session; the last merged PR, #209,
+was "Render:"). Started from origin/main at e4233ab (contains #209). The owner's two 2026-11-29 entries set the order:
+rearrange the Home to layout C first, then a design-only tile sheet, then the tiles; Watch live waits.
+
+Built (`render/season1/`): `homeGrid.ts` `placeBoard` (with room for three two-unit columns each tile stacks in its own,
+packed as before; narrower, one board in the same loop order; `inner` counts gaps inside a column); `homePage.ts`
+layout C (`GRID_RECOMMENDED` with lanes, `PLACES_C`, `OPENS_C`, the top bar's balance, Alerts and Music panels with
+Escape / click-away / focus, the tile icon removed, the kicker cut, sentence-case labels, the step-ranked
+`ONE_PRIMARY_JS` and a hidden Tune on a playing agent); `homeSpec.ts` (`place`: Notifications and Music to the top bar;
+the renames; the balance's home the top bar, `TOP_BAR_FACTS`); `homeShell.ts` (a laned board's moves stay in or cross
+into the next column; the alert links' map can be the page's); `homeFacts.ts` (Packs' and the cards' new lines).
+The measures: `ci/home-grid-check.mjs` checks the columns, the top bar, both panels and the loop's button;
+`ci/contrast.mjs` holds an opaquely filled chip against its own fill (source), not the glass in its corners;
+`ci/design-review.mjs` counts only visible primaries and reads a round control's side edges too.
+
+Ran it: tests 206 of 206 in `season1/`; grid check `season1-home-grid-s100/` 182 PASS, 0 FAIL, fit 128 of 128; every
+state sheet passes (`season1-*-tile-s100/`); play styles 21 PASS; the design review before and after
+(`season1-layout-c-s100/`, `review.md`). What didn't go first time: the hidden Tune showed (`.btn` beat `[hidden]`);
+the phone's top bar pushed Watch, Settings and the account off screen; the new lines ran Packs S 50 px and the cards'
+S, M and L 11-17 px past their boxes at a 191 px unit, so they moved to the sizes with room. Open: the top bar's pills
+measure 1.9-2.5:1 from the pixels with the tile buttons' exact outline (a 1x sampling question, in the debt). Five
+calls at the render checkpoint. Next: the design-only tile sheet (the owner's order, step b).
+

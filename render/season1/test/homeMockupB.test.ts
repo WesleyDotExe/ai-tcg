@@ -28,9 +28,9 @@ describe("the owner's pack decision (2026-11-22, replaces render 82 call 2)", ()
     expect(nextAction(tileOf("packs"), "S", wren).label).toBe("Open a pack");
   });
 
-  it("makes the Store's hero the packs (owner 2026-11-28, point 9): credits and packs they buy at S, packs with prices at M and L, no cosmetics", () => {
-    expect(tileOf("store").sizes.S).toEqual(["credits", "affordable"]);
-    expect(tileOf("store").sizes.L).toEqual(["credits", "affordable", "buyPacks"]);
+  it("makes the Store's hero the packs (owner 2026-11-28, point 9): what the credits buy at S, packs with prices at M and L, no cosmetics; the balance in the top bar (layout C)", () => {
+    expect(tileOf("store").sizes.S).toEqual(["affordable"]);
+    expect(tileOf("store").sizes.L).toEqual(["affordable", "buyPacks"]);
     const m = tileB("store", "M", nova), l = tileB("store", "L", nova);
     expect(m).toContain('class="spk"'); // Season 0's sealed pack, with its plate
     expect(m.match(/<figure class="pb /g)).toHaveLength(1); // the featured pack

@@ -18,7 +18,10 @@ import { TILES, type Size } from "./homeSpec.js";
 import type { HomeData, OwnerData } from "./homeFacts.js";
 
 /** A board: tiles in order, each at a size. */
-export type Board = { tile: string; size: Size }[];
+/** A board: tiles in order, each at a size. Layout C (render session 100)
+ * adds each tile's lane (its column, 0-2, in loop order); a laned board is
+ * kept in lane order. */
+export type Board = { tile: string; size: Size; lane?: number }[];
 
 /** The places every mockup navigates (A's five, kept by the owner's answers
  * to render 83: Cards holds Packs, Store and Collection; Tournament leaves
@@ -155,13 +158,27 @@ export const SHELL_SCRIPT = `window.SHELL = (() => {
       if (tile && (t.dataset.sz || t.dataset.mv)) {
         const i = st.board.findIndex((b) => b.tile === tile.dataset.tile);
         if (t.dataset.sz) st.board[i].size = t.dataset.sz;
+        else if (st.board[i].lane != null) {
+          // A laned board (layout C): a move stays in the tile's lane; past
+          // its lane's first or last tile it crosses into the lane beside
+          // (the end of the one before, the top of the one after).
+          const b = st.board[i], dir = Number(t.dataset.mv), lanes = D.lanes || 3;
+          const same = st.board.filter((x) => x.lane === b.lane), k = same.indexOf(b);
+          if (dir < 0 ? k > 0 : k < same.length - 1) { const j = i + dir; st.board[i] = st.board[j]; st.board[j] = b; }
+          else if (b.lane + dir >= 0 && b.lane + dir < lanes) {
+            st.board.splice(i, 1); b.lane += dir;
+            let j = dir < 0 ? st.board.reduce((n, x, m) => (x.lane <= b.lane ? m + 1 : n), 0) : st.board.findIndex((x) => x.lane >= b.lane);
+            if (j < 0) j = st.board.length;
+            st.board.splice(j, 0, b);
+          }
+        }
         else { const j = Math.max(0, Math.min(st.board.length - 1, i + Number(t.dataset.mv))); const [x] = st.board.splice(i, 1); st.board.splice(j, 0, x); }
         redraw(); return;
       }
       if (t.dataset.go) { e.preventDefault(); if (t.dataset.go !== page()) location.hash = '#/' + t.dataset.go; else redraw(); return; }
       if (t.dataset.to) {
         e.preventDefault();
-        const to = TO[t.dataset.to] || 'home';
+        const to = (D.to || TO)[t.dataset.to] || 'home';
         if (to !== 'home') { location.hash = '#/' + to; return; }
         // A tile on Home (the free pack's alert goes to Daily rewards): show it.
         const el = document.querySelector('.tile[data-tile="' + t.dataset.to + '"]');
