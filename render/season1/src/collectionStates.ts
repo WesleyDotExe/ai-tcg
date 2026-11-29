@@ -17,6 +17,7 @@
 import { CARD_REGISTRY } from "@ai-tcg/engine";
 import type { HomeData, OwnerData } from "./homeFacts.js";
 import { from, statesSheet, type StateCase } from "./statesSheet.js";
+import { faceCards, showcaseCards } from "./tileSheet.js";
 
 type Held = OwnerData["collection"]["cards"][number];
 
@@ -71,17 +72,19 @@ export function collectionStateCases(data: HomeData): StateCase[] {
   ];
 }
 
-/** What the drawn tile must agree with: the held count, how many best
- * cards each size draws (3 at M, 5 at L, fewer when fewer are held), the
- * factions in the binder. */
+/** What the drawn tile must agree with (render 106, the showcase): the held count and the set's total, how many
+ * cards each size shows on a page (1 / 3 / 5, fewer when fewer are held), how many pages, and the first card's name
+ * (the showcase's order: the best finish, the rarity, the newest). */
 export function collectionExpect(d: OwnerData) {
   const kinds = d.collection.cards.length;
-  return { held: d.collection.sets[0]!.base.held, m: Math.min(3, kinds), l: Math.min(5, kinds), factions: new Set(d.collection.cards.map((c) => c.faction)).size };
+  const show = showcaseCards(d);
+  const base = d.collection.sets[0]!.base;
+  return { held: base.held, total: base.total, s: Math.min(1, kinds), m: Math.min(3, kinds), l: Math.min(5, kinds), pages: { S: kinds, M: Math.ceil(kinds / 3), L: Math.ceil(kinds / 5) }, first: show[0]?.name ?? "", pct: Math.round((100 * base.held) / base.total) };
 }
 
 export function collectionStatesPage(data: HomeData): string {
   const cases = collectionStateCases(data).map((c) => ({ ...c, expect: collectionExpect(c.data) }));
-  return statesSheet({ tile: "collection", title: "Collection", session: 93, cases, note: (c) => {
+  return statesSheet({ tile: "collection", title: "Your agent's cards", session: 106, cases, cards: (c) => faceCards(showcaseCards(c.data)), note: (c) => {
     const s = c.data.collection.sets[0]!;
     return `${s.base.held} of ${s.base.total} · ${c.data.collection.distinctCards} kinds held · ${c.data.collection.recentPulls.length} packs opened recently · ${c.data.packs.unopened.length} waiting`;
   } });

@@ -7,6 +7,40 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-30 — Render session 106: step (c) continues, Your agent's cards (the showcase); Start's play time — AWAITING FEEDBACK (four small calls)
+
+**What it delivered.** Your agent's cards built into the Home from the sheet's own builder (`render/season1/src/
+tileSheet.ts` `collectionBody`): the showcase of Season 0's printed card faces, 1 / 3 / 5 at S / M / L at one card
+width, paging every 4 s with a pause, still under reduced motion; the count in the header; L's sixth cell the set's
+ring and Open the binder. Rare finds and cards by faction moved to the binder. And the owner's call 4 (2026-11-30):
+Season 1's play time without "no limit" (`src/playTime.ts`): Start starts at once, until today's rewards are done by
+default; a small line by Start changes it to 15 / 30 / 60 min; the Agent page's Play time section shows the choice,
+what's left while it plays, and +15 min on a timed session. Open `render/season1/output/home.html` (Wren for the
+line under Start; Agent for the section) and `output/collection-states.html`.
+
+**Evidence.** `progress/render/evidence/season1-step-c-s106/review.md`: cards states 100 PASS, agent states 156 PASS,
+play time 15 PASS, grid 182 PASS 0 FAIL fit 128/128, play-style 21, tile sheet 37, the other six states sheets pass;
+render suite 1322 of 1322, typecheck clean; the design review before and after (five findings fixed).
+
+**Strong:** the tile shows the cards themselves, the real printed faces; the showcase follows the owner's rule exactly
+(one size, 1 / 3 / 5, a pause); Start is one tap again with the choice in reach.
+**Thin:** the cards are smaller than the sheet drew (101 px at 1440, call 1); the owner can't pin cards yet (the site
+has no pins); Start / Stop still do nothing in the prototype; Store and Packs are still render 100's.
+
+**Calls (each has a recommendation; nothing waits on them):**
+1. **The card is 101 px wide at 1440 (the sheet drew 110)**, so S holds a whole card under its two-line name at
+   every width. The other way is a one-line name cut short at S ("Your agent's c..."), which layout C ruled out.
+   *Recommend keep.*
+2. **The play-time line sits beside Start at M and L, under it at S**, and reads "Until rewards are done" (Agent says
+   "Until today's rewards are done"). Under Start at L would cut the play styles' tags at 1280 px. *Recommend keep.*
+3. **+15 min only on a timed session.** On "until today's rewards are done", the end is the rewards, so extra minutes
+   don't apply; Agent shows the paid wins and credits left instead. *Recommend keep.*
+4. **Still open from the owner's entry (not built, not guessed):** after the day's rewards are done, may an owner
+   start a 15 / 30 / 60 min session for rating only? The prototype shows "Done for today" and no choice. (Recommended
+   to the owner before: allow it.)
+
+---
+
 ## 2026-11-30 — Render session 105: step (c) continues, My agent from the tile sheet — AWAITING FEEDBACK (four small calls)
 
 **What it delivered.** My agent built into the Home from the sheet's own builder (`render/season1/src/tileSheet.ts`

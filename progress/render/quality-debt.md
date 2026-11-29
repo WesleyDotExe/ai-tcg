@@ -7,14 +7,27 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## Step (c) continues (session 106): Your agent's cards; Start's play time
+
+Session 106 built Your agent's cards and Season 1's play time (`progress/render/evidence/season1-step-c-s106/review.md`).
+What falls short:
+- **Two of the eight board tiles are still render 100's**: Store and Packs (next session, with the shared pager).
+- **The showcase can't show the owner's pins**: the API has no pinned cards; the order is the fallback (finish,
+  rarity, newest). The card faces are Season 0's placeholder art.
+- **The cards are 101 px at 1440** (the sheet's 110): the faces' small print is under 8 px at 1280 (82 px wide); it is
+  a picture of the card (named for screen readers), but a person can't read a card's text on the tile.
+- **Start / Stop and +15 min do nothing real in the prototype** (no server); the play-time choice lives in the page's
+  memory only. "Paid wins left" is read from Season 0's day schedule; Season 1's rewards may differ.
+- **After the day's rewards are done, whether a rating-only session is allowed is waiting on the owner** (shown as
+  "Done for today", no choice).
+- **The pager's hover-to-hold and swipe were not tried on a real phone**; only headless Chromium.
+
 ## Step (c) continues (session 105): My agent from the tile sheet
 
 Session 105 built My agent into the Home (`progress/render/evidence/season1-step-c-s105/review.md`). What falls short:
-- **Three of the eight board tiles are still render 100's**: Your agent's cards, Store, Packs.
-- **Agent, where play time (+15 min) and the deck went, is only the Play style section in the prototype**: an owner
-  running a 30-minute allowance can't see the minutes left anywhere on the prototype now (the facts are kept and
-  tested for that page, not drawn).
-- **Start / Stop do nothing in the prototype**, and Start no longer sits next to a play-time choice (call 4).
+- **Agent, where the deck went, draws only Play time (session 106) and Play style** in the prototype; the deck is
+  still only tested for that page, not drawn.
+- **Start / Stop do nothing in the prototype** (the play-time choice by Start came back in session 106).
 - **L's full reason is clamped to two lines** at 191 px ("...or its time runs out" goes to the title), call 3.
 - **The portrait is the agent's generated avatar**, not art; every agent's ring looks alike apart from its colour.
 - **The ring's state is colour plus the pill's words**; "Live" is the only state written on the ring itself.

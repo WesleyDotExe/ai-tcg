@@ -56,7 +56,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 105, ladder: 103, store: 91, packs: 91, collection: 93, daily: 104, notif: 94, history: 104 }[TILE];
+const SESSION = { agent: 106, ladder: 103, store: 91, packs: 91, collection: 106, daily: 104, notif: 94, history: 104 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -88,7 +88,9 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
   const fb = btn ? btn.getBoundingClientRect() : null;
   const spills = new Set();
   for (const e of el.querySelectorAll(':scope > .headline *, :scope > .body *')) {
-    if (e.closest('.q') || !visible(e)) continue;
+    // Render 106: a pager's other pages sit beside the shown one, clipped and aria-hidden (the showcase); a card is
+    // measured by its slot (the printed face's own layers are the face code's).
+    if (e.closest('.q, .pgp[aria-hidden="true"], .cface') || !visible(e)) continue;
     const q = e.getBoundingClientRect();
     const n = e.closest('[data-fact]')?.dataset.fact ?? 'headline';
     if (q.bottom > r.bottom - pad.b + 1 || q.right > r.right - pad.r + 1 || q.left < r.left + pad.l - 1) spills.add(n + ' past the tile');
@@ -103,9 +105,12 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
   // ellipsis on purpose (text-overflow) with the whole text in a title.
   let cut = 0;
   for (const e of el.querySelectorAll(':scope > .headline *, :scope > .body *')) {
-    if (e.closest('.q, details:not([open])') || !visible(e) || e.tagName === 'svg' || e.closest('svg')) continue;
+    // The printed card face is a picture (its own text fit is the face code's, packFitText).
+    if (e.closest('.q, details:not([open]), .pgp[aria-hidden="true"], .cface') || !visible(e) || e.tagName === 'svg' || e.closest('svg')) continue;
     // Screen-reader-only text (.vh: a 1 px box, clipped on purpose) is not cut.
     if (e.getBoundingClientRect().width <= 1) continue;
+    // A pager clips its other pages on purpose (they slide in): not a cut.
+    if (e.classList.contains('pager')) continue;
     const over = e.scrollWidth - e.clientWidth;
     if (over > 1 && getComputedStyle(e).overflowX !== 'visible' && !(getComputedStyle(e).textOverflow === 'ellipsis' && e.title)) cut = Math.max(cut, over);
   }
@@ -163,6 +168,35 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     best: [...el.querySelectorAll('[data-fact="bestCards"] .mcard')].map((c) => Math.round(c.getBoundingClientRect().top)),
     bestIn: [...el.querySelectorAll('[data-fact="bestCards"] .mcard')].every((c) => { const q = c.getBoundingClientRect(); return q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1; }),
     binderRows: el.querySelectorAll('[data-fact="binder"] li').length,
+    // Render 106 (Your agent's cards from the approved tile sheet): the showcase, the count in the header, L's sixth cell.
+    show: (() => {
+      const p = el.querySelector('[data-fact="bestCards"] .pager'); if (!p) return null;
+      const pq = p.getBoundingClientRect();
+      const page = p.querySelector('.pgp[aria-hidden="false"]');
+      const shown = page ? [...page.querySelectorAll('.cslot')] : [];
+      const rs = shown.map((c) => c.getBoundingClientRect());
+      const all = [...p.querySelectorAll('.cslot')];
+      const ctl = p.querySelector('.pctl')?.getBoundingClientRect();
+      const panel = el.querySelector('.cpanel')?.getBoundingClientRect();
+      const hit = (a, b) => a && b && a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5;
+      return {
+        per: Number(p.dataset.per), pages: Number(p.dataset.pages), items: all.length, shown: shown.length,
+        w: rs.map((q) => Math.round(q.width * 10) / 10), h: rs.map((q) => Math.round(q.height)),
+        inside: rs.every((q) => q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.top >= hd.bottom - 1 && q.bottom <= r.bottom - pad.b + 1 && q.bottom <= pq.bottom + 1),
+        drawn: shown.filter((c) => c.querySelector('.cface .face')).length,
+        first: all[0]?.getAttribute('aria-label') ?? '',
+        named: all.every((c) => c.getAttribute('role') === 'img' && c.getAttribute('aria-label') && c.querySelector('.cface')?.getAttribute('aria-hidden') === 'true'),
+        pause: !!p.querySelector('.pz'), ctlClear: !ctl || (!rs.some((q) => hit(q, ctl)) && !hit(panel, ctl)),
+        panelClear: !panel || !rs.some((q) => hit(q, panel)),
+        panelFit: !panel || [...el.querySelectorAll('.cpanel > *')].every((c) => { const q = c.getBoundingClientRect(); return q.top >= panel.top - 0.5 && q.bottom <= panel.bottom + 0.5 && q.left >= panel.left - 0.5 && q.right <= panel.right + 0.5; }),
+        ctlIn: !ctl || (ctl.bottom <= pq.bottom + 0.5 && ctl.right <= pq.right + 0.5),
+        auto: p.dataset.auto,
+      };
+    })(),
+    cnt: (el.querySelector('header [data-fact="completion"]')?.textContent ?? '').replace(/\s+/g, ''),
+    ringPct: el.querySelector('.cpanel .ringc b')?.textContent.trim() ?? '',
+    panelBtn: el.querySelector('.cpanel .btn')?.textContent.trim() ?? '',
+    priBtns: el.querySelectorAll('.btn.pri').length,
     earned: txt('[data-fact="earnedToday"] .big'), nextPays: txt('[data-fact="nextWinPays"] b'),
     freePill: txt('[data-fact="freePack"] .pill'), claimed: /claimed/.test(txt('[data-fact="freePack"]')),
     nowSteps: [...el.querySelectorAll('[data-fact="winSchedule"] .steps li')].map((li, i) => li.classList.contains('now') ? i : -1).filter((i) => i >= 0),
@@ -237,6 +271,8 @@ try {
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(String(e)));
     page.on('request', (r) => { const u = r.url(); if (!u.startsWith('file:') && !u.startsWith('data:') && u !== 'about:blank') external.push(u); });
+    // The pagers hold still while the page is measured (they never page by themselves under reduced motion).
+    await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto(PAGE);
     await page.evaluate(([t, css]) => { document.documentElement.dataset.theme = t; const s = document.createElement('style'); s.textContent = css; document.head.appendChild(s); }, [theme, NOTEXT_CSS]);
     await page.waitForTimeout(150);
@@ -286,12 +322,23 @@ try {
           check(row.filter((t) => t.size === 'S').every((t) => !t.why), `${s}: S keeps to the count (no sentence)`);
           check(row.every((t) => t.fanOut <= 1), `${s}: the fanned packs stay inside the tile at every size`);
         } else if (TILE === 'collection') {
-          // Render session 93: one count everywhere; the best cards by size, in one row, inside the tile.
+          // Render 106 (the approved tile sheet): the showcase is the hero; one card width at every size.
           const e = row[0].expect;
-          check(row.every((t) => t.held === e.held.toLocaleString('en-AU') && t.ring), `${s}: every size says the same count held ("${e.held}"), beside the ring`);
-          const by = { S: 0, M: e.m, L: e.l };
-          check(row.every((t) => t.best.length === by[t.size] && new Set(t.best).size <= 1 && t.bestIn), `${s}: S draws no card, M ${e.m}, L ${e.l}, each size in one row and inside the tile`);
-          check(row.filter((t) => t.size === 'L').every((t) => t.binderRows === e.factions), `${s}: L's cards-by-faction has one row per faction held (${e.factions})`);
+          const per = { S: 1, M: 3, L: 5 };
+          check(row.every((t) => t.show && t.show.per === per[t.size] && t.show.items === e.pages.S && t.show.shown === Math.min(per[t.size], t.show.items) && t.show.pages === e.pages[t.size]), `${s}: the showcase shows 1 / 3 / 5 a page at S / M / L (${row.map((t) => `${t.size} ${t.show?.shown} of ${t.show?.items}, ${t.show?.pages} page${t.show?.pages === 1 ? '' : 's'}`).join('; ')})`);
+          for (const u of units) {
+            const ws = row.filter((t) => t.unit === u).flatMap((t) => t.show.w);
+            check(ws.length && Math.max(...ws) - Math.min(...ws) <= 0.5, `${s}, unit ${u}px: one card width at every size (${Math.min(...ws)}-${Math.max(...ws)} px)`);
+          }
+          check(row.every((t) => t.show.inside && t.show.panelClear && t.show.ctlClear), `${s}: every shown card inside the tile, under the header; the pause control and L's sixth cell clear of the cards`);
+          check(row.every((t) => t.show.drawn === t.show.shown), `${s}: every shown card is drawn with its printed face (the site's face bundle)`);
+          check(row.every((t) => t.show.first === e.first && t.show.named), `${s}: the showcase starts with "${e.first}" at every size; each card is named (role img), its face a picture`);
+          check(row.every((t) => t.show.pause === (t.show.pages > 1)), `${s}: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page`);
+          check(row.every((t) => (t.size === 'S' ? t.cnt === '' : t.cnt === `${e.held}/${e.total}`)), `${s}: the count in the header at M and L ("${e.held}/${e.total}"), none at S`);
+          const L = row.filter((t) => t.size === 'L');
+          check(L.every((t) => t.ringPct === `${e.pct}%` && /^Open (the binder|packs)$/.test(t.panelBtn) && t.show.panelFit), `${s}: L's sixth cell is the set's ring (${e.pct}%) and "${L[0]?.panelBtn}", all inside the cell`);
+          check(row.every((t) => t.show.ctlIn), `${s}: the pause control and the page count sit inside the showcase`);
+          check(row.every((t) => t.priBtns === 0 && t.binderRows === 0), `${s}: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's`);
         } else if (TILE === 'daily') {
           // Render 104 (the approved tile sheet): the ring of the day's pay is the hero at every size.
           const e = row[0].expect;

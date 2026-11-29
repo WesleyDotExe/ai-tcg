@@ -7468,3 +7468,33 @@ sheet's cards. What didn't first time: S ran past its header at 191 px; L's card
 check excused it); a long name ran sideways at S; "Current" at 4.3:1 in dark; the hidden Tune showed on the states
 sheets; the grid check's spec parser broke on a comment inside `sizes`. All fixed. Blocked: nothing. Next: Your
 agent's cards, then Store and Packs.
+
+
+## 2026-11-30 — Render session 106: step (c) continues, Your agent's cards; Start's play time (owner call 4)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #215, was "Render:"; no PR open).
+Started from origin/main at 2b6b654 (contains #215). owner-feedback.md's 2026-11-30 entry (render 105's four calls):
+1-3 kept as built; call 4 (Season 1's play time without "no limit") built for the render lane, its open question
+(a rating-only session after the day's rewards) left with the owner.
+
+Built (`render/season1/`): `src/tileSheet.ts` (`collectionBody` / `collectionHead` exported; `PAGER_CSS`, `PAGER_JS`
+(`window.S1_PAGER`), `COLLECTION_CSS` shared; `CARD_INSET` 76; the slots named, the faces aria-hidden, hidden pages
+inert; the play-time line in `agentBody`); `src/playTime.ts` (new: the four choices, `rewardsLeft`, `playTimeNow`,
+`startChoiceHtml`); `src/homePage.ts` (`FROM_SHEET` gains `collection`; the face bundle and the pager inlined; the
+header's count; 42 lines of old collection CSS removed; the Agent page's Play time section and the choice kept in
+step); `src/statesSheet.ts` (an optional card list: the face bundle and the pagers); `src/collectionStates.ts`
+(session 106, the showcase's expectations); `src/homeSpec.ts` (the tile's facts as approved; `chase`, `binder` to the
+binder); `src/homeFacts.ts` (the ready line); `ci/tile-states-check.mjs` (the showcase measures; pagers held still;
+a card measured by its slot), `ci/home-grid-check.mjs` (the same, and a face's own words aren't a placeholder),
+`ci/play-time-check.mjs` (new); tests (`test/playTime.test.ts` new; the collection tests rewritten).
+
+Ran it: render suite 1322 of 1322, typecheck clean; cards states 100 PASS; agent states 156 PASS; play time 15 PASS;
+grid 182 PASS, 0 FAIL, fit 128 of 128; play-style 21; tile sheet 37; the other six states sheets pass; the design
+review before and after (`season1-step-c-s106/review.md`).
+
+What didn't work first time: the pager grew to its track's width (a flex item's min-width); S cut the card's foot
+under its two-line name (the card is now unit - 76 px tall); L's sixth cell overflowed at 191 px; the play-time line
+cut L's play-style tags and ran S past its box; the checks counted the pager's own clip as a spill and a card's
+flavour dash as a placeholder; one test typed loosely. All fixed. Blocked: nothing. Next: Store and Packs (one
+session, on the shared pager), and render 107 is the hardening pass.
+

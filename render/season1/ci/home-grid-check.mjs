@@ -62,7 +62,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
-const OUT = resolve(process.argv[2] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', 'season1-home-grid-s94'));
+const OUT = resolve(process.argv[2] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', 'season1-home-grid-s106'));
 mkdirSync(OUT, { recursive: true });
 const PAGE = pathToFileURL(join(season1, 'output', 'home.html')).href;
 const data = JSON.parse(readFileSync(join(season1, 'mockup', 'data', 'home-data.json'), 'utf8'));
@@ -132,7 +132,8 @@ const readBoard = (page) => page.evaluate(() => {
         sheet: el.classList.contains('sheet'),
         buttons: [...el.querySelectorAll('footer button, .foot .btn')].filter((x) => !x.hidden).map((x) => x.textContent.trim()),
         live: !!el.querySelector('[data-live]') && getComputedStyle(el.querySelector('[data-live]')).display !== 'none',
-        text: el.innerText,
+        // Render 106: the printed card faces' own words (flavour text with a real dash) are the cards', not the tile's.
+        text: (() => { const hide = [...el.querySelectorAll('.cface')]; hide.forEach((f) => { f.dataset.dsp = f.style.display; f.style.display = 'none'; }); const t = el.innerText; hide.forEach((f) => { f.style.display = f.dataset.dsp; }); return t; })(),
         overflow: Math.round(Math.max(0, el.scrollHeight - el.clientHeight, b ? b.scrollHeight - b.clientHeight : 0, past)),
         sideways: Math.max(0, el.scrollWidth - el.clientWidth),
         arena: ar ? { w: ar.width, h: ar.height, inside: ar.left >= r.left - 0.5 && ar.right <= r.right + 0.5 && ar.top >= r.top - 0.5 && ar.bottom <= r.bottom + 0.5 } : null,
@@ -149,14 +150,15 @@ const readBoard = (page) => page.evaluate(() => {
           const fb = btn ? btn.getBoundingClientRect() : null;
           const spills = new Set();
           for (const e of el.querySelectorAll(':scope > .headline *, :scope > .body *')) {
-            if (e.closest('.q') || !visible(e)) continue;
+            // Render 106: a pager's other pages sit beside the shown one, clipped and aria-hidden (the showcase).
+            if (e.closest('.q, .pgp[aria-hidden="true"], .cface') || !visible(e)) continue;
             const q = e.getBoundingClientRect();
             const n = e.closest('[data-fact]')?.dataset.fact ?? 'headline';
             if (q.bottom > r.bottom - pad.b + 1 || q.right > r.right - pad.r + 1 || q.left < r.left + pad.l - 1) spills.add(n + ' past the tile');
             else if (q.top < hd.bottom - 1) spills.add(n + ' under the header');
             else if (fb && q.bottom > fb.top + 1 && q.right > fb.left + 1 && q.left < fb.right - 1 && q.top < fb.bottom) spills.add(n + ' into the button');
           }
-          const leaves = [...el.querySelectorAll(':scope > .headline *, :scope > .body *, :scope > footer *')].filter((e) => !e.closest('.q') && visible(e) && (!e.children.length || e.matches('svg, button, .btn, .bar, .ring, .arena916, .spk, .si, .mcard, .unit, .ava')));
+          const leaves = [...el.querySelectorAll(':scope > .headline *, :scope > .body *, :scope > footer *')].filter((e) => !e.closest('.q, .pgp[aria-hidden="true"], .cface') && visible(e) && (!e.children.length || e.matches('svg, button, .btn, .bar, .ring, .arena916, .spk, .si, .mcard, .unit, .ava, .cslot')));
           const spans = leaves.map((e) => { const q = e.getBoundingClientRect(); return [q.top, Math.min(q.bottom, r.bottom - pad.b)]; }).sort((x, y) => x[0] - y[0]);
           let at = hd.bottom, band = 0;
           for (const [t, b] of spans) { if (t > at) band = Math.max(band, t - at); at = Math.max(at, b); }
@@ -222,7 +224,7 @@ try {
           // The tiles built from the tile sheet (render 103) keep the sheet's buttons: at most one (Ladder S and M have
           // none, as the owner approved them; the arrow opens Results).
           if (t.sheet ? t.buttons.length > 1 : t.buttons.length !== 1) bad.push(`${t.tile} ${t.size} has ${t.buttons.length} footer buttons`);
-          if (/undefined|NaN|\bnull\b|(^|\s)—(\s|$)/.test(t.text)) bad.push(`${t.tile} ${t.size} shows a placeholder`);
+          if (/undefined|NaN|\bnull\b|(^|\s)—(\s|$)/.test(t.text)) bad.push(`${t.tile} ${t.size} shows a placeholder ("${(t.text.match(/.{0,30}(undefined|NaN|\bnull\b|(^|\s)—(\s|$)).{0,20}/) || [""])[0].replace(/\s+/g, " ")}")`);
           ((FIT[t.tile] ??= {})[t.size] ??= new Map()).set(`${owner}@${vw}`, fitOf(t));
           if (!FILL[t.tile]?.[t.size]?.has(`${owner}@${vw}`)) ((FILL[t.tile] ??= {})[t.size] ??= new Map()).set(`${owner}@${vw}`, { band: t.band, spills: t.spills });
         }

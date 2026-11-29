@@ -217,7 +217,8 @@ export function agentState(d: OwnerData): AgentState {
   if (ap.on) return { label: "Ready", tone: "ok", why: "It joins the ladder's next round.", short: "It joins the next round.", action: "Stop" };
   if (ap.dailyRewardsMaxed || ap.stopped?.reason === "dailyRewardsMaxed") return { label: "Done for today", tone: "warn", why: "Today's rewards are all earned; it can play again after midnight.", short: "All of today's rewards earned.", action: "Start" };
   if ((al && al.state === "done") || ap.stopped?.reason === "timeUp") return { label: "Time's up", tone: "warn", why: "Its play time ran out. Press Start with new minutes to carry on.", short: "Start again with new minutes.", action: "Start" };
-  if (!hasMatches(d)) return { label: "Ready, not playing yet", tone: "ok", why: "Press Start and it joins the ladder's next round; it plays until you stop it or its time runs out.", short: "Press Start: it joins the next round.", action: "Start" };
+  // Season 1 (owner 2026-11-30, call 4): no "no limit"; it plays until today's rewards are done, or the time chosen.
+  if (!hasMatches(d)) return { label: "Ready, not playing yet", tone: "ok", why: "Press Start and it joins the ladder's next round; it plays until today's rewards are done, or the time you choose.", short: "Press Start: it joins the next round.", action: "Start" };
   return { label: "Stopped", tone: "off", why: "Press Start and it joins the ladder's next round.", short: "Press Start to play again.", action: "Start" };
 }
 

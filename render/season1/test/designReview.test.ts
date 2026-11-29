@@ -67,8 +67,9 @@ describe("one primary action on the Home, in the loop's order (render 99; layout
 describe("the Home's type (render session 99)", () => {
   const html = homePage(data);
   const css = [...html.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join("\n");
-  // The logo, the arena's own lettering and the cards' faces are pictures, not the interface's type.
-  const ui = css.split("\n").filter((l) => !/\.brand|\.disc \{|\.mc[nfcs]\b|\.pb-|\.logo|\.set\b|SEASON/.test(l)).join("\n");
+  // The logo, the arena's own lettering and the cards' faces are pictures, not the interface's type. Render 106: the
+  // showcase's printed faces are the site's own (FACE_CSS, every rule scoped to .cface).
+  const ui = css.split("\n").filter((l) => !/\.brand|\.disc \{|\.mc[nfcs]\b|\.pb-|\.logo|\.set\b|SEASON|\.cface/.test(l)).join("\n");
   it("uses two weights, 400 and 700", () => {
     const weights = new Set([...ui.matchAll(/font-weight:\s*(\d{3})|font:\s*(\d{3})\s/g)].map((m) => m[1] ?? m[2]));
     expect([...weights].sort()).toEqual(["400", "700"].filter((w) => weights.has(w)));

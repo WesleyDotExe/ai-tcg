@@ -1,0 +1,39 @@
+Season 1 tile sheet check (render session 101) — 37 PASS, 0 FAIL
+
+PASS  light: no page errors
+PASS  light: no outside requests
+PASS  light: 48 tiles drawn on the sheet (8 tiles x S/M/L x 2 owners; Watch live S, M and L 2x2)
+PASS  light: every tile's content inside its box (80 tiles incl. the boards)
+PASS  dark: no page errors
+PASS  dark: no outside requests
+PASS  dark: 48 tiles drawn on the sheet (8 tiles x S/M/L x 2 owners; Watch live S, M and L 2x2)
+PASS  dark: every tile's content inside its box (80 tiles incl. the boards)
+PASS  nova: Your agent's cards at S shows 1 card(s) (rule: 1; 49 in the showcase)
+PASS  nova: every shown card at S is a drawn Season 0 face
+PASS  nova: Your agent's cards at M shows 3 card(s) (rule: 3; 49 in the showcase)
+PASS  nova: every shown card at M is a drawn Season 0 face
+PASS  nova: Your agent's cards at L shows 5 card(s) (rule: 5; 49 in the showcase)
+PASS  nova: every shown card at L is a drawn Season 0 face
+PASS  nova: one card width at S, M and L (101 px)
+PASS  nova: the Store's packs one size at S, M and L (94 px; L shows 4)
+PASS  wren: Your agent's cards at S shows 1 card(s) (rule: 1; 20 in the showcase)
+PASS  wren: every shown card at S is a drawn Season 0 face
+PASS  wren: Your agent's cards at M shows 3 card(s) (rule: 3; 20 in the showcase)
+PASS  wren: every shown card at M is a drawn Season 0 face
+PASS  wren: Your agent's cards at L shows 5 card(s) (rule: 5; 20 in the showcase)
+PASS  wren: every shown card at L is a drawn Season 0 face
+PASS  wren: one card width at S, M and L (101 px)
+PASS  wren: the Store's packs one size at S, M and L (94 px; L shows 4)
+PASS  the M showcase pages by itself after its 4 s dwell (page 0 -> 1)
+PASS  hovered, it stays (page 1 after 5 s: 1)
+PASS  paused with its button, it stays (page 1 after 5 s; the button now "Play", pressed)
+PASS  the arrow keys page it (page 1 -> 2)
+PASS  every row that pages has a pause button (10 rows)
+PASS  reduced motion: the showcase never pages by itself (auto off, page 0 after 5 s)
+PASS  reduced motion: a page change is instant (transition 0s)
+PASS  placement p1: columns drawn 4,6,4 rows = printed 4,6,4; 0 hole(s) drawn = 0 counted; 8 empty under the shorter columns
+PASS  placement p2: columns drawn 4,4,4 rows = printed 4,4,4; 2 hole(s) drawn = 2 counted; 0 empty under the shorter columns
+PASS  placement p3: columns drawn 8,2,4 rows = printed 8,2,4; 0 hole(s) drawn = 0 counted; 20 empty under the shorter columns
+PASS  placement p4: columns drawn 4,4,4 rows = printed 4,4,4; 0 hole(s) drawn = 0 counted; 0 empty under the shorter columns
+PASS  the recommended placement is level: 4 / 4 / 4 rows, nothing empty
+PASS  a phone: no sideways page scroll (rows scroll inside their own box; 0px)

@@ -64,9 +64,9 @@ export const FACTS = {
   buyPacks: "packs for sale as the hero, pictures with prices and Buy (M: the featured pack; L: the packs on sale as a shelf)",
   // Collection.
   completion: "set completion (held of total, %)",
-  chase: "Secrets and Prototypes found",
-  bestCards: "your best cards, drawn large",
-  binder: "the binder by faction",
+  chase: "Secrets and Prototypes found (since render 106 in the binder, Cards & Store)",
+  bestCards: "your best cards, drawn large (since render 106 the showcase: the owner's pins, else the best finish, rarity, newest)",
+  binder: "the binder by faction (since render 106 in the binder, Cards & Store)",
   // Daily rewards.
   earnedToday: "credits earned from wins today, of the day's most (since render 104 the ring of the day's pay: one arc per paid win, filled as it wins)",
   nextWinPays: "what the next win pays",
@@ -235,21 +235,24 @@ export const TILES: TileSpec[] = [
     name: "Your agent's cards",
     replaces: ["collection", "showcase"],
     question: "Which cards can my agent build its deck from, and what's new?",
+    // Render 106 (step c, the approved tile sheet): one job, one hero, the showcase (Season 0's own card faces, 1 / 3
+    // / 5, one card width at every size, paging by itself with a pause). The count is in the header at M and L; L's
+    // sixth cell is the set's ring and Open the binder. Rare finds and cards by faction move to the binder (PAGE_FACTS).
     sizes: {
-      S: ["completion"],
-      M: ["completion", "chase", "bestCards"],
-      L: ["completion", "chase", "bestCards", "binder"],
+      S: ["bestCards"],
+      M: ["completion", "bestCards"],
+      L: ["completion", "bestCards"],
     },
     newPlayer: {
-      S: "20 of 124 · your starter",
-      M: "\"20 of 124: your starter deck. 3 packs are waiting in Packs.\" with the starter's best three cards.",
-      L: "As M, and the binder of the starter.",
+      S: "One card of the starter deck, its best (a Mythic), paging through the 20 with a pause.",
+      M: "\"20/124\" in the header and three starter cards, paging.",
+      L: "As M with five cards, the set's ring (16%) and Open packs in the sixth cell, and \"Starter cards. The 3 packs waiting add more.\"",
     },
-    next: { S: "Open Collection", M: "Open Collection (or Open packs, when packs wait and none were opened)", L: "Filter the binder" },
+    next: { S: "Open the binder (the arrow)", M: "Open the binder (the arrow)", L: "Open the binder (or Open packs, when packs wait and none were opened)" },
     opens: "collection",
     place: "board",
     status: "decided",
-    note: "Owner observation 17: \"No packs opened yet\" next to 3 waiting packs. Showcase folds in as the M/L best cards; last pulls live in Packs.",
+    note: "Owner observation 17: \"No packs opened yet\" next to 3 waiting packs. Showcase folds in as the M/L best cards; last pulls live in Packs. Render 106 (the approved tile sheet): the showcase is the hero at every size (the owner's showcase rule, 2026-11-29 point 2); rare finds and cards by faction moved to the binder (Cards & Store).",
   },
   {
     id: "daily",
@@ -382,12 +385,14 @@ export const TOP_BAR_FACTS: Fact[] = ["credits"];
 /** Facts that left the Home for the page behind their tile's arrow (the
  * tile sheet's call 2, approved 2026-11-29: one hero per tile, nothing
  * dropped). Each names its page; the page is its one home. */
-export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch" | "agent">> = {
+export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch" | "agent" | "cards">> = {
   trend: "results", form: "results", streak: "results", standings: "results", factionWinRate: "results", ratingSettled: "results",
   // Render 104: Match history's per-match rows and Earned today's step list.
   recentMatches: "results", winSchedule: "results",
   // Render 105: My agent's play time (and its +15 min) and the deck.
   playTime: "agent", deck: "agent",
+  // Render 106: Your agent's cards' rare finds and cards by faction, in the binder.
+  chase: "cards", binder: "cards",
   playByPlay: "watch",
 };
 /** A fact at S whose answer a bigger size carries inside another fact (so

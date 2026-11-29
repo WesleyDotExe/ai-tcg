@@ -69,3 +69,7 @@ showcase's 1 / 3 / 5 and its one card width, the Store's one pack size, the page
 while hovered or paused, reduced motion, each board's column heights against the printed numbers, no page errors,
 no outside requests, no sideways page scroll on a phone. Not measured on the sheet: text contrast from the pixels
 (the design review runs on each tile when it is built, step (c)).
+
+## Built into the Home (render 106)
+
+Your agent's cards is built from `collectionBody` (the showcase on the shared pager, `PAGER_JS`). One change from the sheet: the card is `(unit - 76) / 1.4` wide (101 px at 1440, the sheet drew 110), so S holds a whole card under its two-line name (render 106, call 1).

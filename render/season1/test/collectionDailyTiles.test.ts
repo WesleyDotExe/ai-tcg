@@ -17,31 +17,50 @@ const fact = (tile: string, size: Size, d: typeof nova, f: string) => text(tileF
 const daily = (id: string) => dailyStateCases(data).find((c) => c.id === id)!.data;
 const coll = (id: string) => collectionStateCases(data).find((c) => c.id === id)!.data;
 
-describe("the Collection tile", () => {
-  it("the held count is the headline number at every size; the share in words at L only", () => {
-    for (const s of SIZES) expect(gridTileHtml("collection", s, nova)).toMatch(/<b class="big">49<\/b><span class="of"[^>]*>of 124 cards/);
-    expect(fact("collection", "S", nova, "completion")).toBe("49 of 124 cards");
-    expect(fact("collection", "M", nova, "completion")).toBe("49 of 124 cards");
-    expect(fact("collection", "L", nova, "completion")).toBe("49 of 124 cards · 40% Your agent builds its deck from these; new cards join from its next match.");
+describe("Your agent's cards (render 106, from the approved tile sheet)", () => {
+  const slots = (h: string) => [...h.matchAll(/<div class="cslot" data-card="(\d+)"(?: title="([^"]*)")?/g)];
+  it("shows exactly the spec's facts at each size, in every state: the showcase, and the count at M and L", () => {
+    const t = tileById("collection");
+    for (const c of collectionStateCases(data)) for (const s of SIZES) expect(factsIn(gridTileHtml("collection", s, c.data)).sort(), `${c.id} ${s}`).toEqual([...t.sizes[s]].sort());
   });
-  it("a new player: the starter named at S and L; at M the cards' label says it and the rare finds say where they come from", () => {
-    expect(fact("collection", "S", wren, "completion")).toContain("your starter deck");
-    expect(fact("collection", "M", wren, "completion")).not.toContain("starter");
-    expect(fact("collection", "M", wren, "bestCards")).toContain("Your starter's best");
-    expect(fact("collection", "M", wren, "chase")).toBe("Secrets and Prototypes come in packs.");
-    expect(fact("collection", "L", wren, "chase")).toBe("Rare finds Secrets 0 of 19 Prototypes 0 of 15");
-  });
-  it("M draws three best cards and L five (fewer when fewer are held); the best first", () => {
+  it("the count is in the header at M and L (the set's held of total), not at S", () => {
     for (const c of collectionStateCases(data)) {
       const e = collectionExpect(c.data);
-      expect(gridTileHtml("collection", "M", c.data).match(/class="mcard/g)?.length, c.id).toBe(e.m);
-      expect(gridTileHtml("collection", "L", c.data).match(/class="mcard/g)?.length ?? 0, c.id).toBeGreaterThanOrEqual(e.l);
+      for (const s of ["M", "L"] as Size[]) expect(gridTileHtml("collection", s, c.data), `${c.id} ${s}`).toMatch(new RegExp(`<header>.*<span class="cnt" data-fact="completion"[^>]*>${e.held}<small>/${e.total}</small></span>.*</header>`));
+      expect(gridTileHtml("collection", "S", c.data), c.id).not.toContain('class="cnt"');
     }
-    // The made-up Mythics with special finishes come first, the Prototype at the top.
-    expect(fact("collection", "M", coll("five-factions"), "bestCards")).toMatch(/^Best cards 3 Patient Zero 2\/4 Prototype 6 Prime Aegis 4\/8 Gold/);
   });
-  it("L's cards by faction has a row per faction held", () => {
-    for (const c of collectionStateCases(data)) expect((gridTileHtml("collection", "L", c.data).match(/<li>/g) ?? []).length, c.id).toBe(collectionExpect(c.data).factions);
+  it("the showcase: every card once, in the showcase's order, 1 / 3 / 5 a page, paging when there are more", () => {
+    for (const c of collectionStateCases(data)) {
+      const e = collectionExpect(c.data);
+      for (const s of SIZES) {
+        const h = gridTileHtml("collection", s, c.data), got = slots(h);
+        expect(got.length, `${c.id} ${s}`).toBe(c.data.collection.cards.length);
+        expect(got.map((m) => +m[1]!), `${c.id} ${s}`).toEqual(got.map((_, i) => i));
+        expect(got[0]?.[2] ?? "", `${c.id} ${s}`).toBe(e.first.replace(/'/g, "&#39;"));
+        expect(h, `${c.id} ${s}`).toContain(`data-per="${{ S: 1, M: 3, L: 5 }[s]}" data-pages="${e.pages[s]}"`);
+        // A pager with more than one page has its pause button (WCAG 2.2.2); one page has none.
+        expect(h.includes('class="pz"'), `${c.id} ${s}`).toBe(e.pages[s] > 1);
+      }
+    }
+    // The made-up Prototype comes first (the best finish), then the Gold.
+    expect(slots(gridTileHtml("collection", "M", coll("five-factions"))).slice(0, 2).map((m) => m[2])).toEqual(["Patient Zero", "Prime Aegis"]);
+  });
+  it("L's sixth cell: the set's ring and Open the binder (Open packs for a new player with packs waiting); no filled button", () => {
+    for (const c of collectionStateCases(data)) {
+      const e = collectionExpect(c.data), h = gridTileHtml("collection", "L", c.data);
+      expect(h, c.id).toContain(`<b>${e.pct}%</b>`);
+      const fresh = !c.data.collection.recentPulls.length && c.data.packs.unopened.length > 0;
+      expect(h, c.id).toContain(`data-go="cards">${fresh ? "Open packs" : "Open the binder"}</button>`);
+      for (const s of SIZES) expect(gridTileHtml("collection", s, c.data), `${c.id} ${s}`).not.toContain("btn pri");
+    }
+    expect(text(gridTileHtml("collection", "L", wren))).toContain("Starter cards. The 3 packs waiting add more.");
+  });
+  it("rare finds and cards by faction are the binder's, not the tile's", () => {
+    for (const c of collectionStateCases(data)) for (const s of SIZES) {
+      const h = gridTileHtml("collection", s, c.data);
+      expect(h, `${c.id} ${s}`).not.toMatch(/data-fact="(chase|binder)"/);
+    }
   });
 });
 
