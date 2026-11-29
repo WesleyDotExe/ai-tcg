@@ -7,12 +7,26 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## Step (c) continues (session 104): Match history and Earned today from the tile sheet
+
+Session 104 built two more approved tiles into the Home (`progress/render/evidence/season1-step-c-s104/review.md`).
+What falls short:
+- **Four of the eight board tiles are still render 100's**: My agent, Your agent's cards, Store, Packs.
+- **Results, where Match history's rows and Earned today's step list went, is a stub page**: an owner who wants the
+  per-match credits and rating changes has nowhere to read them in the prototype yet.
+- **Match history M shows five chips, the sheet ten** (call 1): with the six matches the snapshot serves, M and L
+  look much the same; the API pages ten at a time, so L's twenty is never reached by the real data here.
+- **Earned today S's "next +5" sits inside the ring at 11.5 px** (call 2), a label on a picture, under the 16 px body.
+- **The ring's lit arc** is a 45% tint with a soft glow; at S with 5-credit arcs it is a thin sliver, easy to miss.
+- **Claim free pack does nothing in the prototype** (`data-go="home"` redraws Home): a real claim needs the owner
+  API's claim call and the pack landing in Packs.
+- **Not tried by a real hand on a real phone** (headless Chromium, both themes, three units).
+
 ## Step (c) begun (session 103): Watch live and the Ladder from the tile sheet
 
 Session 103 built two approved tiles into the Home (`progress/render/evidence/season1-step-c-s103/review.md`). What
 falls short:
-- **Six of the eight board tiles are still render 100's**, not the sheet's: My agent, Your agent's cards, Match history,
-  Earned today, Store, Packs. The Home and the sheet disagree on those on purpose until each is built.
+- (Session 104: Match history and Earned today built; four tiles left, listed above.)
 - **The arena in Watch live is a captured replay**, not the featured live match its S scoreboard names; the owner API
   has no live stream. It loops after a 6 s hold. Asked at the checkpoint (call 1).
 - **The loop is not checked in a browser** (a whole match runs about a minute and a half; the check stops at the pause

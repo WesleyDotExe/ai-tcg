@@ -161,6 +161,18 @@ narrow tile no longer runs its captions off both edges. Checks: grid `season1-ho
 `season1-ladder-tile-s103/` 82 PASS; arena 33 PASS; tile sheet 37 PASS; the design review before and after
 (`season1-step-c-s103/review.md`). Tests 222 of 222. Four calls at the render checkpoint.
 
+**Render session 104 (step c continues: Match history and Earned today from the approved tile sheet, 2026-11-29):**
+both built into the Home from the sheet's own builders (`render/season1/src/tileSheet.ts` `historyBody` / `dailyBody`,
+wrapped by `src/homePage.ts`). Match history: the last result as a banner in its colour (both portraits at M and L),
+the matches before it as W / L chips (M five, L twenty) with a tally that keeps cancels apart, Replay at L only when
+kept; a new player's dashed banner and, at L, what a match pays. Earned today: the ring of the day's pay (one arc per
+paid win, 30 / 10 x3 / 5 x6, filled as it wins, the next lit), the next win (inside the ring at S), the free pack;
+Claim free pack stays the loop's one filled button (the one-primary script reads the sheet tiles' `.foot`). The
+per-match rows and the step list moved to Results (`PAGE_FACTS`). Checks: grid `season1-home-grid-s104/` 182 PASS, 0
+FAIL, fit 128 of 128; history states 59 PASS, daily states 64 PASS (`season1-history-tile-s104/`,
+`season1-daily-tile-s104/`); the other six states sheets pass; tile sheet 37 PASS; the design review before and after
+(`season1-step-c-s104/review.md`, five findings fixed). Tests 224 of 224. Three calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -211,18 +223,20 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
 be there).
 
-Next: **step (c) continues: the next two or three approved tiles into the Home** (render 103 built Watch live and the
-Ladder). Recommended next: Match history (the last result as a banner with both portraits, W / L chips; the per-match
-rows to Results), My agent (the portrait in its state ring, the play styles as six icon cards; play time and deck to
-Agent) and Earned today (the ring of the day's pay steps). Same pattern as render 103: export the sheet's builder as a
-`...Body(size, d)` with `data-fact` on each fact (`data-absent` for "not yet"), add the tile to `FROM_SHEET` in
-`src/homePage.ts`, move its old CSS out of `GRID_CSS`, update `homeSpec.ts` (sizes, `PAGE_FACTS`), the tile's states
-sheet check in `ci/tile-states-check.mjs`, and run the design review (`ci/design-review.mjs`) before and after. Read
-owner-feedback.md first: render 103's four calls may be answered. Also waiting for the next session that touches the
-opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover within the flash budget, and "Open
-another" to the next waiting pack, else "Get packs" to the Store. Phase 1's step 6 (the music spec) is still open. A
-call only the owner can make goes in the notes as "waiting on owner" and the session moves on. Every 5th render
-session is a hardening pass: render 107 (102 was the last).
+Next: **step (c) continues with My agent** (render 103 built Watch live and the Ladder; render 104 Match history and
+Earned today). The sheet's My agent: the portrait in its state ring (live / ready / stopped), the play styles at L as
+six icon cards (each still a link to Agent with its style ready to confirm, the current one marked: keep what
+`ci/play-style-check.mjs` and `ci/tile-states-check.mjs agent` measure), play time and the deck moved to Agent
+(`PAGE_FACTS`, a new "agent" page value); Start stays the loop's `start` step and Tune the `tune` step (both
+`data-step`, now read in `.foot` too). Thirteen states in `src/agentStates.ts`. Same pattern as renders 103-104:
+export `agentBody(size, d)` with `data-fact` on each fact, add it to `FROM_SHEET`, move its old CSS out of `GRID_CSS`
+(watch for one-line rules shared with other tiles, and for measure keys that shadow others in the states check), update
+`homeSpec.ts`, the tests and the states check, and run the design review before and after. Then Your agent's cards,
+Store and Packs. Read owner-feedback.md first: render 103's four and render 104's three calls may be answered. Also
+waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype
+takeover within the flash budget, and "Open another" to the next waiting pack, else "Get packs" to the Store. Phase
+1's step 6 (the music spec) is still open. A call only the owner can make goes in the notes as "waiting on owner" and
+the session moves on. Every 5th render session is a hardening pass: render 107 (102 was the last).
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to

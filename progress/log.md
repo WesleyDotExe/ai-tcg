@@ -5729,3 +5729,14 @@ the arena follows, still under reduced motion; the Ladder S without the ladder, 
 standings moved to Results. Ran: tests 222 of 222, typecheck clean; grid check `season1-home-grid-s103/` 182 PASS, 0
 FAIL; the new `ci/watch-arena-check.mjs` 24 PASS; ladder states 82 PASS; arena 33 PASS; tile sheet 37 PASS; the design
 review before and after. Full entry in `progress/render/log.md`. Blocked: nothing.
+
+
+**2026-11-29 — Render session 104 (render lane).** Step (c) continues: Match history and Earned today built from the
+approved tile sheet into the Season 1 Home. Match history: the last result as a banner in its colour (both portraits at
+M and L), the matches before it as W / L chips with a tally that keeps cancels and abandons apart, Replay at L only when
+one was kept, a new player's dashed banner and the economy rule at L. Earned today: the ring of the day's pay (one arc
+per paid win, filled as it wins), the next win, the free pack; Claim free pack stays the loop's one filled button. The
+per-match rows and the step list moved to Results. Ran: tests 224 of 224 (render suite 1313 of 1313), typecheck clean;
+grid check `season1-home-grid-s104/` 182 PASS, 0 FAIL; history states 59 PASS, daily states 64 PASS, the other six
+states sheets pass; tile sheet 37 PASS; the design review before and after (five findings fixed). Full entry in
+`progress/render/log.md`. Blocked: nothing.

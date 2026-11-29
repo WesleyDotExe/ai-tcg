@@ -56,7 +56,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 90, ladder: 103, store: 91, packs: 91, collection: 93, daily: 93, notif: 94, history: 94 }[TILE];
+const SESSION = { agent: 90, ladder: 103, store: 91, packs: 91, collection: 93, daily: 104, notif: 94, history: 104 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -164,6 +164,23 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     nowSteps: [...el.querySelectorAll('[data-fact="winSchedule"] .steps li')].map((li, i) => li.classList.contains('now') ? i : -1).filter((i) => i >= 0),
     stepsOneRow: new Set([...el.querySelectorAll('[data-fact="winSchedule"] .steps li')].map((li) => Math.round(li.getBoundingClientRect().top))).size <= 1,
     results: el.querySelectorAll('[data-fact="paidToday"] .paid li').length, noResults: !!el.querySelector('[data-fact="paidToday"] > .sub'),
+    // Render 104: Earned today and Match history from the approved tile sheet.
+    payRing: (() => {
+      const g = el.querySelector('[data-fact="earnedToday"].pring2'); if (!g) return null;
+      const q = g.getBoundingClientRect();
+      const cls = [...g.querySelectorAll('circle')].map((c) => c.getAttribute('class'));
+      const num = g.querySelector('.pr-in').getBoundingClientRect();
+      return { arcs: cls.length, got: cls.filter((c) => c === 'got').length, next: cls.filter((c) => c === 'next').length, inside: q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1, numIn: num.left >= q.left && num.right <= q.right && num.top >= q.top && num.bottom <= q.bottom, px: Math.round(q.width) };
+    })(),
+    nextText: (el.querySelector('[data-fact="nextWinPays"]')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+    claim: [...el.querySelectorAll('.foot .btn')].filter((b) => /Claim free pack/.test(b.textContent)).map((b) => (b.classList.contains('pri') ? 'pri' : 'plain') + ':' + (b.dataset.step ?? '')).join(','),
+    freeText: (el.querySelector('[data-fact="freePack"]')?.textContent ?? '').replace(/\s+/g, ' ').trim(),
+    paidLis: el.querySelectorAll('[data-fact="paidToday"] li').length, steps: el.querySelectorAll('[data-fact="winSchedule"]').length,
+    banner: (() => { const b = el.querySelector('.banner[data-fact="lastResult"]'); if (!b) return null; const q = b.getBoundingClientRect(); return { word: b.querySelector('.bw').textContent.trim(), tone: [...b.classList].find((c) => ['win', 'loss', 'draw', 'void', 'none'].includes(c)), inside: q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1, cut: [...b.querySelectorAll('small')].some((x) => x.scrollWidth > x.clientWidth + 1 && !x.title) }; })(),
+    chipsShown: [...el.querySelectorAll('.chips:not(.ghost) i')].map((i) => i.textContent.trim()),
+    chipsIn: [...el.querySelectorAll('.chips i')].every((c) => { const q = c.getBoundingClientRect(); return q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1; }),
+    replayBtn: [...el.querySelectorAll('.foot .btn')].filter((b) => b.textContent.trim() === 'Replay').length,
+    rowsList: el.querySelectorAll('.mh li').length,
     // Render session 94: Match history and Notifications.
     last: txt('[data-fact="lastResult"] .rw'), mrows: [...el.querySelectorAll('.mh li:not(.hd)')].map((li) => li.querySelector('.chip')?.textContent.trim() ?? ''),
     mhead: !!el.querySelector('.mh li.hd'), rpLinks: el.querySelectorAll('.mh a.rp').length,
@@ -265,20 +282,22 @@ try {
           check(row.every((t) => t.best.length === by[t.size] && new Set(t.best).size <= 1 && t.bestIn), `${s}: S draws no card, M ${e.m}, L ${e.l}, each size in one row and inside the tile`);
           check(row.filter((t) => t.size === 'L').every((t) => t.binderRows === e.factions), `${s}: L's cards-by-faction has one row per faction held (${e.factions})`);
         } else if (TILE === 'daily') {
+          // Render 104 (the approved tile sheet): the ring of the day's pay is the hero at every size.
           const e = row[0].expect;
-          check(row.every((t) => t.earned === String(e.earned)), `${s}: every size says the same credits from wins ("${e.earned}")`);
-          check(row.every((t) => (e.nextPays ? t.nextPays === String(e.nextPays) : t.nextPays === '')), `${s}: every size says what the next win pays (${e.nextPays || 'nothing more'})`);
-          check(row.every((t) => (e.waiting ? t.button === 'Claim free pack' && t.freePill.startsWith(e.waiting > 1 ? String(e.waiting) : 'Free') && !t.claimed : t.button !== 'Claim free pack' && !t.freePill && t.claimed)), `${s}: Claim free pack only when one waits (${e.waiting} waiting), with its count; else "claimed"`);
-          const ml = row.filter((t) => t.size !== 'S');
-          check(ml.every((t) => t.stepsOneRow && (e.nowStep < 0 ? t.nowSteps.length === 0 : t.nowSteps.length === 1 && t.nowSteps[0] === e.nowStep)), `${s}: today's pay is one row of steps at M and L, the next win's step marked (${e.nowStep < 0 ? 'none: every paid win in' : 'step ' + (e.nowStep + 1)})`);
-          check(row.filter((t) => t.size === 'L').every((t) => (e.results ? t.results === e.results : t.noResults)), `${s}: L lists today's results (${e.results || 'none yet'})`);
+          check(row.every((t) => t.earned === String(e.earned) && t.payRing && t.payRing.numIn), `${s}: every size says the same credits from wins ("${e.earned}"), inside the ring`);
+          check(row.every((t) => t.payRing && t.payRing.arcs === e.arcs && t.payRing.got === e.got && t.payRing.next === e.next && t.payRing.inside), `${s}: the ring has one arc per paid win (${e.arcs}), ${e.got} earned, ${e.next ? 'the next one lit' : 'none lit (every paid win in)'}, inside the tile (${row.map((t) => t.size + ' ' + (t.payRing?.px ?? 0) + 'px').join(', ')})`);
+          check(row.every((t) => (e.nextPays ? t.nextText.includes('+' + e.nextPays) : /all in|All earned/.test(t.nextText))), `${s}: every size says what the next win pays (${e.nextPays ? '+' + e.nextPays : 'all in'}: "${row.map((t) => t.nextText).join('" / "')}")`);
+          check(row.every((t) => (e.waiting ? t.claim === 'pri:claim' : t.claim === '' && /claimed/i.test(t.freeText))), `${s}: Claim free pack (filled, the loop's claim step) only when one waits (${e.waiting} waiting); else "claimed"`);
+          check(row.every((t) => t.steps === 0), `${s}: no step list on the tile (the ring is the steps; the list is on Results)`);
+          check(row.filter((t) => t.size === 'L').every((t) => t.paidLis === e.results), `${s}: L lists today's results (${e.results || 'none yet'})`);
         } else if (TILE === 'history') {
+          // Render 104 (the approved tile sheet): the last result as a banner in its colour; the ones before as chips.
           const e = row[0].expect;
-          check(row.every((t) => t.last === e.last), `${s}: every size leads with the last match in words ("${e.last}")`);
+          check(row.every((t) => t.banner && t.banner.word === e.last && t.banner.tone === e.tone && t.banner.inside && !t.banner.cut), `${s}: every size leads with the last match as a ${e.tone} banner ("${e.last}"), inside the tile, no line cut without its title`);
           const by = { S: 0, M: e.m, L: e.l };
-          check(row.every((t) => t.mrows.length === by[t.size] && t.mrows.join('') === e.shorts.slice(0, by[t.size]).join('')), `${s}: the matches before it, never the last again: S none, M ${e.m}, L ${e.l} (${e.shorts.join(' ') || 'none'})`);
-          check(row.filter((t) => t.mrows.length).every((t) => t.mhead), `${s}: each list has its header naming the columns`);
-          check(row.every((t) => t.rpLinks === (t.size === 'L' ? e.replays : 0)), `${s}: L has a Replay link for each row with a replay (${e.replays}), M and S none`);
+          check(row.every((t) => t.chipsShown.length === by[t.size] && t.chipsShown.join('') === e.shorts.slice(0, by[t.size]).join('') && t.chipsIn), `${s}: the matches before it as chips, never the last again: S none, M ${e.m}, L ${e.l} (${e.shorts.join(' ') || 'none'}), inside the tile`);
+          check(row.every((t) => t.replayBtn === (t.size === 'L' ? e.replay : 0)), `${s}: L has Replay only when the last match's replay was kept (${e.replay}), M and S none`);
+          check(row.every((t) => t.rowsList === 0), `${s}: no per-match rows on the tile (they moved to Results)`);
         } else if (TILE === 'notif') {
           const e = row[0].expect;
           check(row.every((t) => (e.unread ? t.unreadBig === String(e.unread) && !t.caught : t.caught && !t.unreadBig)), `${s}: every size says the same new count (${e.unread || 'all caught up'})`);

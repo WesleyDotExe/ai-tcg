@@ -53,18 +53,20 @@ export function historyStateCases(data: HomeData): StateCase[] {
   ];
 }
 
-/** What the drawn tile must agree with: the last result's words (or "No
- * matches yet"); the rows before it at each size (M 3, L 6; none at S); a
- * Replay link at L only for a row with a replay. */
+/** What the drawn tile must agree with (render 104, the tile from the approved sheet): the last result's words (or
+ * "No match yet") at every size; the chips of the matches before it, newest first (none at S, M five at most, L
+ * twenty, as many as the API served); L's Replay only when the last match's replay was kept. */
 export function historyExpect(d: OwnerData) {
   const m = d.matches.matches;
+  const before = m.slice(1).map((x) => resultOf(x.result).short);
   return {
-    last: m[0] ? resultOf(m[0].result).word : "No matches yet", m: Math.max(0, Math.min(3, m.length - 1)), l: Math.max(0, Math.min(6, m.length - 1)),
-    replays: m.slice(1, 7).filter((x) => x.hasReplay).length, shorts: m.slice(1, 7).map((x) => resultOf(x.result).short),
+    last: m[0] ? resultOf(m[0].result).word : "No match yet", tone: m[0] ? resultOf(m[0].result).tone : "none",
+    m: Math.min(5, before.length), l: Math.min(20, before.length), shorts: before.slice(0, 20),
+    replay: m[0]?.hasReplay ? 1 : 0, wins: m.slice(1, 6).filter((x) => x.result === "win").length, losses: m.slice(1, 6).filter((x) => x.result === "loss").length,
   };
 }
 
 export function historyStatesPage(data: HomeData): string {
   const cases = historyStateCases(data).map((c) => ({ ...c, expect: historyExpect(c.data) }));
-  return statesSheet({ tile: "history", title: "Match history", session: 94, cases, note: (c) => `${c.data.matches.matches.length} shown of ${c.data.matches.total} · ${new Set(c.data.matches.matches.map((x) => x.agentName)).size} agent(s)` });
+  return statesSheet({ tile: "history", title: "Match history", session: 104, cases, note: (c) => `${c.data.matches.matches.length} shown of ${c.data.matches.total} · ${new Set(c.data.matches.matches.map((x) => x.agentName)).size} agent(s)` });
 }

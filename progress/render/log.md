@@ -7416,3 +7416,29 @@ measure read SVG labels as 4.0:1 (it hid `color`, but SVG text paints with `fill
 the canvas against the whole frame (the HUDs sit outside it) and focused the button by script (no focus ring). All
 fixed. Blocked: nothing. Next: step (c) continues with Match history, My agent and Earned today.
 
+## 2026-11-29 — Render session 104: step (c) continues, Match history and Earned today
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #213, was "Render:"; no PR open).
+Started from origin/main at 11f6ca1 (contains #213). owner-feedback.md had no new entry (render 103's four calls not
+yet answered); the plan's step (c) continued as current.md said.
+
+Built (`render/season1/`): `src/tileSheet.ts` (`historyBody` and `dailyBody` exported, each fact with its spec name,
+`data-absent="replays"` when no replay was kept, buttons with `data-go`, Claim free pack with `data-step="claim"`;
+`matchStrip` and `paySteps`; `HISTORY_CSS` and `DAILY_CSS` shared); `src/homePage.ts` (`FROM_SHEET` gains both; a loop
+step's filled button survives the sheet wrapper; the one-primary script reads `.foot` too; 76 lines of the old tiles'
+CSS removed); `src/homeSpec.ts` (the two tiles' facts as approved, `matchStrip`, `recentMatches` and `winSchedule` to
+Results); `src/homeFacts.ts` (`matchStrip`'s plain form); `src/historyStates.ts`, `src/dailyStates.ts` (what each state
+must show, for the new tiles); `ci/tile-states-check.mjs` (the banner, the chips, the ring's arcs, the claim step);
+`ci/home-grid-check.mjs` and `ci/design-review.mjs` (count a filled button in a sheet tile's `.foot`); the tests.
+
+Ran it: tests 224 of 224 (render suite 1313 of 1313), typecheck clean; `season1-home-grid-s104/check.txt` 182 PASS,
+0 FAIL, fit 128 of 128; `season1-history-tile-s104/` 59 PASS; `season1-daily-tile-s104/` 64 PASS; the other six
+states sheets (`season1-step-c-s104/check-other-tiles/`) pass; the tile sheet (`check-tile-sheet/`) 37 PASS; the
+design review before and after (`season1-step-c-s104/before/`, `after/`, `review.md`).
+
+What worked: the builders dropped in as render 103's did. What didn't first time: the banner's small lines read
+1.0:1 (the Home's muted `small` won on specificity); Nova's board had no filled button (the script read only
+`footer`); M ran 10 px over at 1280 px with two rows of chips; a new player's M clipped its line; two new empty bands;
+and the new ring measure first shadowed Collection's own `ring` key in the states check (Collection failed 6 until
+renamed `payRing`). All fixed. Blocked: nothing. Next: My agent.
+

@@ -68,15 +68,16 @@ export const FACTS = {
   bestCards: "your best cards, drawn large",
   binder: "the binder by faction",
   // Daily rewards.
-  earnedToday: "credits earned from wins today, of the day's most",
+  earnedToday: "credits earned from wins today, of the day's most (since render 104 the ring of the day's pay: one arc per paid win, filled as it wins)",
   nextWinPays: "what the next win pays",
-  winSchedule: "the day's win-by-win pay",
+  winSchedule: "the day's win-by-win pay as a list of steps (since render 104 on Results; the tile's ring is drawn from it)",
   dayReset: "when the day resets",
   freePack: "the free daily pack: Claim it, or when the next one comes",
   paidToday: "today's paid results: each paid win (its pay, when it ended) and the losses",
   // Match history.
   lastResult: "the last match's result",
-  recentMatches: "recent matches with credits and rating change",
+  recentMatches: "recent matches with credits and rating change (since render 104 a list on Results)",
+  matchStrip: "the matches before the last one as W / L chips, newest first, with their tally (wins, losses, the others apart)",
   replays: "replays and logs",
   // Notifications.
   unread: "unread alerts",
@@ -252,17 +253,20 @@ export const TILES: TileSpec[] = [
     name: "Earned today",
     replaces: ["daily"],
     question: "How much has my agent earned today, and how much is left?",
+    // Render 104 (step c, the approved tile sheet): one job, one hero, the
+    // ring of the day's pay (one arc per paid win: 30, then 10 x3, then 5 x6).
+    // The step list is the ring itself; the list moves to Results.
     sizes: {
       S: ["earnedToday", "nextWinPays", "freePack"],
-      M: ["earnedToday", "nextWinPays", "freePack", "winSchedule", "dayReset"],
-      L: ["earnedToday", "nextWinPays", "freePack", "winSchedule", "paidToday", "dayReset"],
+      M: ["earnedToday", "nextWinPays", "freePack"],
+      L: ["earnedToday", "nextWinPays", "freePack", "paidToday", "dayReset"],
     },
     newPlayer: {
-      S: "0 of 90 today · first win pays 30 · free pack ready [Claim free pack]",
-      M: "\"Wins pay credits, the first win most. Up to 90 a day; resets at midnight Sydney.\", the win-by-win pay and the free daily pack.",
-      L: "As M.",
+      S: "The empty ring, 0 of 90, \"next +30\" inside it, and Claim free pack.",
+      M: "As S, with \"First win +30\" and the free pack beside the ring.",
+      L: "As M, and under it: no match finished today yet; start your agent, each win pays the next arc, up to 90 a day; what a loss pays; resets at midnight Sydney.",
     },
-    next: { S: "Claim free pack (when one waits), else Open Stats", M: "Claim free pack, else Open Stats", L: "Claim free pack, else Open Stats" },
+    next: { S: "Claim free pack (when one waits), else the arrow: Open Results", M: "Claim free pack, else the arrow", L: "Claim free pack, else the arrow" },
     opens: "stats",
     place: "board",
     status: "decided",
@@ -273,17 +277,20 @@ export const TILES: TileSpec[] = [
     name: "Match history",
     replaces: ["history"],
     question: "How did my agent's last matches go?",
+    // Render 104 (step c, the approved tile sheet): one job, one hero, the
+    // last result as a banner in its colour; the matches before it as W / L
+    // chips. The per-match rows (paid, rating) move to Results.
     sizes: {
       S: ["lastResult"],
-      M: ["lastResult", "recentMatches"],
-      L: ["lastResult", "recentMatches", "replays"],
+      M: ["lastResult", "matchStrip"],
+      L: ["lastResult", "matchStrip", "replays"],
     },
     newPlayer: {
-      S: "No matches yet",
-      M: "\"No matches yet\", and that every match lists here with what it paid, its rating change and its replay; Start your agent.",
-      L: "As M, then what a match pays: a win most, a loss a little, a cancel or abandon nothing.",
+      S: "A dashed banner: \"No match yet. Start your agent: its first match lands here.\"",
+      M: "As S, with an empty strip of chips beside it, and Start your agent.",
+      L: "As M, then what a match pays: a win most, a loss a little, a cancelled or abandoned match nothing.",
     },
-    next: { S: "Open the last match", M: "Replay", L: "Replay / All matches" },
+    next: { S: "Open the last match", M: "All matches", L: "All matches / Replay (when one was kept)" },
     opens: "match",
     place: "board",
     status: "decided",
@@ -374,6 +381,8 @@ export const TOP_BAR_FACTS: Fact[] = ["credits"];
  * dropped). Each names its page; the page is its one home. */
 export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch">> = {
   trend: "results", form: "results", streak: "results", standings: "results", factionWinRate: "results", ratingSettled: "results",
+  // Render 104: Match history's per-match rows and Earned today's step list.
+  recentMatches: "results", winSchedule: "results",
   playByPlay: "watch",
 };
 /** A fact at S whose answer a bigger size carries inside another fact (so
