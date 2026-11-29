@@ -5712,3 +5712,11 @@ dark, one job and one hero each, nothing built into the Home. Ran: `season1/` te
 the recommended 2x2 landscape board is level at 4 / 4 / 4. Five calls at the render checkpoint. Full entry in
 `progress/render/log.md`. Blocked: nothing.
 
+
+**2026-11-29 — Render session 102 (render lane, hardening pass).** The design review's Part A on the Season 1 Home
+and, first time, the pack opening (`progress/render/evidence/season1-hardening-s102/review.md`). Fixed the opening's
+blocker (its status line sat under the fold on a phone for the whole opening; now the stage's caption), its majors
+(Done and the design links outlined, 1.3-1.9 -> 4.2-5.4:1; two weights on the summary) and minors (one family, 16 px
+body on the desktop). Settled the top bar's pills: 4.4-5.7:1 at 2x and 3x (a measuring artefact at 1x, now fixed in
+`design-review.mjs`). The owner's Ladder S change on the tile sheet. Ran: tests 220 of 220; edge check 40 PASS; pack
+wrapper, tear, reveal and tile sheet checks. Full entry in `progress/render/log.md`. Blocked: nothing.

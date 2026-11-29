@@ -5481,7 +5481,7 @@ Next session: the design-only tile sheet (the 2026-11-29 "every tile gets seriou
 
 ---
 
-## 2026-11-29 — Owner: the tile sheet (render session 101): all five calls as recommended, and one change to Ladder S
+## 2026-11-29 — Owner: the tile sheet (render session 101): all five calls as recommended, and one change to Ladder S (READ 2026-11-29, render session 102: 1-5 kept as drawn, nothing to change; they stand for step (c). 6 HANDLED on the tile sheet: Ladder S draws no tier ladder, only the rating, the tier, "#1 of 2 ranked" and "26 points to Diamond" (a player in placement: "Placement", "3 of 5 matches", "2 more to place"); M and L keep the ladder; `render/season1/src/tileSheet.ts`, a test in `test/tileSheet.test.ts`, `output/tile-sheet.html` rebuilt. Render 102 was the hardening pass the entry names; step (c) is next)
 
 Evidence: `progress/render/evidence/season1-tile-sheet-s101/` and `render/season1/output/tile-sheet.html`; the calls in `progress/render/checkpoints.md` (render session 101). The owner: "I love it."
 1. **Keep: Watch live L at 2×2 in the middle, the arena landscape** (board 4: every column four rows, nothing empty).

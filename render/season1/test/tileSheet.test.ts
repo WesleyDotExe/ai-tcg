@@ -64,6 +64,20 @@ describe("one job, one hero", () => {
       expect(html).not.toMatch(/undefined|NaN/);
     }
   });
+  it("draws Ladder S without the tier ladder: rating, tier, place, points to the next tier (owner 2026-11-29)", () => {
+    const s = tileHtml("ladder", "S", nova, stills);
+    expect(s).not.toContain("ladr");
+    expect(s).toMatch(/class="rt"/);
+    expect(s).toMatch(/class="tier"/);
+    expect(s).toMatch(/#\d+ of \d+ ranked/);
+    expect(s).toMatch(/\d+ points to \w+|Top tier/);
+    const w = tileHtml("ladder", "S", wren, stills);
+    expect(w).not.toContain("ladr");
+    expect(w).toMatch(/Placement/);
+    expect(w).toMatch(/\d+ of \d+ matches/);
+    expect(tileHtml("ladder", "M", nova, stills)).toContain("ladr");
+    expect(tileHtml("ladder", "L", nova, stills)).toContain("ladr");
+  });
   it("gives a new player words, not an empty chart: Match history and Ladder", () => {
     expect(tileHtml("history", "L", wren, stills)).toContain("No match yet");
     expect(tileHtml("ladder", "L", wren, stills)).toContain("You start here");

@@ -140,6 +140,15 @@ live's four placements as whole boards, measured: the recommended L at 2x2 (aren
 Nothing built into the Home. `season1-tile-sheet-s101/check.txt` 37 PASS, 0 FAIL; tests 219 of 219. Five calls at the
 render checkpoint.
 
+**Render session 102 (the hardening pass, 2026-11-29):** the design review's Part A on the Home and, for the first
+time, the pack opening (`progress/render/evidence/season1-hardening-s102/review.md`, the new measure
+`render/season1/ci/pack-review.mjs`). The opening's blocker fixed: its status line ("Hold it, then drag across the
+top...", "Tap for the next card.") sat under the fold on a phone and a short window for the whole opening; it is now
+the stage's caption. Done and the design links outlined (1.3-1.9 -> 4.2-5.4:1), two weights, one family, 16 px body on
+the desktop. The top bar's pills settled: 4.4-5.7:1 at 2x and 3x (`ci/edge-dpr-check.mjs`, 40 PASS); the 1x figure was
+`design-review.mjs` averaging a column, now read along a scanline (0 controls under 3:1 on the Home). The owner's
+Ladder S change on the tile sheet (no tier ladder; rating, tier, place, points to the next tier). Tests 220 of 220.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -190,13 +199,13 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
 be there).
 
-Next: **render 102, the hardening pass** (every 5th render session): the design review's Part A
-(`progress/render/design-review.md`, `render/season1/ci/design-review.mjs`) on the Home and the pack opening; measure
-the top bar's pills at 2x (or from source); the render debt list. Then **step (c)** with the owner's marks on the tile
-sheet (`render/season1/output/tile-sheet.html`, `TILE_SHEET.md`): build the approved tiles into the Home two or three
-at a time (Watch live on the 3D arena among them, in the placement the owner picks; recommended L at 2x2), each with
-the design review. If the owner hasn't marked the sheet yet, build the tiles whose calls aren't open first (Earned
-today, Packs, Match history are untouched by the calls except call 2's moves). Also waiting for the next session that
+Next: **step (c), building the approved tiles into the Home two or three at a time** (the owner approved the tile
+sheet on 2026-11-29: all five calls as recommended, Ladder S without the ladder, already on the sheet). Start with
+Watch live on the 3D arena at L 2x2 in the middle (the arena landscape, board 4 on the sheet) and the Ladder (S as
+changed; the rating chart and form chips move to Results), each with the design review's Part A
+(`render/season1/ci/design-review.mjs`) before and after. Sources: `render/season1/src/tileSheet.ts`, `TILE_SHEET.md`,
+`output/tile-sheet.html`; the Home is `src/homePage.ts`. The showcase pins (owner call 3) need an owner API field the
+snapshot doesn't have: build the fallback order and leave the pin as a stub. Also waiting for the next session that
 touches the opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover within the flash budget,
 and "Open another" to the next waiting pack, else "Get packs" to the Store. Phase 1's step 6 (the music spec) is still
 open. A call only the owner can make goes in the notes as "waiting on owner" and the session moves on.

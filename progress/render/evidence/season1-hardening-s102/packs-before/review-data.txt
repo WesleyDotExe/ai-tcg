@@ -1,0 +1,170 @@
+
+=== desktop-1-pick-row ===
+  text runs: 9 (504 characters)
+  families: system-ui 92%, ui-monospace 8%
+  weights: 400 84%, 700 16% (2 in use)
+  sizes: 15px 80%, 11px 8%, 26px 8%, 13px 4%; under 12 px 8%, under 14 px 12%
+  uppercase runs: 1: "Season 1 · the opening · render session 98" (42)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 9 lines, lowest against the mean 6.88; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.94; a "B · Window" 106x36 1.33; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; input "Sound" 13x13 11.28; input "Reduce flashing" 13x13 5.32
+
+=== desktop-2-picked ===
+  text runs: 10 (565 characters)
+  families: system-ui 93%, ui-monospace 7%
+  weights: 400 85%, 700 15% (2 in use)
+  sizes: 15px 82%, 11px 7%, 26px 7%, 13px 4%; under 12 px 7%, under 14 px 11%
+  uppercase runs: 1: "Season 1 · the opening · render session 98" (42)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 10 lines, lowest against the mean 6.88; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.94; a "B · Window" 106x36 1.33; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; input "Sound" 13x13 11.28; input "Reduce flashing" 13x13 5.32
+
+=== desktop-3-deck ===
+  text runs: 10 (547 characters)
+  families: system-ui 92%, ui-monospace 8%
+  weights: 400 85%, 700 15% (2 in use)
+  sizes: 15px 81%, 11px 8%, 26px 7%, 13px 4%; under 12 px 8%, under 14 px 11%
+  uppercase runs: 1: "Season 1 · the opening · render session 98" (42)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 10 lines, lowest against the mean 6.88; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.94; a "B · Window" 106x36 1.33; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; input "Sound" 13x13 11.28; input "Reduce flashing" 13x13 5.32
+
+=== desktop-4-plain-face ===
+  text runs: 10 (543 characters)
+  families: system-ui 92%, ui-monospace 8%
+  weights: 400 85%, 700 15% (2 in use)
+  sizes: 15px 81%, 11px 8%, 26px 8%, 13px 4%; under 12 px 8%, under 14 px 11%
+  uppercase runs: 1: "Season 1 · the opening · render session 98" (42)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 10 lines, lowest against the mean 6.88; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.94; a "B · Window" 106x36 1.33; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; input "Sound" 13x13 11.28; input "Reduce flashing" 13x13 5.32
+
+=== desktop-5-gold-hit ===
+  text runs: 10 (541 characters)
+  families: system-ui 92%, ui-monospace 8%
+  weights: 400 85%, 700 15% (2 in use)
+  sizes: 15px 81%, 11px 8%, 26px 8%, 13px 4%; under 12 px 8%, under 14 px 11%
+  uppercase runs: 1: "Season 1 · the opening · render session 98" (42)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 10 lines, lowest against the mean 6.88; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.94; a "B · Window" 106x36 1.33; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; input "Sound" 13x13 11.28; input "Reduce flashing" 13x13 5.32
+
+=== desktop-7-summary ===
+  text runs: 17 (600 characters)
+  families: system-ui 93%, ui-monospace 7%
+  weights: 400 76%, 700 16%, 500 4%, 600 3%, 900 1%, 800 1% (6 in use)
+  sizes: 15px 75%, 11px 8%, 26px 7%, 12.5px 4%, 13px 3%, 14px 3%, 10px 1%; under 12 px 9%, under 14 px 16%
+  uppercase runs: 2: "Season 1 · the opening · render session 98" (42), "GOLD" (4)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 17 lines, lowest against the mean 5.44; under 4.5:1 (mean / worst tenth): "NEW" 11px 11.66 / 1.28; "NEW" 11px 11.03 / 1.31; "GOLD" 10px 5.44 / 1.62
+  controls: a "A · Crest" 87x36 1.94; a "B · Window" 106x36 1.33; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; button "Open another" 130x37 13.24; button "Done" 73x37 1.58; input "Sound" 13x13 11.28; input "Reduce flashing" 13x13 5.32
+
+=== desktop-6-zero-day-terminal ===
+  text runs: 10 (541 characters)
+  families: system-ui 92%, ui-monospace 8%
+  weights: 400 85%, 700 15% (2 in use)
+  sizes: 15px 81%, 11px 8%, 26px 8%, 13px 4%; under 12 px 8%, under 14 px 11%
+  uppercase runs: 1: "Season 1 · the opening · render session 98" (42)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 10 lines, lowest against the mean 6.88; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.94; a "B · Window" 106x36 1.33; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; input "Sound" 13x13 11.28; input "Reduce flashing" 13x13 5.32
+
+=== phone-1-pick-row ===
+  text runs: 7 (484 characters)
+  families: system-ui 91%, ui-monospace 9%
+  weights: 400 83%, 700 17% (2 in use)
+  sizes: 15px 83%, 11px 9%, 26px 8%; under 12 px 9%, under 14 px 9%
+  uppercase runs: 1: "Season 1 · the opening · render session 98" (42)
+  centred over 1 line: none
+  multi-line body text: "Season 1 · the opening ·" 11px lh 1.20; "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 7 lines, lowest against the mean 6.32; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.95; a "B · Window" 106x36 1.37; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36
+
+=== phone-2-picked ===
+  text runs: 5 (401 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 5 lines, lowest against the mean 6.33; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.95; a "B · Window" 106x36 1.37; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.34
+
+=== phone-3-deck ===
+  text runs: 5 (401 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 5 lines, lowest against the mean 6.32; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.95; a "B · Window" 106x36 1.37; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36
+
+=== phone-4-plain-face ===
+  text runs: 5 (401 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 5 lines, lowest against the mean 6.32; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.95; a "B · Window" 106x36 1.37; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36
+
+=== phone-5-gold-hit ===
+  text runs: 5 (401 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 5 lines, lowest against the mean 6.32; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.95; a "B · Window" 106x36 1.37; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36
+
+=== phone-7-summary ===
+  text runs: 12 (465 characters)
+  families: system-ui 100%
+  weights: 400 86%, 500 5%, 600 3%, 700 3%, 900 1%, 800 1% (6 in use)
+  sizes: 15px 89%, 12.5px 5%, 14px 3%, 11px 1%, 10px 1%; under 12 px 2%, under 14 px 7%
+  uppercase runs: 1: "GOLD" (4)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 12 lines, lowest against the mean 5.66; under 4.5:1 (mean / worst tenth): "NEW" 11px 11.50 / 1.17; "NEW" 11px 11.75 / 1.21; "GOLD" 10px 5.66 / 1.74
+  controls: a "A · Crest" 87x36 1.95; a "B · Window" 106x36 1.37; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36; button "Open another" 130x37 13.24; button "Done" 73x37 1.58
+
+=== phone-6-zero-day-terminal ===
+  text runs: 5 (401 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 5 lines, lowest against the mean 6.32; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.95; a "B · Window" 106x36 1.37; a "C · Full bleed" 118x36 1.34; a "All three designs" 144x36 1.36
+
+=== summary ===
+desktop-1-pick-row             weights 2  families 2  text min 6.88  lines<4.5 0  controls<3:1 4  caps runs 1
+desktop-2-picked               weights 2  families 2  text min 6.88  lines<4.5 0  controls<3:1 4  caps runs 1
+desktop-3-deck                 weights 2  families 2  text min 6.88  lines<4.5 0  controls<3:1 4  caps runs 1
+desktop-4-plain-face           weights 2  families 2  text min 6.88  lines<4.5 0  controls<3:1 4  caps runs 1
+desktop-5-gold-hit             weights 2  families 2  text min 6.88  lines<4.5 0  controls<3:1 4  caps runs 1
+desktop-7-summary              weights 6  families 2  text min 5.44  lines<4.5 3  controls<3:1 5  caps runs 2
+desktop-6-zero-day-terminal    weights 2  families 2  text min 6.88  lines<4.5 0  controls<3:1 4  caps runs 1
+phone-1-pick-row               weights 2  families 2  text min 6.32  lines<4.5 0  controls<3:1 4  caps runs 1
+phone-2-picked                 weights 1  families 1  text min 6.33  lines<4.5 0  controls<3:1 4  caps runs 0
+phone-3-deck                   weights 1  families 1  text min 6.32  lines<4.5 0  controls<3:1 4  caps runs 0
+phone-4-plain-face             weights 1  families 1  text min 6.32  lines<4.5 0  controls<3:1 4  caps runs 0
+phone-5-gold-hit               weights 1  families 1  text min 6.32  lines<4.5 0  controls<3:1 4  caps runs 0
+phone-7-summary                weights 6  families 1  text min 5.66  lines<4.5 3  controls<3:1 5  caps runs 1
+phone-6-zero-day-terminal      weights 1  families 1  text min 6.32  lines<4.5 0  controls<3:1 4  caps runs 0

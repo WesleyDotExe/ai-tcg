@@ -7,6 +7,22 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The hardening pass (session 102): the pack opening against the design review
+
+Session 102 ran Part A on the opening for the first time and fixed its blocker and majors
+(`progress/render/evidence/season1-hardening-s102/review.md`). What still falls short:
+- **The instructions paragraph above the stage is prototype copy** and on a phone pushes the stage half a screen down;
+  the site's opening teaches with the status line only. It stays on the prototype page for the owner.
+- **The status line is a caption over the stage's bottom edge:** on a very short window (under about 560 px) a tall
+  card in the deck can reach it; the line has a shadow but its contrast over a card face isn't measured.
+- **The summary's small line is 12.5 px and the fan's chips 10-11 px** (labels on card art); not 16 px.
+- **The flash sampler was not re-run** after the status line moved (no light changed: the line has no glow, and the
+  room's dim still covers it); the tear and reveal checks were.
+- **The owner's queued opening items (answers to render 98) are still open:** a Season 1 Prototype takeover within the
+  flash budget; "Open another" to the next waiting pack, else "Get packs" to the Store (the stand-in sends no count).
+- **`design-review.mjs`'s old edge readings in render 99-101's evidence** are low for round pills (the measure, not
+  the page); their `review-data.txt` files are left as they were run.
+
 ## The Season 1 tile sheet (session 101, design only, fenced off in render/season1/)
 
 Session 101 drew every board tile at S / M / L as a design sheet (`render/season1/TILE_SHEET.md`). What falls short:
@@ -33,9 +49,6 @@ What falls short now:
   1,154 px of empty page under the outer columns, and the arena outweighs the loop's first step in the squint still.
   Built as the owner's mockup placed it; the tile sheet (render 101) measures four placements and recommends Watch
   live L at 2x2 (4 / 4 / 4 rows), waiting on the owner's mark.
-- **The top bar's pills (balance, Alerts, Music) measure 1.9-2.5:1 from the pixels** with the tile buttons' exact
-  outline and fill (which measure 3.6-3.9:1). Likely the 1x sampling of a 1.5 px edge on a round pill at fractional x;
-  not proven. Measure at 2x, or from source, before calling it a pass.
 - **Store S has no hero since the balance left it** (51% empty band, OPEN in `fill.txt`): the tile sheet (render 101)
   draws its hero (the Crest pack large with its price); built in step (c).
 - **Below 6 columns there are no columns**: at 1024 px and on a phone the loop's tiles run on as one board (2 empty
@@ -54,15 +67,14 @@ Session 99 ran the owner's design review (Part A and Part B) on the Home and fix
 (`progress/render/evidence/season1-design-review-s99/review.md`). What still falls short:
 - **Tile text is 11-14 px, not 16 px** (checklist item 11: 80-84% of the board's characters under 14 px). Raising it
   means fewer facts per size, the owner's call (C3 at the render checkpoint).
-- **Three secondary buttons sample 2.87-2.97:1** at 1x on the lightest glass (a 1.5 px edge at a fractional y; about
-  4.4:1 from the source colours, an estimate). Not measured on a real 2x or 3x screen.
+- **Controls' edges are measured in headless Chromium at device scale 1-3** (render 102, `ci/edge-dpr-check.mjs`:
+  every control 3.9:1 or more along a scanline), not on a real 2x or 3x screen.
 - **The line-height rule is a blanket `!important`** over every tile's prose, with two exceptions (Daily rewards,
   Collection M at 191 px) that keep 1.3 because their boxes have no room: a token per text role would be cleaner.
 - **Part B's open items:** new-player jargon on two tiles (Collection's "Secrets", "Prototypes"; the Ladder's "In
   placement"), a tile's arrow and its button naming the same page differently, three buttons placed beside the
   headline (call C2), and no error, offline or loading state drawn on any tile.
 - **Wren's Match history M** leaves an empty band between its headline (left) and its list (right).
-- **The pack opening's Part A** (pick row, tear, reveal, summary) has not been run yet: the next hardening pass.
 - **The fit table's sizes:** the grid check measures every tile at S only at 1440 px (Watch live S ran past its box at
   1280 px and nothing caught it); the review's own fit run covered 1280 / 1024 too. Add those sizes to the grid check.
 

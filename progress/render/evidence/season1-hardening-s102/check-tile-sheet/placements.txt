@@ -1,0 +1,4 @@
+p1  columns 4,6,4 rows  holes inside 0  empty below 8
+p2  columns 4,4,4 rows  holes inside 2  empty below 0
+p3  columns 8,2,4 rows  holes inside 0  empty below 20
+p4  columns 4,4,4 rows  holes inside 0  empty below 0
