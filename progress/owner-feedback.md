@@ -5466,3 +5466,15 @@ Follows the entry above (the Home follows the player's loop, layout C). The owne
    - Store: the pack art large with its price; L a shelf of packs that scrolls like the showcase.
    - Packs: the stack of sealed packs with the count on it; a tap opens the existing pick row.
 5. **Decision: the order.** (a) Next session: rearrange the Home to layout C (the entry above). (b) The session after: **a design-only tile sheet**: every tile drawn at S, M and L in layout C, light and dark, with the proposals above as its starting point and anything better argued with stills; nothing built; the owner marks it up. (c) Then sessions build the approved tiles two or three at a time; Watch live on the 3D arena is one of them. Each runs the design review (`progress/render/design-review.md`).
+
+---
+
+## 2026-11-29 — Owner: render session 100's five calls (layout C built): all five as recommended
+
+Evidence: `progress/render/evidence/season1-layout-c-s100/` and `season1-home-grid-s100/`; the calls in `progress/render/checkpoints.md` (render session 100). The owner: "That is better!"
+1. **Keep: Watch live L in the middle column for now.** The tile sheet (next session) draws it at L in the middle, at M, and in the left column, side by side, for the owner to choose; it also fixes the middle column running 7 rows to the sides' 4.
+2. **Keep: the Tune button** beside Stop on My agent while it plays, filled only when nothing earlier in the loop waits.
+3. **Keep: Store S as it is until the tile sheet** gives the Store its hero (the pack art large, its price).
+4. **Keep: on a phone the balance shows the number with the coin** (the word in its accessible name), and Music stays in the phone's bar.
+5. **Keep: the new lines only at the sizes with room** ("Your agent builds its deck from these…" at L; "New cards go straight to your agent" at M and L); smaller sizes carry them in the "?".
+Next session: the design-only tile sheet (the 2026-11-29 "every tile gets serious thought" entry, item 5b), including call 1's three Watch live placements and call 3's Store hero.
