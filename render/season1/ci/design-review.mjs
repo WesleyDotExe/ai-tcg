@@ -108,7 +108,17 @@ async function controlContrast(page) {
       const x0 = Math.round(t.x), x1 = Math.round(t.x + t.w) - 1, my = y + t.h / 4, mh = t.h / 2;
       const side = (lum(x0 - 6, my, 3, mh) + lum(x1 + 4, my, 3, mh)) / 2;
       const cols = [0, 1, 2].map((k) => (lum(x0 + k, my, 1, mh) + lum(x1 - k, my, 1, mh)) / 2);
-      return { ...t, kind: t.pri ? 'fill' : 'edge', cr: Math.max(...rows.map((v) => cr(v, outside)), ...cols.map((v) => cr(v, side))) };
+      // Render session 102: averaging a 1 px column over half the height at
+      // a fractional x blends the outline with the glass (the top bar's pills
+      // read 1.9-2.5:1 that way and 3.9-4.4:1 along a scanline, at 1x, 2x and
+      // 3x alike: ci/edge-dpr-check.mjs). So the outline is also read the way
+      // the eye meets it: along the middle scanline, the band's most
+      // contrasting pixel on each side against the median glass 4-10 px out,
+      // the weaker side counting.
+      const one = (x, yy) => lum(x, yy, 1, 1);
+      const scan = (xe, dir) => { const yy = y + t.h / 2; const gl = []; for (let k = 4; k <= 10; k++) gl.push(one(xe - dir * k, yy)); gl.sort((a, b) => a - b); const g0 = gl[gl.length >> 1]; let b = 1; for (let k = -1; k <= 3; k++) b = Math.max(b, cr(one(xe + dir * k, yy), g0)); return b; };
+      const scanEdge = Math.min(scan(x0, 1), scan(x1, -1));
+      return { ...t, kind: t.pri ? 'fill' : 'edge', cr: Math.max(scanEdge, ...rows.map((v) => cr(v, outside)), ...cols.map((v) => cr(v, side))) };
     });
   }, { png, items });
 }

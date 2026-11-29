@@ -7355,3 +7355,32 @@ Earned today L 3 px (smaller portrait and ring); Store L's lower half was empty 
 under it). Not measured on the sheet: text contrast from the pixels (the design review runs per tile in step (c)).
 Five calls at the render checkpoint. Blocked: nothing. Next: render 102, the hardening pass; then step (c) with the
 owner's marks.
+
+
+## 2026-11-29 — Render session 102: the hardening pass (the design review's Part A on the Home and the pack opening)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds: every scheduled session is a render session; the last merged
+PR, #211, was "Render:"). Started from origin/main at 066fbf6 (contains #211). Every 5th render session is a hardening
+pass: no new features. The owner's 2026-11-29 entry on the tile sheet (all five calls as recommended; Ladder S without
+the coloured ladder) read first; point 6 done on the sheet.
+
+Built and fixed (`render/season1/`): `ci/pack-review.mjs` (new: the design review's evidence for the opening, seven
+screens on a desktop and a phone, stills, squint and greyscale, computed type, text contrast from the pixels, controls'
+edges); `ci/edge-dpr-check.mjs` (new: every top-bar pill and tile button's edge at device scale 1, 2 and 3);
+`ci/design-review.mjs` (controls' edges also read along the middle scanline: the old reading averaged a 1 px column
+at a fractional x and read the round pills at 1.9-2.5:1); `src/packWrapperPage.ts` (the status line as the stage's
+caption, `--ctl-edge` on every button and design link, 16 px / 1.5 body on the desktop, the kicker in the page's
+family); `src/packRevealPage.ts` (two weights on the summary, the status line hidden there for sight only, Done's
+answer in the summary's bar); `src/tileSheet.ts` (Ladder S: rating, tier, place, points to the next tier, no ladder).
+
+Ran it: tests 220 of 220 (one new), typecheck clean; `edge-dpr.txt` 40 PASS; the Home's review data: 0 controls under
+3:1 on 11 screens (was 2-4 on each light screen), text 4.75:1 lowest, two weights, one family; the opening's review
+before and after (`packs-before/`, `packs-after/`): controls under 3:1 4-5 a screen -> 0 (but under the Zero-Day
+black, on purpose), weights 6 -> 2 on the summary, families 2 -> 1; `check-wrappers/` 70 PASS (one FAIL on the first
+run: at 16 px the phone's paragraph pushed the middle pack under the fold, so a phone keeps 15 px), `check-tear/` 75 PASS,
+`check-reveal/` 37 PASS, `check-tile-sheet/` 37 PASS. Not re-run: the flash sampler (no light changed).
+
+What worked: measuring the pills at three device scales settled a three-session question in one table. What didn't
+first time: the review's visually hidden status line still counted as text (fixed in the measure); the Zero-Day
+terminal was missed by a fixed wait (now waits for the terminal's event). Blocked: nothing. Next: step (c), the
+approved tiles into the Home, starting with Watch live at 2x2 and the Ladder.

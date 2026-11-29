@@ -56,15 +56,15 @@ export const REVEAL_CSS = `
 .fan { position: relative; width: var(--fw); height: calc(var(--fw) * 1.4); }
 .fan .fc { position: absolute; inset: 0; transform-origin: 50% 120%; }
 .fan .fc .cface { position: absolute; inset: 0; --cw: 100%; }
-.fan .fc .chip { position: absolute; left: 50%; bottom: -12px; translate: -50% 0; font: 800 10px system-ui, sans-serif; letter-spacing: .1em; padding: 3px 7px; border-radius: 999px; background: rgba(8,10,30,.92); border: 1px solid rgba(255,255,255,.28); color: #fff3cf; white-space: nowrap; z-index: 6; }
-.fan .fc .new { position: absolute; left: 4px; top: -8px; font: 900 11px system-ui, sans-serif; letter-spacing: .08em; padding: 4px 7px; border-radius: 6px; background: #eef3ff; color: #0b1030; box-shadow: 0 3px 10px rgba(0,0,0,.5); z-index: 7; opacity: 0; }
+.fan .fc .chip { position: absolute; left: 50%; bottom: -12px; translate: -50% 0; font: 700 10px system-ui, sans-serif; letter-spacing: .1em; padding: 3px 7px; border-radius: 999px; background: rgba(8,10,30,.92); border: 1px solid rgba(255,255,255,.28); color: #fff3cf; white-space: nowrap; z-index: 6; }
+.fan .fc .new { position: absolute; left: 4px; top: -8px; font: 700 11px system-ui, sans-serif; letter-spacing: .08em; padding: 4px 7px; border-radius: 6px; background: #eef3ff; color: #0b1030; box-shadow: 0 3px 10px rgba(0,0,0,.5); z-index: 7; opacity: 0; }
 .fan .fc .new.in { opacity: 1; }
 .sumbar { display: grid; justify-items: center; gap: 8px; margin-top: 22px; text-align: center; }
 .sumbar .pts { font: 700 15px system-ui, sans-serif; color: var(--ink); }
-.sumbar .pts small { display: block; font-weight: 500; color: var(--muted); font-size: 12.5px; }
+.sumbar .pts small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
 .sumbar .acts { display: flex; gap: 10px; }
 .sumbar .acts button { font-size: 14px; padding: 9px 18px; }
-.sumbar .acts button.primary { background: #c9d4ff; color: #0b1030; border-color: transparent; }
+.sumbar .acts button.primary { background: #c9d4ff; color: #0b1030; border-color: #c9d4ff; }
 /* The finishes' lasting shine (Season 0's CSS sheens) at the reveal's size: softer and slower. At full strength a
    gold sheen's band crossing a 300 px card read as two counted flashes a sweep (render 98's flash runs). */
 .rc .face[class*="fx-css-"]::after, .fan .face[class*="fx-css-"]::after { opacity: .3; animation-duration: 7s; }
@@ -415,9 +415,10 @@ function summary() {
   });
   let s = 0;
   R.cards.forEach((k, i) => { if (!k.c.isNew) return; const at = (REDUCED ? REVEAL.fanFadeMs : REVEAL.fanMs + n * REVEAL.fanStepMs + 200) + s * REVEAL.stampStepMs; const q = s++; later(() => { const b = fan.children[i].querySelector('.new'); b.classList.add('in'); if (!REDUCED) b.animate([{ transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-in' }); chordSound(q); }, at); });
+  pick.parentElement.classList.add('summed'); // the summary's bar says it; the status line stays for screen readers only
   setNote(n + ' cards' + (news ? ', ' + news + ' new' : '') + '. Pack points: +' + R.answer.packPoints + '.');
   sum.querySelector('[data-act="again"]').onclick = () => { R.events.push({ again: true }); location.reload(); };
-  sum.querySelector('[data-act="done"]').onclick = () => { R.events.push({ done: true }); setNote('Done. On the site this goes back to Cards, with these five in your collection.'); };
+  sum.querySelector('[data-act="done"]').onclick = () => { R.events.push({ done: true }); setNote('Done. On the site this goes back to Cards, with these five in your collection.'); sum.querySelector('.pts small').textContent = 'Done. On the site this goes back to Cards.'; };
   later(() => { R.phase = 'done'; sum.querySelector('[data-act="again"]').focus({ preventScroll: true }); }, REVEAL.fanFadeMs + 150);
 }
 

@@ -254,7 +254,11 @@ function ladderTile(size: Size, d: OwnerData): string {
     ? `<b class="rt">${n0(r.rating)}</b><span class="tier" style="--tc:${tc}">${esc(tier)}</span>`
     : `<b class="rt sm">Placement</b><span class="tier" style="--tc:${tc}">${p.done} of ${p.of} matches</span>`;
   const next = c.kind === "next" ? `${c.points} to ${c.next}` : c.kind === "top" ? "Top tier" : `${p.of - p.done} more to place`;
-  if (size === "S") return frame("ladder", "S", `<div class="ld-s">${ladderSvg(d, 26, 150, "v", "min")}<div class="ld-n">${head}${rank ? `<span class="rk">#${rank} of ${ranked}</span>` : ""}<small>${esc(next)}</small></div></div>`);
+  // Owner 2026-11-29 (the tile sheet's answers, point 6): S shows no coloured tier ladder, only the rating, the tier,
+  // the place on the ladder and the points to the next tier (a player in placement: the placement count and what's
+  // left). M and L keep the ladder.
+  const nextS = c.kind === "next" ? `${c.points} points to ${c.next}` : c.kind === "top" ? "Top tier" : `${p.of - p.done} more to place`;
+  if (size === "S") return frame("ladder", "S", `<div class="ld-s"><div class="ld-n">${head}${rank ? `<span class="rk">#${rank} of ${ranked} ranked</span>` : ""}<small class="nx">${esc(nextS)}</small></div></div>`);
   if (size === "M") return frame("ladder", "M", `<div class="ld-m"><div class="ld-top"><div>${head}</div><div class="ld-r">${rank ? `<b>#${rank}</b><small>of ${ranked} ranked</small>` : ""}<small>${esc(next)}</small></div></div>${ladderSvg(d, 420, 84, "h", "min")}</div>`);
   const week = d.stats.rating.weekChange;
   return frame("ladder", "L", `<div class="ld-l">${ladderSvg(d, 236, 372, "v", "names")}<div class="ld-n">${head}${rank ? `<span class="rk">#${rank} of ${ranked} ranked</span>` : ""}<p class="kv"><span>Next</span><b>${esc(next)}</b></p>${placed ? `<p class="kv"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">Your agent's first ${p.of} matches place it; then it climbs from 1,500.</p>`}<div class="foot">${btn(placed ? "Open Results" : "How placement works")}</div></div></div>`);
@@ -429,7 +433,7 @@ export function tileHtml(tile: SheetTile, size: Size, d: OwnerData, stills: Reco
 export const TILE_NOTES: Record<SheetTile, { job: string; hero: string; moved: string }> = {
   agent: { job: "Is my agent playing, and how do I steer it?", hero: "The agent's portrait in a ring that is its state: red and \"Live\" while it plays, green when ready, amber when it stopped for a reason.", moved: "Play time and the deck move to Agent (behind the arrow). L keeps the six play styles, now six small cards with an icon each." },
   collection: { job: "What does my agent have to build from?", hero: "The showcase: Season 0's own card faces, 1 at S, 3 at M, 5 at L, the same size at every size; more page through by themselves (4 s a page), with a pause.", moved: "Rare finds and cards by faction move to the binder. The count is in the header; L's sixth cell is the set's ring and Open the binder." },
-  ladder: { job: "Where does my agent stand?", hero: "The tier ladder, Bronze to Mythic, each band as tall as its span of rating, with the agent on it; L names the agents just above and below on the rail itself.", moved: "The 30-day rating chart and the form chips move to Results (one hero; the chart was the owner's point 8, so this is call 3)." },
+  ladder: { job: "Where does my agent stand?", hero: "The tier ladder, Bronze to Mythic, each band as tall as its span of rating, with the agent on it; L names the agents just above and below on the rail itself. S has no ladder (owner 2026-11-29): the rating, the tier, the place and the points to the next tier.", moved: "The 30-day rating chart and the form chips move to Results (one hero; the chart was the owner's point 8, so this is call 3)." },
   history: { job: "How did the last match go?", hero: "The last result as a banner in its colour, both agents' portraits facing; the matches before as a strip of W / L chips.", moved: "The per-match rows (paid, rating) move to Results; the banner keeps the last match's own numbers." },
   watch: { job: "What is on right now?", hero: "The arena itself: stills of the real 3D arena in its tile mode (a real replay), never a drawing of it.", moved: "Also live and the play-by-play move to Watch; the tile keeps a count of the other matches." },
   daily: { job: "What has my agent earned today, and what's next?", hero: "A ring made of the day's pay: one arc per paid win (30, then 10 three times, then 5 six times = 90), filled as it wins; the next arc glows.", moved: "The step list becomes the ring itself; L lists today's paid wins beside it. The free pack is claimed here." },
@@ -579,7 +583,7 @@ small { font-size: 12px; color: var(--muted); }
 .ladr .me circle { fill: var(--ink); stroke: var(--glass); stroke-width: 3; } .ladr .me.start circle { fill: none; stroke: var(--ink); stroke-dasharray: 3 3; stroke-width: 2; }
 .ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
 .ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
-.ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; }
+.ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
 .ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
 .rt { font: 700 30px/1 var(--sans); letter-spacing: -.02em; } .rt.sm { font-size: 22px; }
 .tier { width: max-content; font: 700 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); background: color-mix(in srgb, var(--tc) 22%, transparent); }

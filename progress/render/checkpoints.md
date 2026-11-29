@@ -7,6 +7,42 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-29 — Render session 102: the hardening pass (the design review on the Home and the pack opening) — AWAITING FEEDBACK (two small calls)
+
+**Start here:** `progress/render/evidence/season1-hardening-s102/review.md`, then the opening on a phone before and
+after: `packs-before/phone-2-picked.jpg` against `packs-after/phone-2-picked.jpg` (and `packs-after/phone-4-plain-face.jpg`),
+and the summary: `packs-before/desktop-7-summary.jpg` against `packs-after/desktop-7-summary.jpg`.
+
+**What it is:** a hardening pass (no new features). Your checklist's Part A on its default scope, the Home and, for
+the first time, the pack opening; and your point 6 on the tile sheet.
+
+- **The opening's blocker:** on a phone (and on a 720 px-tall window) the line that tells you what to do ("Hold it,
+  then drag across the top to tear it open.", "Tap for the next card.") sat just under the screen for the whole
+  opening. It is now the stage's caption, inside its bottom edge; at the summary it gives way to the summary's bar.
+- **Majors:** "Done" and the design links were faint pills on the dark room (1.3-1.9:1): outlined, 4.2-5.4:1. The
+  summary used six weights: now two. **Minors:** one family (the monospace capitals kicker went), 16 px body on the
+  desktop (a phone keeps 15 px so the pack row stays on the first screen).
+- **The top bar's pills, settled:** 4.4:1 (light) and 5.3-5.7:1 (dark) at 2x and 3x, 3.9:1 or more even at 1x read
+  along a line (`edge-dpr.txt`, 40 PASS). The 1.9-2.5:1 in the last three reviews was the measure averaging a column;
+  `design-review.mjs` now reads the line too: 0 controls under 3:1 on the Home.
+- **Ladder S** (your point 6): no tier ladder; the rating, the tier, "#1 of 2 ranked", "26 points to Diamond" (in
+  placement: "Placement", "3 of 5 matches", "2 more to place"). M and L keep the ladder. On `output/tile-sheet.html`.
+
+**Measured:** tests 220 of 220; wrappers 70 PASS, tear 75 PASS, reveal 37 PASS, tile sheet 37 PASS (all 0 FAIL); the review data
+before and after in the evidence folder.
+
+**Calls for you (none blocks; recommendations first):**
+1. **The status line as the stage's caption** (white over the room's bottom edge, under the dim during a hit, hidden
+   at the summary). Recommended: keep. The alternative is a fixed bar at the screen's foot, which would sit over the
+   cards on a phone.
+2. **Two weights in the opening, buttons bold (700)** where they were semibold (600), to match the room's headings.
+   Recommended: keep (the checklist's two weights).
+
+**Next:** step (c) with your approved sheet: Watch live at L 2x2 in the middle and the Ladder first, then the rest two
+or three at a time, each with the design review.
+
+---
+
 ## 2026-11-29 — Render session 101: the design-only tile sheet (step b) — AWAITING FEEDBACK (five calls)
 
 **Start here:** `render/season1/output/tile-sheet.html` (Light / Dark at the top). Or the stills in

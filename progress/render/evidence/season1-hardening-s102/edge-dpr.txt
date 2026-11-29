@@ -1,0 +1,49 @@
+Edge contrast of the top bar pills and the tiles' secondary buttons, by device scale (the weaker side of each control).
+Pass: 3:1 or more at 2x and at 3x (WCAG 1.4.11; a 1x screen blends a 1.5 px outline with the glass).
+
+screen | control                                                  1x     2x     3x
+PASS light 1440 | top bar "449 credits and 65 pack po"            3.89   4.44   4.44
+PASS light 1440 | top bar "Alerts, 24 new"                        3.89   4.44   4.44
+PASS light 1440 | top bar "Music"                                 3.89   4.44   4.44
+PASS light 1440 | agent "Stop"                                    4.18   4.19   4.19
+PASS light 1440 | collection "Open the binder"                    4.33   4.33   4.33
+PASS light 1440 | ladder "Open Results"                           4.27   4.28   4.30
+PASS light 1440 | history "All matches"                           4.38   4.38   4.38
+PASS light 1440 | watch "Full screen"                             4.41   4.41   4.40
+PASS light 1440 | store "See the whole Store"                     4.22   4.21   4.21
+PASS light 1440 | packs "Open a pack"                             4.41   4.41   4.40
+PASS light phone | top bar "449 credits and 65 pack po"           3.97   4.19   4.19
+PASS light phone | top bar "Alerts, 24 new"                       4.46   4.68   4.68
+PASS light phone | top bar "Music"                                3.99   4.22   4.22
+PASS light phone | agent "Stop"                                   4.09   4.11   4.12
+PASS light phone | collection "Open Collection"                   4.18   4.19   4.18
+PASS light phone | ladder "Open Results"                          4.13   4.16   4.16
+PASS light phone | history "Open the last match"                  4.22   4.21   4.21
+PASS light phone | watch "Full screen"                            4.29   4.29   4.29
+PASS light phone | store "Buy a pack"                             4.41   4.41   4.41
+PASS light phone | packs "Open a pack"                            4.41   4.41   4.41
+PASS dark 1440 | top bar "449 credits and 65 pack po"             5.13   5.69   5.69
+PASS dark 1440 | top bar "Alerts, 24 new"                         5.13   5.69   5.69
+PASS dark 1440 | top bar "Music"                                  5.37   5.69   5.69
+PASS dark 1440 | agent "Stop"                                     6.81   6.81   6.81
+PASS dark 1440 | collection "Open the binder"                     7.18   7.18   7.19
+PASS dark 1440 | ladder "Open Results"                            6.97   6.98   6.98
+PASS dark 1440 | history "All matches"                            7.18   7.14   7.14
+PASS dark 1440 | watch "Full screen"                              7.19   7.15   7.15
+PASS dark 1440 | store "See the whole Store"                      6.64   6.67   6.67
+PASS dark 1440 | packs "Open a pack"                              7.19   7.15   7.15
+PASS dark phone | top bar "449 credits and 65 pack po"            4.81   5.29   5.29
+PASS dark phone | top bar "Alerts, 24 new"                        5.01   5.28   5.28
+PASS dark phone | top bar "Music"                                 5.01   5.31   5.31
+PASS dark phone | agent "Stop"                                    6.55   6.62   6.63
+PASS dark phone | collection "Open Collection"                    6.63   6.71   6.71
+PASS dark phone | ladder "Open Results"                           6.66   6.69   6.69
+PASS dark phone | history "Open the last match"                   6.63   6.74   6.72
+PASS dark phone | watch "Full screen"                             6.98   6.98   6.98
+PASS dark phone | store "Buy a pack"                              7.19   7.16   7.16
+PASS dark phone | packs "Open a pack"                             7.19   7.16   7.16
+
+top bar pills: median 1x 4.81, 2x 5.28, 3x 5.28 (12 measured)
+tile buttons: median 1x 6.55, 2x 6.62, 3x 6.63 (28 measured)
+
+all PASS
