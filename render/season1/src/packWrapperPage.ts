@@ -10,6 +10,8 @@ import { DESIGNS, LIGHT_JS, MASCOTS, packCss, packHtml, S1_FIRST, type DesignId 
 import { PICK_JS, ROW_COUNT, ROW_START } from "./packPick.js";
 import { RUNG_OF } from "../../src/packOpening.js";
 import { TEAR_JS, tearLight, type BestFinish } from "./packTear.js";
+import { REVEAL_CLIENT, REVEAL_CSS } from "./packRevealPage.js";
+import { FACE_CSS, faceSymbols } from "../../src/site/siteFaces.js";
 
 /** The neon night the opening plays in (the storyboard's room), as a page. */
 const ROOM_CSS = `
@@ -79,9 +81,9 @@ if (driver.mode !== 'still' && FORCED !== 'sweep') {
 requestAnimationFrame(lightLoop);
 `;
 
-function shell(title: string, body: string, script: string): string {
+function shell(title: string, body: string, script: string, extraCss = "", head = ""): string {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>` +
-    `<style>${ROOM_CSS}${packCss()}${PICK_CSS}</style></head><body>${body}<script>${script}</script></body></html>`;
+    `<style>${ROOM_CSS}${packCss()}${PICK_CSS}${extraCss}</style>${head}</head><body>${body}<script>${script}</script></body></html>`;
 }
 
 /** The three designs, each large with its light, in the four covers, and at
@@ -167,16 +169,18 @@ export function packPickPage(): string {
   const templates = DESIGNS.map((d) => `<template id="tpl-${d.id}">${pack(d.id)}</template>`).join("");
   const lights = Object.fromEntries((Object.keys(RUNG_OF) as BestFinish[]).map((b) => [b, { full: tearLight(b, false), reduced: tearLight(b, true) }]));
   const body = `<main>
-  <div class="kick">Season 1 · the opening · render session 97</div>
-  <h1>Pick a pack, then tear it open</h1>
-  <p>Swipe or scroll along the row; tap a side pack to bring it to the middle, tap the middle one to pick it. Hold your pack to grip it, then drag across its top to tear it open. Keys: arrows move, Enter picks, Enter tears.</p>
+  <div class="kick">Season 1 · the opening · render session 98</div>
+  <h1>Pick a pack, tear it open, turn the cards</h1>
+  <p>Swipe or scroll along the row; tap a side pack to bring it to the middle, tap the middle one to pick it. Hold your pack to grip it, then drag across its top to tear it open. Then tap (or swipe) through the cards: a plain card turns at once, a card face down and glowing builds before it turns. Keys: arrows move, Enter picks, Enter tears, Enter turns.</p>
   <nav class="designs-nav" aria-label="Wrapper design">${DESIGNS.map((d) => `<a href="?design=${d.id}" data-design-link="${d.id}">${esc(d.name)}</a>`).join("")} <a href="pack-wrappers.html">All three designs</a></nav>
   <div class="pick" id="pick" tabindex="0" role="listbox" aria-label="Packs to pick from"><div class="row" id="row"></div></div>
   <p class="picked-note" id="note" aria-live="polite"></p>
   <div class="controls"><label><input type="checkbox" id="sound" checked> Sound</label><label><input type="checkbox" id="lessflash"> Reduce flashing</label></div>
   <p class="drive" id="drive"></p><button type="button" id="tilt" hidden>Use the phone's tilt</button>
-</main>${templates}<script type="application/json" id="tear-lights">${JSON.stringify(lights)}</script>`;
-  return shell("Season 1 packs: pick and tear", body, LIGHT_DRIVER + PICK_CLIENT + TEAR_CLIENT);
+</main>${templates}${faceSymbols()}<script type="application/json" id="tear-lights">${JSON.stringify(lights)}</script>`;
+  // The card face is the website's own face bundle (card-face.js: Season 0's packFaceHtml), loaded as the site loads it;
+  // the cards themselves come from the stand-in server (pack-standin.js), asked only once the pack is torn.
+  return shell("Season 1 packs: pick, tear and reveal", body, LIGHT_DRIVER + PICK_CLIENT + TEAR_CLIENT + REVEAL_CLIENT, FACE_CSS + REVEAL_CSS, `<script src="card-face.js"></script>`);
 }
 
 const PICK_CLIENT = `
@@ -442,6 +446,8 @@ function tearTo(p, speed) {
 function finishTear() {
   if (O.phase === 'finishing' || O.phase === 'open' || O.phase === 'opened') return;
   O.phase = 'finishing'; O.tears++; O.events.push({ torn: O.how }); g = null;
+  // the pack is torn: only now does the page ask the server for the picked slot's cards (render 98)
+  if (window.__askCards) window.__askCards();
   const from = O.cut, t0 = performance.now();
   const run = (now) => {
     const k = Math.min(1, (now - t0) / TEAR.finishMs);
@@ -487,7 +493,7 @@ function openPack() {
     const body = [{ transform: 'translateY(0)', opacity: 1 }, { transform: 'translateY(30%)', opacity: 0 }];
     pwEl.animate(body, { duration: REDUCED ? 300 : 420, delay: REDUCED ? 0 : OPEN.stackMs * 0.5, easing: 'ease-in', fill: 'forwards' });
   }, REDUCED ? 0 : OPEN.stackDelayMs);
-  setTimeout(() => { O.phase = 'opened'; O.events.push({ opened: true }); document.documentElement.classList.remove('tearing'); slotEl.style.cursor = 'default'; setNote('Torn open: five cards, face down. The reveal comes next (the second part of the opening rework).'); }, (REDUCED ? 300 : OPEN.stackDelayMs + OPEN.stackMs) + 50);
+  setTimeout(() => { O.phase = 'opened'; O.events.push({ opened: true }); document.documentElement.classList.remove('tearing'); slotEl.style.cursor = 'default'; setNote('Torn open.'); if (window.__startReveal) window.__startReveal(); }, (REDUCED ? 300 : OPEN.stackDelayMs + OPEN.stackMs) + 50);
 }
 
 // --- the pointer, after the pick (on the whole page: the zone's margin reaches past the stage) ---

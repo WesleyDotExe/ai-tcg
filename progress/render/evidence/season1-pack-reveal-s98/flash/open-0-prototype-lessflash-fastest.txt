@@ -1,0 +1,17 @@
+open=0@prototype:reduced (picked, torn open and revealed to the summary (one drag across)), tapping as fast as the page allows: PASS
+  546 frames at 30 fps (18.2 s, 546 drawn), 9 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 2.40 s (flashed area 37% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.02 -> 0.048 at 16.67 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/12%  0.27:1/9%  0.53:1/8%  0.80:0/4%  1.07:0/5%  1.33:0/8%  1.60:0/14%  1.87:1/17%
+    2.13:1/20%  2.40:2/37%  2.67:2/28%  2.93:1/22%  3.20:1/13%  3.47:0/3%  3.73:0/3%  4.00:1/7%
+    4.27:1/7%  4.53:1/0%  4.80:2/30%  5.07:1/11%  5.33:2/28%  5.60:1/15%  5.87:2/30%  6.13:2/31%
+    6.40:1/5%  6.67:1/22%  6.93:0/1%  7.20:1/8%  7.47:1/19%  7.73:1/17%  8.00:2/29%  8.27:1/23%
+    8.53:1/4%  8.80:1/4%  9.07:0/1%  9.33:0/2%  9.60:0/2%  9.87:0/2%  10.13:0/2%  10.40:0/2%
+    10.67:0/3%  10.93:0/3%  11.20:0/3%  11.47:0/3%  11.73:0/3%  12.00:0/4%  12.27:0/4%  12.53:0/4%
+    12.80:0/4%  13.07:0/4%  13.33:1/6%  13.60:1/7%  13.87:1/4%  14.13:0/4%  14.40:1/15%  14.67:1/17%
+    14.93:1/17%  15.20:1/17%  15.47:0/4%  15.73:1/7%  16.00:1/13%  16.27:1/13%  16.53:1/12%  16.80:0/2%
+    17.07:0/3%
+  what played: ask:3 | answer:6 | deal:6 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | flip:4,mode:snap | tap:key,act:fly,top:4 | fly:4 | tap:key,act:build,top:5 | build:5,step:prototype,stages:4 | flip:5,mode:held,ms:1415 | land:5,hit:true,finish:prototype | tap:key,act:summary,top:5 | summary:6 || lights: dim@6.80s=0.33 glow@6.80s=0.08 settle@7.90s=0.05 roomUp@7.90s=0 dim@8.90s=0.35 glow@8.90s=0.08 glow@10.09s=0.11 glow@11.27s=0.14 glow@12.46s=0.17 roomUp@15.25s=0 bloom@15.25s=0.07

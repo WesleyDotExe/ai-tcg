@@ -40,6 +40,15 @@ of one opening differ a little (a tap lands up to 0.1 s apart, a worst second by
 timing still follows real time (most likely its images decoding and its shaders compiling), so a verdict within a
 change or two of the line needs repeat runs (`--repeat`).
 
+**Render session 98: the clock fixed.** Playwright's `clock.install()` lets the page's time keep flowing with real
+time as well as by `runFor`; the sampler draws and measures a frame in about 0.3 s of real time, so the page's own
+timers (every `setTimeout` and `performance.now()` beat) ran ahead of the frames: a whole-opening run's page clock was
+22 s in after 6.7 s of frames, its beats squeezed together (the CSS and WAAPI animations, which follow the frames,
+were not). That is the "not exact" above. The sampler now pauses the clock after installing it (`pauseAt`), so the
+page's time moves only by the frames' step. Every run from render 98 on is taken that way; the tear runs were re-run
+under it (`progress/render/evidence/season1-pack-reveal-s98/flash/`); Season 0's audit (section 2) and the earlier
+season 1 runs were taken before the fix and are not re-run (the render debt list).
+
 **Cost:** about 1 minute a pack and 2-3 minutes a ten-pack, 3 at once; the full audit (11 runs) about 5 minutes a
 pass. Too slow for every PR (the owner's Actions-minutes rule); it runs by hand on a page that changes its effects,
 and the measure's and the storyboard's unit tests run in the suite.

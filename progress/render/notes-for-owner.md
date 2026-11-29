@@ -1622,3 +1622,11 @@ Still waiting on you from earlier: render 89's four Ladder calls; the music spec
 `render/season1/output/pack-wrappers.html` (A Crest, B Window, C Full bleed, placeholder art) and
 `output/pack-pick.html`. C is recommended. Five small calls with it in `progress/render/checkpoints.md`. Nothing waits
 on it: the opening rework builds on C until you pick.
+
+## 2026-11-28 — Render session 98: the reveal (five small calls, none blocking)
+
+The opening's second half is built: tear a pack in `render/season1/output/pack-pick.html?best=gold` (or `zeroDay`,
+`plain`, `prototype`) and tap through. Five small calls at the top of `progress/render/checkpoints.md` (session 98):
+one tap a plain card; no bloom without a hit; a Prototype takeover of its own (recommended); where Open another goes
+on the site; the fastest thumb's one counted flash. Waiting on owner, none blocks; the next session moves on to the
+Watch live tile. Still waiting on you from earlier: the music spec; the pack art design.

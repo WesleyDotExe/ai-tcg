@@ -132,3 +132,19 @@ Written up in `PACKS.md`, "The grip and the tear".
   `flash/sample.ts --runs tear=MS[@best[:reduced]]`.
 
     node render/season1/ci/pack-tear-check.mjs            # -> progress/render/evidence/season1-pack-tear-s96/
+
+## Season 1 packs: the reveal (render session 98)
+
+The owner's plan, phase 3, the opening rework's second part: FLASH.md's storyboard beats 5-8 and the Zero-Day
+takeover, from the stack the tear leaves. Written up in `PACKS.md`, "The reveal".
+
+- `src/packReveal.ts`: each card's plan (Season 0's reveal ladder), the light levels (climbing glow, one capped bloom
+  per hit, Reduce flashing), the tap rule, the summary's fan, the Zero-Day terminal, the colours (no saturated red),
+  and the stand-in server's answer (`answerOf`: no seed, no odds); shared with the page as `REVEAL_JS`.
+- `src/packRevealPage.ts` (`REVEAL_CSS`, `REVEAL_CLIENT`), wired into `src/packWrapperPage.ts`.
+- `mockup/buildPacks.ts` also writes `output/card-face.js` (the website's face bundle: Season 0's `packFaceHtml`) and
+  `output/pack-standin.js` (the stand-in server; the page loads it only once the pack is torn).
+- `test/packReveal.test.ts`; `ci/pack-reveal-check.mjs` (headless Chromium, desktop and a phone with touch);
+  `flash/sample.ts --runs open=0@best[:reduced]` (the whole opening to the summary; the clock now paused, see FLASH.md).
+
+    node render/season1/ci/pack-reveal-check.mjs          # -> progress/render/evidence/season1-pack-reveal-s98/

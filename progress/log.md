@@ -5682,3 +5682,12 @@ cards rise out backs up). The shine is brighter. Ran it: the new browser check 5
 desktop and on a phone with real touch events); the wrapper check 70 PASS; the flash sampler's new tear drive 0
 counted flashes in every run; render suite 1257 of 1257. Details in `progress/render/log.md`; five small calls in
 `progress/render/checkpoints.md`. Blocked: nothing. Next: render 97, the hardening pass; then the reveal.
+
+**2026-11-28 — render session 98 (render lane): the pack opening's reveal.** The opening rework's second part, on
+the Season 1 pick page (`render/season1/output/pack-pick.html`): after the tear the page asks a stand-in server for
+the picked pack's cards (only then), and plays the storyboard's beats: plain cards turning edge-on, a held card's
+build on Season 0's ladder, one capped bloom per hit, Zero-Day's takeover without red, and the summary with NEW and
+pack points; Reduce flashing and reduced motion throughout. Also fixed the flash sampler's clock (the page's timers
+had raced ahead of its frames). Ran it: the browser check 37 PASS, the tear check 75 PASS, tests 1284 of 1284, every
+flash run passes WCAG (Reduce flashing: 0 counted flashes). Details in `progress/render/log.md`; five small calls in
+`progress/render/checkpoints.md`. Blocked: nothing. Next: render 99, the Watch live tile.

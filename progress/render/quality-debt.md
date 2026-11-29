@@ -7,6 +7,31 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## Season 1 packs: the reveal (session 98, fenced off in render/season1/)
+
+Session 98 built the opening's part two and fixed the flash sampler's clock (the page's time ran ahead of the frames
+on this slow machine, squeezing every timer-driven beat together: every earlier sampler figure was taken that way).
+Where the reveal falls short now:
+- **Season 0's cards, not Season 1's:** the stand-in answers with Season 0's showcase openings and Season 0's faces
+  ("Season 0" in each face's foot); Season 1 has no card list yet. The faces' finishes are Season 0's CSS stand-ins
+  (no shader layers), and the card back is still a CSS placeholder.
+- **The Prototype has no takeover of its own:** it lands as a plain hit (a gold bloom). Season 0's Prototype moment
+  (black, a gold field with rays, PROTOTYPE stamped, the serial counting up, the plate slamming down) is not in the
+  Season 1 reveal; the storyboard named only Zero-Day's. A call for the owner.
+- **The fastest thumb still makes one counted flash a pack** (a plain card's face flying off over the next card's
+  back while that one turns): within the design's budget (one a second) and WCAG, but not none. At an owner's pace
+  there is none, except a pack with no hit, whose first card turning over the dark deck measures 26% of a field (the
+  line is 25%): one counted flash.
+- **The summary's set bar, pity line and starter-hit note** (Season 0's summary has them) are not drawn: the stand-in
+  doesn't send them and Season 1's set has no binder yet.
+- **"Open another" reloads to a fresh row;** on the site it should open the next waiting pack (or go to the Store).
+- **The sounds are synthesised placeholders** (WebAudio tones and noise), not designed; the Zero-Day key clicks and
+  alarm especially.
+- **Tried in headless Chromium only** (a mouse, keys, real touch events at 390 px), and looked at in stills; not on a
+  real phone or with a real hand; the 3D turn's look depends on the GPU (here SwiftShader).
+- **The sampler's earlier figures** (Season 0's audit in FLASH.md section 2, the season 1 runs of sessions 95-97) were
+  taken before the clock fix; the tear runs were re-run under it in session 98, Season 0's audit was not.
+
 ## Season 1 packs: the grip, the tear and the torn foil (sessions 96-97, fenced off in render/season1/)
 
 Session 97 fixed: the light above the pack cut off flat by the stage on a short window; the tear's Sound switch not
@@ -23,11 +48,9 @@ remembered (now the game's one sound setting, `ai-tcg.sound`); a tap tear and a 
   mouse drags at 1280 px and real touch events at 390 px in Chromium, and looked at in stills; nobody has torn a pack
   with a real hand, mouse or thumb, yet. iOS Safari's own gesture handling (an edge swipe, a scroll that starts in
   the margin) is untested.
-- **The stand-in server:** the tell comes from `?best=`; the page never receives cards. The real answer (the
-  server rolls the picked slot's seed and returns the best finish, then the cards) is written in `PACKS.md`, not
-  built.
-- **The open ends at the stack:** the reveal (plain cards, the build, the hit, the summary) is part two. The card
-  backs are a CSS placeholder, not Season 0's back.
+- **The stand-in server:** the tell comes from `?best=`, and since session 98 the cards from `pack-standin.js`
+  (asked only after the tear). The real answer (the server rolls the picked slot's seed and returns the best finish,
+  then the cards) is written in `PACKS.md`, not built.
 - **No haptics** (the storyboard's "feel" column): `navigator.vibrate` on the grip and the rip is not tried.
 - **The tear's sound is its own small WebAudio player**, not Season 0's sound system (`src/soundFx.ts`); only the
   on/off setting is shared, not the volume.

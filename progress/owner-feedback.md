@@ -5388,7 +5388,7 @@ Next session: render 97, the hardening pass (with point 6, or right after it); t
 
 ---
 
-## 2026-11-29 — Owner: answers to render session 97 (the torn foil and the hardening pass), keep both
+## 2026-11-29 — Owner: answers to render session 97 (the torn foil and the hardening pass), keep both (HANDLED 2026-11-28, render session 98: both kept as built, nothing to change; render 98 built the opening's part two, the reveal, as the entry's next step says)
 
 **Render session 97** (PR #207, `progress/render/checkpoints.md`, `render/season1/output/pack-pick.html`, `render/season1/PACKS.md` "The torn foil", `progress/render/evidence/season1-pack-tear-s97/`).
 1. **Keep:** the opening plays in the dark neon-night room whatever the site's theme; the cut is drawn and checked against that room.

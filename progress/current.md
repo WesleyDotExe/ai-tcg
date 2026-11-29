@@ -99,6 +99,17 @@ stage no longer clips the light above the pack, the Sound switch is the game's o
 samples a tap and a scrub. `season1-pack-tear-s97/check.txt` 75 PASS (from the pixels), ten flash runs 0 counted
 flashes; wrappers 70 PASS; Home grid `season1-home-grid-s97/` 177 PASS. Two small calls at the render checkpoint.
 
+**Render session 98 (the opening rework part two: the reveal, 2026-11-28):** FLASH.md's beats 5-8 and the Zero-Day
+takeover, from the stack the tear leaves (`render/season1/src/packReveal.ts`, `src/packRevealPage.ts`,
+`output/pack-pick.html?best=gold|zeroDay|...`). The page asks a stand-in server (`output/pack-standin.js`, real Season 0
+openings) for the picked slot's cards only once the pack is torn, and draws them with Season 0's own faces. Plain
+cards turn edge-on, one tap a card; a held card waits glowing, then builds on Season 0's ladder (the room dims, the
+glow only climbs); one capped bloom per hit; Zero-Day goes dark, types its terminal, arrives in green-white with a
+green and violet ring (no saturated red); the summary cross-fades in (NEW, pack points, Open another / Done); Reduce
+flashing and reduced motion throughout. Fixed the flash sampler's clock (the page's timers had run ahead of the
+frames). `season1-pack-reveal-s98/check.txt` 37 PASS; the sampler's whole-opening runs in `.../flash/`. Five small
+calls at the render checkpoint. **The opening rework (both parts) is done.**
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -146,15 +157,15 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (answers to render 97's two calls may be there).
+as step 0 says. Read owner-feedback.md (answers to render 98's five calls may be there).
 
-Next: **render 98, the opening rework, part two: the reveal** (FLASH.md's storyboard beats 5-8: plain cards with an
-edge-on flip, the build, one bloom per hit, the summary, and Zero-Day's takeover with no saturated red; within one
-counted flash a second; Reduce flashing honoured), from the stack render 96 leaves on screen, with a stand-in server
-that sends the picked slot's cards only after the tear; keep `ci/pack-tear-check.mjs` (75 PASS) and the flash
-sampler's tear runs (including `:tap` and `:scrub`) green. Render 102 is the next hardening pass. Phase 1's step 5
-(Watch live 9:16 on the Season 1 arena) and step 6 (the music spec) are still open. A call only the owner can make
-goes in the notes as "waiting on owner" and the session moves on.
+Next: **render 99, the Watch live tile in the new Home** (the owner's plan, phase 3's next item after the opening
+rework; the 2026-11-22 entry's point 13: the actual arena playing, 9:16 at M and L, basic info at S, on the Season 1
+arena prototype in `render/season1/`). Keep `ci/pack-reveal-check.mjs` (37 PASS), `ci/pack-tear-check.mjs` (75 PASS)
+and the sampler's `open=` runs green if the pack page is touched. Then new-player states for every tile, then the
+phase 3 checkpoint. Render 102 is the next hardening pass (candidates: re-run Season 0's flash audit under the fixed
+sampler clock; the Prototype's takeover if the owner wants one). Phase 1's step 6 (the music spec) is still open. A
+call only the owner can make goes in the notes as "waiting on owner" and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to
