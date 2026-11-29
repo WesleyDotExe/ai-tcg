@@ -5557,3 +5557,13 @@ Answers the "not decided" items in the entry above and in the 2026-11-30 play-ti
 6. **Decision: an owner can pin up to six cards** (enough to fill L).
 7. **Decision: the tile is renamed "Card showcase"** (was "Your agent's cards"; the owner: "card showcase or something similar"). Its job is showing off the owner's chosen cards; lines on the tile that describe it as the agent's deck pool are updated to match.
 Next: render 107's hardening pass, then Store and Packs; the showcase changes (six at L, the header total, the name, pins up to six) go in with the next session that touches the tile.
+
+---
+
+## 2026-11-30 — Owner: render session 107's three calls (hardening pass; Card showcase; rating-only play): all as recommended
+
+Evidence: `progress/render/evidence/season1-hardening-s107/` and the s107 states folders; the calls in `progress/render/checkpoints.md` (render session 107). The owner: "Looks amazing!"
+1. **Keep: rating-only play defaults to 15 min** (30 and 60 one tap away in the line under Start).
+2. **Keep: no pin mark on a pinned card's face** (screen readers hear ", pinned"; pins are made and shown in the binder).
+3. **Keep: "49 cards" counts different cards, not copies** (the copies in the header's title).
+Next session: render 108, Store and Packs from the approved tile sheet, completing the Home's eight tiles.
