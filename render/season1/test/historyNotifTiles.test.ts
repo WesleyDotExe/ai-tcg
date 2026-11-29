@@ -3,7 +3,7 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { alertSummary, resultOf, tileById, tileFacts, when, type HomeData } from "../src/homeFacts.js";
+import { absentIn, alertSummary, factsIn, resultOf, tileById, tileFacts, when, type HomeData } from "../src/homeFacts.js";
 import { gridTileHtml } from "../src/homePage.js";
 import { historyExpect, historyStateCases } from "../src/historyStates.js";
 import { notifExpect, notifStateCases } from "../src/notifStates.js";
@@ -29,35 +29,59 @@ describe("a match result in words", () => {
   });
 });
 
-describe("the Match history tile", () => {
-  it("leads with the last match: what it paid and the rating change; the list is the matches before it", () => {
-    expect(fact("history", "S", nova, "lastResult")).toBe("Won vs Rook's agent +10 credits · rating +19 · 1:22 pm");
-    expect(fact("history", "M", nova, "recentMatches")).toBe("Before that Paid Rating Ended L vs Rook's agent +2 −174 12:45 pm W vs Rook's agent +30 +4 12:15 pm W vs Static Widow +5 +32 11:56 am");
-  });
-  it("M lists three, L six, S none; L has a Replay link only where a replay was kept", () => {
-    for (const c of historyStateCases(data)) {
-      const e = historyExpect(c.data);
-      const rows = (s: Size) => (gridTileHtml("history", s, c.data).match(/<li title=/g) ?? []).length;
-      expect([rows("S"), rows("M"), rows("L")], c.id).toEqual([0, e.m, e.l]);
-      expect((gridTileHtml("history", "L", c.data).match(/<a class="rp"/g) ?? []).length, c.id).toBe(e.replays);
-      expect(gridTileHtml("history", "M", c.data), c.id).not.toContain('class="rp"');
+describe("the Match history tile (render 104, from the approved tile sheet)", () => {
+  it("shows exactly the spec's facts at each size, in every state (a replay not kept named absent)", () => {
+    const t = tileById("history");
+    for (const c of historyStateCases(data)) for (const s of SIZES) {
+      const html = gridTileHtml("history", s, c.data);
+      expect([...factsIn(html), ...absentIn(html)].sort(), `${c.id} ${s}`).toEqual([...t.sizes[s]].sort());
+      for (const f of absentIn(html)) expect(f === "replays" && !c.data.matches.matches[0]?.hasReplay, `${c.id} ${s} ${f}`).toBe(true);
     }
   });
-  it("names the agent in a row only when two agents share the history", () => {
-    expect(fact("history", "M", nova, "recentMatches")).not.toContain("Vector Halcyon");
-    expect(fact("history", "M", hist("two-agents"), "recentMatches")).toContain("Quill Static vs");
+  it("leads with the last match as a banner in its colour: the result, the opponent, what it paid and the rating change", () => {
+    expect(text(gridTileHtml("history", "S", nova))).toContain("Won vs Rook's agent +19 rating · 1:22 pm");
+    expect(text(gridTileHtml("history", "M", nova))).toContain("Won vs Rook's agent · 1:22 pm +10 credits · +19 rating");
+    expect(text(gridTileHtml("history", "L", nova))).toContain("Vector Halcyon vs Rook's agent · 1:22 pm +10 credits · +19 rating");
+    for (const c of historyStateCases(data)) for (const s of SIZES) expect(gridTileHtml("history", s, c.data), `${c.id} ${s}`).toMatch(new RegExp(`class="banner (big )?${historyExpect(c.data).tone}" data-fact="lastResult"`));
+    // A cancel is grey and pays nothing; it is never "Drew".
+    expect(text(gridTileHtml("history", "M", hist("every-result")))).toContain("Cancelled vs Static Widow · 1:20 pm paid nothing · not rated");
   });
-  it("a new player: no matches yet, what a match pays at L (the economy rule), Start your agent", () => {
-    for (const s of SIZES) expect(gridTileHtml("history", s, wren)).toContain("Start your agent");
-    const pays = fact("history", "L", wren, "recentMatches");
-    expect(pays).toContain("A win pays most: the first today 30 credits");
-    expect(pays).toContain("A loss pays a little: 2 credits, up to 10 losses a day");
-    expect(pays).toContain("A cancelled match pays nothing");
-    expect(pays).toContain("An abandoned match pays nothing to either side");
-    expect(fact("history", "M", wren, "recentMatches")).not.toContain("What a match pays");
+  it("the matches before it as chips, newest first: none at S, M five at most, L twenty; never the last match again", () => {
+    for (const c of historyStateCases(data)) {
+      const e = historyExpect(c.data);
+      const chips = (s: Size) => [...gridTileHtml("history", s, c.data).matchAll(/<i class="(win|loss|draw|void)" title="[^"]*">(\w)<\/i>/g)].map((m) => m[2]);
+      expect([chips("S").length, chips("M").length, chips("L").length], c.id).toEqual([0, e.m, e.l]);
+      expect(chips("L"), c.id).toEqual(e.shorts.slice(0, e.l));
+    }
+    // The tally keeps what paid nothing apart: a cancel or an abandon is not a loss.
+    expect(text(gridTileHtml("history", "L", hist("every-result")))).toContain("Before that 2 W · 1 L · 3 other");
+    expect(text(gridTileHtml("history", "M", hist("every-result")))).toContain("Before that 1 W · 1 L · 3 other A D A L W");
+    expect(text(gridTileHtml("history", "M", hist("first")))).toContain("Its first match: the ones after it line up here.");
   });
-  it("the tally at L counts what paid nothing apart from the losses", () => {
-    expect(fact("history", "L", hist("every-result"), "replays")).toBe("Last 7 2 W · 2 L · 1 D · 2 paid nothing Replays 5 of these 7 kept · 41 matches in all");
+  it("L has Replay only when the last match's replay was kept; every button opens Results", () => {
+    for (const c of historyStateCases(data)) {
+      const l = gridTileHtml("history", "L", c.data);
+      expect(l.includes(">Replay</button>"), c.id).toBe(historyExpect(c.data).replay === 1);
+      for (const b of l.match(/<button type="button" class="btn"[^>]*>(All matches|Replay)</g) ?? []) expect(b).toContain('data-go="results"');
+    }
+  });
+  it("a new player: a dashed banner, no made-up result, Start your agent; L says what a match pays (the economy rule)", () => {
+    for (const s of SIZES) {
+      const h = gridTileHtml("history", s, wren);
+      expect(h, s).toContain('class="banner none"');
+      expect(h, s).toMatch(/data-go="agent">Start your agent</);
+      expect(h, s).not.toContain("btn pri");
+    }
+    const pays = text(gridTileHtml("history", "L", wren));
+    expect(pays).toContain("A win pays most (the first today 30 credits), a loss a little (2, up to 10 losses a day), a cancelled or abandoned match nothing.");
+    expect(text(gridTileHtml("history", "M", wren))).not.toContain("A win pays most");
+  });
+  it("the per-match rows moved to Results: no list of rows on the tile", () => {
+    for (const c of historyStateCases(data)) for (const s of SIZES) {
+      const h = gridTileHtml("history", s, c.data);
+      expect(h, `${c.id} ${s}`).not.toContain('data-fact="recentMatches"');
+      expect(h, `${c.id} ${s}`).not.toContain('class="mh');
+    }
   });
 });
 

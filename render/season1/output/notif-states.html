@@ -303,6 +303,54 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .tile[data-tile="watch"] .foot { justify-content: flex-end; } .tile[data-tile="watch"] .more { margin-right: auto; font-size: 12.5px; color: var(--muted); }
 .tile[data-tile="watch"].s-S .foot .btn { width: 100%; }
 
+
+/* Match history (render 104 on the Home): the last result as a banner in its colour, the ones before as chips. */
+.banner { --bc: #5a6080; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; color: #fff; min-width: 0;
+  background: linear-gradient(135deg, var(--bc), color-mix(in srgb, var(--bc) 62%, #0b0e26)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); overflow: hidden; }
+.banner.win { --bc: #12804a; } .banner.loss { --bc: #b0213f; } .banner.void { --bc: #555b78; } .banner.draw { --bc: #6b5fb0; }
+.banner.none { --bc: transparent; color: var(--ink); background: var(--soft); border: 1.5px dashed var(--edge); box-shadow: none; }
+.tile .tb .banner.none small { color: var(--muted); white-space: normal; }
+.banner .bw { font: 700 28px/1.05 var(--sans); letter-spacing: -.01em; }
+.tile .tb .banner small { color: #fff; font-size: 12px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.banner.big { align-items: center; text-align: center; padding: 12px 14px; } .banner.big .bw { font-size: 36px; }
+.banner .vs { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; } .banner .vs i { font: 700 12px var(--sans); font-style: normal; }
+.banner .av { width: var(--px); height: var(--px); border-radius: 50%; overflow: hidden; display: grid; place-items: center; flex: none; background: #0b0e26; box-shadow: 0 0 0 2px rgba(255,255,255,.55); } .banner .av svg { width: 76%; height: 76%; }
+.tile[data-tile="history"].s-S .banner { flex: 1 1 auto; min-height: 0; justify-content: center; }
+.hi-m { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
+.hi-m .banner { justify-content: center; }
+.hi-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.hi-l { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; } .hi-l .banner { flex: 1 1 auto; min-height: 0; justify-content: center; }
+.hi-s.new { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; } .hi-s.new .banner { flex: 1 0 auto; justify-content: center; } .hi-m.new .banner .bw { font-size: 24px; }
+.hi-l.new .banner { flex: 1 0 auto; }
+.strip { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chips { display: grid; grid-template-columns: repeat(5, 26px); gap: 5px; } .chips.l { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.chips i { display: grid; place-items: center; height: 26px; border-radius: 7px; font: 700 12px var(--sans); font-style: normal; color: #fff; background: #474c66; }
+.chips i.win { background: #0f6a3c; } .chips i.loss { background: #9a1f37; } .chips i.draw { background: #5a4fa0; }
+.chips.ghost i { background: transparent; border: 1.5px dashed var(--line); }
+.chips.ghost.l { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+
+
+/* Earned today (render 104 on the Home): the ring of the day's pay is the hero. */
+.pring2 { position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
+.pring2 svg { position: absolute; inset: 0; } .pring2 circle { fill: none; stroke-linecap: butt; }
+.pring2 .got { stroke: #1fa86a; } .pring2 .next { stroke: color-mix(in srgb, #1fa86a 45%, transparent); filter: drop-shadow(0 0 4px #22c58b); } .pring2 .todo { stroke: color-mix(in srgb, var(--ink) 13%, transparent); }
+.pr-in { display: flex; flex-direction: column; align-items: center; line-height: 1; } .pr-in b { font: 700 calc(var(--px) * .27)/1 var(--sans); letter-spacing: -.02em; } .pr-in small { margin-top: 3px; font-size: 11.5px; }
+.pr-in .nx { font-weight: 700; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
+.dy-s { flex: 1; display: grid; place-items: center; min-height: 0; }
+.tile[data-tile="daily"].s-S .foot { justify-content: center; } .tile[data-tile="daily"] .claimed { font-size: 12.5px; }
+.dy-m { display: flex; gap: 16px; align-items: center; flex: 1; min-height: 0; }
+.dy-l { display: flex; flex-direction: column; justify-content: center; gap: 10px; flex: 1; min-height: 0; }
+.dy-top { display: flex; gap: 16px; align-items: center; }
+.dy-side { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+.tile[data-tile="daily"] .kv span { min-width: 70px; }
+.tile[data-tile="daily"] .pill2 { display: inline-flex; width: max-content; align-items: center; gap: 6px; font: 700 12px var(--sans); padding: 1px 9px; border-radius: 999px; color: color-mix(in srgb, var(--ok) 45%, var(--ink)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.tile[data-tile="daily"] .pill2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.tile[data-tile="daily"] .done { font-weight: 400; color: var(--muted); }
+.dy-paid { display: flex; flex-direction: column; gap: 4px; min-height: 0; } .dy-paid .lab { font-size: 12px; color: var(--muted); font-weight: 700; }
+.wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 14px; font-size: 12.5px; }
+.wins li { display: flex; gap: 6px; align-items: baseline; min-width: 0; } .wins li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wins li b { margin-left: auto; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
+.wins li.un, .wins li.ls { color: var(--muted); } .wins li.un { grid-column: span 2; }
+
 /* The tiles built from the tile sheet (render session 103, step c): the
    sheet's inside in the Home's frame. Its own foot holds its buttons. */
 .ugrid .tile.sheet .tb { display: flex; flex-direction: column; gap: 6px; position: relative; }
@@ -483,9 +531,6 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .s-S h3 { font-size: 14px; }
 .ugrid .s-S .wo { display: none; } /* the button says "Waiting on owner" */
 /* Daily rewards S: the ring is the day's share (the bar repeats it). */
-.ugrid .tile[data-tile="daily"].s-S [data-fact="earnedToday"] .bar { display: none; }
-.ugrid .tile[data-tile="daily"].s-S .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
-.ugrid .tile[data-tile="daily"].s-S [data-fact="earnedToday"] > span:not(.big) { font-size: 12.5px; line-height: 1.25; }
 /* Watch live S: the scoreboard as two lines and the turn. */
 /* Watch live S (render session 99): each side's name and health on one line, its bar under them, so the tile fits a
    191 px unit (1280 px, every tile at S ran 27 px past its box, a size the grid check had not measured). */
@@ -526,14 +571,14 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
    headline is the number and its label ("49 of 124 cards", "65 of 90
    credits from wins today"); the ring beside it is the share, so the bar
    shows at L only. */
-.tile:is([data-tile="collection"], [data-tile="daily"]) :is([data-fact="completion"], [data-fact="earnedToday"]) { column-gap: 6px; row-gap: 1px; align-items: baseline; }
-.tile:is([data-tile="collection"], [data-tile="daily"]) .of { font-size: 12.5px; line-height: 1.25; color: var(--muted); }
-.ugrid .tile:is([data-tile="collection"], [data-tile="daily"]):is(.s-S, .s-M) :is([data-fact="completion"], [data-fact="earnedToday"]) .bar { display: none; }
-.ugrid .tile:is([data-tile="collection"], [data-tile="daily"]):is(.s-S, .s-M) .of { flex: 1 1 100%; }
-.ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-S .headline .big { font-size: 26px; }
-.ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-S .ring { width: 44px; height: 44px; } .ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-S .ring > span { width: 33px; height: 33px; }
-.ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-M .headline .big { font-size: 28px; }
-.ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-M .headline { gap: 10px; }
+.tile[data-tile="collection"] :is([data-fact="completion"], [data-fact="earnedToday"]) { column-gap: 6px; row-gap: 1px; align-items: baseline; }
+.tile[data-tile="collection"] .of { font-size: 12.5px; line-height: 1.25; color: var(--muted); }
+.ugrid .tile[data-tile="collection"]:is(.s-S, .s-M) :is([data-fact="completion"], [data-fact="earnedToday"]) .bar { display: none; }
+.ugrid .tile[data-tile="collection"]:is(.s-S, .s-M) .of { flex: 1 1 100%; }
+.ugrid .tile[data-tile="collection"].s-S .headline .big { font-size: 26px; }
+.ugrid .tile[data-tile="collection"].s-S .ring { width: 44px; height: 44px; } .ugrid .tile[data-tile="collection"].s-S .ring > span { width: 33px; height: 33px; }
+.ugrid .tile[data-tile="collection"].s-M .headline .big { font-size: 28px; }
+.ugrid .tile[data-tile="collection"].s-M .headline { gap: 10px; }
 /* Collection. The rare finds as two short lines; the best cards sized to
    the unit at M (three) and to the width at L (five in a row). */
 .tile[data-tile="collection"] .chs { display: flex; flex-wrap: wrap; gap: 0 10px; font-size: 12.5px; line-height: 1.3; }
@@ -566,107 +611,35 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .tile[data-tile="collection"].s-L .bars li { grid-template-columns: 58px 1fr auto; font-size: 12px; line-height: 1.2; }
 /* Daily rewards. Today's pay as one row of steps; a paid step keeps its
    words at full contrast, muted with a tick (it was faded to 55%). */
-.tile[data-tile="daily"] .steps { flex-wrap: nowrap; gap: 4px; }
-.tile[data-tile="daily"] .steps li { flex: 1 1 0; min-width: 0; padding: 3px 6px; font-size: 11.5px; line-height: 1.2; white-space: nowrap; }
-.tile[data-tile="daily"] .steps li.done { opacity: 1; color: var(--muted); }
-.tile[data-tile="daily"] .steps li.done b::after { content: " ✓"; }
-.tile[data-tile="daily"] [data-fact="freePack"] { column-gap: 6px; row-gap: 1px; }
-.tile[data-tile="daily"] [data-fact="freePack"] .sub, .tile[data-tile="daily"] [data-fact="winSchedule"] .why { font-size: 12px; line-height: 1.3; }
-.tile[data-tile="daily"] [data-fact="dayReset"] { flex-direction: row; align-items: baseline; gap: 6px; font-size: 12.5px; }
-.ugrid .tile[data-tile="daily"].s-S .body { gap: 3px 8px; font-size: 12.5px; line-height: 1.25; }
-.tile[data-tile="daily"] .hstack { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
-.tile[data-tile="daily"] .hstack [data-fact="nextWinPays"] { font-size: 13px; line-height: 1.25; }
-.ugrid .tile[data-tile="daily"].s-S .hstack [data-fact="nextWinPays"] { font-size: 12px; }
-.ugrid .tile[data-tile="daily"].s-S .headline { align-items: flex-start; }
-.ugrid .tile[data-tile="daily"].s-M { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; }
-.ugrid .tile[data-tile="daily"].s-M .ring { width: 46px; height: 46px; } .ugrid .tile[data-tile="daily"].s-M .ring > span { width: 35px; height: 35px; }
-.ugrid .tile[data-tile="daily"].s-M > .headline { align-self: start; }
-.ugrid .tile[data-tile="daily"].s-M > .body { gap: 2px; justify-content: space-between; }
-.ugrid .tile[data-tile="daily"].s-M [data-fact="winSchedule"] { gap: 3px; }
-.ugrid .tile[data-tile="daily"].s-M [data-fact="winSchedule"] .why { display: none; }
-.ugrid .tile[data-tile="daily"].s-M > footer .btn { padding: 6px 11px; font-size: 12.5px; }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="freePack"] { grid-area: 1 / 1; align-self: start; }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="dayReset"] { grid-area: 1 / 2; align-self: start; justify-self: end; }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="winSchedule"] { grid-area: 2 / 1 / 3 / 3; }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] { grid-area: 3 / 1 / 4 / 3; }
-.ugrid .tile[data-tile="daily"].s-L .steps li { padding: 3px 8px; font-size: 12px; }
-.ugrid .tile[data-tile="daily"].s-L .steps li b { font-size: 14px; }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] > .sub { font-size: 12.5px; line-height: 1.25; }
-.tile[data-tile="daily"] .paid { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 4px; }
-.tile[data-tile="daily"] .paid li { display: inline-flex; align-items: baseline; gap: 4px; padding: 1px 7px; border-radius: 8px; background: var(--soft); box-shadow: var(--soft-edge); font-size: 11.5px; line-height: 1.3; white-space: nowrap; }
-.tile[data-tile="daily"] .paid li b { color: color-mix(in srgb, var(--ok) 45%, var(--ink)); }
-.tile[data-tile="daily"] .paid li span { color: var(--muted); }
-.ugrid .tile[data-tile="daily"].s-L [data-fact="paidToday"] { grid-column: 1 / -1; }
-.tile[data-tile="daily"] .pill.ok { color: color-mix(in srgb, var(--ok) 32%, var(--ink)); }
-.ugrid .tile[data-tile="daily"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 4px; }
-.ugrid .tile[data-tile="daily"].s-L > header { grid-area: hd; }
-.ugrid .tile[data-tile="daily"].s-L > .headline { grid-area: nm; }
-.ugrid .tile[data-tile="daily"].s-L > footer { grid-area: ft; align-self: start; padding: 0; }
-.ugrid .tile[data-tile="daily"].s-L > footer .btn { padding: 6px 11px; font-size: 12.5px; }
-.ugrid .tile[data-tile="daily"].s-L > .body { grid-area: bd; gap: 7px 14px; }
 /* A phone's S (render session 93): the unit is narrower; the ring shrinks
    so "First win pays 30" keeps to one line. */
 @media (max-width: 720px) {
-  .ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-S .ring { width: 38px; height: 38px; }
-  .ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-S .ring > span { width: 29px; height: 29px; }
-  .ugrid .tile:is([data-tile="collection"], [data-tile="daily"]).s-S .headline { gap: 7px; }
-  .ugrid .tile[data-tile="daily"].s-S .hstack [data-fact="nextWinPays"] { font-size: 11.5px; }
+  .ugrid .tile[data-tile="collection"].s-S .ring { width: 38px; height: 38px; }
+  .ugrid .tile[data-tile="collection"].s-S .ring > span { width: 29px; height: 29px; }
+  .ugrid .tile[data-tile="collection"].s-S .headline { gap: 7px; }
 }
 /* Match history and Notifications (render session 94, phase 2 group 4's
    second half). Each headline is a word, not a code: the last result
    ("Won", "Cancelled", "Opponent left") or how many alerts are new. */
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl .rw { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl .vs { font-size: 13.5px; font-weight: 700; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile:is([data-tile="history"], [data-tile="notif"]) .hl .ln { font-size: 12px; line-height: 1.3; }
-.tile:is([data-tile="history"], [data-tile="notif"]) [data-fact="lastResult"], .tile[data-tile="notif"] [data-fact="unread"] { min-width: 0; align-items: center; }
+.tile[data-tile="notif"] .hl { display: flex; flex-direction: column; min-width: 0; gap: 1px; }
+.tile[data-tile="notif"] .hl .rw { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.1; }
+.tile[data-tile="notif"] .hl .vs { font-size: 13.5px; font-weight: 700; color: var(--ink); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile[data-tile="notif"] .hl .ln { font-size: 12px; line-height: 1.3; }
+.tile[data-tile="notif"] [data-fact="lastResult"], .tile[data-tile="notif"] [data-fact="unread"] { min-width: 0; align-items: center; }
 .ugrid .res.draw, .ugrid .res.void { color: var(--ink); }
 .ugrid .res-art.draw, .ugrid .res-art.void, .ugrid .res-art.empty { background: var(--soft); color: color-mix(in srgb, var(--muted) 60%, var(--ink)); box-shadow: inset 0 0 0 1.5px var(--line); }
 .ugrid .res-art.win { background: linear-gradient(135deg, #1f8a50, #156b5a); } .ugrid .res-art.loss { background: linear-gradient(135deg, #c8364d, #9a2d62); }
-.ugrid .tile[data-tile="history"] .chip.res { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border-radius: 6px; font-size: 11px; font-weight: 700; color: #fff; background: #474c66; box-shadow: none; }
-.ugrid .tile[data-tile="history"] .chip.res.win { background: #0f5a33; } .ugrid .tile[data-tile="history"] .chip.res.loss { background: #8e1c31; } .ugrid .tile[data-tile="history"] .chip.res.void { background: #474c66; }
-.tile[data-tile="history"] .mh { gap: 2px; }
-.tile[data-tile="history"] .mh li { display: grid; grid-template-columns: 18px minmax(0, 1fr) 30px 44px 54px; align-items: center; column-gap: 7px; padding: 1px 0; font-size: 12.5px; line-height: 1.3; }
-.tile[data-tile="history"] .mh li > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile[data-tile="history"] .mh li .who { font-weight: 700; }
-.tile[data-tile="history"] .mh :is(.cr, .rt, .tm) { text-align: right; font-variant-numeric: tabular-nums; }
-.tile[data-tile="history"] .mh .tm { color: var(--muted); }
-.tile[data-tile="history"] .mh .rt.up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); font-weight: 700; } .tile[data-tile="history"] .mh .rt.down { color: color-mix(in srgb, var(--warn) 45%, var(--ink)); font-weight: 700; }
 /* The column names in sentence case (render session 99): short words, read as words, and they fit their columns at 11 px. */
-.tile[data-tile="history"] .mh li.hd { font: 700 11px var(--sans); color: var(--muted); }
-.tile[data-tile="history"] .mh li.hd .who { font-weight: 700; }
-.tile[data-tile="history"] .mh li.hd .chip { visibility: hidden; }
-.tile[data-tile="history"] .mh .rp { text-align: right; font-size: 12px; font-weight: 700; text-decoration: none; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
-.tile[data-tile="history"] .mh .rp.nr { color: var(--muted); font-weight: 700; }
-.tile[data-tile="history"] .mh a.rp:hover { text-decoration: underline; }
-.tile[data-tile="history"] .pays { list-style: none; margin: 0 0 2px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.tile[data-tile="history"] .pays .chip { flex: none; }
-.ugrid .tile[data-tile="history"]:is(.s-M, .s-L) .hl .np { display: none; } /* the list says it */
-.tile[data-tile="history"] .pays li { display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 1.35; }
-.tile[data-tile="history"] [data-fact="replays"].two { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; gap: 2px 10px; font-size: 12.5px; line-height: 1.3; }
-.tile[data-tile="history"] [data-fact="recentMatches"] > .sub { font-size: 12.5px; line-height: 1.35; }
 /* S: the result, the opponent, the line of what it paid. */
-.ugrid .tile[data-tile="history"].s-S .headline { align-items: flex-start; }
-.ugrid .tile[data-tile="history"].s-S .hl .rw { font-size: 17px; }
 /* M: the last match on the left (with its button), the three before it on the right. */
-.ugrid .tile[data-tile="history"].s-M { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-.ugrid .tile[data-tile="history"].s-M > .headline { align-self: start; }
-.ugrid .tile[data-tile="history"].s-M .res-art { display: none; }
-.ugrid .tile[data-tile="history"].s-M .hl .ln { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.ugrid .tile[data-tile="history"].s-M > .body { justify-content: center; }
-.ugrid .tile[data-tile="history"].s-M .mh li { grid-template-columns: 18px minmax(0, 1fr) 28px 42px; column-gap: 6px; }
-.ugrid .tile[data-tile="history"].s-M .mh .tm { display: none; }
-.ugrid .tile[data-tile="history"].s-M > footer .btn { padding: 6px 11px; font-size: 12.5px; }
 /* L: the last match with the button beside it, then the six before it
    (each with its replay), then the tally and the replays. */
-.ugrid .tile:is([data-tile="history"], [data-tile="notif"]).s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 6px; }
-.ugrid .tile:is([data-tile="history"], [data-tile="notif"]).s-L > header { grid-area: hd; }
-.ugrid .tile:is([data-tile="history"], [data-tile="notif"]).s-L > .headline { grid-area: nm; min-width: 0; }
-.ugrid .tile:is([data-tile="history"], [data-tile="notif"]).s-L > footer { grid-area: ft; align-self: center; padding: 0; }
-.ugrid .tile:is([data-tile="history"], [data-tile="notif"]).s-L > footer .btn { padding: 6px 11px; font-size: 12.5px; }
-.ugrid .tile:is([data-tile="history"], [data-tile="notif"]).s-L > .body { grid-area: bd; display: flex; flex-direction: column; gap: 9px; }
-.ugrid .tile[data-tile="history"].s-L .mh li { grid-template-columns: 18px minmax(0, 1fr) 34px 46px 62px 46px; padding: 2px 0; }
-.ugrid .tile[data-tile="history"].s-L .mh li:not(.hd) { border-top: 1px solid var(--line); }
+.ugrid .tile[data-tile="notif"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 6px; }
+.ugrid .tile[data-tile="notif"].s-L > header { grid-area: hd; }
+.ugrid .tile[data-tile="notif"].s-L > .headline { grid-area: nm; min-width: 0; }
+.ugrid .tile[data-tile="notif"].s-L > footer { grid-area: ft; align-self: center; padding: 0; }
+.ugrid .tile[data-tile="notif"].s-L > footer .btn { padding: 6px 11px; font-size: 12.5px; }
+.ugrid .tile[data-tile="notif"].s-L > .body { grid-area: bd; display: flex; flex-direction: column; gap: 9px; }
 /* Notifications. Each alert a link in two lines (what, then the detail and
    when), a dot in its kind's colour, filled while it is new. */
 .tile[data-tile="notif"] .bellart { flex: none; }
@@ -743,7 +716,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
    wins over each tile's own line height. A list row's or a match line's one-line metadata keeps its tile's height. */
 .ugrid > .tile :is(.sub, .why, .hint, .of, .plain):not(li *, .vs *, .hl *) { line-height: 1.45 !important; }
 /* Collection M and Daily rewards at a 191 px unit have no room for the taller lines (their state sheets measure it). */
-.ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] .sub, .ugrid .tile[data-tile="daily"] :is(.sub, .why) { line-height: 1.3 !important; }
+.ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] .sub { line-height: 1.3 !important; }
 /* Layout C (owner 2026-11-29). Labels in sentence case (render 99's call 5): the words as written, no capitals by
    CSS, no tracking; "Current" too. No tile icons (point 2): the name leads the header. */
 .ugrid .lab, .pop .lab { text-transform: none; letter-spacing: 0; font-size: 12px; }
@@ -813,7 +786,6 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
   .ugrid .s-S header h3 { line-height: 1.05; }
   .ugrid .tile[data-tile="collection"].s-S { gap: 2px; }
   /* Match history S on a phone (render session 94): a new player's line gives way to the button. */
-  .ugrid .tile[data-tile="history"].s-S .hl .np { display: none; }
 }
 
 main { max-width: none; }

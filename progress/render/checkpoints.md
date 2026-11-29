@@ -7,6 +7,40 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-29 — Render session 104: step (c) continues, Match history and Earned today from the tile sheet — AWAITING FEEDBACK (three small calls)
+
+**What it delivered.** Two more approved tiles built into the Home from the sheet's own builders
+(`render/season1/src/tileSheet.ts` `historyBody` and `dailyBody`, in the Home's frame by `src/homePage.ts`), so the
+sheet and the Home can't drift: **Match history**, the last result as a banner in its colour (both portraits at M and
+L), the matches before it as W / L chips, Replay at L only when one was kept; **Earned today**, the ring of the day's
+pay (one arc per paid win, 30 / 10 x3 / 5 x6 = 90, filled as it wins, the next lit), the next win, the free pack and
+Claim, and at L today's results and what a loss pays. Claim free pack stays the loop's one filled button. The
+per-match rows and the step list move to Results (`PAGE_FACTS`). Open `render/season1/output/home.html`; the states
+sheets `output/history-states.html` and `output/daily-states.html`.
+
+**Evidence.** Tests 224 of 224 in `season1/` (render suite 1313 of 1313), typecheck clean. Grid check
+`progress/render/evidence/season1-home-grid-s104/` 182 PASS, 0 FAIL, fit 128 of 128, fill back to main's two open
+bands; `season1-history-tile-s104/` 59 PASS and `season1-daily-tile-s104/` 64 PASS (every state, three units, both
+themes, contrast from the pixels); the other six tiles' states sheets re-run, all pass
+(`season1-step-c-s104/check-other-tiles/`); the tile sheet 37 PASS; the design review before and after, with five
+things it found and fixed (`season1-step-c-s104/review.md`).
+
+**Strong:** the two heroes read first in squint; the day's pay is now a picture of the schedule, not a row of chips;
+a cancel is never counted a loss in the tally; the small-text share fell on every screen.
+**Thin:** My agent (the plan's third tile) waits for the next session; Results, where the rows and the step list went,
+is a stub; nothing was tried on a real phone.
+
+**Calls (each has a recommendation; nothing waits on them):**
+1. **Match history M shows five chips (one row), not the sheet's ten** (two rows ran 10 px past the box at 1280 px
+   once the tally wrapped). L keeps twenty. *Recommend keep.*
+2. **Earned today S puts the next win's pay inside the ring** ("next +5" under "65 of 90") so the 1x1 box fits the
+   ring, the line and Claim at a 188 px unit. The sheet had it in place of Claim when no pack waited. *Recommend keep.*
+3. **The tally counts what paid nothing apart** ("2 W · 1 L · 3 other") rather than the sheet's "2–1", which hid
+   cancels and abandons. *Recommend keep.*
+
+**Next:** step (c) continues with **My agent** (the portrait in its state ring, the play styles as six icon cards;
+play time and the deck to Agent), then Your agent's cards, Store and Packs.
+
 ## 2026-11-29 — Render session 103: step (c) begun, Watch live on the real 3D arena and the Ladder — AWAITING FEEDBACK (four small calls)
 
 **Start here:** `render/season1/output/home.html` (open it in a browser: the arena plays in Watch live; the round

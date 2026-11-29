@@ -187,7 +187,7 @@ try {
     say(`  controls' edge against the glass: ${ctl.filter((c) => c.cr !== null).length} measured (secondary edges ${edges.length ? `${edges[0].toFixed(2)}-${edges.at(-1).toFixed(2)}, median ${edges[edges.length >> 1].toFixed(2)}` : 'none'}), ${weak.length} under 3:1${weak.length ? ': ' + weak.slice(0, 12).map((c) => `${c.tile} "${c.label}" (${c.kind}) ${c.cr.toFixed(2)}`).join('; ') : ''}`);
     const cx = await contrast(tall.page, '#grid > .tile');
     await tall.ctx.close();
-    const prim = await page.evaluate(() => [...document.querySelectorAll('#grid .tile footer .btn.pri')].filter((b) => !b.hidden).map((b) => `${b.closest('.tile').dataset.tile} "${b.textContent.trim()}"`));
+    const prim = await page.evaluate(() => [...document.querySelectorAll('#grid .tile :is(footer, .foot) .btn.pri')].filter((b) => !b.hidden).map((b) => `${b.closest('.tile').dataset.tile} "${b.textContent.trim()}"`));
     say(`  filled primary buttons on the board: ${prim.length} (${prim.join(', ') || 'none'})`);
     const lowT = cx.perTile.filter((p) => p.worst < 4.5);
     say(`  text contrast (pixels): lowest ${cx.worst.toFixed(2)} (${cx.who}); tiles under 4.5:1: ${lowT.map((p) => `${p.tile} ${p.size} ${p.worst.toFixed(2)} ${p.who}`).join('; ') || 'none'}`);

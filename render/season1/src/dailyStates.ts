@@ -47,23 +47,22 @@ export function dailyStateCases(data: HomeData): StateCase[] {
   ];
 }
 
-/** What the drawn tile must agree with: the day's credits from wins, the
- * next win's pay, the free packs waiting (Claim when one waits), the step
- * the next win falls in (none once every paid win is in), and L's results
- * (the paid wins, one line for the unpaid ones, one for the losses). */
+/** What the drawn tile must agree with (render 104, the tile from the approved sheet): the day's credits from wins
+ * (the ring's number), the next win's pay, the free packs waiting (Claim when one waits), the ring's arcs (one per
+ * paid win of the day, the earned ones filled and the next one lit, none once every paid win is in), and L's
+ * results (the paid wins, one line for the unpaid ones, one for the losses). */
 export function dailyExpect(d: OwnerData) {
   const paid = d.daily.rewardedWins?.length ?? 0;
-  const next = d.daily.wins.length + 1;
-  const steps = d.daily.schedule.filter((r) => r.toWin !== null);
+  const arcs = d.daily.schedule.filter((r) => r.toWin !== null && r.credits > 0).reduce((n, r) => n + r.toWin! - r.fromWin + 1, 0);
   return {
     earned: d.daily.creditsFromWins, nextPays: d.daily.nextWinPays, waiting: d.dailyPack.waiting,
-    nowStep: steps.findIndex((r) => next >= r.fromWin && next <= r.toWin!),
+    arcs, got: Math.min(arcs, paid), next: paid < arcs ? 1 : 0,
     results: paid + (d.daily.wins.length > paid ? 1 : 0) + (d.daily.losses ? 1 : 0),
   };
 }
 
 export function dailyStatesPage(data: HomeData): string {
   const cases = dailyStateCases(data).map((c) => ({ ...c, expect: dailyExpect(c.data) }));
-  return statesSheet({ tile: "daily", title: "Daily rewards", session: 93, cases, note: (c) =>
+  return statesSheet({ tile: "daily", title: "Earned today", session: 104, cases, note: (c) =>
     `${c.data.daily.wins.length} wins, ${c.data.daily.losses} losses · ${c.data.daily.creditsFromWins} from wins · next win ${c.data.daily.nextWinPays} · ${c.data.dailyPack.waiting} free pack${c.data.dailyPack.waiting === 1 ? "" : "s"} waiting` });
 }

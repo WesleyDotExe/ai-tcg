@@ -371,6 +371,13 @@ export const RENDER: Record<Fact, Render> = {
   // Home draws it with the sheet's own SVG (tileSheet.ts ladderBody); this is
   // the fact's plain form, for mockup B's record page and the Results page.
   tierLadder: (d) => fx("tierLadder", `${lab("The tiers")}${tierScale(d)}`, "blk"),
+  // The strip of results before the last (render 104, Match history's chips on the tile sheet). The Home draws it with
+  // the sheet's own builder (tileSheet.ts historyBody); this is the fact's plain form, for mockup B's record page.
+  matchStrip: (d) => {
+    const recent = (d.stats.recent as { result: string }[]).slice(1, 11);
+    if (!recent.length) return fx("matchStrip", `${lab("Before that")}<span>No match before it yet</span>`, "kv");
+    return fx("matchStrip", `${lab("Before that")}<span>${recent.map((m) => resultOf(m.result).short).join(" ")}</span>`, "kv");
+  },
   factionWinRate: (d) => {
     const rows = d.stats.byFaction.filter((f) => f.matches > 0);
     const old = d.stats.factionNotRecorded.matches;

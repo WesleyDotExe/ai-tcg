@@ -169,8 +169,9 @@ describe("the Season 1 Home page (B on the grid)", () => {
       expect(h, s).toContain(`class="arena poster" src="${ARENA_STILL}"`);
     }
     const sm = gridTileHtml("watch", "S", nova);
-    // Watch is not a loop step: no filled button on a tile from the sheet (the one-primary rule, render 99).
-    for (const t of FROM_SHEET) for (const z of ["S", "M", "L"] as Size[]) expect(gridTileHtml(t, z, nova), `${t} ${z}`).not.toContain("btn pri");
+    // Watch is not a loop step: no filled button on a tile from the sheet but a loop step's (the one-primary rule,
+    // render 99; render 104: Earned today's Claim free pack is the loop's "claim").
+    for (const t of FROM_SHEET) for (const z of ["S", "M", "L"] as Size[]) for (const b of gridTileHtml(t, z, nova).match(/<button[^>]*class="btn pri"[^>]*>/g) ?? []) expect(b, `${t} ${z}`).toMatch(/data-step="claim"/);
     expect(sm).not.toContain("<iframe");
     expect(sm).toContain(`src="${ARENA_STILL}"`);
     expect(sm).toContain(`Turn ${featured(nova)!.now.turn}`);

@@ -293,7 +293,7 @@ try {
   await page.mouse.click(700, 500);
   check(await page.evaluate(() => document.getElementById('music-p').hidden), 'a click elsewhere closes it');
   // The one filled button follows the loop (point 6): Nova's agent plays and a free pack waits -> Claim free pack.
-  const pri = await page.$$eval('#grid .tile footer .btn.pri', (xs) => xs.filter((b) => !b.hidden).map((b) => b.closest('.tile').dataset.tile + ':' + b.textContent.trim()));
+  const pri = await page.$$eval('#grid .tile :is(footer, .foot) .btn.pri', (xs) => xs.filter((b) => !b.hidden).map((b) => b.closest('.tile').dataset.tile + ':' + b.textContent.trim()));
   check(pri.length === 1 && pri[0] === 'daily:Claim free pack', `one filled button, the loop's first waiting step: ${pri.join(', ')}`);
   // The "?" opens over the tile without resizing it.
   const before = await page.$eval('.tile[data-tile="ladder"]', (e) => e.getBoundingClientRect().height);

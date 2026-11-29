@@ -282,26 +282,60 @@ function ladderTile(size: Size, d: OwnerData): string {
 
 /* ------------------------------------------------------ Match history */
 
-function historyTile(size: Size, d: OwnerData): string {
+/** What a match paid and did to the rating, in the banner's words. */
+const paidWords = (credits: number) => (credits ? `+${credits} credits` : "paid nothing");
+const ratedWords = (m: { rating?: { change: number } | null }) => (m.rating ? `${signed(m.rating.change)} rating` : "not rated");
+
+/** The matches before the last one, as chips (newest first), and their tally in words: wins and losses, and the
+ * ones that paid nothing apart (a cancel or an abandon is never a loss here, and never "Drew"). */
+export function matchStrip(d: OwnerData, size: Size) {
+  // The API's own match list (the same rows the banner's last match is the first of), so the chips never disagree
+  // with the banner; M one row of five, L two rows of ten (as many as the API served). Render 104: M had two rows
+  // of five on the sheet, which ran 10 px past a 191 px unit (1280 px) once the tally wrapped.
+  const recent = d.matches.matches.slice(1, size === "L" ? 21 : 6);
+  const w = recent.filter((m) => m.result === "win").length, l = recent.filter((m) => m.result === "loss").length;
+  const other = recent.length - w - l;
+  const tally = `${w} W · ${l} L${other ? ` · ${other} other` : ""}`;
+  return { recent, tally };
+}
+
+/** Match history's inside at one size (render 104: the sheet's frame and the Home's both wrap it). One job, how did
+ * the last match go: the last result as a banner in its colour with both agents' portraits (S: the words only), the
+ * matches before it as W / L chips (M and L), the last match's replay at L when one was kept. */
+export function historyBody(size: Size, d: OwnerData): string {
   const ms = d.matches.matches;
   const last = ms[0];
-  const meName = d.play.connectedAgent?.name ?? "Your agent";
+  const meName = last?.agentName ?? d.play.connectedAgent?.name ?? "Your agent";
   if (!last) {
-    const empty = `<div class="banner none"><span class="bw">No match yet</span><small>Start your agent: its first match lands here.</small></div>`;
-    return frame("history", size, `${empty}${size !== "S" ? `<div class="chips ghost" aria-hidden="true">${"<i></i>".repeat(size === "L" ? 20 : 10)}</div>` : ""}<div class="foot">${btn("Start your agent", true)}</div>`);
+    // A new player: no banner colour, no made-up result; what a match pays at L (the economy rule).
+    const empty = `<div class="banner none" data-fact="lastResult"><span class="bw">No match yet</span><small>Start your agent: its first match lands here.</small></div>`;
+    const ghost = size !== "S" ? `<div class="chips ghost${size === "L" ? " l" : ""}" data-fact="matchStrip" aria-label="No matches before it yet">${"<i></i>".repeat(size === "L" ? 10 : 5)}</div>` : "";
+    const first = d.daily.schedule[0]?.credits ?? 0;
+    const pays = size === "L" ? `<p class="why" data-pays>A win pays most (the first today ${first} credits), a loss a little (${d.daily.nextLossPays}, up to ${d.daily.maxPaidLosses} losses a day), a cancelled or abandoned match nothing.</p>` : "";
+    const start = `<div class="foot">${btn("Start your agent", false, "", "agent")}</div>`;
+    // M as the played tile: the banner on the left, the (empty) strip and the button beside it.
+    if (size === "M") return `<div class="hi-m new">${empty}<div class="hi-side">${ghost}${start}</div></div>`;
+    return `<div class="hi-${size.toLowerCase()} new"${size === "L" ? ' data-absent="replays"' : ""}>${empty}${ghost}${pays}${start}</div>`;
   }
   const r = resultOf(last.result);
-  const pay = last.credits ? `+${last.credits} credits` : "paid nothing";
-  const rc = last.rating ? `${signed(last.rating.change)} rating` : "unrated";
-  // The ones before: the API's recent list (stats.recent, newest first), after the last.
-  const recent = (d.stats.recent as { result: string }[]).slice(1, size === "L" ? 21 : 11);
+  const pay = paidWords(last.credits), rc = ratedWords(last);
+  const at = when(last.endedAt, d);
+  const opp = last.opponent.agentName;
+  const vs = (px: number) => `<span class="vs" aria-hidden="true"><span class="av" style="--px:${px}px">${avatarSvg(meName)}</span><i>vs</i><span class="av" style="--px:${px}px">${avatarSvg(opp)}</span></span>`;
+  const { recent, tally } = matchStrip(d, size);
   const chips = recent.map((m) => { const x = resultOf(m.result); return `<i class="${x.tone}" title="${esc(x.word)}">${x.short}</i>`; }).join("");
-  const wins = recent.filter((m) => m.result === "win").length;
-  const before = recent.length ? `<p class="kv"><span>Before that</span><b>${wins}–${recent.length - wins}</b></p>` : "";
-  const vs = (px: number) => `<span class="vs"><span class="av" style="--px:${px}px">${avatarSvg(meName)}</span><i>vs</i><span class="av" style="--px:${px}px">${avatarSvg(last.opponent.agentName)}</span></span>`;
-  if (size === "S") return frame("history", "S", `<div class="banner ${r.tone}"><span class="bw">${esc(r.word)}</span><small>vs ${esc(last.opponent.agentName)}</small><small>${esc(rc)} · ${esc(when(last.endedAt, d))}</small></div><div class="foot">${btn("Open the last match")}</div>`);
-  if (size === "M") return frame("history", "M", `<div class="hi-m"><div class="banner ${r.tone}">${vs(34)}<span class="bw">${esc(r.word)}</span><small>vs ${esc(last.opponent.agentName)}</small><small>${esc(pay)} · ${esc(rc)}</small></div><div class="hi-side">${before}<div class="chips">${chips}</div><div class="foot">${btn("All matches")}</div></div></div>`);
-  return frame("history", "L", `<div class="banner big ${r.tone}">${vs(84)}<span class="bw">${esc(r.word)}</span><small>${esc(meName)} vs ${esc(last.opponent.agentName)} · ${esc(when(last.endedAt, d))}</small><small>${esc(pay)} · ${esc(rc)}${last.turns ? ` · ${last.turns} turns` : ""}</small></div>${before}<div class="chips l">${chips}</div><div class="foot">${btn("All matches")}${last.hasReplay ? btn("Replay") : ""}</div>`);
+  const strip = (cls: string) => recent.length
+    ? `<div class="strip" data-fact="matchStrip"><p class="kv"><span>Before that</span><b>${esc(tally)}</b></p><div class="chips${cls}" role="img" aria-label="${esc(`The ${recent.length} matches before it, newest first: ${recent.map((m) => resultOf(m.result).word).join(", ")}`)}">${chips}</div></div>`
+    : `<div class="strip" data-fact="matchStrip"><p class="why">Its first match: the ones after it line up here.</p></div>`;
+  const banner = (cls: string, px: number, line1: string, line2: string) =>
+    `<div class="banner ${cls}${r.tone}" data-fact="lastResult">${px ? vs(px) : ""}<span class="bw">${esc(r.word)}</span><small title="${esc(line1)}">${esc(line1)}</small><small title="${esc(line2)}">${esc(line2)}</small></div>`;
+  if (size === "S") return `${banner("", 0, `vs ${opp}`, `${rc} · ${at}`)}<div class="foot">${btn("Open the last match", false, "", "results")}</div>`;
+  if (size === "M") return `<div class="hi-m">${banner("", 34, `vs ${opp} · ${at}`, `${pay} · ${rc}`)}<div class="hi-side">${strip("")}<div class="foot">${btn("All matches", false, "", "results")}</div></div></div>`;
+  const replay = last.hasReplay ? `<span data-fact="replays">${btn("Replay", false, "", "results")}</span>` : "";
+  return `<div class="hi-l"${last.hasReplay ? "" : ' data-absent="replays"'}>${banner("big ", 64, `${meName} vs ${opp} · ${at}`, `${pay} · ${rc}${last.turns ? ` · ${last.turns} turns` : ""}`)}${strip(" l")}<div class="foot">${btn("All matches", false, "", "results")}${replay}</div></div>`;
+}
+function historyTile(size: Size, d: OwnerData): string {
+  return frame("history", size, historyBody(size, d));
 }
 
 /* --------------------------------------------------------- Watch live */
@@ -346,13 +380,20 @@ function watchTile(shape: WatchShape, d: OwnerData, stills: Record<string, strin
 
 /* ------------------------------------------------------- Earned today */
 
+/** The day's paid wins, one per arc: the served schedule (1: 30; 2-4: 10; 5-10: 5), so 90 in all. */
+export function paySteps(d: OwnerData): number[] {
+  return d.daily.schedule.filter((s) => s.toWin !== null && s.credits > 0).flatMap((s) => Array.from({ length: s.toWin! - s.fromWin + 1 }, () => s.credits));
+}
+
 /** The ring: one arc per paid win, its length that win's pay, so the ring is
  * the day's schedule (30, then 10 x3, then 5 x6 = 90) and fills as the
- * agent wins. Gaps between arcs; the earned ones in colour. */
-function payRing(d: OwnerData, px: number, stroke: number): string {
-  const steps = d.daily.schedule.filter((s) => s.toWin !== null && s.credits > 0).flatMap((s) => Array.from({ length: s.toWin! - s.fromWin + 1 }, () => s.credits));
+ * agent wins. Gaps between arcs; the earned ones in colour, the next one
+ * lit (still: it never pulses). Inside, the day's credits from wins and, at
+ * S, what the next win pays. */
+function payRing(d: OwnerData, px: number, stroke: number, inside = ""): string {
+  const steps = paySteps(d);
   const total = steps.reduce((a, b) => a + b, 0) || 1;
-  const won = (d.daily.rewardedWins ?? []).length;
+  const won = Math.min(steps.length, (d.daily.rewardedWins ?? []).length);
   const r = (px - stroke) / 2, C = 2 * Math.PI * r, gap = 3;
   let off = 0;
   const arcs = steps.map((c, i) => {
@@ -362,18 +403,48 @@ function payRing(d: OwnerData, px: number, stroke: number): string {
     return a;
   }).join("");
   const most = dayMost(d);
-  return `<span class="pring2" style="--px:${px}px"><svg viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" aria-hidden="true" style="transform:rotate(-90deg)">${arcs}</svg><span class="pr-in"><b>${d.daily.creditsFromWins}</b><small>of ${most}</small></span></span>`;
+  const next = d.daily.nextWinPays;
+  const sched = d.daily.schedule.filter((x) => x.toWin !== null && x.credits > 0).map((x) => (x.fromWin === x.toWin ? `${x.credits} for win ${x.fromWin}` : `${x.credits} each for wins ${x.fromWin} to ${x.toWin}`)).join(", then ");
+  const label = `${d.daily.creditsFromWins} of ${most} credits from wins today: ${won} of ${steps.length} paid wins in${next ? `; the next win pays ${next}` : ""}. The day pays ${sched}.`;
+  return `<span class="pring2" data-fact="earnedToday" style="--px:${px}px" role="img" aria-label="${esc(label)}"><svg viewBox="0 0 ${px} ${px}" width="${px}" height="${px}" aria-hidden="true" style="transform:rotate(-90deg)">${arcs}</svg><span class="pr-in" aria-hidden="true"><b class="big">${d.daily.creditsFromWins}</b><small>of ${most}</small>${inside}</span></span>`;
 }
 
-function dailyTile(size: Size, d: OwnerData): string {
+/** The free pack, in words, when none waits (the button is the answer when one does). */
+const freeWords = (d: OwnerData) => (d.dailyPack.waiting > 1 ? `${d.dailyPack.waiting} free packs waiting` : d.dailyPack.waiting ? "1 free pack waiting" : "Free pack claimed");
+
+/** Earned today's inside at one size (render 104: the sheet's frame and the Home's both wrap it). One job, what has
+ * my agent earned today and what's next: the ring of the day's pay is the hero. S the ring with the next win's pay
+ * in it and Claim free pack; M beside it the next win and the free pack; L under them today's paid wins, what a
+ * loss pays and when the day resets. Claim free pack is the loop's second step (data-step="claim"). */
+export function dailyBody(size: Size, d: OwnerData): string {
   const next = d.daily.nextWinPays;
-  const claim = d.dailyPack.waiting ? btn("Claim free pack", true) : "";
-  const nextLine = next ? `<p class="kv"><span>Next win</span><b>+${next}</b></p>` : `<p class="kv"><span>Today</span><b>All paid</b></p>`;
-  if (size === "S") return frame("daily", "S", `<div class="dy-s">${payRing(d, 116, 12)}</div><div class="foot">${claim || `<span class="why">Next win +${next}</span>`}</div>`);
-  const free = d.dailyPack.waiting ? `<p class="kv"><span>Free pack</span><b>${d.dailyPack.waiting} waiting</b></p>` : "";
-  if (size === "M") return frame("daily", "M", `<div class="dy-m">${payRing(d, 150, 14)}<div class="dy-side">${nextLine}${free}<div class="foot">${claim}</div></div></div>`);
-  const wins = (d.daily.rewardedWins ?? []).map((w) => `<li><span>Win ${w.nth}</span><small>${esc(when(w.endedAt, d))}</small><b>+${w.credits}</b></li>`).join("");
-  return frame("daily", "L", `<div class="dy-l">${payRing(d, 192, 17)}<div class="dy-side">${nextLine}${free}${wins ? `<ol class="wins">${wins}</ol>` : `<p class="why">Each win today pays one arc of the ring: the first 30, then 10, then 5.</p>`}<p class="why">Resets at midnight Sydney.</p><div class="foot">${claim}</div></div></div>`);
+  const w = d.dailyPack.waiting;
+  const claim = w ? `<button type="button" class="btn pri" data-step="claim" data-go="home">Claim free pack</button>` : "";
+  const nextKv = `<p class="kv" data-fact="nextWinPays"><span>${d.daily.wins.length ? "Next win" : "First win"}</span><b>${next ? `+${next}` : "All earned today"}</b></p>`;
+  const freeKv = `<p class="kv" data-fact="freePack"><span>Free pack</span>${w ? `<b class="pill2 ok">${w > 1 ? `${w} waiting` : "Ready"}</b>` : `<b class="done">Claimed</b>`}</p>`;
+  if (size === "S") {
+    const inS = `<small class="nx" data-fact="nextWinPays">${next ? `next +${next}` : "all in"}</small>`;
+    const free = w ? `<span data-fact="freePack">${claim}</span>` : `<small class="claimed" data-fact="freePack">${esc(freeWords(d))}</small>`;
+    return `<div class="dy-s">${payRing(d, 92, 10, inS)}</div><div class="foot">${free}</div>`;
+  }
+  const two = w > 1 ? `<p class="why">Claim one so the next can come.</p>` : "";
+  if (size === "M") return `<div class="dy-m">${payRing(d, 124, 13)}<div class="dy-side">${nextKv}${freeKv}${two}<div class="foot">${claim}</div></div></div>`;
+  const rw = d.daily.rewardedWins ?? [];
+  const unpaid = d.daily.wins.length - rw.length;
+  const items = [
+    ...rw.map((x) => `<li><span>${esc(when(x.endedAt, d))}</span><b>+${x.credits}</b></li>`),
+    ...(unpaid > 0 ? [`<li class="un"><span>${plural(unpaid, "win")} more, unpaid</span></li>`] : []),
+    ...(d.daily.losses ? [`<li class="ls"><span>${plural(d.daily.losses, "loss", "losses")}</span><b>+${d.daily.creditsFromLosses ?? 0}</b></li>`] : []),
+  ];
+  const lossLine = d.daily.nextLossPays ? `A loss pays ${d.daily.nextLossPays} (up to ${d.daily.maxPaidLosses} a day).` : `Losses pay nothing more today (${d.daily.maxPaidLosses} paid).`;
+  const paid = items.length
+    ? `<div class="dy-paid" data-fact="paidToday"><b class="lab">Today's results</b><ol class="wins">${items.join("")}</ol><p class="why">${esc(lossLine)}</p></div>`
+    : `<div class="dy-paid" data-fact="paidToday"><b class="lab">Today's results</b><p class="why">No match has finished today yet. ${d.matches.total ? "Each win pays the next arc." : "Start your agent in My agent: each win pays the next arc, up to " + dayMost(d) + " a day."} ${esc(lossLine)}</p></div>`;
+  const reset = `<p class="kv" data-fact="dayReset"><span>Resets</span><b>at midnight ${esc(d.daily.timeZone === "Australia/Sydney" ? "Sydney" : d.daily.timeZone.split("/").pop()!.replace(/_/g, " "))}</b></p>`;
+  return `<div class="dy-l"><div class="dy-top">${payRing(d, 150, 15)}<div class="dy-side">${nextKv}${freeKv}${two}${reset}<div class="foot">${claim}</div></div></div>${paid}</div>`;
+}
+function dailyTile(size: Size, d: OwnerData): string {
+  return frame("daily", size, dailyBody(size, d));
 }
 
 /* -------------------------------------------------------------- Store */
@@ -557,6 +628,55 @@ export const WATCH_CSS = `
 .tile[data-tile="watch"].s-S .foot .btn { width: 100%; }
 `;
 
+export const HISTORY_CSS = `
+/* Match history (render 104 on the Home): the last result as a banner in its colour, the ones before as chips. */
+.banner { --bc: #5a6080; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; color: #fff; min-width: 0;
+  background: linear-gradient(135deg, var(--bc), color-mix(in srgb, var(--bc) 62%, #0b0e26)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); overflow: hidden; }
+.banner.win { --bc: #12804a; } .banner.loss { --bc: #b0213f; } .banner.void { --bc: #555b78; } .banner.draw { --bc: #6b5fb0; }
+.banner.none { --bc: transparent; color: var(--ink); background: var(--soft); border: 1.5px dashed var(--edge); box-shadow: none; }
+.tile .tb .banner.none small { color: var(--muted); white-space: normal; }
+.banner .bw { font: 700 28px/1.05 var(--sans); letter-spacing: -.01em; }
+.tile .tb .banner small { color: #fff; font-size: 12px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.banner.big { align-items: center; text-align: center; padding: 12px 14px; } .banner.big .bw { font-size: 36px; }
+.banner .vs { display: flex; align-items: center; gap: 8px; margin-bottom: 3px; } .banner .vs i { font: 700 12px var(--sans); font-style: normal; }
+.banner .av { width: var(--px); height: var(--px); border-radius: 50%; overflow: hidden; display: grid; place-items: center; flex: none; background: #0b0e26; box-shadow: 0 0 0 2px rgba(255,255,255,.55); } .banner .av svg { width: 76%; height: 76%; }
+.tile[data-tile="history"].s-S .banner { flex: 1 1 auto; min-height: 0; justify-content: center; }
+.hi-m { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
+.hi-m .banner { justify-content: center; }
+.hi-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.hi-l { display: flex; flex-direction: column; gap: 10px; flex: 1; min-height: 0; } .hi-l .banner { flex: 1 1 auto; min-height: 0; justify-content: center; }
+.hi-s.new { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; } .hi-s.new .banner { flex: 1 0 auto; justify-content: center; } .hi-m.new .banner .bw { font-size: 24px; }
+.hi-l.new .banner { flex: 1 0 auto; }
+.strip { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.chips { display: grid; grid-template-columns: repeat(5, 26px); gap: 5px; } .chips.l { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+.chips i { display: grid; place-items: center; height: 26px; border-radius: 7px; font: 700 12px var(--sans); font-style: normal; color: #fff; background: #474c66; }
+.chips i.win { background: #0f6a3c; } .chips i.loss { background: #9a1f37; } .chips i.draw { background: #5a4fa0; }
+.chips.ghost i { background: transparent; border: 1.5px dashed var(--line); }
+.chips.ghost.l { grid-template-columns: repeat(10, minmax(0, 1fr)); }
+`;
+export const DAILY_CSS = `
+/* Earned today (render 104 on the Home): the ring of the day's pay is the hero. */
+.pring2 { position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
+.pring2 svg { position: absolute; inset: 0; } .pring2 circle { fill: none; stroke-linecap: butt; }
+.pring2 .got { stroke: #1fa86a; } .pring2 .next { stroke: color-mix(in srgb, #1fa86a 45%, transparent); filter: drop-shadow(0 0 4px #22c58b); } .pring2 .todo { stroke: color-mix(in srgb, var(--ink) 13%, transparent); }
+.pr-in { display: flex; flex-direction: column; align-items: center; line-height: 1; } .pr-in b { font: 700 calc(var(--px) * .27)/1 var(--sans); letter-spacing: -.02em; } .pr-in small { margin-top: 3px; font-size: 11.5px; }
+.pr-in .nx { font-weight: 700; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
+.dy-s { flex: 1; display: grid; place-items: center; min-height: 0; }
+.tile[data-tile="daily"].s-S .foot { justify-content: center; } .tile[data-tile="daily"] .claimed { font-size: 12.5px; }
+.dy-m { display: flex; gap: 16px; align-items: center; flex: 1; min-height: 0; }
+.dy-l { display: flex; flex-direction: column; justify-content: center; gap: 10px; flex: 1; min-height: 0; }
+.dy-top { display: flex; gap: 16px; align-items: center; }
+.dy-side { display: flex; flex-direction: column; gap: 5px; min-width: 0; flex: 1; }
+.tile[data-tile="daily"] .kv span { min-width: 70px; }
+.tile[data-tile="daily"] .pill2 { display: inline-flex; width: max-content; align-items: center; gap: 6px; font: 700 12px var(--sans); padding: 1px 9px; border-radius: 999px; color: color-mix(in srgb, var(--ok) 45%, var(--ink)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.tile[data-tile="daily"] .pill2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.tile[data-tile="daily"] .done { font-weight: 400; color: var(--muted); }
+.dy-paid { display: flex; flex-direction: column; gap: 4px; min-height: 0; } .dy-paid .lab { font-size: 12px; color: var(--muted); font-weight: 700; }
+.wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px 14px; font-size: 12.5px; }
+.wins li { display: flex; gap: 6px; align-items: baseline; min-width: 0; } .wins li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wins li b { margin-left: auto; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
+.wins li.un, .wins li.ls { color: var(--muted); } .wins li.un { grid-column: span 2; }
+`;
+
 const SHEET_CSS = `
 main { max-width: 1500px; }
 .sheet-intro { max-width: 900px; font-size: 15px; line-height: 1.5; }
@@ -642,40 +762,9 @@ small { font-size: 12px; color: var(--muted); }
 .ringc b { position: absolute; font-size: 13px; }
 .cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
 ${LADDER_CSS}
-/* Match history. */
-.banner { --bc: #5a6080; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; color: #fff; min-width: 0;
-  background: linear-gradient(135deg, var(--bc), color-mix(in srgb, var(--bc) 55%, #0b0e26)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); overflow: hidden; }
-.banner.win { --bc: #12804a; } .banner.loss { --bc: #b0213f; } .banner.void { --bc: #555b78; } .banner.draw { --bc: #6b5fb0; }
-.banner.none { --bc: transparent; color: var(--ink); background: var(--soft); box-shadow: inset 0 0 0 1.5px dashed var(--edge); border: 1.5px dashed var(--edge); }
-.banner.none small { color: var(--muted); }
-.banner .bw { font: 700 30px/1.05 var(--sans); letter-spacing: -.01em; }
-.banner small { color: rgba(255,255,255,.92); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.banner.big { align-items: center; text-align: center; padding: 14px; } .banner.big .bw { font-size: 40px; }
-.banner .vs { display: flex; align-items: center; gap: 8px; } .banner .vs i { font: 700 12px var(--sans); opacity: .9; font-style: normal; }
-.banner .av { width: var(--px); height: var(--px); border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: #0b0e26; box-shadow: 0 0 0 2px rgba(255,255,255,.55); } .banner .av svg { width: 76%; height: 76%; }
-.tile[data-tile="history"].s-S .banner { flex: 1; justify-content: center; }
-.hi-m { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; flex: 1; min-height: 0; }
-.hi-m .banner { justify-content: center; } .hi-m .banner .vs { margin-bottom: 4px; }
-.hi-side { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.chips { display: grid; grid-template-columns: repeat(5, 26px); gap: 5px; } .chips.l { grid-template-columns: repeat(10, 1fr); }
-.chips i { display: grid; place-items: center; height: 26px; border-radius: 7px; font: 700 12px var(--sans); font-style: normal; color: #fff; background: #474c66; }
-.chips i.win { background: #0f6a3c; } .chips i.loss { background: #9a1f37; }
-.chips.ghost i { background: transparent; box-shadow: inset 0 0 0 1.5px dashed var(--line); border: 1.5px dashed var(--line); }
-.tile[data-tile="history"].s-L .tb { gap: 10px; } .tile[data-tile="history"].s-L .banner { flex: 1; justify-content: center; } .banner.none small { white-space: normal; }
-.chips.ghost { grid-template-columns: repeat(10, 1fr); } .tile[data-tile="history"].s-M .chips.ghost { grid-template-columns: repeat(5, 26px); }
+${HISTORY_CSS}
 ${WATCH_CSS}
-/* Earned today: the ring of the day's pay. */
-.pring2 { position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
-.pring2 svg { position: absolute; inset: 0; } .pring2 circle { fill: none; stroke-linecap: butt; }
-.pring2 .got { stroke: #1fa86a; } .pring2 .next { stroke: color-mix(in srgb, #1fa86a 45%, transparent); filter: drop-shadow(0 0 4px #22c58b); } .pring2 .todo { stroke: color-mix(in srgb, var(--ink) 13%, transparent); }
-.pr-in { display: flex; flex-direction: column; align-items: center; line-height: 1; } .pr-in b { font: 700 calc(var(--px) * .26)/1 var(--sans); letter-spacing: -.02em; } .pr-in small { margin-top: 3px; }
-.dy-s { flex: 1; display: grid; place-items: center; min-height: 0; }
-.tile[data-tile="daily"].s-S .foot { justify-content: center; }
-.dy-m, .dy-l { display: flex; gap: 18px; align-items: center; flex: 1; min-height: 0; }
-.dy-l { align-items: flex-start; flex-direction: column; } .dy-l .pring2 { align-self: center; }
-.dy-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; width: 100%; }
-.wins { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px 14px; font-size: 12.5px; }
-.wins li { display: flex; gap: 6px; align-items: baseline; } .wins li b { margin-left: auto; color: color-mix(in srgb, var(--ok) 55%, var(--ink)); }
+${DAILY_CSS}
 /* Store: the pack art large with its price. */
 .pa1, .pa10 { position: relative; display: grid; place-items: center; width: ${PACK_PX + 10}px; height: ${Math.round(PACK_PX * 1.6) + 4}px; flex: none; border-radius: 12px;
   background: radial-gradient(ellipse 80% 70% at 50% 60%, rgba(139,92,255,.45), transparent 70%), linear-gradient(180deg, #0b0f2a, #161a44); }
