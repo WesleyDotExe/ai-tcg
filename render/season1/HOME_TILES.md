@@ -58,12 +58,24 @@ are the named facts in `src/homeSpec.ts` (`FACTS`).
 
 | | Shows | A new player sees | Next |
 |---|---|---|---|
-| S | name and picture, what it's doing (playing / ready / stopped / out of time), the play style's name, Start/Stop | "Moth Lantern · Ready · Play style: Calculator. [Start]" | Start / Stop |
-| M | + today's W–L, the play style with Change, play time and adding time | "Ready, not playing yet. Press Start and it joins the ladder's next round; it plays until you stop it or its time runs out." | Start / Stop, then give it time |
-| L | + the deck, and the six play styles as choices | as M, "Your agent builds its own deck from your cards", and the six play styles, each in one line, Calculator marked current: "It changes how your agent plays, from its next match." | Start / Stop, choose a play style, pick a deck |
+| S | the portrait in its state ring beside the name, what it's doing (playing / ready / stopped / out of time), the play style's name, Start/Stop | the portrait in its green ring, "Moth Lantern", "Ready, not playing yet", "Play style Calculator", [Start] | Start / Stop |
+| M | the portrait larger, + the state's short reason, the play style with Change | as S, with "Press Start: it joins the next round." | Start / Stop, change the play style |
+| L | + the full reason, today's W–L, and the six play styles as six icon cards | as M, "Today: no matches yet", and the six cards, Calculator marked current: "It changes how your agent plays, from its next match." | Start / Stop, choose a play style |
 
 The rating moves out of this tile, to Ladder. The agent's name appears only here, and in Watch live when it's a
 player in the match. The sidebar's agent card is a navigation call for the mockups (see 5).
+
+**From the approved tile sheet (render session 105, step c):** one job, one hero: the agent's portrait in a ring that
+is its state (red with "Live" on it while it plays, green when ready, amber when it stopped for a reason, grey when
+stopped or with no agent; still, no pulse), sized as a share of the grid's unit so it fits at 191, 218 and 231 px. S:
+the portrait beside the name, the pill, "Play style Calculator", Start / Stop. M: the portrait as tall as the tile,
+beside it the name, the pill and its short reason, the play style with Change, and the buttons. L: as M with the
+full reason (two lines, the whole of it in the title) and today's W–L, then the six play styles as six icon cards in
+two rows of three (each a link to Agent with its style ready to confirm; the current one with its icon filled, a
+tick, "Current" and an accent edge). **Play time (and +15 min) and the deck moved to Agent**, the page behind the
+arrow (`PAGE_FACTS`, the sheet's call 2); their facts keep their words for that page. Start stays the loop's `start`
+step and Tune (drawn hidden beside Stop) its `tune` step. Built by `agentBody` in `src/tileSheet.ts`, the sheet's own
+builder. The paragraphs below are the tile's history.
 
 **On the grid (render session 88):** one glass tile like the rest (owner 2026-11-27). S: the picture and name, the
 pill, the button. M: the name and the button on the left; on the right the pill and a short reason, then one line

@@ -39,15 +39,15 @@ import { CARDS_PER_PACK, featured, homeArt, nextAction, tileById, tileFacts, typ
 import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
-import { DAILY_CSS, HISTORY_CSS, LADDER_CSS, WATCH_CSS, dailyBody, historyBody, ladderBody, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
+import { AGENT_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, WATCH_CSS, agentBody, dailyBody, historyBody, ladderBody, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 
 /** Step (c) (owner 2026-11-29, "every tile gets serious thought"): the tiles
  * built from the approved tile sheet (tileSheet.ts), two or three a session.
  * Render 103: Watch live and the Ladder; render 104: Match history and
- * Earned today. Their insides are the sheet's own
+ * Earned today; render 105: My agent. Their insides are the sheet's own
  * builders; the Home wraps them in its own header (the "?", the arrow, Edit
  * board) and its shell follows their buttons' data-go. */
-export const FROM_SHEET = new Set<string>(["watch", "ladder", "history", "daily"]);
+export const FROM_SHEET = new Set<string>(["watch", "ladder", "history", "daily", "agent"]);
 /** The real Season 1 arena the Watch live tile embeds (a page built by
  * src/build.ts, beside home.html in output/): a captured replay standing in
  * for the live feed until Season 1 streams one. */
@@ -70,7 +70,7 @@ function sheetTileHtml(tileId: string, size: Size, d: OwnerData): string {
   const opens = OPENS_C[t.id] ?? "home";
   const tone = B_TONE[t.id] ?? "#8b5cff";
   let inner = t.id === "watch" ? watchBody((size === "L" ? "Lsq" : size) as WatchShape, d, homeMedia)
-    : t.id === "history" ? historyBody(size, d) : t.id === "daily" ? dailyBody(size, d) : ladderBody(size, d);
+    : t.id === "history" ? historyBody(size, d) : t.id === "agent" ? agentBody(size, d) : t.id === "daily" ? dailyBody(size, d) : ladderBody(size, d);
   if (t.id === "watch" && size !== "S" && featured(d)) inner = inner.replace(/(<button type="button" class="btn"[^>]*>Full screen<\/button>)/, `${ARENA_PAUSE}$1`);
   // One filled button on the board, by the loop (render 99/100): a filled
   // button that is not a loop step (the sheet's Watch) is an ordinary button
@@ -217,6 +217,7 @@ export const ONE_PRIMARY_JS = `function onePrimary(root, order) {
 
 /** The grid and each size's anatomy, on top of B's look. */
 export const GRID_CSS = `
+${AGENT_CSS}
 ${LADDER_CSS}
 ${WATCH_CSS}
 ${HISTORY_CSS}
@@ -277,89 +278,6 @@ ${DAILY_CSS}
 .ugrid .pill.live { color: color-mix(in srgb, var(--live) 45%, var(--ink)); }
 .ugrid .pill.ok { color: color-mix(in srgb, var(--ok) 45%, var(--ink)); }
 .ugrid .pill.warn { color: color-mix(in srgb, var(--warn) 45%, var(--ink)); }
-/* My agent (render session 88): one glass tile like the rest (owner
-   2026-11-27), each size laid out for its box. */
-.tile[data-tile="agent"] .ava { color: color-mix(in srgb, var(--c) 55%, var(--ink)); filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--c) 35%, transparent)); }
-.tile[data-tile="agent"] [data-fact="agentName"] .big { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; line-height: 1.08; }
-.tile[data-tile="agent"] [data-fact="agentStatus"] .why { line-height: 1.3; }
-.tile[data-tile="agent"] .labrow { display: flex; align-items: baseline; gap: 8px; }
-.tile[data-tile="agent"] .chg { font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); text-decoration: none; }
-.ugrid .tile[data-tile="agent"]:is(.s-S, .s-M, .s-L) .headline [data-fact="agentName"] .big.long { font-size: 16px; }
-.tile[data-tile="agent"] .chg:hover { text-decoration: underline; }
-.tile[data-tile="agent"] [data-fact="playTime"] .val { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px 6px; }
-.tile[data-tile="agent"] .btn.add { padding: 1px 8px; font-size: 11.5px; }
-/* S: the picture and the name, the pill, the button. */
-.ugrid .tile[data-tile="agent"].s-S .headline [data-fact="agentName"] .big { font-size: 18px; }
-/* M: the name and the button on the left; on the right the pill with its
-   short reason, then one line each: today, the play style (with Change),
-   the play time. */
-.ugrid .tile[data-tile="agent"].s-M { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
-.ugrid .tile[data-tile="agent"].s-M .headline [data-fact="agentName"] { flex-wrap: nowrap; gap: 8px; }
-.ugrid .tile[data-tile="agent"].s-M .headline [data-fact="agentName"] .big { font-size: 18px; }
-.ugrid .tile[data-tile="agent"].s-M .ava { width: 40px; height: 40px; }
-.ugrid .tile[data-tile="agent"].s-M > .body { gap: 5px; justify-content: center; }
-.ugrid .tile[data-tile="agent"].s-M [data-fact="agentStatus"] { gap: 2px; }
-.ugrid .tile[data-tile="agent"].s-M [data-fact="agentStatus"] .why { font-size: 12px; }
-.ugrid .tile[data-tile="agent"].s-M .fx.kv { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: baseline; column-gap: 6px; font-size: 13px; line-height: 1.3; }
-/* L: the name with the button beside it, the pill and its reason, today
-   and the play time side by side, the deck, then the six play styles as
-   choices (two columns of three). */
-.ugrid .tile[data-tile="agent"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 6px; }
-.ugrid .tile[data-tile="agent"].s-L > header { grid-area: hd; }
-.ugrid .tile[data-tile="agent"].s-L > .headline { grid-area: nm; }
-.ugrid .tile[data-tile="agent"].s-L > footer { grid-area: ft; align-self: center; padding: 0; }
-.ugrid .tile[data-tile="agent"].s-L > .body { grid-area: bd; gap: 5px 16px; font-size: 13.5px; line-height: 1.3; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="deck"] { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: baseline; column-gap: 10px; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="deck"] .labrow { flex-direction: column; gap: 0; }
-.ugrid .tile[data-tile="agent"].s-L .headline [data-fact="agentName"] .big { font-size: 21px; }
-.ugrid .tile[data-tile="agent"].s-L .ava { width: 38px; height: 38px; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="agentStatus"] { grid-area: 1 / 1 / 2 / 3; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="todayRecord"] { grid-area: 2 / 1 / 3 / 3; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="playTime"] { grid-area: 3 / 1 / 4 / 3; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="deck"] { grid-area: 4 / 1 / 5 / 3; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="personality"] { grid-area: 5 / 1 / 6 / 3; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="agentStatus"] { flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="agentStatus"] .why { font-size: 12.5px; }
-/* Play style (render session 90, owner 2026-11-27 note 6): the six drawn as
-   choices, not a list. The current one: a check, an accent edge and
-   "Current". The others read as tappable: a pointer, a visible hover (lifts,
-   accent edge) and press (sinks, deeper tint); .hov and .prs draw the same
-   two states for the states sheet and its contrast check. Every choice is a
-   link to My agent with that style ready to confirm. */
-.tile[data-tile="agent"] [data-fact="personality"] .sn { font-weight: 700; }
-.tile[data-tile="agent"] [data-fact="personality"] .val { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
-.tile[data-tile="agent"] .subt { font-size: 11.5px; color: var(--muted); }
-.tile[data-tile="agent"] .plain { font-size: 11.5px; line-height: 1.3; color: var(--muted); }
-.tile[data-tile="agent"] .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 6px; margin: 0; padding: 0; list-style: none; }
-.tile[data-tile="agent"] .choice { display: flex; flex-direction: column; min-width: 0; padding: 1px 8px 2px 7px; border-radius: 9px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--edge); color: var(--ink); text-decoration: none; font-size: 12.5px; line-height: 1.16; cursor: pointer; transition: background-color .12s, box-shadow .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
-.tile[data-tile="agent"] .choice .cn { display: flex; align-items: center; gap: 4px; min-width: 0; }
-.tile[data-tile="agent"] .choice .cn b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.tile[data-tile="agent"] .choice .ct { color: var(--muted); font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile[data-tile="agent"] .choice .tick, .tile[data-tile="agent"] .choice .cur { display: none; }
-.tile[data-tile="agent"] .choice.on { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 3px 0 0 var(--accent), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); cursor: default; }
-.tile[data-tile="agent"] .choice.on .tick { display: inline-grid; place-items: center; flex: none; width: 15px; height: 15px; border-radius: 50%; background: var(--accent); color: #fff; }
-.tile[data-tile="agent"] .choice.on .cur { display: inline; margin-left: auto; flex: none; font: 700 11px var(--sans); letter-spacing: .04em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
-.tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov) { background: color-mix(in srgb, var(--accent) 9%, var(--soft)); box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent); transform: translateY(-1px); }
-.tile[data-tile="agent"] .choice:not(.on):is(:active, .prs) { background: color-mix(in srgb, var(--accent) 20%, var(--soft)); box-shadow: inset 0 1px 3px rgba(30,30,90,.22), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 65%, transparent); transform: translateY(0) scale(.98); }
-.tile[data-tile="agent"] .choice:is(.on, :hover, .hov, :active, .prs) .ct { color: color-mix(in srgb, var(--muted) 55%, var(--ink)); }
-.tile[data-tile="agent"] .choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-.tile[data-tile="agent"] .chg { cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .tile[data-tile="agent"] .choice { transition: none; } .tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov, :active, .prs) { transform: none; } }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="personality"] { gap: 1px; }
-.ugrid .tile[data-tile="agent"].s-L .choices { margin-top: 2px; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="personality"] .labrow { gap: 6px; }
-/* L: today and the play time each one full-width line, the label beside
-   its value (render session 90), so the six choices have their room. */
-.ugrid .tile[data-tile="agent"].s-L :is([data-fact="todayRecord"], [data-fact="playTime"]) { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: baseline; column-gap: 8px; }
-.ugrid .tile[data-tile="agent"].s-L [data-fact="deck"] .labrow { width: 76px; }
-.ugrid .tile[data-tile="agent"].s-L .lab { white-space: nowrap; }
-/* M: the style's name and Change on one line. */
-.ugrid .tile[data-tile="agent"].s-M [data-fact="personality"] .val { flex-wrap: nowrap; min-width: 0; gap: 0 6px; }
-.ugrid .tile[data-tile="agent"].s-M [data-fact="personality"] .chg { font-size: 11.5px; }
-.ugrid .tile[data-tile="agent"].s-M [data-fact="personality"] .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* S: the current style on one line under the pill. */
-.ugrid .tile[data-tile="agent"].s-S [data-fact="personality"] { flex-direction: row; align-items: baseline; gap: 6px; min-width: 0; font-size: 12.5px; }
-.ugrid .tile[data-tile="agent"].s-S [data-fact="personality"] .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 /* Ladder (render session 89): the rating, the tier and the rank are one
    headline; the body is the next step up (one bar), this week, the form;
    at L also how settled, the streak and the decks, then the standings
@@ -620,7 +538,7 @@ ${DAILY_CSS}
 .pop .pop-tile .bellart { width: 38px; height: 38px; }
 .pop p { margin: 0; } .pop .sub { line-height: 1.45; }
 .pop > .btn { align-self: flex-start; }
-.tile footer .btn[hidden] { display: none; }
+.tile :is(footer, .foot) .btn[hidden] { display: none; }
 @media (max-width: 1180px) { .topnav .wallet .pp { display: none; } .topnav .brand small { display: none; } }
 @media (max-width: ${GRID.phoneMax}px) {
   .topnav .right .wallet { display: inline-flex; padding: 6px 10px; font-size: 13px; }
@@ -646,10 +564,6 @@ ${DAILY_CSS}
   .ugrid .q { top: 40px; }
   /* Ladder S on a phone (render session 89): the badge gives its width to
      the rating, the tier and the rank, so each takes one line. */
-  /* My agent S on a phone (render session 90): the pill on one line, so the
-     play style keeps its line above the button. */
-  .ugrid .tile[data-tile="agent"].s-S .pill { font-size: 11.5px; padding: 1px 8px; white-space: nowrap; }
-  .ugrid .tile[data-tile="agent"].s-S [data-fact="personality"] .lab { letter-spacing: .06em; }
   /* Watch live's arena on a phone (render session 99): the turn line keeps to one line, so the 1-unit arena keeps its
      bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
   /* Layout C on a phone (render session 100): a two-line name ("Your agent's cards") sits tighter. */

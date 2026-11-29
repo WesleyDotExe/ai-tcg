@@ -56,7 +56,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 90, ladder: 103, store: 91, packs: 91, collection: 93, daily: 104, notif: 94, history: 104 }[TILE];
+const SESSION = { agent: 105, ladder: 103, store: 91, packs: 91, collection: 93, daily: 104, notif: 94, history: 104 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -132,7 +132,11 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     sideways: Math.max(0, el.scrollWidth - el.clientWidth, name ? name.scrollWidth - name.clientWidth : 0, cut),
     spills: [...spills],
     nameLines,
-    pill: el.querySelector('[data-fact="agentStatus"] .pill')?.textContent ?? '',
+    pill: el.querySelector('[data-fact="agentStatus"] :is(.pill, .pill2)')?.textContent ?? '',
+    // Render 105 (My agent from the approved tile sheet): the button in the sheet's foot, the portrait in its ring.
+    footBtn: [...el.querySelectorAll('[data-fact="startStop"] .btn')].filter((b) => !b.hidden).map((b) => b.textContent.trim()).join('+'),
+    port: (() => { const p = el.querySelector('.port'); if (!p) return null; const q = p.getBoundingClientRect(); return { px: Math.round(q.width), round: Math.abs(q.width - q.height) < 1, inside: q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1 && q.top >= hd.bottom - 1, tone: ['live', 'ok', 'warn', 'off'].find((c) => p.classList.contains(c)), live: !!p.querySelector('.plive') }; })(),
+    cards: (() => { const cs = [...el.querySelectorAll('[data-fact="personality"] .choice')]; if (!cs.length) return null; const ws = cs.map((c) => c.offsetWidth); const hs = cs.map((c) => c.offsetHeight); return { icons: cs.filter((c) => c.querySelector('.si svg')).length, rows: new Set(cs.map((c) => c.closest('li').offsetTop)).size, w: Math.min(...ws), h: Math.min(...hs), sameSize: Math.max(...ws) - Math.min(...ws) <= 1 && Math.max(...hs) - Math.min(...hs) <= 1, tagCut: cs.some((c) => { const t = c.querySelector('.ct'); return t && t.scrollHeight > t.clientHeight + 1; }) }; })(),
     rating: txt('[data-fact="rating"]'), tier: txt('[data-fact="tier"]'),
     bars: el.querySelectorAll('.body .bar').length, climb: el.querySelector('[data-fact="climb"] .lab')?.textContent ?? '',
     meRow: !!el.querySelector('[data-fact="standings"] li.me'), standings: !!el.querySelector('[data-fact="standings"]'),
@@ -249,8 +253,15 @@ try {
       for (const s of states) {
         const row = all.filter((t) => t.state === s);
         if (TILE === 'agent') {
-          const agree = new Set(row.map((t) => t.pill)).size === 1 && new Set(row.map((t) => t.button)).size === 1;
-          check(agree, `${s}: every size says the same ("${row[0].pill}", button "${row[0].button}")`);
+          const agree = new Set(row.map((t) => t.pill)).size === 1 && new Set(row.map((t) => t.footBtn)).size === 1 && !!row[0].footBtn;
+          check(agree, `${s}: every size says the same ("${row[0].pill}", button "${row[0].footBtn}")`);
+          // Render 105, the approved tile sheet: the portrait in its state ring is the hero at every size.
+          const tone = row[0].port?.tone;
+          check(row.every((t) => t.port && t.port.round && t.port.inside && t.port.tone === tone && t.port.live === (tone === 'live')), `${s}: the portrait in its ${tone} ring at every size, round and inside the tile${tone === 'live' ? ', "Live" on it' : ''} (${row.map((t) => t.size + ' ' + (t.port?.px ?? 0) + 'px').join(', ')})`);
+          check(row.filter((t) => t.size !== 'S').every((t) => t.port.px > row.find((x) => x.size === 'S').port.px), `${s}: the portrait is larger at M and L than at S`);
+          const Lc = row.filter((t) => t.size === 'L');
+          check(Lc.every((t) => t.cards && t.cards.icons === 6 && t.cards.rows === 2 && t.cards.sameSize && !t.cards.tagCut), `${s}: L's six play styles are six icon cards in two rows of three, one size, every tag whole (${Lc.map((t) => t.cards ? `${t.cards.w}x${t.cards.h}` : 'none').join(', ')})`);
+          check(row.every((t) => !t.choices || t.size === 'L'), `${s}: S and M draw no cards (the style's name, and at M Change)`);
           const noAgent = s === 'no-agent';
           const named = row.filter((t) => !(noAgent && t.size === 'L'));
           check(row.every((t) => t.styleCut <= 1), `${s}: the play style's name is never cut at S or M${row.some((t) => t.styleCut > 1) ? ': ' + row.filter((t) => t.styleCut > 1).map((t) => `${t.size} at ${t.unit}px, ${t.styleCut}px`).join(', ') : ''}`);

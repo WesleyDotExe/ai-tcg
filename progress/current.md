@@ -173,6 +173,18 @@ FAIL, fit 128 of 128; history states 59 PASS, daily states 64 PASS (`season1-his
 `season1-daily-tile-s104/`); the other six states sheets pass; tile sheet 37 PASS; the design review before and after
 (`season1-step-c-s104/review.md`, five findings fixed). Tests 224 of 224. Three calls at the render checkpoint.
 
+**Render session 105 (step c continues: My agent from the approved tile sheet, 2026-11-30):** built into the Home from
+the sheet's own builder (`render/season1/src/tileSheet.ts` `agentBody`, wrapped by `src/homePage.ts`). The hero is the
+agent's portrait in a ring that is its state (red with "Live" while it plays, green ready, amber stopped for a reason,
+grey stopped or no agent; still), sized from the grid's unit. S the portrait beside the name, the pill, the play
+style's name, Start / Stop; M the short reason and the play style with Change; L the full reason (two lines), today's
+W–L and the six play styles as six icon cards (`a.choice` links to Agent with the style ready to confirm; render 90's
+flow unchanged). Play time (+15 min) and the deck moved to Agent (`PAGE_FACTS`). Start and Tune stay the loop's steps.
+Checks: agent states `season1-agent-tile-s105/` 156 PASS; play-style flow `season1-play-style-s105/` 21 PASS; grid
+`season1-home-grid-s105/` 182 PASS, 0 FAIL, fit 128 of 128; the other seven states sheets and the tile sheet pass; the
+design review before and after (`season1-step-c-s105/review.md`, six findings fixed). Tests 226 of 226 (render suite
+1315). Four calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -223,20 +235,21 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
 be there).
 
-Next: **step (c) continues with My agent** (render 103 built Watch live and the Ladder; render 104 Match history and
-Earned today). The sheet's My agent: the portrait in its state ring (live / ready / stopped), the play styles at L as
-six icon cards (each still a link to Agent with its style ready to confirm, the current one marked: keep what
-`ci/play-style-check.mjs` and `ci/tile-states-check.mjs agent` measure), play time and the deck moved to Agent
-(`PAGE_FACTS`, a new "agent" page value); Start stays the loop's `start` step and Tune the `tune` step (both
-`data-step`, now read in `.foot` too). Thirteen states in `src/agentStates.ts`. Same pattern as renders 103-104:
-export `agentBody(size, d)` with `data-fact` on each fact, add it to `FROM_SHEET`, move its old CSS out of `GRID_CSS`
-(watch for one-line rules shared with other tiles, and for measure keys that shadow others in the states check), update
-`homeSpec.ts`, the tests and the states check, and run the design review before and after. Then Your agent's cards,
-Store and Packs. Read owner-feedback.md first: render 103's four and render 104's three calls may be answered. Also
-waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype
-takeover within the flash budget, and "Open another" to the next waiting pack, else "Get packs" to the Store. Phase
-1's step 6 (the music spec) is still open. A call only the owner can make goes in the notes as "waiting on owner" and
-the session moves on. Every 5th render session is a hardening pass: render 107 (102 was the last).
+Next: **step (c) continues with Your agent's cards** (render 103 built Watch live and the Ladder; 104 Match history
+and Earned today; 105 My agent). The sheet's Your agent's cards: the showcase, Season 0's own card faces, 1 at S, 3 at
+M, 5 at L, one card width at every size (`cardW`, `SHOW_PER`), paging by itself every 4 s with a pause button, stopping
+on hover / focus / touch, still under reduced motion (the owner's showcase rule and WCAG 2.2.2); the owner pins up to
+five, then best finish, rarity, newest (`showcaseCards`); the count in the header; L's sixth cell the set's ring and
+Open the binder; rare finds and cards by faction move to the binder (`PAGE_FACTS`, a "cards" page value). Same pattern
+as renders 103-105: export `collectionBody(size, d)` with `data-fact` on each fact, add it to `FROM_SHEET`, move its
+old CSS out of `GRID_CSS` (check rules shared with other tiles), update `homeSpec.ts` (keep comments outside `sizes`:
+the grid check parses it), the tests, `src/collectionStates.ts` and the states check, and run the design review before
+and after. Then Store and Packs (one session, with the pager shared). Read owner-feedback.md first: render 105's four
+calls may be answered (call 4 is Start's minutes menu). Also waiting for the next session that touches the opening
+(owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover within the flash budget, and "Open another" to
+the next waiting pack, else "Get packs" to the Store. Phase 1's step 6 (the music spec) is still open. A call only the
+owner can make goes in the notes as "waiting on owner" and the session moves on. Every 5th render session is a
+hardening pass: render 107 (102 was the last).
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to

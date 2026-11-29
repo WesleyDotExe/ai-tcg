@@ -6,9 +6,9 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gridTileHtml } from "../src/homePage.js";
-import { agentState, factsIn, nextAction, styleTag, tileById, type HomeData } from "../src/homeFacts.js";
+import { RENDER, agentState, factsIn, nextAction, styleTag, tileById, type HomeData } from "../src/homeFacts.js";
 import { agentStateCases, agentStatesPage } from "../src/agentStates.js";
-import { TILES, type Size } from "../src/homeSpec.js";
+import { PAGE_FACTS, TILES, type Size } from "../src/homeSpec.js";
 
 const data = JSON.parse(readFileSync(join(import.meta.dirname, "..", "mockup", "data", "home-data.json"), "utf8")) as HomeData;
 const cases = agentStateCases(data);
@@ -36,25 +36,40 @@ describe("My agent's state", () => {
       choosing: "Playing now / Stop",
     });
   });
-  it("a running allowance shows its minutes left (the old code read a field the API never serves and said No time limit)", () => {
+  // Render 105 (the approved tile sheet's call 2): play time and the deck are on Agent, behind the arrow. Their
+  // facts keep their words for that page; the tile no longer draws them.
+  it("play time and the deck moved to Agent: the tile draws neither, at any size", () => {
+    expect(PAGE_FACTS.playTime).toBe("agent");
+    expect(PAGE_FACTS.deck).toBe("agent");
+    for (const c of cases) for (const s of SIZES) {
+      const h = gridTileHtml("agent", s, c.data);
+      expect(h).not.toContain('data-fact="playTime"');
+      expect(h).not.toContain('data-fact="deck"');
+      expect(h).not.toContain("+15 min");
+    }
+  });
+  it("a running allowance shows its minutes left on Agent (the old code read a field the API never serves and said No time limit)", () => {
     const run = byId.running!;
-    expect(text(gridTileHtml("agent", "M", run))).toContain("12 min left");
-    expect(text(gridTileHtml("agent", "L", run))).toContain("12 min left of 30");
-    expect(text(gridTileHtml("agent", "L", run))).not.toContain("No limit");
-    expect(gridTileHtml("agent", "M", run)).toContain("+15 min");
+    expect(text(RENDER.playTime(run, "M"))).toContain("12 min left");
+    expect(text(RENDER.playTime(run, "L"))).toContain("12 min left of 30");
+    expect(text(RENDER.playTime(run, "L"))).not.toContain("No limit");
+    expect(RENDER.playTime(run, "M")).toContain("+15 min");
   });
   it("offers +15 min only when the API says time can be added", () => {
-    expect(gridTileHtml("agent", "L", byId["running-reset"]!)).not.toContain("+15 min");
-    expect(text(gridTileHtml("agent", "L", byId["running-reset"]!))).toContain("to midnight");
-    expect(gridTileHtml("agent", "L", byId.timeup!)).not.toContain("+15 min");
-    expect(gridTileHtml("agent", "L", byId.playing!)).not.toContain("+15 min");
+    expect(RENDER.playTime(byId["running-reset"]!, "L")).not.toContain("+15 min");
+    expect(text(RENDER.playTime(byId["running-reset"]!, "L"))).toContain("to midnight");
+    expect(RENDER.playTime(byId.timeup!, "L")).not.toContain("+15 min");
+    expect(RENDER.playTime(byId.playing!, "L")).not.toContain("+15 min");
   });
   it("the pill, the footer's button and the next action agree at every size", () => {
     for (const c of cases) for (const s of SIZES) {
       const html = gridTileHtml("agent", s, c.data);
       const st = agentState(c.data);
       expect(html).toContain(`>${esc(st.label)}</span>`);
-      expect(html).toMatch(new RegExp(`<footer>.*>${st.action}</button>`));
+      // The sheet's foot holds the button (render 105); Stop has Tune beside it, drawn hidden (the loop's last step).
+      expect(html).toMatch(new RegExp(`data-fact="startStop"><button[^>]*>${st.action}</button>`));
+      expect((html.match(/data-step="tune" hidden>Tune</g) ?? []).length).toBe(st.action === "Stop" ? 1 : 0);
+      expect(html.includes('data-step="start"')).toBe(st.action !== "Stop");
       expect(nextAction(tileById("agent"), s, c.data).label).toBe(st.action);
     }
   });
@@ -68,17 +83,18 @@ describe("My agent's copy for each box", () => {
   it("S gives the pill alone; M the short reason; L the full sentence", () => {
     const w = data.owners.wren!;
     const st = agentState(w);
-    expect(gridTileHtml("agent", "S", w)).not.toContain('class="sub why"');
+    expect(gridTileHtml("agent", "S", w)).not.toContain('class="why"');
     expect(text(gridTileHtml("agent", "M", w))).toContain(st.short);
     expect(text(gridTileHtml("agent", "L", w))).toContain(st.why);
     for (const c of cases) expect(agentState(c.data).short.length).toBeLessThanOrEqual(45);
   });
-  it("L draws the six play styles as choices, explained in one line each, the agent's own marked current", () => {
+  it("L draws the six play styles as six icon cards, explained in a few words each, the agent's own marked current", () => {
     const html = gridTileHtml("agent", "L", byId.picked!);
-    expect(html).toContain('<span class="lab">Play style</span><span class="subt">personality</span>');
+    expect(html).toContain('<b>Play style</b><span class="subt">personality</span>');
     expect(text(html)).toContain("It changes how your agent plays, from its next match.");
+    expect((html.match(/<span class="si"><svg/g) ?? []).length).toBe(6);
     for (const p of data.owners.nova!.play.playStyles) {
-      expect(html).toContain(`<b>${p.name}</b><i class="cur">Current</i></span><span class="ct">${styleTag(p)}</span>`);
+      expect(html).toContain(`Current</i><b>${p.name}</b><small class="ct">${styleTag(p)}</small>`);
       // Each a link to My agent carrying its style (the page confirms it).
       expect(html).toMatch(new RegExp(`<a class="choice( on)?" href="#/agent" data-go="agent" data-style="${p.id}"`));
     }
@@ -108,14 +124,23 @@ describe("My agent's copy for each box", () => {
   it("an unknown personality falls back to its summary's first clause", () => {
     expect(styleTag({ id: "new-one", summary: "Plays slow and careful, then strikes." })).toBe("Plays slow and careful");
   });
-  it("a picked deck says so and offers Change; the agent's own offers Pick one", () => {
-    expect(text(gridTileHtml("agent", "L", byId.picked!))).toMatch(/Redline Swarm, tuned · Swarm · 40 cards · your pick/);
-    expect(gridTileHtml("agent", "L", byId.picked!)).toMatch(/data-fact="deck".*>Change</);
-    expect(gridTileHtml("agent", "L", byId.playing!)).toMatch(/data-fact="deck".*>Pick one</);
+  it("on Agent, a picked deck says so and offers Change; the agent's own offers Pick one", () => {
+    expect(text(RENDER.deck(byId.picked!, "L"))).toMatch(/Redline Swarm, tuned · Swarm · 40 cards · your pick/);
+    expect(RENDER.deck(byId.picked!, "L")).toMatch(/data-fact="deck".*>Change</);
+    expect(RENDER.deck(byId.playing!, "L")).toMatch(/data-fact="deck".*>Pick one</);
   });
   it("long names take the smaller size", () => {
-    expect(gridTileHtml("agent", "S", byId["long-name"]!)).toContain('class="big long"');
-    expect(gridTileHtml("agent", "S", byId.playing!)).not.toContain('class="big long"');
+    expect(gridTileHtml("agent", "S", byId["long-name"]!)).toContain('class="big nm long"');
+    expect(gridTileHtml("agent", "S", byId.playing!)).not.toContain('class="big nm long"');
+  });
+  it("the portrait in its state ring is the hero at every size, Live on it only while it plays (the approved sheet)", () => {
+    for (const c of cases) for (const s of SIZES) {
+      const h = gridTileHtml("agent", s, c.data);
+      const st = agentState(c.data);
+      expect((h.match(/<span class="port /g) ?? []).length).toBe(1);
+      expect(h).toContain(`<span class="port ${st.tone}"`);
+      expect(h.includes('class="plive">Live<')).toBe(st.tone === "live");
+    }
   });
 });
 

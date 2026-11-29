@@ -147,7 +147,8 @@ describe("the Season 1 Home page (B on the grid)", () => {
       if (FROM_SHEET.has(t.id)) {
         // The tiles built from the sheet keep the sheet's buttons in their own foot: at most one next action (Ladder
         // S and M have none, as the sheet drew them: the arrow opens Results), never counting the arena's pause.
-        const btns = (h.match(/<button type="button" class="btn[^"]*"/g) ?? []).length;
+        // My agent's Tune is drawn hidden beside Stop (the loop's last step, shown only when it is the one).
+        const btns = (h.replace(/<button[^>]*data-step="tune" hidden>Tune<\/button>/, "").match(/<button type="button" class="btn[^"]*"/g) ?? []).length;
         expect(btns, `${t.id} ${s}`).toBeLessThanOrEqual(1);
         continue;
       }

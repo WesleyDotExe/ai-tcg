@@ -35,7 +35,7 @@ import { TIER_HEX } from "../../src/site/siteStanding.js";
 import { FACE_CSS } from "../../src/site/siteFaces.js";
 import { avatarSvg } from "../../src/avatar.js";
 import { cardFaceOf } from "../../src/packOpening.js";
-import { agentState, climbOf, dayMost, featured, homeArt, isPlaced, placementOf, resultOf, sealedPack, when, type HomeData, type OwnerData } from "./homeFacts.js";
+import { TICK, agentState, climbOf, dayMost, featured, homeArt, isPlaced, placementOf, resultOf, sealedPack, styleTag, when, type HomeData, type OwnerData } from "./homeFacts.js";
 import { bCss } from "./homeMockupB.js";
 import { packCss, packHtml } from "./packWrapper.js";
 
@@ -130,37 +130,60 @@ const STYLE_ICON: Record<string, string> = {
   fortress: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/>',
   gambler: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/>',
 };
-const STYLE_TAG: Record<string, string> = { calculator: "the best move each turn", rusher: "goes for health, fast", controller: "answers threats, plays long", tempo: "the wider board, first", fortress: "tough units, safe trades", gambler: "risky, hard to read" };
 
-function portrait(d: OwnerData, px: number): string {
+/** The agent's portrait in its state ring; its size is the tile's (AGENT_CSS: a share of the grid's unit). */
+function portrait(d: OwnerData): string {
   const a = agentState(d);
   const name = d.play.connectedAgent?.name ?? "No agent";
-  return `<span class="port ${a.tone}" style="--px:${px}px" aria-hidden="true"><span class="pring"></span><span class="pimg">${avatarSvg(name)}</span>${a.tone === "live" ? `<span class="plive">Live</span>` : ""}</span>`;
+  return `<span class="port ${a.tone}" aria-hidden="true"><span class="pring"></span><span class="pimg">${avatarSvg(name)}</span>${a.tone === "live" ? `<span class="plive">Live</span>` : ""}</span>`;
 }
 
-function agentTile(size: Size, d: OwnerData): string {
+/** My agent's inside at one size (render 105: the sheet's frame and the Home's both wrap it). One job, is my agent
+ * playing and how do I steer it: the portrait in its state ring is the hero (red with "Live" while it plays, green
+ * when ready, amber when it stopped for a reason; still, no pulse). S the portrait, the name, the state and the play
+ * style's name; M beside the portrait the state's short reason and the play style with Change; L the full reason,
+ * today's record and the six play styles as six icon cards. Each card is a link to Agent with its style ready to
+ * confirm (the tile never changes it itself); the current one has a tick, an accent edge and "Current". Play time and
+ * the deck are on Agent, behind the arrow. Start is the loop's first step (data-step="start"); Tune, drawn hidden
+ * beside Stop, is its last (the page shows it only when no earlier step waits). */
+export function agentBody(size: Size, d: OwnerData): string {
   const a = agentState(d);
-  const name = d.play.connectedAgent?.name ?? "No agent yet";
-  const w = d.daily.wins.length, l = d.daily.losses;
-  const style = d.play.playStyles.find((p) => p.id === d.play.connectedAgent?.playStyle) ?? d.play.playStyles[0]!;
-  const action = btn(a.action, a.action !== "Stop", "act");
-  const tune = a.action === "Stop" ? btn("Tune", false, "act") : "";
-  const tone = a.tone === "live" ? "live" : a.tone === "ok" ? "ok" : a.tone === "warn" ? "warn" : "off";
+  const ag = d.play.connectedAgent;
+  const name = ag?.name ?? "No agent yet";
+  const style = d.play.playStyles.find((p) => p.id === ag?.playStyle) ?? d.play.playStyles[0]!;
+  const tone = a.tone;
+  const action = a.action === "Stop"
+    ? `<button type="button" class="btn">Stop</button><button type="button" class="btn pri tune" data-go="agent" data-step="tune" hidden>Tune</button>`
+    : `<button type="button" class="btn pri" data-step="start"${ag ? "" : ' data-go="agent"'}>${esc(a.action)}</button>`;
+  const foot = `<div class="foot" data-fact="startStop">${action}</div>`;
+  const nm = `<p class="ag-nm" data-fact="agentName"><b class="big nm${name.length > 16 ? " long" : ""}" title="${esc(name)}">${esc(name)}</b></p>`;
+  const why = size === "S" ? "" : size === "M" ? a.short : a.why;
+  // L's full reason keeps to two lines (its whole text in the title), so the six cards keep their room at 191 px.
+  const status = `<div class="ag-st" data-fact="agentStatus">${pill(a.label, tone)}${why ? `<p class="why"${size === "L" ? ` title="${esc(why)}"` : ""}>${esc(why)}</p>` : ""}</div>`;
+  const styleName = `<b class="sn" data-style-name title="${esc(style.summary)}">${esc(ag ? style.name : "None yet")}</b>`;
   if (size === "S") {
-    return frame("agent", "S", `<div class="ag-s">${portrait(d, 78)}<div class="ag-who"><b class="nm" title="${esc(name)}">${esc(name)}</b>${pill(a.label, tone)}</div></div><div class="foot">${action}</div>`);
+    // S (render 105): the portrait beside the name, so the state, the style and the button fit a 191 px unit.
+    return `<div class="ag-s"><div class="ag-row">${portrait(d)}${nm}</div>${status}<p class="kv ag-ps" data-fact="personality"><span>Play style</span>${styleName}</p></div>${foot}`;
   }
   if (size === "M") {
-    return frame("agent", "M", `<div class="ag-m">${portrait(d, 154)}<div class="ag-side"><b class="nm big2" title="${esc(name)}">${esc(name)}</b>${pill(a.label, tone)}<p class="why">${esc(a.short)}</p>` +
-      (d.matches.total ? `<p class="kv"><span>Today</span><b>${w} won · ${l} lost</b></p>` : `<p class="kv"><span>Play style</span><b>${esc(style.name)}</b></p>`) +
-      `<div class="foot">${action}${tune}</div></div></div>`);
+    const ps = `<p class="kv ag-ps" data-fact="personality"><span>Play style</span>${styleName}<a class="chg" href="#/agent" data-go="agent" data-style="" title="Choose how your agent plays, on Agent">Change</a></p>`;
+    return `<div class="ag-m">${portrait(d)}<div class="ag-side">${nm}${status}${ps}${foot}</div></div>`;
   }
-  const styles = d.play.playStyles.map((p) => {
-    const cur = p.id === style.id;
-    return `<button type="button" class="sty${cur ? " cur" : ""}" aria-pressed="${cur}" title="${esc(p.summary)}"><span class="si"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STYLE_ICON[p.id] ?? ""}</svg></span><b>${esc(p.name)}</b><small>${esc(STYLE_TAG[p.id] ?? p.summary)}</small>${cur ? `<i class="cur-tag">Current</i>` : ""}</button>`;
-  }).join("");
-  return frame("agent", "L", `<div class="ag-l">${portrait(d, 132)}<div class="ag-side"><b class="nm big2" title="${esc(name)}">${esc(name)}</b>${pill(a.label, tone)}<p class="why">${esc(a.why)}</p>` +
-    (d.matches.total ? `<p class="kv"><span>Today</span><b>${w} won · ${l} lost</b></p>` : "") + `<div class="foot">${action}${tune}</div></div></div>` +
-    `<div class="styles-h"><b>Play style</b><small>Changes how it plays, from its next match.</small></div><div class="stys">${styles}</div>`);
+  const w = d.daily.wins.length, l = d.daily.losses;
+  const today = `<p class="kv" data-fact="todayRecord"><span>Today</span><b>${w + l ? `${w} won · ${l} lost` : "No matches yet"}</b></p>`;
+  const card = (p: OwnerData["play"]["playStyles"][number]) => {
+    const on = !!ag && p.id === style.id;
+    return `<li><a class="choice${on ? " on" : ""}" href="#/agent" data-go="agent" data-style="${esc(p.id)}" title="${esc(p.summary)}${on ? " (its play style now)" : " Tap to choose it on Agent."}"${on ? ' aria-current="true"' : ""}>` +
+      `<span class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STYLE_ICON[p.id] ?? STYLE_ICON.calculator}</svg></span>` +
+      `<i class="cur"><i class="tick" aria-hidden="true">${TICK}</i>Current</i><b>${esc(p.name)}</b><small class="ct">${esc(styleTag(p))}</small></a></li>`;
+  };
+  const styles = `<div class="ag-ps-l" data-fact="personality"><p class="styles-h"><b>Play style</b><span class="subt">personality</span><small>${ag ? "It changes how your agent plays, from its next match." : "Connect an agent, then choose how it plays."}</small></p>` +
+    `<ul class="choices stys" aria-label="Play styles">${d.play.playStyles.map(card).join("")}</ul></div>`;
+  return `<div class="ag-l"><div class="ag-top">${portrait(d)}<div class="ag-side">${nm}${status}${today}${foot}</div></div>${styles}</div>`;
+}
+function agentTile(size: Size, d: OwnerData): string {
+  // The sheet shows Tune beside Stop (the Home shows it only when it is the loop's next step).
+  return frame("agent", size, agentBody(size, d).replace(' class="btn pri tune" data-go="agent" data-step="tune" hidden>', ' class="btn tune" data-go="agent" data-step="tune">'));
 }
 
 /* ------------------------------------------------ Your agent's cards */
@@ -628,6 +651,76 @@ export const WATCH_CSS = `
 .tile[data-tile="watch"].s-S .foot .btn { width: 100%; }
 `;
 
+export const AGENT_CSS = `
+/* My agent (render 105 on the Home): the portrait in its state ring is the hero. Its size is a share of the grid's
+   unit (--unit), so it fits the tile at 191, 218 and 231 px alike. The ring is still (owner 2026-11-29, call 5). */
+.port { --tc: #8d94b8; --px: calc(var(--unit, 218px) * .36); position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
+.port.live { --tc: var(--live); } .port.ok { --tc: var(--ok); } .port.warn { --tc: var(--warn); }
+.port .pring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--tc), color-mix(in srgb, var(--tc) 35%, transparent), var(--tc)); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--px) * .05), #000 calc(100% - var(--px) * .045)); mask: radial-gradient(closest-side, transparent calc(100% - var(--px) * .05), #000 calc(100% - var(--px) * .045)); box-shadow: 0 0 calc(var(--px) * .12) color-mix(in srgb, var(--tc) 45%, transparent); }
+.port .pimg { width: 78%; height: 78%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a2f6e, #0b0e26); box-shadow: inset 0 0 0 2px rgba(255,255,255,.1); }
+.port .pimg svg { width: 74%; height: 74%; }
+.port .plive { position: absolute; bottom: -4%; left: 50%; transform: translateX(-50%); font: 700 11px var(--sans); color: #fff; background: #c81e45; padding: 1px 8px; border-radius: 999px; box-shadow: 0 0 0 2px var(--glass-edge, #fff); }
+.tile[data-tile="agent"] .ag-nm { margin: 0; min-width: 0; }
+.tile[data-tile="agent"] .ag-nm .big { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font: 700 20px/1.1 var(--sans); letter-spacing: -.01em; }
+.tile[data-tile="agent"] .ag-nm .big.long { font-size: 16px; }
+.tile[data-tile="agent"] .ag-st { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tile[data-tile="agent"] .pill2 { display: inline-flex; width: max-content; max-width: 100%; align-items: center; gap: 6px; font: 700 12px var(--sans); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.tile[data-tile="agent"] .pill2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.tile[data-tile="agent"] .pill2.live { color: color-mix(in srgb, var(--live) 45%, var(--ink)); background: color-mix(in srgb, var(--live) 14%, transparent); }
+.tile[data-tile="agent"] .pill2.ok { color: color-mix(in srgb, var(--ok) 45%, var(--ink)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.tile[data-tile="agent"] .pill2.warn { color: color-mix(in srgb, var(--warn) 45%, var(--ink)); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.tile[data-tile="agent"] .pill2.off { color: var(--muted); background: var(--soft); }
+.tile[data-tile="agent"] .why { line-height: 1.3; }
+.tile[data-tile="agent"] .ag-ps { min-width: 0; } .tile[data-tile="agent"] .ag-ps .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile[data-tile="agent"] .chg { flex: none; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); text-decoration: none; cursor: pointer; }
+.tile[data-tile="agent"] .chg:hover { text-decoration: underline; }
+/* S: the portrait beside the name, then the state and the style, centred; the button under them. */
+.ag-s { display: flex; flex-direction: column; align-items: center; gap: 5px; text-align: center; min-width: 0; flex: 1; min-height: 0; justify-content: center; }
+.ag-s .ag-row { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; }
+.ag-s .port { --px: calc(var(--unit, 218px) * .25); }
+.ag-s .ag-nm { min-width: 0; text-align: left; }
+.ag-s .ag-nm .big { font-size: 15px; -webkit-line-clamp: 2; line-height: 1.12; } .ag-s .ag-nm .big.long { font-size: 13.5px; }
+.ag-s .ag-st { align-items: center; } .ag-s .pill2 { font-size: 11.5px; padding: 0 8px; }
+.ag-s .ag-ps { justify-content: center; font-size: 12.5px; gap: 5px; max-width: 100%; } .tile[data-tile="agent"] .ag-s .ag-ps span { min-width: 0; font-size: 12px; }
+.tile[data-tile="agent"].s-S .foot { justify-content: center; margin-top: 0; }
+.tile[data-tile="agent"].s-S .foot .btn { padding: 5px 14px; }
+/* M: the portrait as tall as the tile allows, the name, state, style and buttons beside it. */
+.ag-m, .ag-top { display: flex; gap: 14px; align-items: center; min-width: 0; }
+.ag-m { flex: 1; min-height: 0; } .ag-m .port { --px: calc(var(--unit, 218px) * .6); }
+.ag-side { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.ag-side .foot { margin-top: 2px; }
+.tile[data-tile="agent"] .ag-m .why { font-size: 12px; }
+.tile[data-tile="agent"] .ag-l .ag-st .why { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.tile[data-tile="agent"] .ag-side .kv span { min-width: 64px; }
+/* L: the portrait with the state, today and the buttons beside it; under them the six play styles as cards. */
+.ag-l { display: flex; flex-direction: column; gap: 8px; flex: 1; min-height: 0; } .ag-l .port { --px: calc(var(--unit, 218px) * .56); }
+.ag-ps-l { display: flex; flex-direction: column; gap: 5px; flex: 1; min-height: 0; }
+.styles-h { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: baseline; margin: 0; } .styles-h b { font-size: 13px; }
+.tile[data-tile="agent"] .styles-h .subt { font-size: 12px; color: var(--muted); }
+.tile[data-tile="agent"] .styles-h small { flex-basis: 100%; font-size: 12px; line-height: 1.3; }
+.stys { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 6px; flex: 1; min-height: 0; }
+.stys li { display: flex; min-width: 0; min-height: 0; }
+/* Each card: a link to Agent with its style ready to confirm. The current one: a tick, an accent edge, "Current" and
+   its icon filled; the others read as tappable (a pointer, a hover that lifts, a press that sinks). .hov and .prs
+   draw the same two looks for the states sheet and its contrast check. */
+.tile[data-tile="agent"] .choice { position: relative; flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 6px; align-content: start; padding: 6px 7px; border-radius: 12px; min-width: 0; color: var(--ink); text-decoration: none; cursor: pointer;
+  background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); transition: background-color .12s, box-shadow .12s, transform .12s; -webkit-tap-highlight-color: transparent; }
+.tile[data-tile="agent"] .choice .si { grid-row: 1 / 3; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.tile[data-tile="agent"] .choice b { grid-column: 2; grid-row: 1 / 3; align-self: center; font-size: 13px; line-height: 1.15; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tile[data-tile="agent"] .choice .ct { grid-column: 1 / -1; margin-top: 3px; font-size: 11.5px; line-height: 1.2; color: var(--muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.tile[data-tile="agent"] .choice .cur { display: none; }
+.tile[data-tile="agent"] .choice.on { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 0 0 0 2px var(--accent); cursor: default; }
+.tile[data-tile="agent"] .choice.on .si { color: #fff; background: var(--accent); }
+.tile[data-tile="agent"] .choice.on b { grid-row: 1; align-self: end; }
+.tile[data-tile="agent"] .choice.on .cur { display: inline-flex; grid-column: 2; grid-row: 2; align-items: center; gap: 3px; font: 700 11px var(--sans); font-style: normal; color: color-mix(in srgb, var(--accent) 40%, var(--ink)); }
+.tile[data-tile="agent"] .choice.on .tick { display: inline-grid; place-items: center; width: 13px; height: 13px; border-radius: 50%; background: var(--accent); color: #fff; } .tile[data-tile="agent"] .choice .tick svg { width: 9px; height: 9px; }
+.tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov) { background: color-mix(in srgb, var(--accent) 9%, var(--soft)); box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); transform: translateY(-1px); }
+.tile[data-tile="agent"] .choice:not(.on):is(:active, .prs) { background: color-mix(in srgb, var(--accent) 20%, var(--soft)); box-shadow: inset 0 1px 3px rgba(30,30,90,.22), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent); transform: translateY(0) scale(.98); }
+.tile[data-tile="agent"] .choice:is(.on, :hover, .hov, :active, .prs) .ct { color: color-mix(in srgb, var(--muted) 55%, var(--ink)); }
+.tile[data-tile="agent"] .choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .tile[data-tile="agent"] .choice { transition: none; } .tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov, :active, .prs) { transform: none; } }
+`;
+
 export const HISTORY_CSS = `
 /* Match history (render 104 on the Home): the last result as a banner in its colour, the ones before as chips. */
 .banner { --bc: #5a6080; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; color: #fff; min-width: 0;
@@ -716,27 +809,6 @@ small { font-size: 12px; color: var(--muted); }
 .pill2.warn { color: color-mix(in srgb, var(--warn) 50%, var(--ink)); background: color-mix(in srgb, var(--warn) 16%, transparent); }
 .pill2.off { color: var(--muted); background: var(--soft); }
 .livebadge { font: 700 11px var(--sans); color: #fff; background: #c81e45; padding: 2px 8px; border-radius: 999px; }
-/* My agent: the portrait in its state ring. */
-.port { --tc: #8d94b8; position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
-.port.live { --tc: var(--live); } .port.ok { --tc: var(--ok); } .port.warn { --tc: var(--warn); }
-.port .pring { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(var(--tc), color-mix(in srgb, var(--tc) 35%, transparent), var(--tc)); padding: calc(var(--px) * .045); -webkit-mask: radial-gradient(closest-side, transparent calc(100% - var(--px) * .05), #000 calc(100% - var(--px) * .045)); mask: radial-gradient(closest-side, transparent calc(100% - var(--px) * .05), #000 calc(100% - var(--px) * .045)); box-shadow: 0 0 calc(var(--px) * .12) color-mix(in srgb, var(--tc) 45%, transparent); }
-.port .pimg { width: 78%; height: 78%; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a2f6e, #0b0e26); box-shadow: inset 0 0 0 2px rgba(255,255,255,.1); }
-.port .pimg svg { width: 74%; height: 74%; }
-.port .plive { position: absolute; bottom: -2%; left: 50%; transform: translateX(-50%); font: 700 11px var(--sans); color: #fff; background: #c81e45; padding: 1px 8px; border-radius: 999px; box-shadow: 0 0 0 2px var(--glass-edge); }
-.ag-s { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; min-width: 0; }
-.ag-s .ag-who { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; max-width: 100%; }
-.tile[data-tile="agent"].s-S .foot { justify-content: center; }
-.ag-m, .ag-l { display: flex; gap: 16px; align-items: center; min-width: 0; }
-.ag-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
-.styles-h { display: flex; gap: 8px; align-items: baseline; margin-top: 4px; } .styles-h b { font-size: 13px; }
-.stys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex: 1; min-height: 0; }
-.sty { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 1px; padding: 7px 8px; border: 0; border-radius: 12px; text-align: left; cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); min-width: 0; }
-.sty:hover { box-shadow: inset 0 0 0 2px var(--accent); transform: translateY(-1px); }
-.sty .si { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); margin-bottom: 2px; }
-.sty b { font-size: 13px; } .sty small { font-size: 11px; line-height: 1.25; }
-.sty.cur { background: color-mix(in srgb, var(--accent) 14%, var(--soft)); box-shadow: inset 0 0 0 2px var(--accent); }
-.sty.cur .si { color: #fff; background: var(--accent); }
-.cur-tag { position: absolute; top: 6px; right: 7px; font: 700 10.5px var(--sans); font-style: normal; color: var(--accent); }
 /* The showcase and the shelf: a pager of same-size things. */
 .pager { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; border-radius: 12px; outline-offset: 2px; }
 .pager .track { display: flex; height: 100%; transition: transform .45s cubic-bezier(.2,.7,.2,1); }
@@ -762,6 +834,7 @@ small { font-size: 12px; color: var(--muted); }
 .ringc b { position: absolute; font-size: 13px; }
 .cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
 ${LADDER_CSS}
+${AGENT_CSS}
 ${HISTORY_CSS}
 ${WATCH_CSS}
 ${DAILY_CSS}

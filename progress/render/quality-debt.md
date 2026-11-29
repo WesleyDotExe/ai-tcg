@@ -7,11 +7,24 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## Step (c) continues (session 105): My agent from the tile sheet
+
+Session 105 built My agent into the Home (`progress/render/evidence/season1-step-c-s105/review.md`). What falls short:
+- **Three of the eight board tiles are still render 100's**: Your agent's cards, Store, Packs.
+- **Agent, where play time (+15 min) and the deck went, is only the Play style section in the prototype**: an owner
+  running a 30-minute allowance can't see the minutes left anywhere on the prototype now (the facts are kept and
+  tested for that page, not drawn).
+- **Start / Stop do nothing in the prototype**, and Start no longer sits next to a play-time choice (call 4).
+- **L's full reason is clamped to two lines** at 191 px ("...or its time runs out" goes to the title), call 3.
+- **The portrait is the agent's generated avatar**, not art; every agent's ring looks alike apart from its colour.
+- **The ring's state is colour plus the pill's words**; "Live" is the only state written on the ring itself.
+- **Not tried by a real hand on a real phone** (headless Chromium, both themes, three units).
+
 ## Step (c) continues (session 104): Match history and Earned today from the tile sheet
 
 Session 104 built two more approved tiles into the Home (`progress/render/evidence/season1-step-c-s104/review.md`).
 What falls short:
-- **Four of the eight board tiles are still render 100's**: My agent, Your agent's cards, Store, Packs.
+- (Session 105: My agent built; three tiles left, listed above.)
 - **Results, where Match history's rows and Earned today's step list went, is a stub page**: an owner who wants the
   per-match credits and rating changes has nowhere to read them in the prototype yet.
 - **Match history M shows five chips, the sheet ten** (call 1): with the six matches the snapshot serves, M and L

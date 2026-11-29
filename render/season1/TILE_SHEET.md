@@ -6,7 +6,9 @@ on 2026-11-29; step (c) builds the approved tiles into the Home two or three at 
 builders** (`ladderBody`, `watchBody`, ...), so the two cannot drift. Built so far (render 103): **Watch live** (L at
 2x2, the real 3D arena playing in it, with a pause button; M the arena portrait; S the still with the scoreboard) and
 **the Ladder** (S without the tier ladder); render 104: **Match history** (`historyBody`; M five chips, one row) and
-**Earned today** (`dailyBody`; S the next win's pay inside the ring). The rest are still render 100's tiles on the Home.
+**Earned today** (`dailyBody`; S the next win's pay inside the ring); render 105: **My agent** (`agentBody`; S puts the
+portrait beside the name so the play style's name fits a 191 px unit; play time and the deck moved to Agent). The rest
+are still render 100's tiles on the Home.
 
 Open `output/tile-sheet.html` (Light / Dark at the top; `?theme=dark`). Each tile has its own section: one job, the
 hero, what moves off the tile, then S, M and L for **Nova** (weeks in) and **Wren** (just signed up), on the 1440 px

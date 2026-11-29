@@ -56,5 +56,5 @@ export function agentStateCases(data: HomeData): AgentStateCase[] {
 export { STATE_UNITS };
 
 export function agentStatesPage(data: HomeData): string {
-  return statesSheet({ tile: "agent", title: "My agent", session: 90, cases: agentStateCases(data), note: (c) => { const st = agentState(c.data); return `${st.label} · ${st.action}`; } });
+  return statesSheet({ tile: "agent", title: "My agent", session: 105, cases: agentStateCases(data), note: (c) => { const st = agentState(c.data); return `${st.label} · ${st.action}`; } });
 }
