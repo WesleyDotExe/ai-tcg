@@ -13,6 +13,10 @@
 //     on the left and the details on the right; L stacks with its details in
 //     two columns. The question behind the "?" opens over the tile, not in
 //     the flow, so it never changes a tile's size;
+//   - since render session 103 (step c of the owner's 2026-11-29 tile plan),
+//     Watch live and the Ladder are the approved tile sheet's (FROM_SHEET
+//     below): Watch live L is 2x2 with the real 3D arena playing in it. The
+//     paragraph that follows is how Watch live was drawn before.
 //   - Watch live follows the owner's 2026-11-23 spec: S the two names in
 //     their faction colours, health, the turn, a Live badge and Watch; M the
 //     arena 9:16 with names and health bars only (no card text, no hand
@@ -35,6 +39,51 @@ import { CARDS_PER_PACK, featured, homeArt, nextAction, tileById, tileFacts, typ
 import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
+import { LADDER_CSS, WATCH_CSS, ladderBody, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
+
+/** Step (c) (owner 2026-11-29, "every tile gets serious thought"): the tiles
+ * built from the approved tile sheet (tileSheet.ts), two or three a session.
+ * Render 103: Watch live and the Ladder. Their insides are the sheet's own
+ * builders; the Home wraps them in its own header (the "?", the arrow, Edit
+ * board) and its shell follows their buttons' data-go. */
+export const FROM_SHEET = new Set<string>(["watch", "ladder"]);
+/** The real Season 1 arena the Watch live tile embeds (a page built by
+ * src/build.ts, beside home.html in output/): a captured replay standing in
+ * for the live feed until Season 1 streams one. */
+export const ARENA_PAGE = "arena-cortex-vs-aegis-sig-seed2.html";
+/** Its still (ci/arena-stills.mjs, the 2x2 box) under the arena while it
+ * loads, and as the S tile's picture. Copied beside home.html by the build. */
+export const ARENA_STILL = "home/arena-W.jpg";
+const homeMedia: ArenaMedia = (_k, alt, shape) => shape === "S"
+  ? `<img class="arena" src="${ARENA_STILL}" alt="${esc(alt)}">`
+  // M and L: the arena itself, playing, in its tile mode. Under it, the still
+  // (so a slow load is never an empty box). The tile's own button pauses it.
+  : `<img class="arena poster" src="${ARENA_STILL}" alt="" aria-hidden="true"><iframe class="arena3d" src="${ARENA_PAGE}?mode=tile&amp;embed=home" title="${esc(alt.replace("a still of ", ""))}" loading="lazy" tabindex="-1"></iframe>`;
+/** The arena's pause control (WCAG 2.2.2: it moves by itself for longer than
+ * 5 s). The page keeps it in step with the arena's own messages. */
+const ARENA_PAUSE = `<button type="button" class="pz" data-arena aria-pressed="false" aria-label="Pause the arena"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M4 3l9 5-9 5z" fill="currentColor"/></svg></button>`;
+
+/** A tile built from the sheet, in the Home's frame. */
+function sheetTileHtml(tileId: string, size: Size, d: OwnerData): string {
+  const t = TILES.find((x) => x.id === tileId)!;
+  const opens = OPENS_C[t.id] ?? "home";
+  const tone = B_TONE[t.id] ?? "#8b5cff";
+  let inner = t.id === "watch" ? watchBody((size === "L" ? "Lsq" : size) as WatchShape, d, homeMedia) : ladderBody(size, d);
+  if (t.id === "watch" && size !== "S" && featured(d)) inner = inner.replace(/(<button type="button" class="btn"[^>]*>Full screen<\/button>)/, `${ARENA_PAUSE}$1`);
+  // One filled button on the board, by the loop (render 99/100): Watch is not
+  // a loop step, so the sheet's filled Watch is an ordinary button here.
+  inner = inner.replace(/class="btn pri"/g, 'class="btn"');
+  // The sheet draws the Live badge in the header at every size.
+  const live = t.id === "watch" && featured(d) ? `<span class="pill live sm" data-live>Live</span>` : "";
+  return `<article class="tile sheet s-${size}" data-tile="${t.id}" data-size="${size}" style="--c:${tone}" aria-labelledby="h-${t.id}">` +
+    `<header><h3 id="h-${t.id}">${esc(t.name)}</h3>${live}` +
+    `<button type="button" class="qb" aria-expanded="false" aria-controls="q-${t.id}" aria-label="What is ${esc(t.name)} for?">?</button>` +
+    `<a class="open" href="#/${opens}" data-go="${opens}" aria-label="${esc(OPEN_LABEL_C[t.id] ?? "Open")}">${svg(ICONS.arrow, 16)}</a>` +
+    editControls(t.name, size) + `</header>` +
+    `<p class="q" id="q-${t.id}">${esc(t.question)}</p>` +
+    `<div class="body tb">${inner}</div>` +
+    `</article>`;
+}
 
 const MUSIC_ICON = '<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>';
 const svg = (paths: string, size = 18) => `<svg viewBox="0 0 24 24" width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
@@ -100,6 +149,7 @@ const RELABEL: Record<string, string> = { "Open Stats": "Open Results", "Earning
 /** One tile, drawn at one size for one owner (B's anatomy, plus Watch
  * live's Live badge at S). */
 export function gridTileHtml(tileId: string, size: Size, d: OwnerData): string {
+  if (FROM_SHEET.has(tileId)) return sheetTileHtml(tileId, size, d);
   const t = TILES.find((x) => x.id === tileId)!;
   const act0 = nextAction(t, size, d);
   const act = { ...act0, label: RELABEL[act0.label] ?? act0.label, to: t.id === "history" && act0.to === "agent" && d.matches.total ? "results" : RETARGET[act0.to] ?? act0.to };
@@ -163,6 +213,27 @@ export const ONE_PRIMARY_JS = `function onePrimary(root, order) {
 
 /** The grid and each size's anatomy, on top of B's look. */
 export const GRID_CSS = `
+${LADDER_CSS}
+${WATCH_CSS}
+/* The tiles built from the tile sheet (render session 103, step c): the
+   sheet's inside in the Home's frame. Its own foot holds its buttons. */
+.ugrid .tile.sheet .tb { display: flex; flex-direction: column; gap: 6px; position: relative; }
+.tile.sheet .foot { display: flex; gap: 8px; align-items: center; margin-top: auto; flex-wrap: wrap; }
+.tile.sheet .foot .btn { padding: 7px 13px; font-size: 13px; }
+.tile.sheet .why { margin: 0; font-size: 12.5px; color: var(--muted); }
+.tile.sheet .kv { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 13px; } .tile.sheet .kv span { color: var(--muted); font-size: 12px; min-width: 64px; } .tile.sheet .kv b { font-weight: 700; }
+.tile.sheet small { font-size: 12px; color: var(--muted); }
+.tile.sheet .ws small { color: #fff; }
+/* Ladder L at a 188-191 px unit: the ladder keeps its height, so the side column is narrower; its button may wrap. */
+.tile[data-tile="ladder"] .ld-l .foot .btn { white-space: normal; text-align: center; }
+/* Watch live: the real arena in its tile mode (an iframe of the arena page),
+   the still under it while it loads; the pause control beside Full screen. */
+.tile[data-tile="watch"] .w-img { position: relative; }
+.tile[data-tile="watch"] .w-img > .arena.poster { position: absolute; inset: 0; object-fit: cover; }
+.tile[data-tile="watch"] .arena3d { position: relative; width: 100%; height: 100%; border: 0; display: block; background: transparent; }
+.tile[data-tile="watch"] .pz { width: 30px; height: 30px; flex: none; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
+.tile[data-tile="watch"] .pz .i-play { display: none; } .tile[data-tile="watch"] .pz[aria-pressed="true"] .i-pause { display: none; } .tile[data-tile="watch"] .pz[aria-pressed="true"] .i-play { display: block; }
+.tile[data-tile="watch"] .pz:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* The uniform grid: one square unit; the script sets the columns, the unit
    and each tile's place. */
 .ugrid { display: grid; grid-template-columns: repeat(var(--cols, 4), var(--unit, 200px)); grid-auto-rows: var(--unit, 200px); gap: var(--g, 16px); position: relative; justify-content: start; }
@@ -184,14 +255,14 @@ export const GRID_CSS = `
 .ugrid .s-S footer .btn { padding: 7px 12px; font-size: 13px; }
 /* M (2x1): wide and short. The headline and the button on the left, the
    details on the right. */
-.ugrid .tile.s-M:not([data-tile="watch"]) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 16px; row-gap: 6px; }
-.ugrid .tile.s-M:not([data-tile="watch"]) > header { grid-column: 1 / -1; }
-.ugrid .tile.s-M:not([data-tile="watch"]) > .headline { grid-column: 1; grid-row: 2; align-self: center; }
-.ugrid .tile.s-M:not([data-tile="watch"]) > .body { grid-column: 2; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 6px; }
-.ugrid .tile.s-M:not([data-tile="watch"]) > footer { grid-column: 1; grid-row: 3; justify-content: flex-start; }
-.ugrid .tile.s-M:not([data-tile="watch"]) > .body:empty + footer { grid-column: 1 / -1; }
+.ugrid .tile.s-M:not(.sheet) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-rows: auto minmax(0, 1fr) auto; column-gap: 16px; row-gap: 6px; }
+.ugrid .tile.s-M:not(.sheet) > header { grid-column: 1 / -1; }
+.ugrid .tile.s-M:not(.sheet) > .headline { grid-column: 1; grid-row: 2; align-self: center; }
+.ugrid .tile.s-M:not(.sheet) > .body { grid-column: 2; grid-row: 2 / 4; display: flex; flex-direction: column; gap: 6px; }
+.ugrid .tile.s-M:not(.sheet) > footer { grid-column: 1; grid-row: 3; justify-content: flex-start; }
+.ugrid .tile.s-M:not(.sheet) > .body:empty + footer { grid-column: 1 / -1; }
 /* L (2x2): stacked, its details in two columns. */
-.ugrid .tile.s-L:not([data-tile="watch"]) .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; align-content: start; }
+.ugrid .tile.s-L:not(.sheet) .body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; align-content: start; }
 .ugrid .s-L :is([data-fact="recentMatches"], [data-fact="alerts"], [data-fact="personality"], [data-fact="lastPulls"], [data-fact="winSchedule"], [data-fact="bestCards"], [data-fact="trend"], [data-fact="buyPacks"]) { grid-column: 1 / -1; }
 /* The status pills on the glass (render session 88, measured from the
    pixels): the pure status colours read at about 3:1 on the light glass, so
@@ -287,111 +358,28 @@ export const GRID_CSS = `
    headline; the body is the next step up (one bar), this week, the form;
    at L also how settled, the streak and the decks, then the standings
    beside the chart (or, unplaced, beside the tier ladder). */
-.tile[data-tile="ladder"] .hstack { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 8px; }
-.tile[data-tile="ladder"] .hstack > [data-fact="rating"] { flex: none; }
-.tile[data-tile="ladder"] .hstack > [data-fact="rank"] { flex: 1 1 100%; font-size: 13px; line-height: 1.25; color: var(--muted); }
-.tile[data-tile="ladder"] .hstack > [data-fact="rank"] b { color: var(--ink); }
 /* Tier pills on the glass: the pure tier colours (Platinum, Silver) read
    near 2:1 on light glass, so the word is mixed toward the ink. */
-.tile[data-tile="ladder"] .tier { padding: 1px 9px; font-size: 13px; white-space: nowrap; color: color-mix(in srgb, var(--tc) 38%, var(--ink)); }
-.tile[data-tile="ladder"] .badge { flex: none; }
-.tile[data-tile="ladder"] .fx.kv { font-size: 13px; line-height: 1.3; }
-.tile[data-tile="ladder"] .lab { white-space: nowrap; }
-.tile[data-tile="ladder"] [data-fact="climb"] .bar { margin-top: 3px; height: 6px; }
-.tile[data-tile="ladder"] [data-fact="climb"] .bar i { background: linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, var(--accent)), var(--c)); }
 /* Match history's W / L and Notifications' links, darkened toward the ink as the Ladder's form dots were (render 92,
    contrast.txt: W 2.9:1, the links 3.8:1). */
 .ugrid .res.win { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); } .ugrid .res.loss { color: color-mix(in srgb, var(--live) 50%, var(--ink)); }
 .ugrid .to { color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
-.tile[data-tile="ladder"] .up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); } .tile[data-tile="ladder"] .down { color: color-mix(in srgb, var(--warn) 50%, var(--ink)); }
-.tile[data-tile="ladder"] .dots { flex-wrap: nowrap; gap: 2px; }
-.tile[data-tile="ladder"] .dot { width: 16px; height: 16px; border-radius: 5px; font-size: 11px; }
-.tile[data-tile="ladder"] .dot.win { background: #125c33; } .tile[data-tile="ladder"] .dot.loss { background: #9c1c34; } .tile[data-tile="ladder"] .dot.draw { background: #474c66; }
 /* S: the badge beside the rating, the tier and the rank; the button. */
-.ugrid .tile[data-tile="ladder"].s-S .headline .big { font-size: 24px; }
-.ugrid .tile[data-tile="ladder"].s-S .hstack > [data-fact="rank"] { font-size: 12.5px; }
 /* M: the headline and the button on the left; on the right the bar, this
    week and the form (label and value on one line each). */
-.ugrid .tile[data-tile="ladder"].s-M { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.ugrid .tile[data-tile="ladder"].s-M .headline .big { font-size: 26px; }
-.ugrid .tile[data-tile="ladder"].s-M > .body { gap: 8px; justify-content: center; }
-.ugrid .tile[data-tile="ladder"] :is(.s-M [data-fact="weekChange"], .s-L [data-fact="form"], .s-L [data-fact="streak"], .s-L [data-fact="factionWinRate"]) { flex-direction: row; align-items: baseline; gap: 8px; min-width: 0; }
-.ugrid .tile[data-tile="ladder"].s-M [data-fact="form"] .dot { width: 15px; height: 15px; }
 /* L: the headline with the button beside it; the bar; this week and how
    settled; the form, the streak and the decks one line each; then the
    standings beside the chart, which takes what height is left. */
-.ugrid .tile[data-tile="ladder"].s-L { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); grid-template-areas: "hd hd" "nm ft" "bd bd"; column-gap: 12px; row-gap: 6px; }
-.ugrid .tile[data-tile="ladder"].s-L > header { grid-area: hd; }
-.ugrid .tile[data-tile="ladder"].s-L > .headline { grid-area: nm; }
-.ugrid .tile[data-tile="ladder"].s-L > footer { grid-area: ft; align-self: start; padding: 0; }
-.ugrid .tile[data-tile="ladder"].s-L > .body { grid-area: bd; gap: 6px 14px; grid-template-rows: repeat(5, auto) minmax(0, 1fr); }
-.ugrid .tile[data-tile="ladder"].s-L .headline .big { font-size: 28px; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="climb"] { grid-area: 1 / 1 / 2 / 3; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="weekChange"] { grid-area: 2 / 1; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="ratingSettled"] { grid-area: 2 / 2; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="form"] { grid-area: 3 / 1 / 4 / 3; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="streak"] { grid-area: 4 / 1 / 5 / 3; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="factionWinRate"] { grid-area: 5 / 1 / 6 / 3; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="standings"] { grid-area: 6 / 1; min-height: 0; }
-.ugrid .tile[data-tile="ladder"].s-L [data-fact="trend"] { grid-area: 6 / 2; min-height: 0; }
-.ugrid .tile[data-tile="ladder"].s-L :is([data-fact="form"], [data-fact="streak"], [data-fact="factionWinRate"]) > .lab { flex: none; width: 58px; }
-.tile[data-tile="ladder"] .why[open] > span { position: absolute; left: 10px; right: 10px; z-index: 4; padding: 8px 10px; border-radius: 12px; background: var(--glass); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 8px 24px rgba(30,30,90,.18), inset 0 0 0 1px var(--line); color: var(--ink); }
-.tile[data-tile="ladder"] .lad { gap: 2px; }
-.tile[data-tile="ladder"] .lad li { padding: 1px 7px; gap: 6px; font-size: 12.5px; line-height: 1.35; min-width: 0; }
-.tile[data-tile="ladder"] .lad li .who { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tile[data-tile="ladder"] .lad li .pts { margin-left: auto; flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
-.tile[data-tile="ladder"] .lad li.gap { background: none; box-shadow: none; padding: 0 8px; line-height: .7; color: var(--muted); }
-.tile[data-tile="ladder"] .lad li.me { background: color-mix(in srgb, var(--accent) 12%, transparent); }
-.tile[data-tile="ladder"] .wr { display: flex; flex-wrap: nowrap; gap: 0 9px; min-width: 0; overflow: hidden; }
-.tile[data-tile="ladder"] .wr > span { white-space: nowrap; } .tile[data-tile="ladder"] .wr .more { color: var(--muted); } .tile[data-tile="ladder"] .wr i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: .05em; }
-.tile[data-tile="ladder"] [data-fact="trend"] { display: flex; flex-direction: column; }
-.tile[data-tile="ladder"] .chartbox { position: relative; display: block; flex: none; height: 110px; }
 /* The rating chart (render 92, owner 2026-11-28 point 8): the tier names in a gutter of their own, left of the
    plot, so they never sit on the line; a big day is a step with its value (ratingChart.ts places it). */
-.tile[data-tile="ladder"] .floors { position: absolute; left: 0; top: 0; bottom: 0; width: 50px; }
-.tile[data-tile="ladder"] .floors > span { position: absolute; right: 5px; transform: translateY(-50%); font-size: 11px; font-weight: 700; line-height: 1; white-space: nowrap; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); }
-.tile[data-tile="ladder"] .plot { position: absolute; left: 50px; right: 0; top: 0; bottom: 0; }
-.tile[data-tile="ladder"] .chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.tile[data-tile="ladder"] .enddot { position: absolute; width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--accent); }
-.tile[data-tile="ladder"] .stepv { position: absolute; font-size: 11px; font-weight: 700; line-height: 14px; padding: 0 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.tile[data-tile="ladder"] .stepv { --tx: 0; --ty: 0; transform: translate(var(--tx), var(--ty)); }
-.tile[data-tile="ladder"] .stepv[data-ax="r"] { --tx: -100%; } .tile[data-tile="ladder"] .stepv[data-ax="c"] { --tx: -50%; }
-.tile[data-tile="ladder"] .stepv[data-ay="b"] { --ty: -100%; } .tile[data-tile="ladder"] .stepv[data-ay="c"] { --ty: -50%; }
-.tile[data-tile="ladder"] .scale { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1px; }
-.tile[data-tile="ladder"] .scale li { display: grid; grid-template-columns: 6px 1fr auto 34px; align-items: center; gap: 5px; font-size: 11px; line-height: 1.3; }
-.tile[data-tile="ladder"] .scale li > i { height: 100%; min-height: 12px; border-radius: 3px; background: var(--tc); }
-.tile[data-tile="ladder"] .scale .tn { font-weight: 700; color: color-mix(in srgb, var(--tc) 38%, var(--ink)); }
-.tile[data-tile="ladder"] .scale .fl { color: var(--muted); font-variant-numeric: tabular-nums; }
-.tile[data-tile="ladder"] .scale .who { display: flex; gap: 2px; align-items: center; justify-content: flex-end; }
-.tile[data-tile="ladder"] .scale .who b { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
-.tile[data-tile="ladder"] .scale .who em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--muted); }
 /* Watch live: the arena 9:16, as large as its box allows (a size container). */
-.tile[data-tile="watch"] .body { display: flex; flex-direction: column; gap: 6px; }
-.tile[data-tile="watch"] [data-fact="liveArena"] { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
-.tile[data-tile="watch"] .afit { flex: 1 1 0; min-height: 0; container-type: size; display: flex; justify-content: center; }
-.tile[data-tile="watch"] .arena916 { width: min(100cqw, 100cqh * 9 / 16); height: min(100cqh, 100cqw * 16 / 9); max-width: none; margin: 0 auto; aspect-ratio: auto; flex: none; }
-.tile[data-tile="watch"] .headline { display: block; }
-.tile[data-tile="watch"] .vs { gap: 6px; }
 /* Watch live's surround is the dashboard's glass (owner 2026-11-25, point
    11): the names and health bars read on it in both themes; the arena
    inside keeps its own neon night. */
 /* The names in faction colours, darkened toward the ink to read at 4.5:1 on the glass (render 92, measured from the
    pixels in contrast.txt: Swarm's green read 2.6:1 at 72%). */
-.tile[data-tile="watch"] .vs .side b { color: color-mix(in srgb, var(--fc) 45%, var(--ink)); }
-.tile[data-tile="watch"] .vs .hp { background: color-mix(in srgb, var(--ink) 12%, transparent); }
 /* M: names and health bars only. */
-.tile[data-tile="watch"].s-M .vs .sub, .tile[data-tile="watch"].s-M .vsx small { display: none; }
-.tile[data-tile="watch"].s-M .ahud span, .tile[data-tile="watch"].s-M .unit i, .tile[data-tile="watch"].s-M .proto { display: none; }
-.tile[data-tile="watch"].s-M .unit { width: 30px; }
-.tile[data-tile="watch"].s-M .vs .side b { font-size: 12px; }
-.tile[data-tile="watch"].s-S .vs { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-.tile[data-tile="watch"].s-S .vs .side:last-child { text-align: left; }
-.tile[data-tile="watch"].s-S .vs .side:last-child .hp { transform: none; }
-.tile[data-tile="watch"].s-S .vs .sub:nth-of-type(1) { display: none; }
-.tile[data-tile="watch"].s-S .vsx { text-align: left; }
-.tile[data-tile="watch"].s-S .vsx br { display: none; }
 /* L: the lists under the arena keep to their newest lines. */
-.tile[data-tile="watch"].s-L [data-fact="playByPlay"] .pbp li { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 /* Edit board: the move and size buttons sit in a bar over the tile's foot,
    not in its header, so every header keeps its name (a 1-unit S header has
    no room for five more buttons). The bar never changes the tile's size. */
@@ -411,15 +399,8 @@ export const GRID_CSS = `
 .ugrid .tile[data-tile="daily"].s-S .body { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
 .ugrid .tile[data-tile="daily"].s-S [data-fact="earnedToday"] > span:not(.big) { font-size: 12.5px; line-height: 1.25; }
 /* Watch live S: the scoreboard as two lines and the turn. */
-.tile[data-tile="watch"].s-S .vsx { font-size: 0; } .tile[data-tile="watch"].s-S .vsx small { font: 700 11px var(--sans); }
-.tile[data-tile="watch"].s-S .vs .side .sub { font-size: 11.5px; }
-.tile[data-tile="watch"].s-S footer { justify-content: space-between; align-items: center; }
 /* Watch live S (render session 99): each side's name and health on one line, its bar under them, so the tile fits a
    191 px unit (1280 px, every tile at S ran 27 px past its box, a size the grid check had not measured). */
-.ugrid .tile[data-tile="watch"].s-S .vs .side { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 6px; }
-.ugrid .tile[data-tile="watch"].s-S .vs .side > b { grid-column: 1; grid-row: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ugrid .tile[data-tile="watch"].s-S .vs .side > .sub { grid-column: 2; grid-row: 1; }
-.ugrid .tile[data-tile="watch"].s-S .vs .side > .hp { grid-column: 1 / -1; grid-row: 2; }
 /* Packs (render session 91). M: the packs and how many wait across the
    top (a new player's "open them" line beside them), the guarantee and Open
    a pack below; the fan a little smaller. L: the guarantee one full line. */
@@ -673,7 +654,6 @@ export const GRID_CSS = `
    set tile by tile to fit; the fit check holds every tile to its box at this height). One rule for every tile, so it
    wins over each tile's own line height. A list row's or a match line's one-line metadata keeps its tile's height. */
 .ugrid > .tile :is(.sub, .why, .hint, .of, .plain):not(li *, .vs *, .hl *) { line-height: 1.45 !important; }
-.ugrid .tile[data-tile="ladder"].s-L > .body { row-gap: 4px; }
 /* Collection M and Daily rewards at a 191 px unit have no room for the taller lines (their state sheets measure it). */
 .ugrid .tile[data-tile="collection"].s-M [data-fact="chase"] .sub, .ugrid .tile[data-tile="daily"] :is(.sub, .why) { line-height: 1.3 !important; }
 /* Layout C (owner 2026-11-29). Labels in sentence case (render 99's call 5): the words as written, no capitals by
@@ -735,15 +715,12 @@ export const GRID_CSS = `
   .ugrid .q { top: 40px; }
   /* Ladder S on a phone (render session 89): the badge gives its width to
      the rating, the tier and the rank, so each takes one line. */
-  .ugrid .tile[data-tile="ladder"].s-S .badge { display: none; }
-  .ugrid .tile[data-tile="ladder"].s-S .hstack > [data-fact="rank"] { font-size: 12px; }
   /* My agent S on a phone (render session 90): the pill on one line, so the
      play style keeps its line above the button. */
   .ugrid .tile[data-tile="agent"].s-S .pill { font-size: 11.5px; padding: 1px 8px; white-space: nowrap; }
   .ugrid .tile[data-tile="agent"].s-S [data-fact="personality"] .lab { letter-spacing: .06em; }
   /* Watch live's arena on a phone (render session 99): the turn line keeps to one line, so the 1-unit arena keeps its
      bottom HUD inside the frame (it had wrapped to three lines and pushed the near side's name off the arena). */
-  .tile[data-tile="watch"] .disc span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   /* Layout C on a phone (render session 100): a two-line name ("Your agent's cards") sits tighter. */
   .ugrid .s-S header h3 { line-height: 1.05; }
   .ugrid .tile[data-tile="collection"].s-S { gap: 2px; }
@@ -955,6 +932,27 @@ ${art.defs}
     const on = !tile.classList.contains('qopen');
     tile.classList.toggle('qopen', on);
     b.setAttribute('aria-expanded', String(on));
+  });
+  // Watch live's arena (render session 103): the real arena page in its tile
+  // mode says whether it is playing; the tile's pause button tells it to stop
+  // or go on (WCAG 2.2.2). Under reduced motion the arena starts still and
+  // the button says Play.
+  const syncArena = (playing) => document.querySelectorAll('.tile[data-tile="watch"] .pz[data-arena]').forEach((b) => {
+    b.setAttribute('aria-pressed', String(!playing));
+    b.setAttribute('aria-label', playing ? 'Pause the arena' : 'Play the arena');
+  });
+  window.addEventListener('message', (e) => {
+    const f = document.querySelector('.tile[data-tile="watch"] iframe.arena3d');
+    if (!f || e.source !== f.contentWindow || !e.data || e.data.s1 !== 'arena') return;
+    f.dataset.playing = String(e.data.playing); f.dataset.turn = e.data.turn;
+    f.closest('.w-img').classList.add('ready');
+    syncArena(e.data.playing);
+  });
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('.pz[data-arena]');
+    if (!b) return;
+    const f = b.closest('.tile').querySelector('iframe.arena3d');
+    if (f && f.contentWindow) f.contentWindow.postMessage({ s1: 'control', play: b.getAttribute('aria-pressed') === 'true' }, '*');
   });
   window.addEventListener('resize', layout);
   S.start(draw);

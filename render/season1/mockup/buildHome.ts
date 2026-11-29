@@ -3,10 +3,10 @@
 // as the mockups (season1/mockup/snapshot.ts).
 //   npx tsx season1/mockup/buildHome.ts      (in render/)
 // Writes render/season1/output/home.html (self-contained: no outside requests).
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { homePage } from "../src/homePage.js";
+import { ARENA_STILL, homePage } from "../src/homePage.js";
 import { agentStatesPage } from "../src/agentStates.js";
 import { ladderStatesPage } from "../src/ladderStates.js";
 import { storeStatesPage } from "../src/storeStates.js";
@@ -21,6 +21,10 @@ const here = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(readFileSync(join(here, "data", "home-data.json"), "utf8")) as HomeData;
 const out = join(here, "..", "output", "home.html");
 mkdirSync(dirname(out), { recursive: true });
+// Watch live's still (render session 103): under the real arena while it loads, and the S tile's picture. The
+// arena itself is output/arena-cortex-vs-aegis-sig-seed2.html (src/build.ts), beside the page.
+mkdirSync(join(dirname(out), dirname(ARENA_STILL)), { recursive: true });
+copyFileSync(join(here, "data", "arena-stills", "arena-W.jpg"), join(dirname(out), ARENA_STILL));
 const html = homePage(data);
 writeFileSync(out, html);
 console.log(`[home] wrote ${out} (${(html.length / 1024).toFixed(0)} KB)`);

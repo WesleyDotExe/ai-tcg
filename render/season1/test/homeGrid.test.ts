@@ -2,12 +2,12 @@
 // 2026-11-23 decision: one square unit, S 1x1, M 2x1, L 2x2, Watch live in
 // tall shapes, its L as many units as the whole 9:16 arena needs).
 import { describe, it, expect } from "vitest";
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { GRID, GRID_JS, boardWidth, columnsFor, layout, packBoard, shapeOf, watchArena } from "../src/homeGrid.js";
-import { GRID_BOARDS, GRID_RECOMMENDED, gridTileHtml, homePage } from "../src/homePage.js";
+import { ARENA_PAGE, ARENA_STILL, FROM_SHEET, GRID_BOARDS, GRID_RECOMMENDED, gridTileHtml, homePage } from "../src/homePage.js";
 import { TILES, type Size } from "../src/homeSpec.js";
-import { factsIn, featured, type HomeData } from "../src/homeFacts.js";
+import { absentIn, factsIn, featured, type HomeData } from "../src/homeFacts.js";
 
 const data = JSON.parse(readFileSync(join(import.meta.dirname, "..", "mockup", "data", "home-data.json"), "utf8")) as HomeData;
 const nova = data.owners.nova!, wren = data.owners.wren!;
@@ -43,21 +43,14 @@ describe("the shapes (owner 2026-11-23)", () => {
     }
   });
 
-  it("makes Watch live S 1x1, M 1x2, and L two units wide by the rows its whole arena needs", () => {
+  it("makes Watch live S 1x1, M 1x2, and L the grid's own 2x2 (owner 2026-11-29, the tile sheet's call 1)", () => {
     expect(shapeOf("watch", "S", 218)).toEqual({ w: 1, h: 1 });
     expect(shapeOf("watch", "M", 218)).toEqual({ w: 1, h: 2 });
-    for (const unit of [175, 191.33, 200, 218, 231, 260]) {
-      const a = watchArena(unit);
-      expect(shapeOf("watch", "L", unit)).toEqual({ w: 2, h: a.rows });
-      // The arena is 9:16 at the tile's inner width ...
-      expect(a.arenaW).toBe(Math.floor(2 * unit + GRID.gap - GRID.padX));
-      expect(a.arenaH / a.arenaW).toBeCloseTo(16 / 9, 1);
-      // ... and the rows hold it and its parts, with less than a unit to spare.
-      const need = GRID.padY + GRID.watchChrome + a.arenaH;
-      expect(a.tileH).toBeGreaterThanOrEqual(need);
-      expect(a.tileH - (unit + GRID.gap)).toBeLessThan(need + 1);
-    }
-    expect(watchArena(218).rows).toBe(5);
+    for (const unit of [175, 191.33, 200, 218, 231, 260]) expect(shapeOf("watch", "L", unit)).toEqual({ w: 2, h: 2 });
+    // The tall L it replaced (renders 86-102) is kept as the sheet's record: 2x5 at the 1440 px unit.
+    const a = watchArena(218);
+    expect(a.rows).toBe(5);
+    expect(a.tileH).toBeGreaterThanOrEqual(GRID.padY + GRID.watchChrome + a.arenaH);
   });
 });
 
@@ -95,6 +88,9 @@ describe("placing a board", () => {
       const l = layout(GRID_RECOMMENDED, boardWidth(vw));
       expect(l.laned, `${vw}`).toBe(true);
       expect(l.inner, `${vw}: no gap inside a column`).toBe(0);
+      // Every column ends level: 4 rows each, nothing empty (the sheet's board 4).
+      expect(l.lanes, `${vw}`).toEqual([4, 4, 4]);
+      expect(l.holes, `${vw}`).toBe(0);
       const at = (id: string) => l.placed[GRID_RECOMMENDED.findIndex((b) => b.tile === id)]!;
       // Left: My agent L top left, Your agent's cards L under it.
       expect(at("agent")).toEqual({ x: 0, y: 0, w: 2, h: 2 });
@@ -102,7 +98,7 @@ describe("placing a board", () => {
       // Middle: Ladder M, Match history M, Watch live L under them.
       expect(at("ladder")).toEqual({ x: 2, y: 0, w: 2, h: 1 });
       expect(at("history")).toEqual({ x: 2, y: 1, w: 2, h: 1 });
-      expect(at("watch")).toMatchObject({ x: 2, y: 2, w: 2 });
+      expect(at("watch")).toEqual({ x: 2, y: 2, w: 2, h: 2 });
       // Right: Earned today M, Store M, Packs L.
       expect(at("daily")).toEqual({ x: 4, y: 0, w: 2, h: 1 });
       expect(at("store")).toEqual({ x: 4, y: 1, w: 2, h: 1 });
@@ -145,19 +141,40 @@ describe("the Season 1 Home page (B on the grid)", () => {
   it("draws exactly the spec's facts in each tile at each size, one next action each", () => {
     for (const t of TILES) for (const s of SIZES) for (const d of [nova, wren]) {
       const h = gridTileHtml(t.id, s, d);
-      expect([...factsIn(h)].sort(), `${t.id} ${s}`).toEqual([...t.sizes[s]].sort());
+      // A fact the tile has no answer for yet is named as absent, never silently missing (render 103).
+      expect([...factsIn(h), ...absentIn(h)].sort(), `${t.id} ${s}`).toEqual([...t.sizes[s]].sort());
+      expect(h).toContain('class="qb"');
+      if (FROM_SHEET.has(t.id)) {
+        // The tiles built from the sheet keep the sheet's buttons in their own foot: at most one next action (Ladder
+        // S and M have none, as the sheet drew them: the arrow opens Results), never counting the arena's pause.
+        const btns = (h.match(/<button type="button" class="btn[^"]*"/g) ?? []).length;
+        expect(btns, `${t.id} ${s}`).toBeLessThanOrEqual(1);
+        continue;
+      }
       // One next action (My agent's hidden Tune aside: the loop's last step, shown only when it is the one).
       expect(/<footer>([\s\S]*?)<\/footer>/.exec(h)![1]!.replace(/<button[^>]*data-step="tune" hidden>Tune<\/button>/, "").match(/<button/g), `${t.id} ${s}`).toHaveLength(1);
-      expect(h).toContain('class="qb"');
     }
   });
 
-  it("puts Watch live's Live badge beside Watch at S and in the header at L, none at M", () => {
+  it("puts Watch live's Live badge in the header at every size, as the tile sheet draws it (render 103)", () => {
     expect(featured(nova)).not.toBeNull();
-    const at = (s: Size) => gridTileHtml("watch", s, nova);
-    expect(/<footer>[\s\S]*data-live/.test(at("S"))).toBe(true);
-    expect(/<header>[\s\S]*data-live[\s\S]*<\/header>/.test(at("L"))).toBe(true);
-    expect(at("M")).not.toContain("data-live");
+    for (const s of SIZES) expect(/<header>[\s\S]*data-live[\s\S]*<\/header>/.test(gridTileHtml("watch", s, nova)), s).toBe(true);
+  });
+
+  it("embeds the real arena at M and L, with a pause button and the still under it; S is the still with the scoreboard (render 103)", () => {
+    for (const s of ["M", "L"] as Size[]) {
+      const h = gridTileHtml("watch", s, nova);
+      expect(h, s).toContain(`<iframe class="arena3d" src="${ARENA_PAGE}?mode=tile&amp;embed=home"`);
+      expect(h, s).toMatch(/class="pz" data-arena aria-pressed="false" aria-label="Pause the arena"/);
+      expect(h, s).toContain(`class="arena poster" src="${ARENA_STILL}"`);
+    }
+    const sm = gridTileHtml("watch", "S", nova);
+    // Watch is not a loop step: no filled button on a tile from the sheet (the one-primary rule, render 99).
+    for (const t of FROM_SHEET) for (const z of ["S", "M", "L"] as Size[]) expect(gridTileHtml(t, z, nova), `${t} ${z}`).not.toContain("btn pri");
+    expect(sm).not.toContain("<iframe");
+    expect(sm).toContain(`src="${ARENA_STILL}"`);
+    expect(sm).toContain(`Turn ${featured(nova)!.now.turn}`);
+    expect(existsSync(join(import.meta.dirname, "..", "output", ARENA_PAGE.split("?")[0]!))).toBe(true);
   });
 
   it("is fenced off: nothing outside render/season1 names the grid or the page", () => {

@@ -5494,7 +5494,7 @@ Every other tile as drawn on the sheet. Next: render 102's hardening pass, then 
 
 ---
 
-## 2026-11-29 — Owner: render session 102's two calls (the hardening pass): both as recommended
+## 2026-11-29 — Owner: render session 102's two calls (the hardening pass): both as recommended (HANDLED 2026-11-29, render session 103: 1 and 2 kept as built, nothing to change. The next step done as written: step (c) began with Watch live at L 2x2 in the middle, the real 3D arena landscape in it (`render/season1/output/home.html`), and the Ladder (S without the tier ladder; M and L with it), each with the design review before and after, `progress/render/evidence/season1-step-c-s103/review.md`; four small calls at the render checkpoint)
 
 Evidence: `progress/render/evidence/season1-hardening-s102/` (`review.md`; `packs-before/` and `packs-after/`); the calls in `progress/render/checkpoints.md` (render session 102).
 1. **Keep: the opening's status line as the stage's caption** (inside the room's bottom edge, under the dim during a hit, hidden on screen at the summary but still read by screen readers), not a bar fixed to the screen's foot.

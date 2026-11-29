@@ -11,7 +11,9 @@
 // chip's rounded corners into its background (3.8:1 for white on #125c33,
 // which is 7.6:1), and moved with where the tile sat on the page.
 
-export const NOTEXT_CSS = '.__notext, .__notext * { color: transparent !important; } .__notext .btn:not(.pri) { color: transparent !important; }';
+// SVG text paints with fill, not color (render session 103: the Ladder's tier ladder labels stayed in the "no text"
+// shot, so their own ink was read into their background).
+export const NOTEXT_CSS = '.__notext, .__notext * { color: transparent !important; } .__notext .btn:not(.pri) { color: transparent !important; } .__notext svg text { fill: transparent !important; stroke: transparent !important; }';
 
 export async function contrast(page, selector) {
   const tiles = await page.$$(selector);
@@ -31,7 +33,7 @@ export async function contrast(page, selector) {
         const q = e.getBoundingClientRect(); const s = getComputedStyle(e);
         if (q.width <= 1 || s.visibility === 'hidden' || s.display === 'none') continue; // .vh: screen-reader-only
         const fill = s.backgroundImage === 'none' && /^rgb\(/.test(s.backgroundColor) ? s.backgroundColor : null;
-        out.push({ x: q.left - r.left, y: q.top - r.top, w: q.width, h: q.height, color: s.color, fill, text: e.textContent.trim().slice(0, 28), fact: e.closest('[data-fact]')?.dataset.fact ?? 'header' });
+        out.push({ x: q.left - r.left, y: q.top - r.top, w: q.width, h: q.height, color: e instanceof SVGElement ? s.fill : s.color, fill: e instanceof SVGElement ? null : fill, text: e.textContent.trim().slice(0, 28), fact: e.closest('[data-fact]')?.dataset.fact ?? 'header' });
       }
       return out;
     });

@@ -7,6 +7,28 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## Step (c) begun (session 103): Watch live and the Ladder from the tile sheet
+
+Session 103 built two approved tiles into the Home (`progress/render/evidence/season1-step-c-s103/review.md`). What
+falls short:
+- **Six of the eight board tiles are still render 100's**, not the sheet's: My agent, Your agent's cards, Match history,
+  Earned today, Store, Packs. The Home and the sheet disagree on those on purpose until each is built.
+- **The arena in Watch live is a captured replay**, not the featured live match its S scoreboard names; the owner API
+  has no live stream. It loops after a 6 s hold. Asked at the checkpoint (call 1).
+- **The loop is not checked in a browser** (a whole match runs about a minute and a half; the check stops at the pause
+  and play). Its code path is three lines in `arenaClient.ts` `schedule()`.
+- **The embed reloads the arena on every redraw of the Home** (a theme switch, Edit board, a page change and back):
+  the match starts again. A real site would keep the frame across redraws.
+- **On a phone the arena's near hand is cut at both edges** of the 1x2 frame (its fan is wider than the frame), and
+  under 300 px wide the zone captions and the pile counts are hidden.
+- **The ladder's tier names are 11 px** and the neighbours' names on L 11.5 px (secondary labels on a picture). The
+  share of text under 12 px on the Home rose from 17% to 22-23% at 1440 px, mostly because the two tiles lost text.
+- **Ladder S and M have no button** (as the sheet drew them; the arrow opens Results): the grid check allows "at most
+  one" for the sheet's tiles. Asked at the checkpoint (call 2).
+- **The facts that moved to Results and Watch** (`PAGE_FACTS`) have no page to land on yet: Results and Watch are
+  stubs in the prototype.
+- **Not tried by a real hand on a real phone**: the arena embed and its pause were driven in headless Chromium.
+
 ## The hardening pass (session 102): the pack opening against the design review
 
 Session 102 ran Part A on the opening for the first time and fixed its blocker and majors
@@ -26,12 +48,12 @@ Session 102 ran Part A on the opening for the first time and fixed its blocker a
 ## The Season 1 tile sheet (session 101, design only, fenced off in render/season1/)
 
 Session 101 drew every board tile at S / M / L as a design sheet (`render/season1/TILE_SHEET.md`). What falls short:
-- **It is a sheet, not the Home.** None of it is in `output/home.html`; the Home's tiles are still render 100's. Step
-  (c) builds the approved tiles; until then the sheet and the Home disagree on purpose.
+- **It is a sheet, not the Home**, except Watch live and the Ladder (built in render 103 from the sheet's own builders).
+  Step (c) builds the rest; until then the sheet and the Home disagree on purpose.
 - **Text contrast is not measured on the sheet.** `ci/contrast.mjs` reads the Home tile's structure (headline, body,
   footer); the sheet's tiles are laid out differently. The design review runs per tile when each is built.
-- **Watch live's stills are a captured replay**, not the live match the scoreboard names (the page says so). The
-  arena tile on the Home must run the live view (or the replay of the featured match), not a still.
+- **Watch live's stills are a captured replay**, not the live match the scoreboard names (the page says so). On the
+  Home (render 103) the tile runs the real arena, still on the captured replay (see above).
 - **The board previews are drawn at CSS zoom 0.4**, where the card faces' container-query text sizes misread; they are
   layout stills, not tile stills (the tile rows above them are the tiles).
 - **The showcase's cards are a fallback order** (finish, rarity, newest) until the owner decides on pins (call 3);

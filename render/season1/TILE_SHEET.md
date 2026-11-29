@@ -1,8 +1,11 @@
 # Season 1 Home: the tile sheet (design only)
 
 Render session 101. The owner's 2026-11-29 entry "every tile gets serious thought", step (b): every board tile of
-layout C drawn at S, M and L, light and dark, from the entry's proposals, for the owner to mark up. **Nothing here is
-built into the Home** (`output/home.html` is unchanged); step (c) builds the approved tiles two or three at a time.
+layout C drawn at S, M and L, light and dark, from the entry's proposals, for the owner to mark up. The owner approved it
+on 2026-11-29; step (c) builds the approved tiles into the Home two or three at a time, **from this sheet's own
+builders** (`ladderBody`, `watchBody`, ...), so the two cannot drift. Built so far (render 103): **Watch live** (L at
+2x2, the real 3D arena playing in it, with a pause button; M the arena portrait; S the still with the scoreboard) and
+**the Ladder** (S without the tier ladder). The rest are still render 100's tiles on the Home.
 
 Open `output/tile-sheet.html` (Light / Dark at the top; `?theme=dark`). Each tile has its own section: one job, the
 hero, what moves off the tile, then S, M and L for **Nova** (weeks in) and **Wren** (just signed up), on the 1440 px

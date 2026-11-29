@@ -1,11 +1,15 @@
 // The Ladder tile (render session 89, phase 2 "the tiles in groups", group
-// 2): the rating, tier, rank and form in one tile, each size's copy written
-// for its box, read from the owner API's rating, ladder and stats answers.
+// 2; rebuilt in render session 103 from the approved tile sheet, step c):
+// one job ("where does my agent stand?") and one hero, the tier ladder. S the
+// rating, the tier, the place and the points to the next tier (owner
+// 2026-11-29: no ladder at S); M and L the ladder with the agent on it, L the
+// agents near it named. The chart, the form, the streak, the standings and
+// the decks moved to Results (the sheet's call 2).
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gridTileHtml } from "../src/homePage.js";
-import { climbOf, factsIn, standingsRows, tileById, type HomeData } from "../src/homeFacts.js";
+import { absentIn, climbOf, factsIn, standingsRows, tileById, type HomeData } from "../src/homeFacts.js";
 import { ladderStateCases, ladderStatesPage } from "../src/ladderStates.js";
 import { type Size } from "../src/homeSpec.js";
 
@@ -16,13 +20,39 @@ const SIZES: Size[] = ["S", "M", "L"];
 const text = (html: string) => html.replace(/<[^>]+>/g, " ").replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ");
 
 describe("the Ladder tile", () => {
-  it("shows exactly the spec's facts at each size, in every state, the first three as one headline", () => {
+  it("shows exactly the spec's facts at each size, in every state (an unanswered one named absent)", () => {
     const t = tileById("ladder");
     for (const c of cases) for (const s of SIZES) {
       const html = gridTileHtml("ladder", s, c.data);
-      expect(factsIn(html), `${c.id} ${s}`).toEqual(t.sizes[s]);
-      const head = /<div class="headline">([\s\S]*?)<div class="body">/.exec(html)![1]!;
-      expect(factsIn(head)).toEqual(["rating", "tier", "rank"]);
+      expect([...factsIn(html), ...absentIn(html)].sort(), `${c.id} ${s}`).toEqual([...t.sizes[s]].sort());
+      // Only the place and the week may be absent, and only when there is no answer yet.
+      for (const f of absentIn(html)) expect(f === "rank" ? c.data.ladder.you.rank === null : f === "weekChange" && c.data.rating.rating.tier === "Placement", `${c.id} ${s} ${f}`).toBe(true);
+    }
+  });
+
+  it("S has no tier ladder: the rating, the tier, the place, the points to the next tier (owner 2026-11-29)", () => {
+    const s = gridTileHtml("ladder", "S", byId.placed!);
+    expect(s).not.toContain('class="ladr');
+    expect(text(s)).toMatch(/1,774 Platinum #1 of 2 ranked 26 points to Diamond/);
+    const p = gridTileHtml("ladder", "S", byId.placing!);
+    expect(text(p)).toMatch(/Placement 3 of 5 matches 2 more to place/);
+    expect(p).not.toContain('data-fact="rank"');
+  });
+
+  it("M and L draw the tier ladder with the agent on it; L names the agents near it; a new player starts at 1,500", () => {
+    for (const c of cases) for (const s of ["M", "L"] as Size[]) expect(gridTileHtml("ladder", s, c.data), `${c.id} ${s}`).toMatch(/data-fact="tierLadder"><svg class="ladr (h|v)"/);
+    expect(gridTileHtml("ladder", "L", byId.placed!)).toContain("You · 1,774");
+    expect((gridTileHtml("ladder", "L", byId["far-down"]!).match(/class="othl"/g) ?? []).length).toBeGreaterThanOrEqual(2);
+    expect(text(gridTileHtml("ladder", "L", byId.new!))).toContain("You start here · 1,500");
+    expect(text(gridTileHtml("ladder", "L", byId.new!))).toContain("How placement works");
+    expect(gridTileHtml("ladder", "L", byId.placed!)).toMatch(/<button type="button" class="btn" data-go="results">Open Results<\/button>/);
+  });
+
+  it("keeps the chart, the form, the streak, the standings and the decks off the tile (they moved to Results)", () => {
+    for (const c of cases) for (const s of SIZES) {
+      const h = gridTileHtml("ladder", s, c.data);
+      for (const f of ["trend", "form", "streak", "standings", "factionWinRate", "ratingSettled"]) expect(h, `${c.id} ${s} ${f}`).not.toContain(`data-fact="${f}"`);
+      expect(h).not.toContain('class="chart"');
     }
   });
 
@@ -49,12 +79,6 @@ describe("the Ladder tile", () => {
     }
   });
 
-  it("S unplaced carries the count (it has no bar); M and L say not ranked yet", () => {
-    expect(text(gridTileHtml("ladder", "S", byId.placing!))).toContain("3 of 5 placement matches");
-    expect(text(gridTileHtml("ladder", "M", byId.placing!))).toContain("Not ranked yet");
-    expect(text(gridTileHtml("ladder", "M", byId.placing!))).toContain("3 of 5 matches");
-  });
-
   it("the standings: the top, you on the list (with a gap when you're below), four ranked rows at most", () => {
     const top = standingsRows(byId.placed!);
     expect(top.map((r) => [r.rank, r.me])).toEqual([[1, true], [2, false]]);
@@ -64,24 +88,6 @@ describe("the Ladder tile", () => {
     const unplaced = standingsRows(byId.new!);
     expect(unplaced.at(-1)).toMatchObject({ me: true, rank: null, rating: null, name: "Wren" });
     for (const c of cases) expect(standingsRows(c.data).filter((r) => !r.gap).length).toBeLessThanOrEqual(4);
-  });
-
-  it("a new player gets the tier ladder with the ranked agents and the start, not an empty chart", () => {
-    const html = gridTileHtml("ladder", "L", byId.new!);
-    expect(html).toContain('class="scale"');
-    expect(html).not.toContain('class="chart"');
-    expect(text(html)).toMatch(/Mythic 1950\+.*Bronze under 1350/);
-    expect((html.match(/<em>start<\/em>/g) ?? []).length).toBe(1);
-    expect(gridTileHtml("ladder", "L", byId.placed!)).toContain('class="chart"');
-  });
-
-  it("decks: the two most played on the line, the rest as +n more with all of them in the title", () => {
-    const t = gridTileHtml("ladder", "L", byId["far-down"]!);
-    const wr = /data-fact="factionWinRate"[\s\S]*?<\/div>/.exec(t)![0];
-    expect(text(wr)).toContain("Cortex 40%");
-    expect(text(wr)).toContain("Swarm 36%");
-    expect(text(wr)).toContain("+2 more");
-    expect(wr).toContain("Null 20% of 5");
   });
 
   it("every state's tier follows its rating and the ladder's floors (the sheet's data is the API's shape)", () => {

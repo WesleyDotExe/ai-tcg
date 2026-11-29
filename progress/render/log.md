@@ -7384,3 +7384,35 @@ What worked: measuring the pills at three device scales settled a three-session 
 first time: the review's visually hidden status line still counted as text (fixed in the measure); the Zero-Day
 terminal was missed by a fixed wait (now waits for the terminal's event). Blocked: nothing. Next: step (c), the
 approved tiles into the Home, starting with Watch live at 2x2 and the Ladder.
+
+
+## 2026-11-29 — Render session 103: step (c) begun, Watch live on the real 3D arena and the Ladder
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #212, was "Render:"; no render PR open).
+Started from origin/main at 0779827 (contains #212). The owner's 2026-11-29 entry on render 102 (both calls kept;
+"next session: step (c) ... starting with Watch live at L 2x2 ... and the Ladder") read first and marked handled.
+
+Built (`render/season1/`): `src/tileSheet.ts` (the Ladder's and Watch live's insides exported as `ladderBody` and
+`watchBody`, each fact carrying its spec name, `data-absent` for "not yet", buttons with `data-go`; `LADDER_CSS` and
+`WATCH_CSS` shared; the ladder SVG scales with its box; Watch S's scoreboard on a dark backing); `src/homePage.ts`
+(`FROM_SHEET`: the two tiles in the Home's frame, the arena page embedded in M and L with its still under it, the pause
+button and its messages; 94 lines of the old Ladder and Watch CSS removed); `src/homeGrid.ts` (Watch live L 2x2);
+`src/homeSpec.ts` (the two tiles' facts as approved, `tierLadder`, `PAGE_FACTS`, `CARRIED_BY`); `src/homeFacts.ts`
+(`tierLadder` for mockup B's record page, `absentIn`); `src/arenaClient.ts` (embedded: the parent's pause and play,
+its state posted back, a loop after a 6 s hold, still and mid-match under reduced motion); `src/arenaPage.ts` (a
+narrow tile drops the zone captions and keeps the turn line inside); `ci/watch-arena-check.mjs` (new);
+`ci/contrast.mjs` (SVG text read and hidden by `fill`); `ci/home-grid-check.mjs` and `ci/tile-states-check.mjs`
+(the new tiles' measures); the arena pages and stills rebuilt.
+
+Ran it: tests 222 of 222, typecheck clean; `season1-home-grid-s103/check.txt` 182 PASS, 0 FAIL, fit 128 of 128;
+`season1-watch-arena-s103/check.txt` 24 PASS; `season1-ladder-tile-s103/check.txt` 82 PASS; the arena check
+(`season1-step-c-s103/check-arena/`) 33 PASS; the tile sheet (`check-tile-sheet/`) 37 PASS; the design review before
+and after (`season1-step-c-s103/before/`, `after/`, `review.md`).
+
+What worked: the sheet's builders dropped into the Home's frame with only the frame changed, so the sheet and the Home
+can't drift. What didn't first time: the sheet's global `.rt` grew Match history's own `.rt` 4 px at 1280 px; the Home's
+`small` rule turned Watch S's white health numbers grey (2.5:1); Ladder M ran 8 px over at 1280 px; the contrast
+measure read SVG labels as 4.0:1 (it hid `color`, but SVG text paints with `fill`); the arena check first measured
+the canvas against the whole frame (the HUDs sit outside it) and focused the button by script (no focus ring). All
+fixed. Blocked: nothing. Next: step (c) continues with Match history, My agent and Earned today.
+

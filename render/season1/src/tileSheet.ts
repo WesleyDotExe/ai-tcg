@@ -18,9 +18,11 @@
 // M, in the left column, and the session's recommended fourth, each as a
 // whole board with its column heights measured.
 //
-// NOTHING HERE IS BUILT INTO THE HOME. This is a sheet for the owner to mark
-// up (the entry's step (b)); the approved tiles are built two or three at a
-// time afterwards (step (c)). The sheet draws from the same snapshot of the
+// The sheet was the owner's to mark up (the entry's step (b), approved
+// 2026-11-29); the approved tiles are built into the Home two or three at a
+// time (step (c)) from the builders exported here, so the sheet and the Home
+// cannot drift: render 103 the Ladder (ladderBody) and Watch live
+// (watchBody, the Home passing the real arena where the sheet passes a still). The sheet draws from the same snapshot of the
 // Season 0 owner API the Home uses (mockup/data/home-data.json), so every
 // number on it is a real answer, and the cards are Season 0's own faces
 // (output/card-face.js, the same packFaceHtml the reveal draws).
@@ -96,7 +98,9 @@ function frame(tile: SheetTile, size: Size, inner: string, extra = "", headExtra
     `<a class="open" href="#" aria-label="Open ${esc(TILE_NAME[tile])}"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></header>` +
     `<div class="tb">${inner}</div></article>`;
 }
-const btn = (label: string, primary = false, cls = "") => `<button type="button" class="btn${primary ? " pri" : ""}${cls ? " " + cls : ""}">${esc(label)}</button>`;
+// `go`: the page the button opens on the Home's menu (render session 103: the Home builds the Ladder and Watch live
+// from these builders, and its shell follows data-go; the sheet ignores it).
+const btn = (label: string, primary = false, cls = "", go = "") => `<button type="button" class="btn${primary ? " pri" : ""}${cls ? " " + cls : ""}"${go ? ` data-go="${go}"` : ""}>${esc(label)}</button>`;
 const pill = (label: string, tone: string) => `<span class="pill2 ${tone}">${esc(label)}</span>`;
 
 /** The pause control a self-playing row carries (WCAG 2.2.2). */
@@ -241,7 +245,9 @@ function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "
   return `<svg class="ladr ${dir}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">${bands}${sep}${dots}${labels}</svg>`;
 }
 
-function ladderTile(size: Size, d: OwnerData): string {
+/** The Ladder's inside at one size (render session 103: the sheet's frame and the Home's both wrap it). Each fact
+ * carries its spec name (`data-fact`, homeSpec.ts) so the Home's checks read what the tile shows. */
+export function ladderBody(size: Size, d: OwnerData): string {
   const placed = isPlaced(d);
   const r = d.rating.rating;
   const c = climbOf(d);
@@ -250,18 +256,28 @@ function ladderTile(size: Size, d: OwnerData): string {
   const tc = TIER_HEX[tier] ?? "#7b84a8";
   const rank = d.ladder.you.rank;
   const ranked = d.ladder.standings.filter((x) => x.rank !== null).length;
+  // In placement the tier's pill is the placement count (the tier it will be is not known yet). A fact the agent has
+  // no answer for yet (its place, in placement; its week, before it is rated) is not drawn: the tile names it in
+  // data-absent, so a check can tell "not yet" from "forgot".
   const head = placed
-    ? `<b class="rt">${n0(r.rating)}</b><span class="tier" style="--tc:${tc}">${esc(tier)}</span>`
-    : `<b class="rt sm">Placement</b><span class="tier" style="--tc:${tc}">${p.done} of ${p.of} matches</span>`;
+    ? `<b class="rt" data-fact="rating">${n0(r.rating)}</b><span class="tier" data-fact="tier" style="--tc:${tc}">${esc(tier)}</span>`
+    : `<b class="rt sm" data-fact="rating">Placement</b><span class="tier" data-fact="tier" style="--tc:${tc}">${p.done} of ${p.of} matches</span>`;
   const next = c.kind === "next" ? `${c.points} to ${c.next}` : c.kind === "top" ? "Top tier" : `${p.of - p.done} more to place`;
   // Owner 2026-11-29 (the tile sheet's answers, point 6): S shows no coloured tier ladder, only the rating, the tier,
   // the place on the ladder and the points to the next tier (a player in placement: the placement count and what's
   // left). M and L keep the ladder.
   const nextS = c.kind === "next" ? `${c.points} points to ${c.next}` : c.kind === "top" ? "Top tier" : `${p.of - p.done} more to place`;
-  if (size === "S") return frame("ladder", "S", `<div class="ld-s"><div class="ld-n">${head}${rank ? `<span class="rk">#${rank} of ${ranked} ranked</span>` : ""}<small class="nx">${esc(nextS)}</small></div></div>`);
-  if (size === "M") return frame("ladder", "M", `<div class="ld-m"><div class="ld-top"><div>${head}</div><div class="ld-r">${rank ? `<b>#${rank}</b><small>of ${ranked} ranked</small>` : ""}<small>${esc(next)}</small></div></div>${ladderSvg(d, 420, 84, "h", "min")}</div>`);
+  const rk = rank ? `<span class="rk" data-fact="rank">#${rank} of ${ranked} ranked</span>` : "";
+  const absent = [rank ? "" : "rank", placed || size !== "L" ? "" : "weekChange"].filter(Boolean).join(" ");
+  const ab = absent ? ` data-absent="${absent}"` : "";
+  if (size === "S") return `<div class="ld-s"${ab}><div class="ld-n">${head}${rk}<small class="nx" data-fact="climb">${esc(nextS)}</small></div></div>`;
+  const lad = (w: number, h: number, dir: "v" | "h", detail: "min" | "names") => `<div class="ld-svg ${dir}" data-fact="tierLadder">${ladderSvg(d, w, h, dir, detail)}</div>`;
+  if (size === "M") return `<div class="ld-m"${ab}><div class="ld-top"><div>${head}</div><div class="ld-r">${rank ? `<span data-fact="rank"><b>#${rank}</b><small>of ${ranked} ranked</small></span>` : ""}<small data-fact="climb">${esc(next)}</small></div></div>${lad(420, 84, "h", "min")}</div>`;
   const week = d.stats.rating.weekChange;
-  return frame("ladder", "L", `<div class="ld-l">${ladderSvg(d, 236, 372, "v", "names")}<div class="ld-n">${head}${rank ? `<span class="rk">#${rank} of ${ranked} ranked</span>` : ""}<p class="kv"><span>Next</span><b>${esc(next)}</b></p>${placed ? `<p class="kv"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">Your agent's first ${p.of} matches place it; then it climbs from 1,500.</p>`}<div class="foot">${btn(placed ? "Open Results" : "How placement works")}</div></div></div>`);
+  return `<div class="ld-l"${ab}>${lad(236, 372, "v", "names")}<div class="ld-n">${head}${rk}<p class="kv" data-fact="climb"><span>Next</span><b>${esc(next)}</b></p>${placed ? `<p class="kv" data-fact="weekChange"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">Your agent's first ${p.of} matches place it; then it climbs from 1,500.</p>`}<div class="foot">${btn(placed ? "Open Results" : "How placement works", false, "", "results")}</div></div></div>`;
+}
+function ladderTile(size: Size, d: OwnerData): string {
+  return frame("ladder", size, ladderBody(size, d));
 }
 
 /* ------------------------------------------------------ Match history */
@@ -302,23 +318,30 @@ export const WATCH_SHAPE: Record<WatchShape, { w: number; h: number; still: stri
   Lsq: { w: 2, h: 2, still: "W" },
 };
 
-function watchTile(shape: WatchShape, d: OwnerData, stills: Record<string, string>): string {
+/** What draws the arena in a Watch live tile: the sheet a still, the Home the real arena itself (render 103). `k` is
+ * the still's key (WATCH_SHAPE), `alt` the words for it. */
+export type ArenaMedia = (k: string, alt: string, shape: WatchShape) => string;
+export const stillMedia = (stills: Record<string, string>): ArenaMedia => (k, alt) => `<img class="arena" src="${stills[k]}" alt="${esc(alt)}">`;
+
+/** Watch live's inside at one shape (the sheet's frame and the Home's both wrap it). */
+export function watchBody(shape: WatchShape, d: OwnerData, media: ArenaMedia): string {
   const m = featured(d);
-  const sh = WATCH_SHAPE[shape];
-  const size: Size = shape === "S" ? "S" : shape === "M" ? "M" : "L";
-  const extra = ` data-shape="${shape}" style="--uw:${sh.w};--uh:${sh.h}"`;
-  if (!m) return frame("watch", size, `<p class="why">No match is on. The next round starts on the hour.</p><div class="foot">${btn("See the schedule")}</div>`, extra);
+  if (!m) return `<p class="why" data-fact="liveArena">No match is on. The next round starts on the hour.</p><div class="foot">${btn("See the schedule", false, "", "watch")}</div>`;
   const s1 = m.now.p1, s2 = m.now.p2;
   const side = (p: typeof m.p1, s: typeof s1) => `<span class="ws" style="--fc:${FACTION_HEX[p.faction] ?? "#999"}"><b title="${esc(p.agentName)}">${esc(p.agentName)}</b><i style="--hp:${Math.max(0, (100 * s.health) / s.maxHealth).toFixed(0)}%"></i><small>${s.health}</small></span>`;
   const others = d.live.matches.length - 1;
-  const live = `<span class="livebadge">Live</span>`;
-  const img = (k: string, alt: string) => `<img class="arena" src="${stills[k]}" alt="${esc(alt)}">`;
-  // The stills are of a captured replay (the arena's own build), not of this live match: the sheet says so.
+  // The arena is of a captured replay (the arena's own build), not of this live match: the words say so.
   const alt = `The arena (a still of a captured replay, standing in for ${m.p1.agentName} against ${m.p2.agentName})`;
-  if (shape === "S") return frame("watch", "S", `<div class="w-s">${img("W", alt)}<div class="w-ov">${side(m.p2, s2)}<span class="wt">Turn ${m.now.turn}</span>${side(m.p1, s1)}</div></div><div class="foot">${btn("Watch", true)}</div>`, extra, live);
-  if (shape === "M") return frame("watch", "M", `<div class="w-img">${img("M", alt)}</div><div class="foot">${btn("Full screen")}</div>`, extra, live);
-  const more = others > 0 ? `<span class="more">${plural(others, "more match", "more matches")} live</span>` : "";
-  return frame("watch", "L", `<div class="w-img">${img(sh.still, alt)}</div><div class="foot">${more}${btn("Full screen")}</div>`, extra, live);
+  if (shape === "S") return `<div class="w-s" data-fact="liveMatch">${media("W", alt, shape)}<div class="w-ov">${side(m.p2, s2)}<span class="wt">Turn ${m.now.turn}</span>${side(m.p1, s1)}</div></div><div class="foot">${btn("Watch", true, "", "watch")}</div>`;
+  if (shape === "M") return `<div class="w-img" data-fact="liveArena">${media("M", alt, shape)}</div><div class="foot">${btn("Full screen", false, "", "watch")}</div>`;
+  const more = `<span class="more" data-fact="alsoLive">${others > 0 ? `${plural(others, "more match", "more matches")} live` : "No other match live"}</span>`;
+  return `<div class="w-img" data-fact="liveArena">${media(WATCH_SHAPE[shape].still, alt, shape)}</div><div class="foot">${more}${btn("Full screen", false, "", "watch")}</div>`;
+}
+function watchTile(shape: WatchShape, d: OwnerData, stills: Record<string, string>): string {
+  const sh = WATCH_SHAPE[shape];
+  const size: Size = shape === "S" ? "S" : shape === "M" ? "M" : "L";
+  const extra = ` data-shape="${shape}" style="--uw:${sh.w};--uh:${sh.h}"`;
+  return frame("watch", size, watchBody(shape, d, stillMedia(stills)), extra, featured(d) ? `<span class="livebadge">Live</span>` : "");
 }
 
 /* ------------------------------------------------------- Earned today */
@@ -493,6 +516,47 @@ export function placeLanes(board: BoardTile[]) {
   return { placed: lanes.flatMap((l) => l.placed), heights: lanes.map((l) => l.rows), inner: lanes.reduce((a, l) => a + l.holes, 0), rows, below: lanes.reduce((a, l) => a + 2 * (rows - l.rows), 0) };
 }
 
+/** The Ladder's and Watch live's own styles (shared with the Home since render 103). */
+export const LADDER_CSS = `
+/* Ladder. */
+.ladr .sep { fill: var(--glass); }
+.ladr .tl { font: 700 11px var(--sans); fill: var(--muted); }
+.ladr .me circle { fill: var(--ink); stroke: var(--glass); stroke-width: 3; } .ladr .me.start circle { fill: none; stroke: var(--ink); stroke-dasharray: 3 3; stroke-width: 2; }
+.ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
+.ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
+.ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
+.ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
+/* Scoped to the Ladder: the Home's Match history has its own .rt (render 103: the sheet's rule had grown it 4 px). */
+.tile[data-tile="ladder"] .rt { font: 700 30px/1 var(--sans); letter-spacing: -.02em; } .tile[data-tile="ladder"] .rt.sm { font-size: 22px; }
+.tile[data-tile="ladder"] .tier { width: max-content; font: 700 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); background: color-mix(in srgb, var(--tc) 22%, transparent); }
+.tile[data-tile="ladder"] .rk { font: 700 13px var(--sans); }
+.ld-m { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
+.ld-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ld-top > div:first-child { display: flex; flex-direction: column; gap: 4px; }
+.ld-r { display: flex; flex-direction: column; align-items: flex-end; text-align: right; } .ld-r b { font-size: 22px; line-height: 1; }
+.ld-r > span { display: flex; flex-direction: column; align-items: flex-end; }
+/* The ladder's SVG scales with its box (the sheet draws it at the 1440 px unit; the Home's unit is 188-218 px). */
+.ld-svg { display: flex; min-width: 0; min-height: 0; }
+.ld-svg.v { flex: none; align-self: stretch; } .ld-svg.v svg { height: 100%; width: auto; max-height: 372px; }
+.ld-svg.h svg { width: 100%; height: auto; }
+/* M: the horizontal ladder takes the height left under the numbers, so a 188-191 px unit (1280 px) keeps it inside. */
+.ld-m .ld-svg.h { flex: 1 1 0; min-height: 0; } .ld-m .ld-svg.h svg { height: 100%; max-height: 84px; }
+.ld-l { display: flex; gap: 6px; flex: 1; min-height: 0; } .ld-l .ld-n { justify-content: flex-start; padding-top: 6px; gap: 7px; flex: 1; } .ld-l .foot { margin-top: auto; }
+`;
+export const WATCH_CSS = `
+/* Watch live. */
+.tile[data-tile="watch"] .livebadge { margin-right: 2px; }
+.w-img { flex: 1 1 auto; min-height: 0; border-radius: 14px; overflow: hidden; background: #0b0e26; display: grid; }
+.w-img .arena { width: 100%; height: 100%; object-fit: contain; display: block; }
+.w-s { position: relative; flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; background: #0b0e26; }
+.w-s .arena { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: saturate(1.1); }
+.w-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7px 8px; background: linear-gradient(rgba(6,8,26,.82), rgba(6,8,26,.25) 40%, rgba(6,8,26,.25) 60%, rgba(6,8,26,.85)); color: #fff; }
+.ws { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 6px; align-items: center; padding: 2px 7px; border-radius: 8px; background: rgba(6,8,26,.78); } .ws b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--fc) 45%, #fff); }
+.ws i { grid-column: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--fc) var(--hp), rgba(255,255,255,.18) 0); } .ws small { grid-row: 1 / 3; grid-column: 2; color: #fff; font: 700 15px var(--sans); }
+.wt { align-self: center; font: 700 11px var(--sans); padding: 1px 8px; border-radius: 999px; background: rgba(6,8,26,.78); box-shadow: inset 0 0 0 1px rgba(255,255,255,.28); }
+.tile[data-tile="watch"] .foot { justify-content: flex-end; } .tile[data-tile="watch"] .more { margin-right: auto; font-size: 12.5px; color: var(--muted); }
+.tile[data-tile="watch"].s-S .foot .btn { width: 100%; }
+`;
+
 const SHEET_CSS = `
 main { max-width: 1500px; }
 .sheet-intro { max-width: 900px; font-size: 15px; line-height: 1.5; }
@@ -577,21 +641,7 @@ small { font-size: 12px; color: var(--muted); }
 .ringc { --c: #7c5cff; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); -webkit-mask: radial-gradient(closest-side, transparent 72%, #000 74%); mask: radial-gradient(closest-side, transparent 72%, #000 74%); position: relative; }
 .ringc b { position: absolute; font-size: 13px; }
 .cpanel .ringc { -webkit-mask: none; mask: none; background: radial-gradient(closest-side, var(--glass) 70%, transparent 72%), conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 18%, transparent) 0); }
-/* Ladder. */
-.ladr .sep { fill: var(--glass); }
-.ladr .tl { font: 700 11px var(--sans); fill: var(--muted); }
-.ladr .me circle { fill: var(--ink); stroke: var(--glass); stroke-width: 3; } .ladr .me.start circle { fill: none; stroke: var(--ink); stroke-dasharray: 3 3; stroke-width: 2; }
-.ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
-.ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
-.ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
-.ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
-.rt { font: 700 30px/1 var(--sans); letter-spacing: -.02em; } .rt.sm { font-size: 22px; }
-.tier { width: max-content; font: 700 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); background: color-mix(in srgb, var(--tc) 22%, transparent); }
-.rk { font: 700 13px var(--sans); }
-.ld-m { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
-.ld-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ld-top > div:first-child { display: flex; flex-direction: column; gap: 4px; }
-.ld-r { display: flex; flex-direction: column; align-items: flex-end; text-align: right; } .ld-r b { font-size: 22px; line-height: 1; }
-.ld-l { display: flex; gap: 6px; flex: 1; min-height: 0; } .ld-l .ld-n { justify-content: flex-start; padding-top: 6px; gap: 7px; flex: 1; } .ld-l .foot { margin-top: auto; }
+${LADDER_CSS}
 /* Match history. */
 .banner { --bc: #5a6080; position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 14px; color: #fff; min-width: 0;
   background: linear-gradient(135deg, var(--bc), color-mix(in srgb, var(--bc) 55%, #0b0e26)); box-shadow: inset 0 1px 0 rgba(255,255,255,.2); overflow: hidden; }
@@ -613,18 +663,7 @@ small { font-size: 12px; color: var(--muted); }
 .chips.ghost i { background: transparent; box-shadow: inset 0 0 0 1.5px dashed var(--line); border: 1.5px dashed var(--line); }
 .tile[data-tile="history"].s-L .tb { gap: 10px; } .tile[data-tile="history"].s-L .banner { flex: 1; justify-content: center; } .banner.none small { white-space: normal; }
 .chips.ghost { grid-template-columns: repeat(10, 1fr); } .tile[data-tile="history"].s-M .chips.ghost { grid-template-columns: repeat(5, 26px); }
-/* Watch live. */
-.tile[data-tile="watch"] .livebadge { margin-right: 2px; }
-.w-img { flex: 1 1 auto; min-height: 0; border-radius: 14px; overflow: hidden; background: #0b0e26; display: grid; }
-.w-img .arena { width: 100%; height: 100%; object-fit: contain; display: block; }
-.w-s { position: relative; flex: 1; min-height: 0; border-radius: 14px; overflow: hidden; background: #0b0e26; }
-.w-s .arena { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; filter: saturate(1.1); }
-.w-ov { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: 7px 8px; background: linear-gradient(rgba(6,8,26,.82), rgba(6,8,26,.25) 40%, rgba(6,8,26,.25) 60%, rgba(6,8,26,.85)); color: #fff; }
-.ws { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 6px; align-items: center; } .ws b { font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--fc) 45%, #fff); }
-.ws i { grid-column: 1; height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--fc) var(--hp), rgba(255,255,255,.18) 0); } .ws small { grid-row: 1 / 3; grid-column: 2; color: #fff; font: 700 15px var(--sans); }
-.wt { align-self: center; font: 700 11px var(--sans); padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.14); }
-.tile[data-tile="watch"] .foot { justify-content: flex-end; } .tile[data-tile="watch"] .more { margin-right: auto; font-size: 12.5px; color: var(--muted); }
-.tile[data-tile="watch"].s-S .foot .btn { width: 100%; }
+${WATCH_CSS}
 /* Earned today: the ring of the day's pay. */
 .pring2 { position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
 .pring2 svg { position: absolute; inset: 0; } .pring2 circle { fill: none; stroke-linecap: butt; }

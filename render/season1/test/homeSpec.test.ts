@@ -2,7 +2,7 @@
 import { describe, it, expect } from "vitest";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { AUDIT_FACTS, FACTS, LABELS, S0_WIDGETS, TILES, TOP_BAR_FACTS, homeOf, type Fact, type Size } from "../src/homeSpec.js";
+import { AUDIT_FACTS, CARRIED_BY, FACTS, LABELS, PAGE_FACTS, S0_WIDGETS, TILES, homeOf, offBoard, type Fact, type Size } from "../src/homeSpec.js";
 
 const SIZES: Size[] = ["S", "M", "L"];
 const repo = join(import.meta.dirname, "..", "..", "..");
@@ -26,16 +26,16 @@ describe("the Season 1 Home tile spec", () => {
   });
 
   it("gives every fact exactly one home (a tile, or the top bar since layout C), and no tile shows another tile's fact", () => {
-    for (const f of Object.keys(FACTS) as Fact[]) expect(homeOf(f).map((t) => t.id), f).toHaveLength(TOP_BAR_FACTS.includes(f) ? 0 : 1);
+    for (const f of Object.keys(FACTS) as Fact[]) expect(homeOf(f).map((t) => t.id), f).toHaveLength(offBoard(f) ? 0 : 1);
     for (const t of TILES) for (const s of SIZES) for (const f of t.sizes[s]) expect(homeOf(f)[0]!.id, `${t.id} ${s} shows ${f}`).toBe(t.id);
   });
 
   // The one exception, by the owner's word (2026-11-27, note 6): My agent's
   // S shows the current play style as a fourth fact.
-  const S_MAX: Record<string, number> = { agent: 4 };
+  const S_MAX: Record<string, number> = { agent: 4, ladder: 4 };
   it("grows with its size: S ⊆ M ⊆ L, and S keeps to the core (three facts at most; My agent four, by the owner's word)", () => {
     for (const t of TILES) {
-      for (const f of t.sizes.S) expect(t.sizes.M, `${t.id}: ${f} at S but not M`).toContain(f);
+      for (const f of t.sizes.S) expect(t.sizes.M, `${t.id}: ${f} at S but not M`).toContain(CARRIED_BY[f] ?? f);
       for (const f of t.sizes.M) expect(t.sizes.L, `${t.id}: ${f} at M but not L`).toContain(f);
       expect(t.sizes.S.length, t.id).toBeGreaterThan(0);
       expect(t.sizes.S.length, t.id).toBeLessThanOrEqual(S_MAX[t.id] ?? 3);
@@ -56,6 +56,17 @@ describe("the Season 1 Home tile spec", () => {
     }
   });
 
+  it("moves what left a tile to the page behind its arrow, never dropping it (the tile sheet's call 2, render 103)", () => {
+    expect(Object.keys(PAGE_FACTS).sort()).toEqual(["factionWinRate", "form", "playByPlay", "ratingSettled", "standings", "streak", "trend"]);
+    for (const [f, page] of Object.entries(PAGE_FACTS)) {
+      expect(homeOf(f as Fact), f).toHaveLength(0);
+      expect(FACTS[f as Fact], f).toBeTruthy();
+      expect(page === "results" || page === "watch").toBe(true);
+    }
+    // Watch live S's names, health and turn are the arena's own HUDs at M and L.
+    expect(CARRIED_BY).toEqual({ liveMatch: "liveArena" });
+  });
+
   it("keeps the owner's calls as waiting, not guessed: music and Open 10", () => {
     expect(TILES.find((t) => t.id === "music")!.status).toBe("waiting on owner");
     expect(TILES.filter((t) => t.status === "waiting on owner").map((t) => t.id)).toEqual(["music"]);
@@ -69,7 +80,7 @@ describe("the Season 1 Home tile spec", () => {
     expect(found.size).toBeGreaterThan(3); // the audit did find the owner's duplicates
     for (const name of found) {
       expect(AUDIT_FACTS[name], `the audit's "${name}" has no place in the spec`).toBeDefined();
-      for (const f of AUDIT_FACTS[name]!) expect(homeOf(f), `${name} -> ${f}`).toHaveLength(TOP_BAR_FACTS.includes(f) ? 0 : 1);
+      for (const f of AUDIT_FACTS[name]!) expect(homeOf(f), `${name} -> ${f}`).toHaveLength(offBoard(f) ? 0 : 1);
     }
   });
 
