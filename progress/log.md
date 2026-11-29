@@ -5740,3 +5740,13 @@ per-match rows and the step list moved to Results. Ran: tests 224 of 224 (render
 grid check `season1-home-grid-s104/` 182 PASS, 0 FAIL; history states 59 PASS, daily states 64 PASS, the other six
 states sheets pass; tile sheet 37 PASS; the design review before and after (five findings fixed). Full entry in
 `progress/render/log.md`. Blocked: nothing.
+
+
+**2026-11-30 — Render session 105 (render lane).** Step (c) continues: My agent built from the approved tile sheet into
+the Season 1 Home. The hero is the agent's portrait in a ring that is its state (red with "Live" while it plays, green
+ready, amber stopped for a reason); S the portrait beside the name, the state and the play style; M the short reason and
+the play style with Change; L the full reason, today's record and the six play styles as six icon cards, each a link to
+Agent with its style ready to confirm. Play time (+15 min) and the deck moved to Agent. Ran: tests 226 of 226 (render
+suite 1315 of 1315), typecheck clean; agent states 156 PASS; the play-style flow 21 PASS; grid check
+`season1-home-grid-s105/` 182 PASS, 0 FAIL, fit 128 of 128; the other states sheets and the tile sheet pass; the design
+review before and after (six findings fixed). Full entry in `progress/render/log.md`. Blocked: nothing.

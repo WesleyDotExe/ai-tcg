@@ -7,6 +7,43 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-30 — Render session 105: step (c) continues, My agent from the tile sheet — AWAITING FEEDBACK (four small calls)
+
+**What it delivered.** My agent built into the Home from the sheet's own builder (`render/season1/src/tileSheet.ts`
+`agentBody`, in the Home's frame by `src/homePage.ts`; the sheet's tile wraps the same builder). The hero is the
+agent's portrait in a ring that is its state (red with "Live" while it plays, green ready, amber stopped for a
+reason, grey stopped or no agent; still). S: the portrait beside the name, the state, the play style's name, Start /
+Stop. M: the portrait as tall as the tile, the short reason, the play style with Change. L: the full reason, today's
+W–L and the six play styles as six icon cards (each a link to Agent with its style ready to confirm; the current one
+filled, ticked, "Current"). Play time (+15 min) and the deck moved to Agent (`PAGE_FACTS`). Start and Tune stay the
+loop's steps. Open `render/season1/output/home.html` and `output/agent-states.html`.
+
+**Evidence.** Tests 226 of 226 in `season1/` (render suite 1315 of 1315), typecheck clean. Agent states
+`progress/render/evidence/season1-agent-tile-s105/` 156 PASS (was 104: the portrait's ring at every size, the six
+cards, every tag whole); the play-style flow `season1-play-style-s105/` 21 PASS; grid check `season1-home-grid-s105/`
+182 PASS, 0 FAIL, fit 128 of 128; the other seven states sheets and the tile sheet pass
+(`season1-step-c-s105/check-other-tiles/`, `check-tile-sheet/`); the design review before and after with six things
+it found and fixed (`season1-step-c-s105/review.md`): small text down 3-5 points on the boards with My agent at L.
+
+**Strong:** the state reads from across the room (the ring's colour); the play styles look like choices, not a list;
+nothing moved off the tile was dropped (its facts are tested for Agent).
+**Thin:** Agent, where play time and the deck went, is still only the Play style section; Start / Stop do nothing in
+the prototype; three tiles (Your agent's cards, Store, Packs) are still render 100's.
+
+**Calls (each has a recommendation; nothing waits on them):**
+1. **S puts the portrait beside the name, not above it** (the sheet's S had no play style line; with it, the column
+   ran past the header at a 191 px unit). *Recommend keep.*
+2. **M always shows the play style with Change, and no "Today" line** (the sheet's M showed Today for Nova, the play
+   style for Wren). The owner's note 6 asks for the style at every size; the day's record is Earned today's and Match
+   history's job, and stays at L here. *Recommend keep.*
+3. **L's full reason keeps to two lines** (the whole sentence in its title) so the six cards keep their tags whole at
+   1280 px. *Recommend keep.*
+4. **Start on Home now that play time is on Agent:** the API takes the minutes at Start (15, 30, 60 or no limit).
+   Recommend Start on Home opens that choice in a small menu over the tile (one more tap), and Agent shows the minutes
+   left and +15 min while it plays. Not built (Start does nothing in the prototype yet). *Recommend yes.*
+
+---
+
 ## 2026-11-29 — Render session 104: step (c) continues, Match history and Earned today from the tile sheet — AWAITING FEEDBACK (three small calls)
 
 **What it delivered.** Two more approved tiles built into the Home from the sheet's own builders

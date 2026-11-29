@@ -34,8 +34,8 @@ export const FACTS = {
   startStop: "Start / Stop",
   todayRecord: "today's wins and losses",
   personality: "its play style (personality): how it plays, from its next match",
-  playTime: "how long it may still play, and adding time",
-  deck: "the deck it plays",
+  playTime: "how long it may still play, and adding time (since render 105 on Agent)",
+  deck: "the deck it plays (since render 105 on Agent)",
   // The ladder tile (Ladder + Rating & form).
   rating: "your rating",
   tier: "your tier",
@@ -122,21 +122,24 @@ export const TILES: TileSpec[] = [
     name: "My agent",
     replaces: ["agent", "live"],
     question: "Is my agent playing right now, and how do I steer it?",
+    // Render 105 (step c, the approved tile sheet): one job, one hero, the portrait in its state ring. Play time
+    // and the deck move to Agent (PAGE_FACTS, the sheet's call 2); today's record stays at L only (Earned today and
+    // Match history carry the day at every size).
     sizes: {
       S: ["agentName", "agentStatus", "startStop", "personality"],
-      M: ["agentName", "agentStatus", "startStop", "todayRecord", "personality", "playTime"],
-      L: ["agentName", "agentStatus", "startStop", "todayRecord", "personality", "playTime", "deck"],
+      M: ["agentName", "agentStatus", "startStop", "personality"],
+      L: ["agentName", "agentStatus", "startStop", "todayRecord", "personality"],
     },
     newPlayer: {
-      S: "Moth Lantern · Ready · Play style: Calculator. [Start]",
-      M: "Ready, not playing yet. Press Start and it joins the ladder's next round; it plays until you stop it or its time runs out.",
-      L: "As M, with the deck (\"Your agent builds its own deck from your cards\") and the six play styles as choices, each in one line, the current one marked: \"It changes how your agent plays, from its next match.\"",
+      S: "The portrait in its green ring, Moth Lantern, \"Ready, not playing yet\", Play style Calculator, and Start.",
+      M: "As S, larger, with \"Press Start: it joins the next round.\" and Change beside the play style.",
+      L: "As M, with the full reason, \"Today: no matches yet\", and the six play styles as six icon cards, Calculator marked current: \"It changes how your agent plays, from its next match.\"",
     },
-    next: { S: "Start / Stop", M: "Start / Stop (then: give it time), change the play style", L: "Start / Stop, choose a play style, pick a deck" },
+    next: { S: "Start / Stop", M: "Start / Stop, change the play style", L: "Start / Stop, choose a play style (play time and the deck: the arrow, Agent)" },
     opens: "match",
     place: "board",
     status: "decided",
-    note: "Owner phase 2: \"the agent tile (My agent + Agent controls)\". Rating moves to Ladder; the agent's name is shown here only. S shows four facts, one over the three-fact rule: the owner asked for the current play style at S (2026-11-27, note 6).",
+    note: "Owner phase 2: \"the agent tile (My agent + Agent controls)\". Rating moves to Ladder; the agent's name is shown here only. S shows four facts, one over the three-fact rule: the owner asked for the current play style at S (2026-11-27, note 6). Render 105 (the approved tile sheet): the portrait in its state ring is the hero; play time and the deck moved to Agent.",
   },
   {
     id: "ladder",
@@ -379,10 +382,12 @@ export const TOP_BAR_FACTS: Fact[] = ["credits"];
 /** Facts that left the Home for the page behind their tile's arrow (the
  * tile sheet's call 2, approved 2026-11-29: one hero per tile, nothing
  * dropped). Each names its page; the page is its one home. */
-export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch">> = {
+export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch" | "agent">> = {
   trend: "results", form: "results", streak: "results", standings: "results", factionWinRate: "results", ratingSettled: "results",
   // Render 104: Match history's per-match rows and Earned today's step list.
   recentMatches: "results", winSchedule: "results",
+  // Render 105: My agent's play time (and its +15 min) and the deck.
+  playTime: "agent", deck: "agent",
   playByPlay: "watch",
 };
 /** A fact at S whose answer a bigger size carries inside another fact (so

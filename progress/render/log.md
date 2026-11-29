@@ -7442,3 +7442,29 @@ What worked: the builders dropped in as render 103's did. What didn't first time
 and the new ring measure first shadowed Collection's own `ring` key in the states check (Collection failed 6 until
 renamed `payRing`). All fixed. Blocked: nothing. Next: My agent.
 
+
+## 2026-11-30 — Render session 105: step (c) continues, My agent
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #214, was "Render:"; no PR open).
+Started from origin/main at 81e2810 (contains #214). owner-feedback.md's 2026-11-30 entry (render 103 and 104's seven
+calls, all as recommended) marked handled: nothing to change; the next step as written.
+
+Built (`render/season1/`): `src/tileSheet.ts` (`agentBody` exported: the portrait sized from the grid's unit, each fact
+with its spec name, the six play styles as icon cards that are the Home's `a.choice` links, Start `data-step="start"`,
+Tune drawn hidden `data-step="tune"`; `AGENT_CSS` shared; the sheet's `agentTile` wraps it); `src/homePage.ts`
+(`FROM_SHEET` gains `agent`; 83 lines of render 88-90's agent CSS removed; a hidden button in `.foot` stays hidden);
+`src/homeSpec.ts` (My agent's facts as approved: M without play time and today, L without the deck; `playTime` and
+`deck` to Agent in `PAGE_FACTS`); `src/homeFacts.ts` (`TICK` exported); `src/agentStates.ts` (session 105);
+`ci/tile-states-check.mjs` (the portrait's ring, the six cards, every tag whole, the sheet's foot button);
+`ci/home-grid-check.mjs` (the sentence-case count knows the sheet tiles' labels); the tests; `HOME_TILES.md`,
+`TILE_SHEET.md`.
+
+Ran it: tests 226 of 226 (render suite 1315 of 1315), typecheck clean; `season1-agent-tile-s105/` 156 PASS;
+`season1-play-style-s105/` 21 PASS; `season1-home-grid-s105/` 182 PASS, 0 FAIL, fit 128 of 128; the other seven states
+sheets and the tile sheet pass; the design review before and after (`season1-step-c-s105/review.md`).
+
+What worked: the play-style flow (render 90) carried over untouched by keeping the Home's link markup inside the
+sheet's cards. What didn't first time: S ran past its header at 191 px; L's card tags were clipped at 191 px (and the
+check excused it); a long name ran sideways at S; "Current" at 4.3:1 in dark; the hidden Tune showed on the states
+sheets; the grid check's spec parser broke on a comment inside `sizes`. All fixed. Blocked: nothing. Next: Your
+agent's cards, then Store and Packs.

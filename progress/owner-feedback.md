@@ -5503,7 +5503,7 @@ Next session: step (c), building the approved tile sheet into the Home two or th
 
 ---
 
-## 2026-11-30 — Owner: render sessions 103 and 104 (step c: Watch live, Ladder, Match history, Earned today): all seven calls as recommended
+## 2026-11-30 — Owner: render sessions 103 and 104 (step c: Watch live, Ladder, Match history, Earned today): all seven calls as recommended (HANDLED 2026-11-30, render session 105: 1-7 kept as built, nothing to change. The next step done as written: step (c) continued with My agent from the approved sheet (`agentBody`), play time and the deck moved to Agent, with the design review before and after, `progress/render/evidence/season1-step-c-s105/review.md`; four small calls at the render checkpoint)
 
 Evidence: `progress/render/evidence/season1-step-c-s103/`, `season1-home-grid-s103/`, `season1-watch-arena-s103/`, `season1-ladder-tile-s103/`, `season1-step-c-s104/`, `season1-home-grid-s104/`, `season1-history-tile-s104/`, `season1-daily-tile-s104/`; the calls in `progress/render/checkpoints.md` (render sessions 103 and 104). The owner: "I love it."
 Render 103:
