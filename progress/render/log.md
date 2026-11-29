@@ -7323,3 +7323,35 @@ S, M and L 11-17 px past their boxes at a 191 px unit, so they moved to the size
 measure 1.9-2.5:1 from the pixels with the tile buttons' exact outline (a 1x sampling question, in the debt). Five
 calls at the render checkpoint. Next: the design-only tile sheet (the owner's order, step b).
 
+
+## 2026-11-29 — Render session 101: the design-only tile sheet (the owner's step (b))
+
+Lane: render (the owner's 2026-11-22 point 7 still holds: every scheduled session is a render session; the last merged
+PR, #210, was "Render:"). Started from origin/main at 9c2f9ed (contains #210). The owner's two latest 2026-11-29
+entries set the work: step (b), a design-only tile sheet, with render 100's calls folded in (call 1: Watch live at L in
+the middle, at M and in the left column, side by side; call 3: Store's hero).
+
+Built (`render/season1/`, nothing in the Home changed): `src/tileSheet.ts` (eight tiles at S / M / L, each around one
+job and one hero: the agent's portrait in a state ring and the play styles as six icon cards; the showcase with
+Season 0's own faces, 1 / 3 / 5 at one card width, paging with a pause, stopping on hover / focus / touch, still under
+reduced motion; the tier ladder as a rail with the agent and its neighbours on it, labels spread; the last result as
+a banner with both portraits and W / L chips; Watch live as stills of the real 3D arena; Earned today as a ring of
+the day's pay steps; Store's Crest pack large with its price and an L shelf at one pack size; Packs as the sealed
+stack with the count on it; the four Watch live boards with their columns measured); `mockup/buildTileSheet.ts`
+(-> `output/tile-sheet.html` and `output/tile-sheet/`); `ci/arena-stills.mjs` (the real arena's tile mode at each box
+the sheet draws it in); `ci/tile-sheet-check.mjs`; `test/tileSheet.test.ts` (13 tests); `TILE_SHEET.md`.
+
+Ran it: `season1/` tests 219 of 219, typecheck clean; the browser check `season1-tile-sheet-s101/check.txt` 37 PASS,
+0 FAIL (fit in both themes for 80 tiles, the showcase rule, the shelf, the pager's dwell / hover / pause / keys /
+reduced motion, the boards' columns, a phone); stills of every section light and dark, and the boards.
+`placements.txt`: board 1 (L in the middle) 4 / 6 / 4, board 2 (M) 4 / 4 / 4 with a 1x2 hole, board 3 (left) 8 / 2 /
+4, board 4 (L at 2x2, landscape) 4 / 4 / 4 with nothing empty: recommended.
+
+What worked: the real arena stills settled call 1 with evidence: the 9:16 frame is about half night, and the 2x2
+landscape frame shows the same board at the same card size. What didn't first time: the shared stylesheet's `.pg`,
+`.row`, `.styles` and `.lad` classes leaked into the sheet's (renamed); the pager's controls sat over the cards (moved
+to the gutter); the Ladder's labels overlapped for a new player (spread with leaders); My agent S spilled 12 px and
+Earned today L 3 px (smaller portrait and ring); Store L's lower half was empty (featured pack on top, the shelf
+under it). Not measured on the sheet: text contrast from the pixels (the design review runs per tile in step (c)).
+Five calls at the render checkpoint. Blocked: nothing. Next: render 102, the hardening pass; then step (c) with the
+owner's marks.
