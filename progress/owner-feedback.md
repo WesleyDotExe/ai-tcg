@@ -5500,3 +5500,19 @@ Evidence: `progress/render/evidence/season1-hardening-s102/` (`review.md`; `pack
 1. **Keep: the opening's status line as the stage's caption** (inside the room's bottom edge, under the dim during a hit, hidden on screen at the summary but still read by screen readers), not a bar fixed to the screen's foot.
 2. **Keep: two weights in the opening, buttons bold (700)** to match the room's headings.
 Next session: step (c), building the approved tile sheet into the Home two or three tiles at a time, starting with Watch live at L 2×2 in the middle (the arena landscape) and the Ladder (S without the tier ladder), each with the design review.
+
+---
+
+## 2026-11-30 — Owner: render sessions 103 and 104 (step c: Watch live, Ladder, Match history, Earned today): all seven calls as recommended
+
+Evidence: `progress/render/evidence/season1-step-c-s103/`, `season1-home-grid-s103/`, `season1-watch-arena-s103/`, `season1-ladder-tile-s103/`, `season1-step-c-s104/`, `season1-home-grid-s104/`, `season1-history-tile-s104/`, `season1-daily-tile-s104/`; the calls in `progress/render/checkpoints.md` (render sessions 103 and 104). The owner: "I love it."
+Render 103:
+1. **Keep: the arena in Watch live is a recorded match standing in** until Season 1's server streams; then the tile shows the featured live match in the same arena.
+2. **Keep: Ladder S and M have no button;** the tile's arrow opens Results (L has Open Results).
+3. **Keep: Watch live's Live badge in the header at every size.**
+4. **Keep: the embedded arena loops** (holds 6 s after the result, then starts again) for the prototype; a live tile moves to the next featured match instead.
+Render 104:
+5. **Keep: Match history M shows five chips (one row);** L keeps twenty.
+6. **Keep: Earned today S puts the next win's pay inside the ring** ("next +5" under "65 of 90").
+7. **Keep: the tally counts what paid nothing apart** ("2 W · 1 L · 3 other").
+Next session: step (c) continues with My agent, then Your agent's cards, Store and Packs, each with the design review.
