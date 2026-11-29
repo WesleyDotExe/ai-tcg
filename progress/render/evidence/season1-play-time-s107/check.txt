@@ -1,0 +1,19 @@
+PASS 1440px, Wren (ready): a line by Start, "Until rewards are done" chosen, then 15 / 30 / 60 min; no "no limit" (Until rewards are done | For 15 min | For 30 min | For 60 min)
+PASS 1440px: the line sits beside or under Start, inside the tile, a 24px target
+PASS 1440px: no "no limit" on the Home
+PASS 1440px: Agent's Play time marks the choice made under Start (30 min), of the four
+PASS 1440px: a choice on Agent is the one under Start back on Home (rewards)
+PASS 1440px, Nova (playing): no choice by Stop
+PASS 1440px, Nova: Agent says what's left ("Plays until today's rewards are done. 5 paid wins left today: 25 credits")
+PASS 390px, Wren (ready): a line by Start, "Until rewards are done" chosen, then 15 / 30 / 60 min; no "no limit" (Until rewards are done | For 15 min | For 30 min | For 60 min)
+PASS 390px: the line sits beside or under Start, inside the tile, a 22px target
+PASS 390px: no "no limit" on the Home
+PASS 390px: Agent's Play time marks the choice made under Start (30 min), of the four
+PASS 390px: a choice on Agent is the one under Start back on Home (rewards)
+PASS 390px, Nova (playing): no choice by Stop
+PASS 390px, Nova: Agent says what's left ("Plays until today's rewards are done. 5 paid wins left today: 25 credits")
+PASS Done for today: every size offers 15 / 30 / 60 min for rating only, 15 chosen, no "until rewards are done" (9 tiles; 15 min, rating only | 30 min, rating only | 60 min, rating only)
+PASS Done for today: the choice sits inside the tile at every size and unit, beside the amber "Done for today" pill
+PASS no page errors
+
+17 PASS, 0 FAIL

@@ -15,7 +15,7 @@ const stills = { L: "a.jpg", M: "b.jpg", W: "c.jpg" };
 const SIZES: Size[] = ["S", "M", "L"];
 
 describe("the showcase rule", () => {
-  it("is 1 at S, 3 at M, 5 at L", () => expect(SHOW_PER).toEqual({ S: 1, M: 3, L: 5 }));
+  it("is 1 at S, 3 at M, 6 at L (owner 2026-11-30: L's sixth slot is a sixth card)", () => expect(SHOW_PER).toEqual({ S: 1, M: 3, L: 6 }));
   it("one card size fits every box: S holds one card's height; M three across; L two rows of three", () => {
     for (const unit of [191, 218, 231]) {
       const w = cardW(unit), h = w * 1.4;

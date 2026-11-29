@@ -7498,3 +7498,31 @@ cut L's play-style tags and ran S past its box; the checks counted the pager's o
 flavour dash as a placeholder; one test typed loosely. All fixed. Blocked: nothing. Next: Store and Packs (one
 session, on the shared pager), and render 107 is the hardening pass.
 
+## 2026-11-30 — Render session 107: the hardening pass; the Card showcase and rating-only play (owner 2026-11-30)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #216, was "Render:"; no PR open).
+Started from origin/main at a77e1f1 (contains #216). Every 5th render session is a hardening pass (102 was the last),
+so: the design review's Part A on the Home and the pack opening, and the two unhandled 2026-11-30 owner entries, which
+change built work to the owner's word (the owner: they go in "with the next session that touches the tile").
+
+Built (`render/season1/`): `src/tileSheet.ts` ("Card showcase"; `SHOW_PER` L 6; `PIN_MAX`; `showcaseCards` pins
+first then the fallback; `cardsOwned` and the header's "49 cards"; L without the set ring and its button, a line about
+pins; the `.cpanel` / `.ringc` CSS removed; a new player's Match history S word 20 px, its line for screen readers);
+`src/playTime.ts` (`RATING_ONLY_CHOICES`, `DEFAULT_RATING_ONLY` 15, `startChoices`, `ratingOnly`); `src/homeFacts.ts`
+(`collection.pinned?`; the Done for today reason); `src/homePage.ts` (Agent's Play time offers the rating-only three
+when done; a kept choice must still be on offer); `src/homeSpec.ts`, `HOME_TILES.md` (the tile's name, question and
+sizes); `src/collectionStates.ts` (two pinned states; the expectations); the checks (`ci/tile-states-check.mjs`
+collection and history, `ci/play-time-check.mjs` the done state, `ci/tile-sheet-check.mjs` the 1 / 3 / 6 rule and a
+board preview's cards by their slots); tests.
+
+Ran it: render suite 1324 of 1324, typecheck clean; grid 182 PASS fit 128/128; showcase states 146 PASS; play time 17;
+agent 156; history 59; ladder 82; store 74; packs 52; daily 64; notif 58; tile sheet 37; play style 21; the design
+review before and after on the Home, the opening's review once (its code unchanged)
+(`progress/render/evidence/season1-hardening-s107/review.md`).
+
+What didn't work first time: L's reason for "Done for today" ran past two lines (shortened); the smaller "No match yet"
+let S's line show and be cut at a phone's unit (now for screen readers only at S); the history check counted that
+hidden line as cut, and the tile sheet's board previews counted a card face's text at CSS zoom 0.4 as a spill (both
+checks now measure what's on screen). A band across the full-page stills is the fixed background in a full-page
+capture, not the page. Blocked: nothing. Next: Store and Packs from the sheet.
+

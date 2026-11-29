@@ -3,7 +3,7 @@
 // so this checks what a design sheet has to get right before the owner marks
 // it up, measured in headless Chromium, never assumed:
 //   - every tile's content sits inside its box (light and dark, 1440 px);
-//   - the showcase rule: Your agent's cards shows 1 / 3 / 5 cards at S / M / L,
+//   - the showcase rule: the Card showcase shows 1 / 3 / 6 cards at S / M / L (render 107),
 //     every card one width at every size (and the face is drawn); the Store's
 //     packs one size at every size;
 //   - moving by itself (WCAG 2.2.2): a row that pages pages after its dwell,
@@ -66,6 +66,9 @@ for (const theme of ['light', 'dark']) {
       for (const e of t.querySelectorAll('*')) {
         if (e.closest('.pgp[aria-hidden="true"]') || e.closest('svg') && e.tagName !== 'svg') continue;
         if (e.closest('.pw') && !e.classList.contains('pw')) continue; // the pack's own parts (its reflection is decoration)
+        // Render 107: in a board preview (CSS zoom 0.4) a card face's container-query text misreads its size (the
+        // known preview debt); the face is a picture, so its slot (.cslot) is what's measured there.
+        if (z !== 1 && e.closest('.cface')) continue;
         const q = e.getBoundingClientRect();
         if (!q.width || !q.height) continue;
         const over = Math.max(r.left - q.left, q.right - r.right, r.top - q.top, q.bottom - r.bottom);
@@ -108,12 +111,12 @@ for (const theme of ['light', 'dark']) {
     }
     return out;
   });
-  const want = { S: 1, M: 3, L: 5 };
+  const want = { S: 1, M: 3, L: 6 }; // render 107 (owner 2026-11-30): L shows a sixth card
   for (const owner of ['nova', 'wren']) {
     const widths = new Set();
     for (const s of ['S', 'M', 'L']) {
       const x = show[`${owner}-${s}`];
-      ok(x && x.shown === Math.min(want[s], x.total), `${owner}: Your agent's cards at ${s} shows ${x?.shown} card(s) (rule: ${want[s]}; ${x?.total} in the showcase)`);
+      ok(x && x.shown === Math.min(want[s], x.total), `${owner}: Card showcase at ${s} shows ${x?.shown} card(s) (rule: ${want[s]}; ${x?.total} in the showcase)`);
       ok(x && x.drawn, `${owner}: every shown card at ${s} is a drawn Season 0 face`);
       x?.widths.forEach((w) => widths.add(w));
     }

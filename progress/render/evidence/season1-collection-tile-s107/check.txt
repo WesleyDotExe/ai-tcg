@@ -1,0 +1,152 @@
+
+=== light ===
+PASS unit 191px, served: S, M and L fit their boxes, nothing spills
+PASS unit 191px, new: S, M and L fit their boxes, nothing spills
+PASS unit 191px, first-pack: S, M and L fit their boxes, nothing spills
+PASS unit 191px, five-factions: S, M and L fit their boxes, nothing spills
+PASS unit 191px, long-names: S, M and L fit their boxes, nothing spills
+PASS unit 191px, pinned-two: S, M and L fit their boxes, nothing spills
+PASS unit 191px, pinned-max: S, M and L fit their boxes, nothing spills
+PASS unit 191px, complete: S, M and L fit their boxes, nothing spills
+PASS unit 218px, served: S, M and L fit their boxes, nothing spills
+PASS unit 218px, new: S, M and L fit their boxes, nothing spills
+PASS unit 218px, first-pack: S, M and L fit their boxes, nothing spills
+PASS unit 218px, five-factions: S, M and L fit their boxes, nothing spills
+PASS unit 218px, long-names: S, M and L fit their boxes, nothing spills
+PASS unit 218px, pinned-two: S, M and L fit their boxes, nothing spills
+PASS unit 218px, pinned-max: S, M and L fit their boxes, nothing spills
+PASS unit 218px, complete: S, M and L fit their boxes, nothing spills
+PASS unit 231px, served: S, M and L fit their boxes, nothing spills
+PASS unit 231px, new: S, M and L fit their boxes, nothing spills
+PASS unit 231px, first-pack: S, M and L fit their boxes, nothing spills
+PASS unit 231px, five-factions: S, M and L fit their boxes, nothing spills
+PASS unit 231px, long-names: S, M and L fit their boxes, nothing spills
+PASS unit 231px, pinned-two: S, M and L fit their boxes, nothing spills
+PASS unit 231px, pinned-max: S, M and L fit their boxes, nothing spills
+PASS unit 231px, complete: S, M and L fit their boxes, nothing spills
+PASS served: the tile is named "Card showcase" at every size
+PASS served: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages; S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages; S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages)
+PASS served, unit 191px: one card width at every size (82.1-82.1 px)
+PASS served, unit 218px: one card width at every size (101.4-101.4 px)
+PASS served, unit 231px: one card width at every size (110.7-110.7 px)
+PASS served: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS served: every shown card is drawn with its printed face (the site's face bundle)
+PASS served: the showcase starts with "Hive Relay" at every size; each card is named (role img), its face a picture
+PASS served: the owner's pins lead, in order (0 of up to 6: none sent)
+PASS served: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS served: the total cards owned in the header at M and L ("49 cards"), none at S
+PASS served: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS served: the pause control and the page count sit inside the showcase
+PASS served: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS new: the tile is named "Card showcase" at every size
+PASS new: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 20, 20 pages; M 3 of 20, 7 pages; L 6 of 20, 4 pages; S 1 of 20, 20 pages; M 3 of 20, 7 pages; L 6 of 20, 4 pages; S 1 of 20, 20 pages; M 3 of 20, 7 pages; L 6 of 20, 4 pages)
+PASS new, unit 191px: one card width at every size (82.1-82.1 px)
+PASS new, unit 218px: one card width at every size (101.4-101.4 px)
+PASS new, unit 231px: one card width at every size (110.7-110.7 px)
+PASS new: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS new: every shown card is drawn with its printed face (the site's face bundle)
+PASS new: the showcase starts with "Hive Mother" at every size; each card is named (role img), its face a picture
+PASS new: the owner's pins lead, in order (0 of up to 6: none sent)
+PASS new: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS new: the total cards owned in the header at M and L ("20 cards"), none at S
+PASS new: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS new: the pause control and the page count sit inside the showcase
+PASS new: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS first-pack: the tile is named "Card showcase" at every size
+PASS first-pack: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 25, 25 pages; M 3 of 25, 9 pages; L 6 of 25, 5 pages; S 1 of 25, 25 pages; M 3 of 25, 9 pages; L 6 of 25, 5 pages; S 1 of 25, 25 pages; M 3 of 25, 9 pages; L 6 of 25, 5 pages)
+PASS first-pack, unit 191px: one card width at every size (82.1-82.1 px)
+PASS first-pack, unit 218px: one card width at every size (101.4-101.4 px)
+PASS first-pack, unit 231px: one card width at every size (110.7-110.7 px)
+PASS first-pack: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS first-pack: every shown card is drawn with its printed face (the site's face bundle)
+PASS first-pack: the showcase starts with "Bad Sector" at every size; each card is named (role img), its face a picture
+PASS first-pack: the owner's pins lead, in order (0 of up to 6: none sent)
+PASS first-pack: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS first-pack: the total cards owned in the header at M and L ("25 cards"), none at S
+PASS first-pack: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS first-pack: the pause control and the page count sit inside the showcase
+PASS first-pack: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS five-factions: the tile is named "Card showcase" at every size
+PASS five-factions: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 54, 54 pages; M 3 of 54, 18 pages; L 6 of 54, 9 pages; S 1 of 54, 54 pages; M 3 of 54, 18 pages; L 6 of 54, 9 pages; S 1 of 54, 54 pages; M 3 of 54, 18 pages; L 6 of 54, 9 pages)
+PASS five-factions, unit 191px: one card width at every size (82.1-82.1 px)
+PASS five-factions, unit 218px: one card width at every size (101.4-101.4 px)
+PASS five-factions, unit 231px: one card width at every size (110.7-110.7 px)
+PASS five-factions: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS five-factions: every shown card is drawn with its printed face (the site's face bundle)
+PASS five-factions: the showcase starts with "Patient Zero" at every size; each card is named (role img), its face a picture
+PASS five-factions: the owner's pins lead, in order (0 of up to 6: none sent)
+PASS five-factions: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS five-factions: the total cards owned in the header at M and L ("54 cards"), none at S
+PASS five-factions: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS five-factions: the pause control and the page count sit inside the showcase
+PASS five-factions: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS long-names: the tile is named "Card showcase" at every size
+PASS long-names: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 5, 5 pages; M 3 of 5, 2 pages; L 5 of 5, 1 page; S 1 of 5, 5 pages; M 3 of 5, 2 pages; L 5 of 5, 1 page; S 1 of 5, 5 pages; M 3 of 5, 2 pages; L 5 of 5, 1 page)
+PASS long-names, unit 191px: one card width at every size (82.1-82.1 px)
+PASS long-names, unit 218px: one card width at every size (101.4-101.4 px)
+PASS long-names, unit 231px: one card width at every size (110.7-110.7 px)
+PASS long-names: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS long-names: every shown card is drawn with its printed face (the site's face bundle)
+PASS long-names: the showcase starts with "Recursive Construct" at every size; each card is named (role img), its face a picture
+PASS long-names: the owner's pins lead, in order (0 of up to 6: none sent)
+PASS long-names: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS long-names: the total cards owned in the header at M and L ("5 cards"), none at S
+PASS long-names: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS long-names: the pause control and the page count sit inside the showcase
+PASS long-names: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS pinned-two: the tile is named "Card showcase" at every size
+PASS pinned-two: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages; S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages; S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages)
+PASS pinned-two, unit 191px: one card width at every size (82.1-82.1 px)
+PASS pinned-two, unit 218px: one card width at every size (101.4-101.4 px)
+PASS pinned-two, unit 231px: one card width at every size (110.7-110.7 px)
+PASS pinned-two: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS pinned-two: every shown card is drawn with its printed face (the site's face bundle)
+PASS pinned-two: the showcase starts with "Spawning Pulse, pinned" at every size; each card is named (role img), its face a picture
+PASS pinned-two: the owner's pins lead, in order (2 of up to 6: Spawning Pulse, Surge Protector)
+PASS pinned-two: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS pinned-two: the total cards owned in the header at M and L ("49 cards"), none at S
+PASS pinned-two: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS pinned-two: the pause control and the page count sit inside the showcase
+PASS pinned-two: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS pinned-max: the tile is named "Card showcase" at every size
+PASS pinned-max: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages; S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages; S 1 of 49, 49 pages; M 3 of 49, 17 pages; L 6 of 49, 9 pages)
+PASS pinned-max, unit 191px: one card width at every size (82.1-82.1 px)
+PASS pinned-max, unit 218px: one card width at every size (101.4-101.4 px)
+PASS pinned-max, unit 231px: one card width at every size (110.7-110.7 px)
+PASS pinned-max: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS pinned-max: every shown card is drawn with its printed face (the site's face bundle)
+PASS pinned-max: the showcase starts with "Shield Relay, pinned" at every size; each card is named (role img), its face a picture
+PASS pinned-max: the owner's pins lead, in order (6 of up to 6: Shield Relay, Signal Drone, Spawning Pulse, Surge Protector, Swarm Surge, Watchtower Relay)
+PASS pinned-max: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS pinned-max: the total cards owned in the header at M and L ("49 cards"), none at S
+PASS pinned-max: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS pinned-max: the pause control and the page count sit inside the showcase
+PASS pinned-max: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS complete: the tile is named "Card showcase" at every size
+PASS complete: the showcase shows 1 / 3 / 6 a page at S / M / L (S 1 of 119, 119 pages; M 3 of 119, 40 pages; L 6 of 119, 20 pages; S 1 of 119, 119 pages; M 3 of 119, 40 pages; L 6 of 119, 20 pages; S 1 of 119, 119 pages; M 3 of 119, 40 pages; L 6 of 119, 20 pages)
+PASS complete, unit 191px: one card width at every size (82.1-82.1 px)
+PASS complete, unit 218px: one card width at every size (101.4-101.4 px)
+PASS complete, unit 231px: one card width at every size (110.7-110.7 px)
+PASS complete: every shown card inside the tile, under the header; the pause control clear of the cards
+PASS complete: every shown card is drawn with its printed face (the site's face bundle)
+PASS complete: the showcase starts with "Hive Relay" at every size; each card is named (role img), its face a picture
+PASS complete: the owner's pins lead, in order (0 of up to 6: none sent)
+PASS complete: a pause button wherever it pages by itself (WCAG 2.2.2), none on one page
+PASS complete: the total cards owned in the header at M and L ("119 cards"), none at S
+PASS complete: no set ring and no button on the tile (L's sixth slot is a card; the arrow opens the binder)
+PASS complete: the pause control and the page count sit inside the showcase
+PASS complete: no filled button (the loop's steps are elsewhere); rare finds and cards by faction are the binder's
+PASS light: no tile is the hero panel (72 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.2:1, bestCards "1/49")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.6:1, bestCards "1/119")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.6:1, bestCards "1/119")
+
+=== dark ===
+PASS dark: no tile is the hero panel (72 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.7:1, bestCards "1/40")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.7:1, bestCards "1/7")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, bestCards "1/7")
+PASS no page errors
+PASS no outside requests
+
+146 PASS, 0 FAIL

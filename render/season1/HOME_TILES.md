@@ -151,8 +151,17 @@ Packs. The art is Season 0's own sealed pack (the one the opening tears). A pack
 more credits it needs instead of a greyed Buy. A Buy never spends credits itself: it opens the Store with that
 purchase ready to confirm (`POST /api/packs/buy { setCode, count }`, 1 to 10, all or none). Render session 91.
 
-### Your agent's cards (Collection + Showcase; named "Collection" until layout C)
-**Question:** Which cards can my agent build its deck from, and what's new?
+### Card showcase (Collection + Showcase; "Collection" until layout C, "Your agent's cards" until render 107)
+**Question:** Which of my cards am I showing off, and how many do I own?
+
+**Owner 2026-11-30 (render 107):** renamed "Card showcase": its job is showing off the owner's chosen cards. The
+owner pins up to six (shown first, in their order); after them the best finish, then rarity, then newest. 1 card at
+S, 3 at M, **6 at L**, every card one size; no set-completion ring (there will be more than one booster set). The
+header at M and L holds the **total cards owned** ("49 cards"); a set's progress belongs in the binder. Lines that
+called it the agent's deck pool are gone. Pins are a Season 1 field (`collection.pinned`, card ids) the owner API
+doesn't send yet.
+
+*The history below is kept as it was.*
 
 **Owner 2026-11-29 (layout C, point 5):** renamed "Your agent's cards"; it says the agent builds its own deck from
 these, and new cards join from its next match (L says it under the count; S and M have no room for the line, so their "?" question says it). Render session 100.

@@ -17,7 +17,7 @@
 import { CARD_REGISTRY } from "@ai-tcg/engine";
 import type { HomeData, OwnerData } from "./homeFacts.js";
 import { from, statesSheet, type StateCase } from "./statesSheet.js";
-import { faceCards, showcaseCards } from "./tileSheet.js";
+import { PIN_MAX, SHOW_PER, cardsOwned, faceCards, showcaseCards } from "./tileSheet.js";
 
 type Held = OwnerData["collection"]["cards"][number];
 
@@ -64,6 +64,21 @@ export function collectionStateCases(data: HomeData): StateCase[] {
       }),
     },
     {
+      // Render 107 (owner 2026-11-30, points 1 and 6): the owner's chosen cards come first, in their order. Two
+      // commons pinned: they lead, ahead of the Glitch and Foil finishes the fallback would show first.
+      id: "pinned-two", name: "Two cards pinned (Season 1's pins; two plain commons ahead of the best finishes)", data: from(nova, (d) => {
+        const plain = d.collection.cards.filter((c) => c.rarity === "Common").slice(-2).map((c) => c.cardId);
+        d.collection.pinned = plain;
+      }),
+    },
+    {
+      // Up to six pins count; a seventh, and a pin the owner no longer holds, are skipped.
+      id: "pinned-max", name: "Eight pins sent: one not held any more, so the first six held lead (Season 1's pins)", data: from(nova, (d) => {
+        const ids = d.collection.cards.slice(-7).map((c) => c.cardId);
+        d.collection.pinned = [ids[0]!, "XX-404", ...ids.slice(1)];
+      }),
+    },
+    {
       id: "complete", name: "The whole set: 124 of 124, every secret and prototype run", data: from(nova, (d) => {
         add(d, [...CARD_REGISTRY.values()].filter((c) => /^(CX|SW|AG|NL|S0)-/.test(c.id)).slice(0, 124).map((c) => held(c.id)));
         const s = set(d); s.base.held = s.base.total; s.secrets.held = s.secrets.total; s.prototypes.runsHeld = s.prototypes.runs;
@@ -72,20 +87,24 @@ export function collectionStateCases(data: HomeData): StateCase[] {
   ];
 }
 
-/** What the drawn tile must agree with (render 106, the showcase): the held count and the set's total, how many
- * cards each size shows on a page (1 / 3 / 5, fewer when fewer are held), how many pages, and the first card's name
- * (the showcase's order: the best finish, the rarity, the newest). */
+/** What the drawn tile must agree with (render 106, the showcase; render 107, the owner's 2026-11-30 decisions): the
+ * total cards owned (the header), how many cards each size shows on a page (1 / 3 / 6, fewer when fewer are held), how
+ * many pages, the first card's name (pins first, then the best finish, the rarity, the newest) and how many lead as
+ * pins (up to six, held ones only). */
 export function collectionExpect(d: OwnerData) {
   const kinds = d.collection.cards.length;
   const show = showcaseCards(d);
-  const base = d.collection.sets[0]!.base;
-  return { held: base.held, total: base.total, s: Math.min(1, kinds), m: Math.min(3, kinds), l: Math.min(5, kinds), pages: { S: kinds, M: Math.ceil(kinds / 3), L: Math.ceil(kinds / 5) }, first: show[0]?.name ?? "", pct: Math.round((100 * base.held) / base.total) };
+  const held = new Set(d.collection.cards.map((c) => c.cardId));
+  const pins = Math.min(PIN_MAX, new Set((d.collection.pinned ?? []).filter((id) => held.has(id))).size);
+  const per = SHOW_PER;
+  return { owned: cardsOwned(d).cards, s: Math.min(per.S, kinds), m: Math.min(per.M, kinds), l: Math.min(per.L, kinds), pages: { S: Math.ceil(kinds / per.S), M: Math.ceil(kinds / per.M), L: Math.ceil(kinds / per.L) }, first: show[0]?.name ?? "", pins, pinNames: show.slice(0, pins).map((c) => c.name) };
 }
 
 export function collectionStatesPage(data: HomeData): string {
   const cases = collectionStateCases(data).map((c) => ({ ...c, expect: collectionExpect(c.data) }));
-  return statesSheet({ tile: "collection", title: "Your agent's cards", session: 106, cases, cards: (c) => faceCards(showcaseCards(c.data)), note: (c) => {
+  return statesSheet({ tile: "collection", title: "Card showcase", session: 107, cases, cards: (c) => faceCards(showcaseCards(c.data)), note: (c) => {
     const s = c.data.collection.sets[0]!;
-    return `${s.base.held} of ${s.base.total} · ${c.data.collection.distinctCards} kinds held · ${c.data.collection.recentPulls.length} packs opened recently · ${c.data.packs.unopened.length} waiting`;
+    const pins = c.data.collection.pinned?.length ? ` · ${c.data.collection.pinned.length} pins sent` : "";
+    return `${cardsOwned(c.data).cards} cards owned (${s.base.held} of ${s.base.total} in the set) · ${c.data.collection.recentPulls.length} packs opened recently · ${c.data.packs.unopened.length} waiting${pins}`;
   } });
 }

@@ -5760,3 +5760,12 @@ Start changes it; Agent's Play time section shows what's left and +15 min). Ran:
 clean; cards states 100 PASS, agent states 156 PASS, play time 15 PASS, grid 182 PASS 0 FAIL fit 128/128; the design
 review before and after (five findings fixed). Full entry in `progress/render/log.md`. Blocked: nothing.
 
+**2026-11-30 — Render session 107 (render lane, the hardening pass).** The design review's Part A on the Season 1
+Home and the pack opening, and the owner's 2026-11-30 decisions on built work: the tile is "Card showcase" (the
+owner's pins first, up to six, then the best finishes; 1 / 3 / 6 at S / M / L, no set ring; the header "49 cards",
+the total owned); "Done for today" offers 15 / 30 / 60 min for rating only. One review major fixed (a new player's
+Match history S on a phone outweighed Start). Ran: render suite 1324 of 1324, typecheck clean; grid 182 PASS fit
+128/128; showcase states 146 PASS; play time 17 PASS; every states sheet and the tile sheet pass
+(`progress/render/evidence/season1-hardening-s107/review.md`). Full entry in `progress/render/log.md`. Blocked:
+nothing.
+

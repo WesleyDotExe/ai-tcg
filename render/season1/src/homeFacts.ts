@@ -66,6 +66,9 @@ export interface OwnerData {
   dailyPack: { waiting: number; cap: number; timeZone: string; nextPackAt: string };
   collection: {
     distinctCards: number;
+    /** Season 1 (owner 2026-11-30, point 6): the card ids the owner pinned to the showcase, in order, up to six. Not
+     * sent by Season 0's owner API; the showcase falls back to the best finishes without it. */
+    pinned?: string[];
     cards: { cardId: string; name: string; rarity: string; faction: string; owned: number; copies: { finish: string }[] }[];
     sets: { base: { held: number; total: number }; secrets: { held: number; total: number }; prototypes: { runsHeld: number; runs: number } }[];
     recentPulls: { cards: { cardId: string; name: string; rarity: string; finish: string }[] }[];
@@ -215,7 +218,7 @@ export function agentState(d: OwnerData): AgentState {
   if (d.play.liveMatch) return { label: "Playing now", tone: "live", why: "A ladder match is on: watch it in Watch live.", short: "Watch it in Watch live.", action: ap.on ? "Stop" : "Start" };
   if (ap.on && al && al.state === "waiting") return { label: "Waiting for a round", tone: "ok", why: "It joins the ladder's next round; its minutes start at its first match.", short: "Its minutes start at its first match.", action: "Stop" };
   if (ap.on) return { label: "Ready", tone: "ok", why: "It joins the ladder's next round.", short: "It joins the next round.", action: "Stop" };
-  if (ap.dailyRewardsMaxed || ap.stopped?.reason === "dailyRewardsMaxed") return { label: "Done for today", tone: "warn", why: "Today's rewards are all earned; it can play again after midnight.", short: "All of today's rewards earned.", action: "Start" };
+  if (ap.dailyRewardsMaxed || ap.stopped?.reason === "dailyRewardsMaxed") return { label: "Done for today", tone: "warn", why: "Today's rewards are all earned. Start plays on for rating only, no credits.", short: "Rewards done; play on for rating.", action: "Start" };
   if ((al && al.state === "done") || ap.stopped?.reason === "timeUp") return { label: "Time's up", tone: "warn", why: "Its play time ran out. Press Start with new minutes to carry on.", short: "Start again with new minutes.", action: "Start" };
   // Season 1 (owner 2026-11-30, call 4): no "no limit"; it plays until today's rewards are done, or the time chosen.
   if (!hasMatches(d)) return { label: "Ready, not playing yet", tone: "ok", why: "Press Start and it joins the ladder's next round; it plays until today's rewards are done, or the time you choose.", short: "Press Start: it joins the next round.", action: "Start" };

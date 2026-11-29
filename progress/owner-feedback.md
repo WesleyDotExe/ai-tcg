@@ -5536,7 +5536,7 @@ Next session: step (c) continues with Your agent's cards (the showcase), then St
 
 ---
 
-## 2026-11-30 — Owner: the showcase is the owner's chosen cards; L's sixth slot is a sixth card, not set completion
+## 2026-11-30 — Owner: the showcase is the owner's chosen cards; L's sixth slot is a sixth card, not set completion (HANDLED 2026-11-30, render session 107: 1 and 2 built: the owner's pins first (`showcaseCards`, `collection.pinned`, a Season 1 field), then the fallback; 1 / 3 / 6 at S / M / L, no set ring, no button on the tile; 3 and 4 answered by the entry below and built there)
 
 Evidence: `progress/render/evidence/season1-collection-tile-s106/` (render session 106, Your agent's cards).
 1. **Decision: owners choose which cards the showcase highlights** (as recorded 2026-11-29: pinned cards first, the fallback after them).
@@ -5546,7 +5546,7 @@ Evidence: `progress/render/evidence/season1-collection-tile-s106/` (render sessi
 
 ---
 
-## 2026-11-30 — Owner: render session 106's calls, the showcase's open points, rating-only play, and the tile's name
+## 2026-11-30 — Owner: render session 106's calls, the showcase's open points, rating-only play, and the tile's name (HANDLED 2026-11-30, render session 107: 1-3 kept as built, nothing to change. 4 built: "Done for today" offers 15 / 30 / 60 min for rating only under Start (15 chosen) and on Agent's Play time, `render/season1/src/playTime.ts` `RATING_ONLY_CHOICES`, checked by `ci/play-time-check.mjs`. 5: the header reads "49 cards" (different cards owned, every set; the copies in its title). 6: `PIN_MAX` 6. 7: renamed "Card showcase" in the tile, the spec (its question "Which of my cards am I showing off, and how many do I own?"), HOME_TILES.md and the checks; L's line no longer calls it the deck pool. Render 107 was the hardening pass as the entry says; Store and Packs next. Evidence `progress/render/evidence/season1-hardening-s107/review.md`)
 
 Answers the "not decided" items in the entry above and in the 2026-11-30 play-time entry. The owner: "Yes to all."
 1. **Keep (render 106, call 1): the showcase's card is 101 px wide at 1440** so S holds a whole card under its name.

@@ -63,7 +63,7 @@ export const FACTS = {
   affordable: "how many packs the credits buy",
   buyPacks: "packs for sale as the hero, pictures with prices and Buy (M: the featured pack; L: the packs on sale as a shelf)",
   // Collection.
-  completion: "set completion (held of total, %)",
+  completion: "set completion (held of total, %); since render 107 (owner 2026-11-30) the Card showcase's header holds the total cards owned instead (\"49 cards\"), a set's progress is the binder's",
   chase: "Secrets and Prototypes found (since render 106 in the binder, Cards & Store)",
   bestCards: "your best cards, drawn large (since render 106 the showcase: the owner's pins, else the best finish, rarity, newest)",
   binder: "the binder by faction (since render 106 in the binder, Cards & Store)",
@@ -232,12 +232,14 @@ export const TILES: TileSpec[] = [
   },
   {
     id: "collection",
-    name: "Your agent's cards",
+    name: "Card showcase",
     replaces: ["collection", "showcase"],
-    question: "Which cards can my agent build its deck from, and what's new?",
-    // Render 106 (step c, the approved tile sheet): one job, one hero, the showcase (Season 0's own card faces, 1 / 3
-    // / 5, one card width at every size, paging by itself with a pause). The count is in the header at M and L; L's
-    // sixth cell is the set's ring and Open the binder. Rare finds and cards by faction move to the binder (PAGE_FACTS).
+    question: "Which of my cards am I showing off, and how many do I own?",
+    // Render 106 (step c, the approved tile sheet): one job, one hero, the showcase (Season 0's own card faces, one card
+    // width at every size, paging by itself with a pause). Render 107 (owner 2026-11-30): renamed "Card showcase"; the
+    // owner's chosen cards (up to six pinned, then the best finishes); 1 / 3 / 6; the header holds the total cards
+    // owned ("49 cards"), not one set's count; no set ring. A set's progress, rare finds and cards by faction are the
+    // binder's (PAGE_FACTS).
     sizes: {
       S: ["bestCards"],
       M: ["completion", "bestCards"],
@@ -245,14 +247,14 @@ export const TILES: TileSpec[] = [
     },
     newPlayer: {
       S: "One card of the starter deck, its best (a Mythic), paging through the 20 with a pause.",
-      M: "\"20/124\" in the header and three starter cards, paging.",
-      L: "As M with five cards, the set's ring (16%) and Open packs in the sixth cell, and \"Starter cards. The 3 packs waiting add more.\"",
+      M: "\"20 cards\" in the header and three starter cards, paging.",
+      L: "As M with six cards, and \"Starter cards for now. The 3 packs waiting add more.\"",
     },
-    next: { S: "Open the binder (the arrow)", M: "Open the binder (the arrow)", L: "Open the binder (or Open packs, when packs wait and none were opened)" },
+    next: { S: "Open the binder (the arrow)", M: "Open the binder (the arrow)", L: "Open the binder (the arrow), where cards are pinned" },
     opens: "collection",
     place: "board",
     status: "decided",
-    note: "Owner observation 17: \"No packs opened yet\" next to 3 waiting packs. Showcase folds in as the M/L best cards; last pulls live in Packs. Render 106 (the approved tile sheet): the showcase is the hero at every size (the owner's showcase rule, 2026-11-29 point 2); rare finds and cards by faction moved to the binder (Cards & Store).",
+    note: "Owner observation 17: \"No packs opened yet\" next to 3 waiting packs. Showcase folds in as the M/L best cards; last pulls live in Packs. Render 106 (the approved tile sheet): the showcase is the hero at every size (the owner's showcase rule, 2026-11-29 point 2); rare finds and cards by faction moved to the binder (Cards & Store). Owner 2026-11-30: the tile is \"Card showcase\", the owner's chosen cards; L shows six cards (no set-completion ring: there will be more than one set); the header shows the total cards owned; an owner pins up to six; Open packs is the Packs tile's.",
   },
   {
     id: "daily",
@@ -391,7 +393,7 @@ export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch" | "agent" | "c
   recentMatches: "results", winSchedule: "results",
   // Render 105: My agent's play time (and its +15 min) and the deck.
   playTime: "agent", deck: "agent",
-  // Render 106: Your agent's cards' rare finds and cards by faction, in the binder.
+  // Render 106: the showcase's rare finds and cards by faction, in the binder.
   chase: "cards", binder: "cards",
   playByPlay: "watch",
 };
