@@ -5398,7 +5398,7 @@ Next session: render 98, the opening rework part two (the reveal).
 
 ---
 
-## 2026-11-29 — Owner: answers to render session 98 (the pack opening's reveal), all 5 as recommended
+## 2026-11-29 — Owner: answers to render session 98 (the pack opening's reveal), all 5 as recommended (READ 2026-11-29, render session 99: 1, 2 and 5 kept as built, nothing to change. 3 (a Season 1 Prototype takeover) and 4 ("Open another" to the next waiting pack, else "Get packs" to the Store) are not built yet: queued for the next session that touches the opening, in `progress/current.md` and `progress/render/quality-debt.md`. The entry's "next session: the Watch live tile" was replaced by the owner's later entry (render 99 the design review; Watch live moves to render 100))
 
 The owner: "It looks great!"
 
@@ -5413,7 +5413,7 @@ Next session: render 99, the Watch live tile in the new Home; the Prototype take
 
 ---
 
-## 2026-11-29 — Owner: two standing design reviews (Practical UI + WCAG every hardening pass; NN/g heuristics at the checkpoint)
+## 2026-11-29 — Owner: two standing design reviews (Practical UI + WCAG every hardening pass; NN/g heuristics at the checkpoint) (STANDING; first run in render session 99: Part A and Part B on the Season 1 Home, `progress/render/evidence/season1-design-review-s99/review.md`, the measure `render/season1/ci/design-review.mjs`. The pack opening's Part A comes with the next hardening pass (render 102), as the checklist's scope says)
 
 From the owner in chat. Written in our own words, naming the public frameworks; no third-party skill files are copied into the repo.
 1. **Standing rule: every render hardening pass runs a UI review** of the Season 1 Home (recommended board, light and dark, a phone) and the pack opening (pick row, tear, reveal, summary), against Adham Dannaway's *Practical UI* checks and WCAG 2.1 AA, and fixes what it finds:
@@ -5427,7 +5427,7 @@ From the owner in chat. Written in our own words, naming the public frameworks; 
 
 ---
 
-## 2026-11-29 — Owner: the design review becomes a checklist; render 99 is a design review-and-fix pass on the Home
+## 2026-11-29 — Owner: the design review becomes a checklist; render 99 is a design review-and-fix pass on the Home (HANDLED 2026-11-29, render session 99: Part A and Part B run on the Home as it stood (Nova and Wren, the recommended board and all S / M / L, light and dark, 1440 px and a phone), before and after stills with squint and greyscale, the check table and the findings in `progress/render/evidence/season1-design-review-s99/review.md`. Fixed: secondary buttons outlined (1.1:1 -> a 3.6-3.9:1 median in light), one filled primary on the board (was up to 6), one font family (labels were monospace), two weights (were 7-9), status pills tinted not outlined, an 11 px floor, prose at 1.45, the arena's name off the arena on a phone (1.83:1), Watch live S past its box at 1280 px, two doubled lines. Five calls (one primary's order, the three buttons beside a headline, 16 px body, the "// HOME" kicker, sentence-case labels) at the render checkpoint; nothing changed an owner decision)
 
 Follows the entry above (two standing design reviews). The owner asked to use the new design principles to make the dashboard better, or at least to follow them.
 1. **Where the rule lives now:** `progress/render/design-review.md` holds the checklist (Part A: the Practical UI + WCAG review; Part B: the NN/g journey review; Part C: cut, defer, absorb, default, demote). `TASKS.md` step 3 points every render hardening pass at it, so it holds however long this file gets.

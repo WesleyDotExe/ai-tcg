@@ -7,6 +7,38 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-29 — Render session 99: the design review on the Season 1 Home — AWAITING FEEDBACK (five small calls)
+
+**Start here:** `render/season1/output/home.html` (Owner Wren, then Nova; Light / Dark; a phone width), or side by side
+in `progress/render/evidence/season1-design-review-s99/`: `before/wren-1440-light.jpg` against
+`after/wren-1440-light.jpg`, the same for `nova-1440-light`, and each one's `-squint` and `-grey` still. The write-up,
+with the check table, the findings and the new player's walk: `review.md` in that folder.
+
+**What changed (nothing an owner decision set):** secondary buttons now have an edge you can see (they were 1.1:1
+against the glass, a blocker); one filled button on the board instead of up to six, the one that most needs you now;
+one font family (the labels were a monospace) and two weights (there were up to nine); status pills are tinted, not
+outlined, so they don't look like the buttons; nothing under 11 px; wrapped sentences at 1.45 line height; on a phone,
+Watch live's arena keeps its near name inside (it had spilled off, white on white); Watch live S fits its box at
+1280 px (it ran 27 px past); two lines that said the same thing twice.
+
+**Measured:** before -> after over eleven screens: 3 -> 1 families, 7-9 -> 2 weights, 3-6 -> 1 filled primary, lowest
+text contrast 1.83 -> 4.53:1, secondary buttons' edge a median of 1.1 -> 3.6-3.9:1 (light) and 1.5 -> 6.3-6.7:1 (dark).
+Every tile still fits its box (166 of 166), every state sheet passes.
+
+**Calls for you (none blocks; recommendations first):**
+1. **One primary on Home, in this order:** start the agent; claim a free pack; open packs; watch. Keep (recommended), or
+   another order? (`after/wren-1440-light.jpg`: Start only; `after/nova-1440-light.jpg`: Claim free pack only.)
+2. **Three tiles put their button beside the headline** (Ladder, Collection, My agent), the rest at the foot. Keep
+   (recommended: Start / Stop acts on the agent named beside it, and Ladder L and Collection L give their foot to the
+   chart and the cards), or move them to the foot?
+3. **16 px body text on the tiles?** They're at 11-14 px; 16 px means fewer facts at each size. Recommended: keep the
+   tiles as they are (with the new 11 px floor) and use 16 px on the pages behind the arrows.
+4. **Cut the "// HOME" kicker** above the greeting? It repeats the nav's current place. Recommended: cut it on Home.
+5. **Labels in sentence case?** ("Play time", "Next tier", "Where the ratings sit"). Recommended: yes, every label, one
+   rule; not changed silently because the uppercase labels are part of mockup B as you picked it.
+
+---
+
 ## 2026-11-28 — Render session 98: the pack opening's reveal (phase 3, the opening rework, part two) — AWAITING FEEDBACK (five small calls)
 
 **Start here:** `render/season1/output/pack-pick.html?best=gold`: tap the middle pack, tear it, then tap (or press

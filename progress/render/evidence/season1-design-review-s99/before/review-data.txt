@@ -1,0 +1,134 @@
+
+=== nova-1440-light ===
+  families: -apple-system 71%, system-ui 19%, ui-monospace 10%
+  weights: 400 46%, 700 29%, 600 8%, 750 8%, 650 5%, 800 3%, 850 2%, 900 0% (8 in use)
+  sizes (most text first): 12.5px 21%, 13px 19%, 11.5px 13%, 14px 11%, 12px 10%, 10.5px 10%, 13.5px 7%, 14.5px 3%; under 12 px 26%, under 14 px 82%
+  uppercase runs: 20, longest 16 chars ("Cards by faction", collection)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 3 runs, line height 1.30-1.30, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.09-3.29, median 1.12), 6 under 3:1: ladder "Open Stats" (edge) 1.09; history "All matches" (edge) 1.09; store "See the whole Store" (edge) 1.09; collection "Open the binder" (edge) 1.12; notif "Open the latest" (edge) 1.13; agent "Stop" (edge) 1.13
+  filled primary buttons on the board: 3 (watch "Full screen", daily "Claim free pack", packs "Open a pack")
+  text contrast (pixels): lowest 4.71 (form "W"); tiles under 4.5:1: none
+
+=== nova-phone-light ===
+  families: system-ui 53%, -apple-system 43%, ui-monospace 4%
+  weights: 700 32%, 750 23%, 600 14%, 650 14%, 800 6%, 400 6%, 850 5% (7 in use)
+  sizes (most text first): 12.5px 31%, 13px 16%, 12px 13%, 14px 9%, 10.5px 8%, 11px 6%, 22px 4%, 11.5px 4%; under 12 px 18%, under 14 px 81%
+  uppercase runs: 3, longest 10 chars ("Play style", agent)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.08-1.40, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.10-3.13, median 1.13), 7 under 3:1: history "Open the last match" (edge) 1.10; notif "Open the latest" (edge) 1.10; collection "Open Collection" (edge) 1.12; agent "Stop" (edge) 1.13; store "Buy a pack" (edge) 1.14; ladder "Open Stats" (edge) 1.14; watch "Full screen" (fill) 2.57
+  filled primary buttons on the board: 3 (watch "Full screen", daily "Claim free pack", packs "Open a pack")
+  text contrast (pixels): lowest 4.82 (liveMatch "Hive Courier"); tiles under 4.5:1: none
+
+=== nova-1440-dark ===
+  families: -apple-system 71%, system-ui 19%, ui-monospace 10%
+  weights: 400 46%, 700 29%, 600 8%, 750 8%, 650 5%, 800 3%, 850 2%, 900 0% (8 in use)
+  sizes (most text first): 12.5px 21%, 13px 19%, 11.5px 13%, 14px 11%, 12px 10%, 10.5px 10%, 13.5px 7%, 14.5px 3%; under 12 px 26%, under 14 px 82%
+  uppercase runs: 20, longest 16 chars ("Cards by faction", collection)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 3 runs, line height 1.30-1.30, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.49-3.70, median 1.52), 6 under 3:1: agent "Stop" (edge) 1.49; history "All matches" (edge) 1.51; ladder "Open Stats" (edge) 1.51; store "See the whole Store" (edge) 1.52; notif "Open the latest" (edge) 1.53; collection "Open the binder" (edge) 1.53
+  filled primary buttons on the board: 3 (watch "Full screen", daily "Claim free pack", packs "Open a pack")
+  text contrast (pixels): lowest 5.08 (standings "1,774"); tiles under 4.5:1: none
+
+=== nova-phone-dark ===
+  families: system-ui 53%, -apple-system 43%, ui-monospace 4%
+  weights: 700 32%, 750 23%, 600 14%, 650 14%, 800 6%, 400 6%, 850 5% (7 in use)
+  sizes (most text first): 12.5px 31%, 13px 16%, 12px 13%, 14px 9%, 10.5px 8%, 11px 6%, 22px 4%, 11.5px 4%; under 12 px 18%, under 14 px 81%
+  uppercase runs: 3, longest 10 chars ("Play style", agent)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.08-1.40, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.46-3.65, median 1.52), 6 under 3:1: agent "Stop" (edge) 1.46; notif "Open the latest" (edge) 1.51; ladder "Open Stats" (edge) 1.51; store "Buy a pack" (edge) 1.52; history "Open the last match" (edge) 1.52; collection "Open Collection" (edge) 1.53
+  filled primary buttons on the board: 3 (watch "Full screen", daily "Claim free pack", packs "Open a pack")
+  text contrast (pixels): lowest 5.64 (agentStatus "Playing now"); tiles under 4.5:1: none
+
+=== wren-1440-light ===
+  families: -apple-system 75%, system-ui 16%, ui-monospace 10%
+  weights: 400 51%, 700 25%, 750 9%, 600 7%, 650 4%, 800 2%, 850 1% (7 in use)
+  sizes (most text first): 12.5px 35%, 11.5px 11%, 10.5px 10%, 14px 10%, 13px 10%, 12px 6%, 13.5px 5%, 11px 5%; under 12 px 29%, under 14 px 84%
+  uppercase runs: 20, longest 21 chars ("Where the ratings sit", ladder)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 6 runs, line height 1.15-1.40, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.09-3.29, median 1.11), 4 under 3:1: store "See the whole Store" (edge) 1.09; ladder "How placement works" (edge) 1.10; collection "Open the binder" (edge) 1.11; notif "Open the latest" (edge) 1.13
+  filled primary buttons on the board: 5 (agent "Start", watch "Full screen", daily "Claim free pack", packs "Open a pack", history "Start your agent")
+  text contrast (pixels): lowest 4.96 (liveMatch "Hive Courier"); tiles under 4.5:1: none
+
+=== wren-phone-light ===
+  families: -apple-system 51%, system-ui 45%, ui-monospace 4%
+  weights: 700 28%, 400 22%, 750 21%, 600 9%, 650 9%, 800 7%, 850 4% (7 in use)
+  sizes (most text first): 12.5px 45%, 13px 14%, 14px 8%, 12px 8%, 10.5px 7%, 11.5px 6%, 11px 5%, 22px 3%; under 12 px 17%, under 14 px 83%
+  uppercase runs: 3, longest 10 chars ("Play style", agent)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 6 runs, line height 1.08-1.40, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.10-3.13, median 1.14), 3 under 3:1: notif "Open the latest" (edge) 1.10; store "How to earn credits" (edge) 1.14; ladder "How placement works" (edge) 1.14
+  filled primary buttons on the board: 6 (agent "Start", watch "Full screen", daily "Claim free pack", collection "Open packs", packs "Open a pack", history "Start your agent")
+  text contrast (pixels): lowest 1.83 (liveArena "Vector Halcyon"); tiles under 4.5:1: watch M 1.83 liveArena "Vector Halcyon"
+
+=== wren-1440-dark ===
+  families: -apple-system 75%, system-ui 16%, ui-monospace 10%
+  weights: 400 51%, 700 25%, 750 9%, 600 7%, 650 4%, 800 2%, 850 1% (7 in use)
+  sizes (most text first): 12.5px 35%, 11.5px 11%, 10.5px 10%, 14px 10%, 13px 10%, 12px 6%, 13.5px 5%, 11px 5%; under 12 px 29%, under 14 px 84%
+  uppercase runs: 20, longest 21 chars ("Where the ratings sit", ladder)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 6 runs, line height 1.15-1.40, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.52-3.70, median 1.53), 4 under 3:1: store "See the whole Store" (edge) 1.52; ladder "How placement works" (edge) 1.53; notif "Open the latest" (edge) 1.53; collection "Open the binder" (edge) 1.53
+  filled primary buttons on the board: 5 (agent "Start", watch "Full screen", daily "Claim free pack", packs "Open a pack", history "Start your agent")
+  text contrast (pixels): lowest 5.46 (personality "Current"); tiles under 4.5:1: none
+
+=== wren-phone-dark ===
+  families: -apple-system 51%, system-ui 45%, ui-monospace 4%
+  weights: 700 28%, 400 22%, 750 21%, 600 9%, 650 9%, 800 7%, 850 4% (7 in use)
+  sizes (most text first): 12.5px 45%, 13px 14%, 14px 8%, 12px 8%, 10.5px 7%, 11.5px 6%, 11px 5%, 22px 3%; under 12 px 17%, under 14 px 83%
+  uppercase runs: 3, longest 10 chars ("Play style", agent)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 6 runs, line height 1.08-1.40, median 1.30
+  controls' edge against the glass: 33 measured (secondary edges 1.51-3.65, median 1.54), 3 under 3:1: notif "Open the latest" (edge) 1.51; store "How to earn credits" (edge) 1.54; ladder "How placement works" (edge) 1.54
+  filled primary buttons on the board: 6 (agent "Start", watch "Full screen", daily "Claim free pack", collection "Open packs", packs "Open a pack", history "Start your agent")
+  text contrast (pixels): lowest 5.93 (freePack "Free pack ready"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-S ===
+  families: -apple-system 50%, system-ui 46%, ui-monospace 5%
+  weights: 700 28%, 750 20%, 400 19%, 600 12%, 650 11%, 800 5%, 850 4% (7 in use)
+  sizes (most text first): 14px 27%, 12.5px 26%, 13px 19%, 12px 7%, 11px 6%, 26px 4%, 11.5px 3%, 10.5px 2%; under 12 px 11%, under 14 px 65%
+  uppercase runs: 3, longest 10 chars ("Play style", agent)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 2 runs, line height 1.30-1.40, median 1.40
+  controls' edge against the glass: 34 measured (secondary edges 1.09-3.29, median 1.11), 6 under 3:1: store "Buy a pack" (edge) 1.09; notif "Open the latest" (edge) 1.10; collection "Open Collection" (edge) 1.10; history "Open the last match" (edge) 1.11; ladder "Open Stats" (edge) 1.14; agent "Stop" (edge) 1.14
+  filled primary buttons on the board: 3 (watch "Watch", packs "Open a pack", daily "Claim free pack")
+  text contrast (pixels): lowest 4.95 (liveMatch "Hive Courier"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-M ===
+  families: -apple-system 68%, system-ui 24%, ui-monospace 8%
+  weights: 400 35%, 700 33%, 600 10%, 750 10%, 650 5%, 800 4%, 850 2%, 900 0% (8 in use)
+  sizes (most text first): 12.5px 36%, 11.5px 15%, 14px 9%, 12px 9%, 13px 8%, 10.5px 7%, 14.5px 7%, 11px 3%; under 12 px 26%, under 14 px 80%
+  uppercase runs: 12, longest 11 chars ("Today's pay", daily)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 5 runs, line height 1.08-1.40, median 1.30
+  controls' edge against the glass: 34 measured (secondary edges 1.09-3.29, median 1.12), 6 under 3:1: notif "Mark all read" (edge) 1.09; collection "Open Collection" (edge) 1.09; store "See the whole Store" (edge) 1.10; ladder "Open Stats" (edge) 1.12; history "All matches" (edge) 1.13; agent "Stop" (edge) 1.14
+  filled primary buttons on the board: 3 (watch "Full screen", packs "Open a pack", daily "Claim free pack")
+  text contrast (pixels): lowest 4.53 (form "W"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-L ===
+  families: -apple-system 80%, system-ui 11%, ui-monospace 9%
+  weights: 400 56%, 700 28%, 600 6%, 750 4%, 650 3%, 800 2%, 850 1%, 900 0% (8 in use)
+  sizes (most text first): 12.5px 27%, 11.5px 18%, 12px 13%, 14px 13%, 13px 10%, 10.5px 8%, 13.5px 4%, 14.5px 3%; under 12 px 29%, under 14 px 83%
+  uppercase runs: 30, longest 16 chars ("Cards by faction", collection)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 6 runs, line height 1.30-1.40, median 1.40
+  controls' edge against the glass: 34 measured (secondary edges 1.09-3.29, median 1.10), 6 under 3:1: ladder "Open Stats" (edge) 1.09; history "All matches" (edge) 1.09; notif "Mark all read" (edge) 1.09; collection "Open the binder" (edge) 1.10; store "See the whole Store" (edge) 1.10; agent "Stop" (edge) 1.13
+  filled primary buttons on the board: 3 (watch "Full screen", packs "Open a pack", daily "Claim free pack")
+  text contrast (pixels): lowest 4.74 (form "W"); tiles under 4.5:1: none
+
+=== summary ===
+nova-1440-light              weights 8  families -apple-system/system-ui/ui-monospace  <12px 26%  <14px 82%  longest caps 16  black 0  controls<3:1 6  text min 4.71  primaries 3
+nova-phone-light             weights 7  families system-ui/-apple-system/ui-monospace  <12px 18%  <14px 81%  longest caps 10  black 0  controls<3:1 7  text min 4.82  primaries 3
+nova-1440-dark               weights 8  families -apple-system/system-ui/ui-monospace  <12px 26%  <14px 82%  longest caps 16  black 0  controls<3:1 6  text min 5.08  primaries 3
+nova-phone-dark              weights 7  families system-ui/-apple-system/ui-monospace  <12px 18%  <14px 81%  longest caps 10  black 0  controls<3:1 6  text min 5.64  primaries 3
+wren-1440-light              weights 7  families -apple-system/system-ui/ui-monospace  <12px 29%  <14px 84%  longest caps 21  black 0  controls<3:1 4  text min 4.96  primaries 5
+wren-phone-light             weights 7  families -apple-system/system-ui/ui-monospace  <12px 17%  <14px 83%  longest caps 10  black 0  controls<3:1 3  text min 1.83  primaries 6
+wren-1440-dark               weights 7  families -apple-system/system-ui/ui-monospace  <12px 29%  <14px 84%  longest caps 21  black 0  controls<3:1 4  text min 5.46  primaries 5
+wren-phone-dark              weights 7  families -apple-system/system-ui/ui-monospace  <12px 17%  <14px 83%  longest caps 10  black 0  controls<3:1 3  text min 5.93  primaries 6
+nova-1440-light-all-S        weights 7  families -apple-system/system-ui/ui-monospace  <12px 11%  <14px 65%  longest caps 10  black 0  controls<3:1 6  text min 4.95  primaries 3
+nova-1440-light-all-M        weights 8  families -apple-system/system-ui/ui-monospace  <12px 26%  <14px 80%  longest caps 11  black 0  controls<3:1 6  text min 4.53  primaries 3
+nova-1440-light-all-L        weights 8  families -apple-system/system-ui/ui-monospace  <12px 29%  <14px 83%  longest caps 16  black 0  controls<3:1 6  text min 4.74  primaries 3

@@ -7256,3 +7256,44 @@ counted flashes for Gold, Zero-Day and the Prototype. Details in `flash/summary*
 requests themselves); Season 0's face bundle reused as is. **Thin:** render/quality-debt.md (Season 0's cards, no
 Prototype takeover, synthesised sound, headless only). **Blocked:** nothing; five small calls at the render
 checkpoint. **Next:** render 99, the Watch live tile in the new Home.
+
+---
+
+## 2026-11-29 — Render session 99: the design review on the Season 1 Home (Part A and Part B, review and fix)
+
+**Lane:** render. The last merged PR (#208) is a render PR, which by TASKS.md's alternation would make this a game
+session, but the owner's 2026-11-22 point 7 runs the scheduled sessions on the render lane only, and the owner's newest
+entry (2026-11-29) names this session: "render 99 is a design review-and-fix pass on the Season 1 Home". No open render
+PR. Started from origin/main at 2cc8812, which contains #208.
+
+**Built:** `render/season1/ci/design-review.mjs` (new): the review's evidence for eleven screens (Nova and Wren, the
+recommended board, light and dark, 1440 px and a phone; Nova's board at all S / M / L): the screenshot, a squint
+(blurred 7 px) and a greyscale still; the type as computed (families, weights, sizes, uppercase, black, centring, line
+height); each control's edge or glyph against the glass from the pixels; text contrast; the count of filled primaries.
+Run on main (`before/`) and on this branch (`after/`) in `progress/render/evidence/season1-design-review-s99/`, with
+`review.md` (the check table, eleven findings, Part B's walk, five calls). Fixes, all in the Home's CSS and two lines:
+- secondary buttons get a 1.5 px edge (`--edge`, 62% ink): 1.1:1 against the glass -> a 3.6-3.9:1 median (light),
+  6.3-6.7:1 (dark); the play-style choices the same edge;
+- one filled primary on the board (`ONE_PRIMARY_JS` in `homePage.ts`, run on every draw; order My agent, Daily
+  rewards, Packs, Collection, Match history, Watch live, the rest): Wren's five (six on a phone) and Nova's three -> 1;
+- one family (the labels were monospace) and two weights (400 / 700; were 7-9; `b` pinned to 700);
+- status pills tinted, not outlined (they would have read as the newly outlined buttons);
+- an 11 px floor for interface text (labels, chips, chart labels, column names, "Current", the free-pack slots);
+- prose at line height 1.45 (one-line metadata keeps its own; Daily rewards and Collection M at 191 px keep 1.3);
+- the arena's turn line on one line on a phone (its near name had spilled off the arena, 1.83:1);
+- Watch live S's sides as name + health on one line (it ran 27 px past its box at 1280 px, a size the grid check
+  never measured);
+- Match history's doubled new-player line at M / L, and the Store's 0-credit line back to the spec's words.
+
+**Ran it:** the review: before 3 families, 7-9 weights, 3-6 primaries, lowest text 1.83:1; after 1, 2, 1, 4.53:1.
+Grid check `season1-home-grid-s99/` 177 PASS, 0 FAIL, 1 OPEN (Music L, waiting on owner), fit 166 of 166, no spill.
+State sheets: agent 104, ladder 115, store 74, packs 52, collection 46, daily 58, notif 58, history 59 PASS (0 FAIL;
+the first run caught Match history M's column names running sideways 2 px in uppercase and Daily rewards past its box
+at 191 px: both fixed); play style 21 PASS; mockup check 68 PASS. Tests: season1 202 of 202 (new
+`test/designReview.test.ts`), the render suite 1291 of 1291, typecheck clean.
+
+**Worked:** measuring the type from the computed styles turned "lots of weights" into a number to drive to 2. The state
+sheets caught what the Home's own board didn't. **Thin:** the tiles' body text is still 11-14 px (a call), and three
+buttons sample just under 3:1 at 1x on the lightest glass (a 1.5 px line at a fractional y); the pack opening's Part A
+waits for the next hardening pass. **Blocked:** nothing; five calls at the render checkpoint. **Next:** render 100, the
+Watch live tile in the new Home.

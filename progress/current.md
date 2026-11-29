@@ -110,6 +110,15 @@ flashing and reduced motion throughout. Fixed the flash sampler's clock (the pag
 frames). `season1-pack-reveal-s98/check.txt` 37 PASS; the sampler's whole-opening runs in `.../flash/`. Five small
 calls at the render checkpoint. **The opening rework (both parts) is done.**
 
+**Render session 99 (the design review on the Season 1 Home, owner 2026-11-29, 2026-11-29):** the owner's checklist
+(`progress/render/design-review.md`) Part A and Part B on the Home, with a new measure (`render/season1/ci/design-review.mjs`:
+stills, squint and greyscale, the computed type, controls' edges and text contrast from the pixels, the primaries
+count) run before and after (`progress/render/evidence/season1-design-review-s99/`, `review.md`). Fixed: secondary
+buttons outlined (1.1:1 -> a 3.6-3.9:1 median), one filled primary on the board (`ONE_PRIMARY_JS`), one family, two
+weights, status pills tinted, an 11 px floor, prose at 1.45, the arena's name on a phone, Watch live S at 1280 px, two
+doubled lines. Grid check `season1-home-grid-s99/` 177 PASS, fit 166 of 166; every state sheet passes. Five calls at
+the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -157,13 +166,17 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (answers to render 98's five calls may be there).
+as step 0 says. Read owner-feedback.md (answers to render 99's five calls may be there).
 
-Next: **render 99, the Watch live tile in the new Home** (the owner's plan, phase 3's next item after the opening
-rework; the 2026-11-22 entry's point 13: the actual arena playing, 9:16 at M and L, basic info at S, on the Season 1
-arena prototype in `render/season1/`). Keep `ci/pack-reveal-check.mjs` (37 PASS), `ci/pack-tear-check.mjs` (75 PASS)
+Next: **render 100, the Watch live tile in the new Home** (the owner moved it from 99 to 100 on 2026-11-29; phase 3's
+next item; the 2026-11-22 entry's point 13: the actual arena playing, 9:16 at M and L, basic info at S, on the Season 1
+arena prototype in `render/season1/`). Keep render 99's design-review rules on it: one family, 400 / 700, nothing
+under 11 px, secondary buttons outlined, one primary on the board (`ONE_PRIMARY_JS`'s order), and run
+`ci/design-review.mjs` before and after. Also waiting for the next session that touches the opening (owner 2026-11-29,
+answers to render 98): a Season 1 Prototype takeover within the flash budget (point 3, added to the sampler's runs),
+and "Open another" to the next waiting pack, else "Get packs" to the Store (point 4). Keep `ci/pack-reveal-check.mjs` (37 PASS), `ci/pack-tear-check.mjs` (75 PASS)
 and the sampler's `open=` runs green if the pack page is touched. Then new-player states for every tile, then the
-phase 3 checkpoint. Render 102 is the next hardening pass (candidates: re-run Season 0's flash audit under the fixed
+phase 3 checkpoint. Render 102 is the next hardening pass: it runs the design review's Part A on the Home and the pack opening (the owner's standing rule; `ci/design-review.mjs` covers the Home, the opening needs its own stills); other candidates: re-run Season 0's flash audit under the fixed
 sampler clock; the Prototype's takeover if the owner wants one). Phase 1's step 6 (the music spec) is still open. A
 call only the owner can make goes in the notes as "waiting on owner" and the session moves on.
 
