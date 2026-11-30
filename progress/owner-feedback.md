@@ -5579,3 +5579,16 @@ Evidence: the owner's marked screenshot of the Home (Ladder L, the empty area un
 4. **Decision: Mythic is the top rank:** one emblem, no steps, no further tiers. The ladder position shows as it does for every tier ("#1 of 2 ranked").
 5. **Scope:** the emblem, its pips and the ring are render work for the next session that touches the Ladder. The steps are a Season 1 ladder rule; the server side waits for Season 1's server. Season 0 is not changed mid-season.
 6. **Not decided:** a permanent badge for a season's best tier, and a soft reset between seasons (both suggested to the owner).
+
+---
+
+## 2026-11-30 — Owner: the tier ladder graphic should feel like a ladder, not a chart (with the emblem)
+
+Follows the entry above (the tier emblem). The owner: the tier ladder bar (Ladder M and L) is missing something. Approved, for the same session that builds the emblem:
+1. **Decision: the tiers read as levels.** Tiers below the player's are solid and lit; the current tier glows brightest; tiers above are dimmed glass with a faint outline. Thin gaps between tiers, like rungs.
+2. **Decision: the player is the obvious thing on it:** the agent's small portrait in its ring (as on My agent) with "You · 1,774" beside it, in place of the dot. Other agents stay small dots with their names.
+3. **Decision: each tier below Mythic shows its three steps** as two faint tick lines splitting it into thirds (matching the emblem's pips).
+4. **Decision: this week's move is drawn:** a faint ghost marker where the player was a week ago and a short arrow to where they are now (green up, red down; the arrow's direction and the "This week" number carry it too, not the colour alone).
+5. **Decision: small tier emblems at each level in place of the text labels** (the six emblems from the entry above, small; the tier's name stays in their accessible names).
+6. **Not doing: zooming in on the player's tier only.** The bar's job is the whole climb; the emblem covers the player's tier.
+Together with the emblem, Ladder L is one picture: the emblem says what the player has earned, the ladder where it sits in the climb. Run the design review (contrast of the dimmed tiers, nothing by colour alone) on it.
