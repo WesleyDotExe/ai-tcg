@@ -5567,3 +5567,15 @@ Evidence: `progress/render/evidence/season1-hardening-s107/` and the s107 states
 2. **Keep: no pin mark on a pinned card's face** (screen readers hear ", pinned"; pins are made and shown in the binder).
 3. **Keep: "49 cards" counts different cards, not copies** (the copies in the header's title).
 Next session: render 108, Store and Packs from the approved tile sheet, completing the Home's eight tiles.
+
+---
+
+## 2026-11-30 — Owner: a tier emblem on the Ladder; three steps per tier; Mythic is the top
+
+Evidence: the owner's marked screenshot of the Home (Ladder L, the empty area under the rating and beside the tier ladder, circled). The owner: that blank area could be an award showing the current level (Platinum); a badge for each level; as you progress each level has 3 steps; Mythic is just the top rank with no further tiers.
+1. **Decision: Ladder L gets a tier emblem in that empty area.** It **replaces the "Platinum" label** (one mark of the tier, not two). A ring around the emblem shows the progress to the next step, absorbing the "Next: 26 to Diamond" line (the number stays as small text under it). At L only for now (M keeps the coloured ladder; S stays the plain numbers the owner chose). A player still placing sees the emblem dimmed and outlined with the placement count.
+2. **Decision: six emblems, one per tier** (Bronze, Silver, Gold, Platinum, Diamond, Mythic), each a step up in the Home's neon-glass look, drawn in code now (no outside service); the January art plan may replace them with commissioned artwork later.
+3. **Decision: three steps in every tier below Mythic, numbered upwards** (the owner's example: Silver 2, then Silver 3, then Gold 1), shown as **one, two or three pips on the tier's emblem** (not a separate badge per step). The steps split each tier's rating band into thirds; you move with your rating (no promotion matches).
+4. **Decision: Mythic is the top rank:** one emblem, no steps, no further tiers. The ladder position shows as it does for every tier ("#1 of 2 ranked").
+5. **Scope:** the emblem, its pips and the ring are render work for the next session that touches the Ladder. The steps are a Season 1 ladder rule; the server side waits for Season 1's server. Season 0 is not changed mid-season.
+6. **Not decided:** a permanent badge for a season's best tier, and a soft reset between seasons (both suggested to the owner).
