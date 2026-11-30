@@ -7,6 +7,18 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## Step (c) finished (session 108): Packs, the Store's packs larger
+
+Session 108 built Packs from the sheet and the Store's larger packs (`progress/render/evidence/season1-step-c-s108/review.md`).
+What falls short:
+- **The pick row the Packs tile opens is the prototype:** seven identical Crest packs, not the owner's own count or
+  their Season 0 wrapper; a real pick row reads `packs.unopened`.
+- **Store L has an empty band under the shelf** (about 90 px at 1440, call 1), and **Store S's band** is still OPEN in
+  the grid check's fill measure (51%), unchanged by the owner's word on the Store's layout.
+- **The Ladder's tier emblem and the ladder as levels** (two owner entries, 2026-11-30) are not built yet: next.
+- **The sheet's own Store drawing is now a record only** (the Home keeps render 91's layout); the sheet and the Home
+  differ on that one tile on purpose.
+
 ## The hardening pass (session 107): the Card showcase, rating-only play, Part A
 
 Session 107 ran Part A on the Home and the opening and built the owner's 2026-11-30 decisions
@@ -20,7 +32,7 @@ Session 107 ran Part A on the Home and the opening and built the owner's 2026-11
 - **Tile text is still 11-14 px** (the owner's C3 at render 99) and the opening's summary chips 10-11 px.
 - **The full-page stills show a band** where the fixed background stops in the capture; a real screen doesn't, but
   every review's stills carry it (a viewport-by-viewport capture would remove it).
-- **Two of the eight board tiles are still render 100's**: Store and Packs (next session).
+- (Session 108: Store and Packs built; the line above.)
 
 ## Step (c) continues (session 106): Your agent's cards; Start's play time
 

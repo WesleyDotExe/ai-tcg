@@ -7526,3 +7526,31 @@ hidden line as cut, and the tile sheet's board previews counted a card face's te
 checks now measure what's on screen). A band across the full-page stills is the fixed background in a full-page
 capture, not the page. Blocked: nothing. Next: Store and Packs from the sheet.
 
+## 2026-11-30 — Render session 108: step (c) finished, Packs from the tile sheet; the Store's packs larger (owner 2026-11-30)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds: every scheduled session is render-lane; the last merged PR,
+#217, was "Render:"; no PR open). Started from origin/main at 4d9f8af (contains #217). owner-feedback.md: render 107's
+three calls kept as built; the Store entry (layout kept, packs larger) built; the two Ladder entries (the tier emblem,
+the ladder as levels) are for the next session that touches the Ladder.
+
+Built (`render/season1/`): `src/pager.ts` (new: `pager` and `PAUSE_BTN` moved out of `tileSheet.ts`, shared by the
+Card showcase and the Store's shelf); `src/tileSheet.ts` (`packsBody`, `PACKS_CSS`, `packGuarantees`, `PICK_ROW`; the
+sheet's Packs tile wraps the same builder; the old Packs CSS out of the sheet's own CSS; `TILE_NOTES` for Store and
+Packs); `src/homeFacts.ts` (`PACK_W` / `PACK_INSET` from the grid's unit; `sealedPack` takes a CSS width; `packBuy`
+draws every pack at `--pkw`; `buyPacks` L on the pager, `SHELF_L` 2, `L_OFFERS` gone; the shelf CSS); `src/homePage.ts`
+(`FROM_SHEET` gains `packs`; `PACKS_CSS` in; render 91's Packs CSS out); `src/homeSpec.ts` (Packs M without the
+guarantee, `lastPulls` to the binder); `HOME_TILES.md`; `ci/tile-states-check.mjs` (store and packs at session 108:
+one pack width, fill, wholeness, the shelf's pages; the stack, its count, the pick row, the meters, one button); tests.
+
+Ran it: render suite 1327 of 1327 (season1 238), typecheck clean; packs states 94 PASS; store states
+116 PASS; grid 182 PASS 0 FAIL fit 128/128; agent 156, showcase 146, daily 64, history 59, ladder 82, notif 58, tile
+sheet 37, play style 21, play time 17, Watch live 24; the design review before and after
+(`progress/render/evidence/season1-step-c-s108/review.md`).
+
+What didn't work first time: L's packs filled under 60% of a stretched picture (the picture is now sized to the fan);
+the badge's coral read 2.6:1 under white (deepened to 5.35:1); Packs M's stack ran into its button and its turned
+back packs 2-5 px past the tile; "Get packs in the Store" wrapped at a 191 px S; the sheet's "Open 10" made two buttons
+(cut, the Packs page has it); `<a>` buttons were underlined; re-running older checks wrote into their sessions'
+evidence folders (restored, re-run into this session's). Blocked: nothing. Next: the Ladder's tier emblem and the
+ladder as levels.
+

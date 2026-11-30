@@ -20,6 +20,7 @@ import { avatarSvg } from "../../src/avatar.js";
 import { FACE_SCRIPT, SEALED_PACK_CSS, faceSymbols } from "../../src/site/siteFaces.js";
 import { ratingChart, ratingChartHtml, type Floor } from "./ratingChart.js";
 import { FACTS, TILES, type Fact, type Size, type TileSpec } from "./homeSpec.js";
+import { pager } from "./pager.js";
 
 /* ------------------------------------------------------------------ data */
 
@@ -466,11 +467,11 @@ export const RENDER: Record<Fact, Render> = {
   buyPacks: (d, size) => {
     if (!d.packs.offer.length) return fx("buyPacks", `<span class="sub">No packs on sale right now.</span>`);
     if (size !== "L") return fx("buyPacks", packBuy(featuredOffer(d), 1, d, "hero"), "blk");
-    const offers = d.packs.offer.slice(0, L_OFFERS);
-    const more = d.packs.offer.length - offers.length;
-    const items = offers.flatMap((o) => [packBuy(o, 1, d, "shelf"), packBuy(o, d.packs.bulkOpenCount, d, "shelf")]);
-    return fx("buyPacks", `${lab(d.packs.offer.length > 1 ? "Packs on sale" : "Packs")}<div class="pshelf n${items.length}">${items.join("")}</div>` +
-      (more ? `<span class="sub">+${plural(more, "more pack")} in the Store</span>` : ""), "blk");
+    // L (owner 2026-11-30, the Store's layout kept, its packs larger): each offer as 1 pack and 10 side by side, one
+    // offer a page; more offers page through on the shared pager (the owner's showcase rule, 2026-11-29 point 2: a
+    // bigger tile shows more of the hero, never smaller), so every pack stays one size.
+    const items = d.packs.offer.flatMap((o) => [packBuy(o, 1, d, "shelf"), packBuy(o, d.packs.bulkOpenCount, d, "shelf")]);
+    return fx("buyPacks", `${lab(d.packs.offer.length > 1 ? "Packs on sale" : "Packs")}${pager("shelf", SHELF_L, items, "pshelf")}`, "blk");
   },
 
   /* Collection */
@@ -738,9 +739,14 @@ export function packContents(): string {
 /** Cards in one pack: the live table's slots plus the shine slot
  * (economy/src/config.ts: 2 Common, 1 Uncommon, 1 Rare, 1 shine = 5). */
 export const CARDS_PER_PACK = Object.values(LIVE_PACK_ODDS.slots).reduce((a, b) => a + b, 0) + 1;
-/** Store L draws at most this many offers (each as 1 pack and 10); more
- * are named in one line and shown in the Store. Season 0 sells one. */
-export const L_OFFERS = 2;
+/** Store L's shelf: one offer a page, as 1 pack and 10 side by side (render 108; it drew two offers, four packs, at a
+ * smaller size, before the owner's 2026-11-30 "make the actual packs larger"). Season 0 sells one offer. */
+export const SHELF_L = 2;
+/** Every pack the Store tile draws is this wide (owner 2026-11-30: the packs fill their panel's picture, every pack
+ * one size, the same at M and L). From the grid's unit: M's picture is the unit less the tile's header, paddings
+ * and the panel's own padding (PACK_INSET), and the pack is 1.6 times as tall as wide. */
+export const PACK_INSET = 86;
+export const PACK_W = `calc((var(--unit, 218px) - ${PACK_INSET}px) / 1.6)`;
 
 /** The featured pack: the first offer the server lists (Season 0: S0). */
 export const featuredOffer = (d: OwnerData) => d.packs.offer[0]!;
@@ -759,8 +765,8 @@ function plateOf(setCode: string): string {
 }
 /** Season 0's sealed pack (the markup siteShop.sealedPackHtml draws, with
  * its plate), `px` wide. */
-export function sealedPack(setCode: string, px: number, setName = "Season Zero"): string {
-  return `<div class="spk" style="--pw:${Math.round(px)}px" aria-hidden="true"><div class="wrap"><div class="pa">${plateOf(setCode)}</div><div class="crimp t"></div><div class="logo">AI·TCG</div><div class="emb"><svg><use href="#setsym"/></svg></div><div class="set">${esc(setName.toUpperCase())}</div><div class="crimp b"></div></div></div>`;
+export function sealedPack(setCode: string, px: number | string, setName = "Season Zero"): string {
+  return `<div class="spk" style="--pw:${typeof px === "number" ? `${Math.round(px)}px` : px}" aria-hidden="true"><div class="wrap"><div class="pa">${plateOf(setCode)}</div><div class="crimp t"></div><div class="logo">AI·TCG</div><div class="emb"><svg><use href="#setsym"/></svg></div><div class="set">${esc(setName.toUpperCase())}</div><div class="crimp b"></div></div></div>`;
 }
 
 type Offer = OwnerData["packs"]["offer"][number];
@@ -774,9 +780,10 @@ export function packBuy(o: Offer, count: number, d: OwnerData, look: "hero" | "s
   const need = price - d.wallet.credits;
   const many = count > 1;
   const name = many ? `${count} packs` : "1 pack";
+  // One pack size everywhere (PACK_W): the 10 is three of the same packs fanned, its count on the front one.
   const art = many
-    ? `<span class="pk pile">${sealedPack(o.setCode, 40, o.name).repeat(3)}<b>×${count}</b></span>`
-    : `<span class="pk">${sealedPack(o.setCode, look === "hero" ? 50 : 62, o.name)}</span>`;
+    ? `<span class="pk pile">${sealedPack(o.setCode, "var(--pkw)", o.name).repeat(3)}<b>×${count}</b></span>`
+    : `<span class="pk">${sealedPack(o.setCode, "var(--pkw)", o.name)}</span>`;
   const what = `${name} of ${o.name}, ${count * CARDS_PER_PACK} cards, ${n0(price)} credits`;
   return `<figure class="pb ${look}" data-offer="${esc(o.setCode)}" data-count="${count}" data-price="${price}">` +
     `<span class="pb-art">${art}<span class="pb-p"><i class="coin" aria-hidden="true"></i>${n0(price)}<span class="vh"> credits</span></span></span>` +
@@ -798,14 +805,15 @@ export function homeArt(): { css: string; defs: string; script: string } {
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 /* A way to buy packs (render session 91): the pack on its night, the price
    on the art, the name, and Buy (or how many more credits). */
-.pb { --c: #8b5cff; margin: 0; min-width: 0; display: grid; gap: 4px 10px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--c) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+.pb { --c: #8b5cff; --pkw: ${PACK_W}; margin: 0; min-width: 0; display: grid; gap: 4px 10px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--c) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
 .pb-art { position: relative; min-height: 0; display: grid; place-items: center; border-radius: 10px; overflow: hidden;
   background: radial-gradient(ellipse 80% 70% at 50% 60%, color-mix(in srgb, var(--c) 42%, transparent), transparent 70%), linear-gradient(180deg, #0b0f2a, #161a44); }
 .pb-art::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent) 0 1px, transparent 1px 12px), linear-gradient(transparent, color-mix(in srgb, var(--c) 18%, transparent)); mask: linear-gradient(transparent, #000); pointer-events: none; }
 .pb-art .spk { z-index: 1; box-shadow: 0 8px 18px rgba(0,0,0,.5), 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
 .pk { position: relative; z-index: 1; display: grid; place-items: center; }
-.pk.pile { width: 82px; height: 70px; } .pshelf.n2 .pk.pile { zoom: 1.2; } .pk.pile .spk { position: absolute; top: 3px; } .pk.pile .spk:nth-child(1) { left: 2px; transform: rotate(-12deg); } .pk.pile .spk:nth-child(2) { left: 40px; transform: rotate(12deg); } .pk.pile .spk:nth-child(3) { left: 21px; }
-.pk.pile b { position: absolute; right: -4px; bottom: 0; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+/* The 10 (render 108, owner 2026-11-30): three of the same packs fanned, each the single pack's size (--pkw). */
+.pk.pile { width: calc(var(--pkw) * 1.9); height: calc(var(--pkw) * 1.78); } .pk.pile .spk { position: absolute; top: calc(var(--pkw) * .09); left: calc(var(--pkw) * .45); } .pk.pile .spk:nth-child(1) { transform: translateX(-34%) rotate(-11deg); } .pk.pile .spk:nth-child(2) { transform: translateX(34%) rotate(11deg); }
+.pk.pile b { position: absolute; right: 0; top: 38%; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 .pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .pb figcaption { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .pb figcaption b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pb figcaption small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -818,16 +826,19 @@ export function homeArt(): { css: string; defs: string; script: string } {
 .pslots li b { font-size: 11.5px; letter-spacing: -.01em; overflow-wrap: anywhere; } .pslots li small { font-size: 11px; color: #dfe3ff; }
 .pslots .ps-uncommon { --r: #3fb6a8; } .pslots .ps-rare { --r: #e2b33c; } .pslots .ps-shine { --r: #c86bff; background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 40%, rgba(255,255,255,.12) 60%, transparent), radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 60%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); }
 /* M: the featured pack, art on the left, the words and Buy on the right. */
-.pb.hero { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }
-.pb.hero .pb-art { grid-row: 1 / -1; align-self: stretch; min-height: 96px; }
+.pb.hero { grid-template-columns: calc(var(--pkw) + 18px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }
+.pb.hero .pb-art { grid-row: 1 / -1; align-self: stretch; min-height: calc(var(--pkw) * 1.6 + 8px); }
 .pb.hero .pb-buy, .pb.hero .pb-need { grid-column: 2; grid-row: 3; align-self: end; }
 .pb.hero .pb-buy { justify-self: start; padding: 5px 16px; }
-/* L: the shelf, one card per way to buy, side by side. */
-.pshelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-height: 0; align-self: stretch; width: 100%; }
-.pshelf.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.pb.shelf { grid-template-rows: minmax(0, 1fr) auto auto; }
+/* L: the shelf, 1 pack and 10 of one offer side by side; more offers page (the shared pager, render 108), so every
+   pack keeps its size. The pager's control sits in a gutter on the right only when there is more than one page. */
+.pshelf { min-height: 0; align-self: stretch; width: 100%; }
+.pager.pshelf .pgp { display: grid; grid-template-columns: repeat(${SHELF_L}, minmax(0, 1fr)); gap: 10px; align-items: stretch; height: 100%; box-sizing: border-box; }
+.pager.pshelf:not([data-pages="1"]) .pgp { padding-right: 30px; }
+/* The picture is as tall as the 10's fan and a margin, not the shelf's leftover height, so the packs fill it (render
+   108: stretched, the single pack filled under 60%); the panels sit at the top of the shelf. */
+.pb.shelf { grid-template-rows: calc(var(--pkw) * 1.78 + 14px) auto auto; align-self: start; }
 .pb.shelf .pb-need { text-align: center; padding: 4px 0; }
-.pshelf.n4 .pk.pile { zoom: .78; } .pshelf.n4 .pb.shelf { padding: 4px; } .pshelf.n4 .pb-p { font-size: 11px; right: 3px; bottom: 3px; }
 `,
   };
 }

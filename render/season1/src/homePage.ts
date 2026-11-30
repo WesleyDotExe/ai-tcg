@@ -39,7 +39,7 @@ import { CARDS_PER_PACK, featured, homeArt, nextAction, tileById, tileFacts, typ
 import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
-import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
+import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
 import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
 
@@ -47,10 +47,12 @@ import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
  * built from the approved tile sheet (tileSheet.ts), two or three a session.
  * Render 103: Watch live and the Ladder; render 104: Match history and
  * Earned today; render 105: My agent; render 106: Your agent's cards (the
- * showcase, its faces filled by the page). Their insides are the sheet's own
+ * showcase, its faces filled by the page); render 108: Packs (the Store keeps
+ * render 91's layout by the owner's 2026-11-30 word, with larger packs, so it
+ * is drawn from homeFacts as before). Their insides are the sheet's own
  * builders; the Home wraps them in its own header (the "?", the arrow, Edit
  * board) and its shell follows their buttons' data-go. */
-export const FROM_SHEET = new Set<string>(["watch", "ladder", "history", "daily", "agent", "collection"]);
+export const FROM_SHEET = new Set<string>(["watch", "ladder", "history", "daily", "agent", "collection", "packs"]);
 /** The real Season 1 arena the Watch live tile embeds (a page built by
  * src/build.ts, beside home.html in output/): a captured replay standing in
  * for the live feed until Season 1 streams one. */
@@ -74,7 +76,7 @@ function sheetTileHtml(tileId: string, size: Size, d: OwnerData): string {
   const tone = B_TONE[t.id] ?? "#8b5cff";
   let inner = t.id === "watch" ? watchBody((size === "L" ? "Lsq" : size) as WatchShape, d, homeMedia)
     : t.id === "history" ? historyBody(size, d) : t.id === "agent" ? agentBody(size, d) : t.id === "daily" ? dailyBody(size, d)
-    : t.id === "collection" ? collectionBody(size, d) : ladderBody(size, d);
+    : t.id === "collection" ? collectionBody(size, d) : t.id === "packs" ? packsBody(size, d) : ladderBody(size, d);
   if (t.id === "watch" && size !== "S" && featured(d)) inner = inner.replace(/(<button type="button" class="btn"[^>]*>Full screen<\/button>)/, `${ARENA_PAUSE}$1`);
   // One filled button on the board, by the loop (render 99/100): a filled
   // button that is not a loop step (the sheet's Watch) is an ordinary button
@@ -229,6 +231,7 @@ ${LADDER_CSS}
 ${WATCH_CSS}
 ${HISTORY_CSS}
 ${DAILY_CSS}
+${PACKS_CSS}
 /* The tiles built from the tile sheet (render session 103, step c): the
    sheet's inside in the Home's frame. Its own foot holds its buttons. */
 .ugrid .tile.sheet .tb { display: flex; flex-direction: column; gap: 6px; position: relative; }
@@ -329,18 +332,6 @@ ${DAILY_CSS}
 /* Watch live S: the scoreboard as two lines and the turn. */
 /* Watch live S (render session 99): each side's name and health on one line, its bar under them, so the tile fits a
    191 px unit (1280 px, every tile at S ran 27 px past its box, a size the grid check had not measured). */
-/* Packs (render session 91). M: the packs and how many wait across the
-   top (a new player's "open them" line beside them), the guarantee and Open
-   a pack below; the fan a little smaller. L: the guarantee one full line. */
-.ugrid .tile[data-tile="packs"].s-M { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); }
-.ugrid .tile[data-tile="packs"].s-M > .headline { grid-column: 1 / -1; grid-row: 2; align-self: start; }
-.ugrid .tile[data-tile="packs"].s-M > .body { grid-column: 1; grid-row: 3; align-self: end; }
-.ugrid .tile[data-tile="packs"].s-M > footer { grid-column: 2; grid-row: 3; align-self: end; }
-.ugrid .tile[data-tile="packs"]:is(.s-S, .s-M) .pk-fan { zoom: .84; }
-.ugrid .tile[data-tile="packs"] [data-fact="unopened"] { column-gap: 6px; row-gap: 0; align-items: baseline; }
-.ugrid .tile[data-tile="packs"] [data-fact="unopened"] .why { flex-basis: 100%; font-size: 12.5px; line-height: 1.3; }
-.ugrid .tile[data-tile="packs"].s-M [data-fact="guarantee"] { font-size: 12.5px; line-height: 1.3; }
-.ugrid .tile[data-tile="packs"].s-L [data-fact="guarantee"] { grid-column: 1 / -1; }
 /* Store (render session 91, owner 2026-11-28 point 9): the packs are the
    hero. M: the credits, what they buy and See the whole Store on the left;
    the featured pack (art, price, Buy) filling the right. L: the credits and

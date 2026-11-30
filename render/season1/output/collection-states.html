@@ -209,14 +209,15 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 /* A way to buy packs (render session 91): the pack on its night, the price
    on the art, the name, and Buy (or how many more credits). */
-.pb { --c: #8b5cff; margin: 0; min-width: 0; display: grid; gap: 4px 10px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--c) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+.pb { --c: #8b5cff; --pkw: calc((var(--unit, 218px) - 86px) / 1.6); margin: 0; min-width: 0; display: grid; gap: 4px 10px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--c) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
 .pb-art { position: relative; min-height: 0; display: grid; place-items: center; border-radius: 10px; overflow: hidden;
   background: radial-gradient(ellipse 80% 70% at 50% 60%, color-mix(in srgb, var(--c) 42%, transparent), transparent 70%), linear-gradient(180deg, #0b0f2a, #161a44); }
 .pb-art::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent) 0 1px, transparent 1px 12px), linear-gradient(transparent, color-mix(in srgb, var(--c) 18%, transparent)); mask: linear-gradient(transparent, #000); pointer-events: none; }
 .pb-art .spk { z-index: 1; box-shadow: 0 8px 18px rgba(0,0,0,.5), 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
 .pk { position: relative; z-index: 1; display: grid; place-items: center; }
-.pk.pile { width: 82px; height: 70px; } .pshelf.n2 .pk.pile { zoom: 1.2; } .pk.pile .spk { position: absolute; top: 3px; } .pk.pile .spk:nth-child(1) { left: 2px; transform: rotate(-12deg); } .pk.pile .spk:nth-child(2) { left: 40px; transform: rotate(12deg); } .pk.pile .spk:nth-child(3) { left: 21px; }
-.pk.pile b { position: absolute; right: -4px; bottom: 0; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+/* The 10 (render 108, owner 2026-11-30): three of the same packs fanned, each the single pack's size (--pkw). */
+.pk.pile { width: calc(var(--pkw) * 1.9); height: calc(var(--pkw) * 1.78); } .pk.pile .spk { position: absolute; top: calc(var(--pkw) * .09); left: calc(var(--pkw) * .45); } .pk.pile .spk:nth-child(1) { transform: translateX(-34%) rotate(-11deg); } .pk.pile .spk:nth-child(2) { transform: translateX(34%) rotate(11deg); }
+.pk.pile b { position: absolute; right: 0; top: 38%; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 .pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .pb figcaption { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .pb figcaption b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pb figcaption small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -229,16 +230,19 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .pslots li b { font-size: 11.5px; letter-spacing: -.01em; overflow-wrap: anywhere; } .pslots li small { font-size: 11px; color: #dfe3ff; }
 .pslots .ps-uncommon { --r: #3fb6a8; } .pslots .ps-rare { --r: #e2b33c; } .pslots .ps-shine { --r: #c86bff; background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 40%, rgba(255,255,255,.12) 60%, transparent), radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 60%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); }
 /* M: the featured pack, art on the left, the words and Buy on the right. */
-.pb.hero { grid-template-columns: 84px minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }
-.pb.hero .pb-art { grid-row: 1 / -1; align-self: stretch; min-height: 96px; }
+.pb.hero { grid-template-columns: calc(var(--pkw) + 18px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }
+.pb.hero .pb-art { grid-row: 1 / -1; align-self: stretch; min-height: calc(var(--pkw) * 1.6 + 8px); }
 .pb.hero .pb-buy, .pb.hero .pb-need { grid-column: 2; grid-row: 3; align-self: end; }
 .pb.hero .pb-buy { justify-self: start; padding: 5px 16px; }
-/* L: the shelf, one card per way to buy, side by side. */
-.pshelf { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-height: 0; align-self: stretch; width: 100%; }
-.pshelf.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.pb.shelf { grid-template-rows: minmax(0, 1fr) auto auto; }
+/* L: the shelf, 1 pack and 10 of one offer side by side; more offers page (the shared pager, render 108), so every
+   pack keeps its size. The pager's control sits in a gutter on the right only when there is more than one page. */
+.pshelf { min-height: 0; align-self: stretch; width: 100%; }
+.pager.pshelf .pgp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; height: 100%; box-sizing: border-box; }
+.pager.pshelf:not([data-pages="1"]) .pgp { padding-right: 30px; }
+/* The picture is as tall as the 10's fan and a margin, not the shelf's leftover height, so the packs fill it (render
+   108: stretched, the single pack filled under 60%); the panels sit at the top of the shelf. */
+.pb.shelf { grid-template-rows: calc(var(--pkw) * 1.78 + 14px) auto auto; align-self: start; }
 .pb.shelf .pb-need { text-align: center; padding: 4px 0; }
-.pshelf.n4 .pk.pile { zoom: .78; } .pshelf.n4 .pb.shelf { padding: 4px; } .pshelf.n4 .pb-p { font-size: 11px; right: 3px; bottom: 3px; }
 
 .tile[data-tile="store"]:not(.s-S) .body { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; }
 .tile[data-tile="store"]:not(.s-S) [data-fact="affordable"] { flex-basis: 100%; }
@@ -564,6 +568,43 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .wins li { display: flex; gap: 6px; align-items: baseline; min-width: 0; } .wins li span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .wins li b { margin-left: auto; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
 .wins li.un, .wins li.ls { color: var(--muted); } .wins li.un { grid-column: span 2; }
 
+
+/* Packs (render 108 on the Home, from the approved sheet): the stack of sealed packs with the count on it is the hero.
+   Its size comes from the grid's unit (--px is one pack's width), so it fills S, M and L at 191, 218 and 231 px alike. */
+.tile[data-tile="packs"] { --u: var(--unit, 218px); }
+.tile[data-tile="packs"].s-S { --px: calc((var(--u) - 104px) / 1.8); }
+.tile[data-tile="packs"].s-M { --px: calc((var(--u) - 68px) / 1.8); }
+.tile[data-tile="packs"].s-L { --px: calc(var(--u) * .44); }
+/* The box holds the turned back packs' corners too (1.8: a pack is 1.6 tall, turned 10 degrees). */
+.stack { position: relative; width: calc(var(--px) * 1.6); height: calc(var(--px) * 1.8); flex: none; display: block; text-decoration: none; cursor: pointer; }
+.stack.none { cursor: default; }
+.stack .spk { position: absolute; top: calc(var(--px) * .08); left: calc(var(--px) * .3); box-shadow: 0 8px 18px rgba(0,0,0,.4); transition: transform .2s ease; }
+.stack .spk:nth-child(1) { transform: rotate(-10deg) translateX(-16%); } .stack .spk:nth-child(2) { transform: rotate(8deg) translateX(16%); }
+.stack:hover .spk:last-of-type { transform: translateY(-4px); }
+/* The count: white on a deep coral (5:1 and more; the brighter coral read 2.6:1). */
+.stack .cnt2 { position: absolute; right: 0; bottom: 0; z-index: 5; min-width: calc(var(--px) * .62); padding: 2px 8px; text-align: center; border-radius: 12px; font: 700 calc(var(--px) * .32)/1.15 var(--sans); color: #fff; background: linear-gradient(135deg, #c4381b, #b3205a); box-shadow: 0 4px 12px rgba(179,32,90,.4), 0 0 0 2px var(--glass-edge); }
+.stack.none .ghost { position: absolute; top: 8%; left: 19%; width: 62%; height: 80%; border-radius: 6px; border: 2px dashed var(--edge); }
+.stack.none .cnt2 { background: #4f5576; box-shadow: none; }
+.pk-s { flex: 1; display: grid; place-items: center; min-height: 0; }
+.tile[data-tile="packs"].s-S .foot { justify-content: center; }
+.pk-u { display: flex; gap: 16px; align-items: center; min-width: 0; }
+.pk-m { flex: 1; display: flex; align-items: center; min-height: 0; } .pk-m .pk-u { flex: 1; }
+/* M: the left back pack turns out past the stack's box by about 5 px; keep it inside the tile's padding. */
+.pk-m .stack { margin-left: 6px; }
+.pk-l { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; justify-content: center; }
+.pk-l .pk-u { flex-direction: column; align-items: stretch; gap: 8px; } .pk-l .stack { align-self: center; }
+.pk-side { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.pk-m .pk-side .foot { margin-top: 6px; }
+.tile a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.pk-n { margin: 0; min-width: 0; }
+.tile[data-tile="packs"] .nm { font: 700 19px/1.2 var(--sans); letter-spacing: -.01em; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile[data-tile="packs"] .goes { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.pk-g { display: flex; flex-direction: column; gap: 6px; } .pk-g .lab { font-size: 12px; font-weight: 700; color: var(--muted); }
+/* The guarantees: the words carry them; the bar is a picture of the same (the amber darkened toward the ink so the
+   fill reads at 3:1 on the glass). */
+.meter { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.meter i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, #e9a91c 72%, var(--ink)) var(--p), color-mix(in srgb, var(--ink) 12%, transparent) 0); }
+
 /* The tiles built from the tile sheet (render session 103, step c): the
    sheet's inside in the Home's frame. Its own foot holds its buttons. */
 .ugrid .tile.sheet .tb { display: flex; flex-direction: column; gap: 6px; position: relative; }
@@ -664,18 +705,6 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 /* Watch live S: the scoreboard as two lines and the turn. */
 /* Watch live S (render session 99): each side's name and health on one line, its bar under them, so the tile fits a
    191 px unit (1280 px, every tile at S ran 27 px past its box, a size the grid check had not measured). */
-/* Packs (render session 91). M: the packs and how many wait across the
-   top (a new player's "open them" line beside them), the guarantee and Open
-   a pack below; the fan a little smaller. L: the guarantee one full line. */
-.ugrid .tile[data-tile="packs"].s-M { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto minmax(0, 1fr); }
-.ugrid .tile[data-tile="packs"].s-M > .headline { grid-column: 1 / -1; grid-row: 2; align-self: start; }
-.ugrid .tile[data-tile="packs"].s-M > .body { grid-column: 1; grid-row: 3; align-self: end; }
-.ugrid .tile[data-tile="packs"].s-M > footer { grid-column: 2; grid-row: 3; align-self: end; }
-.ugrid .tile[data-tile="packs"]:is(.s-S, .s-M) .pk-fan { zoom: .84; }
-.ugrid .tile[data-tile="packs"] [data-fact="unopened"] { column-gap: 6px; row-gap: 0; align-items: baseline; }
-.ugrid .tile[data-tile="packs"] [data-fact="unopened"] .why { flex-basis: 100%; font-size: 12.5px; line-height: 1.3; }
-.ugrid .tile[data-tile="packs"].s-M [data-fact="guarantee"] { font-size: 12.5px; line-height: 1.3; }
-.ugrid .tile[data-tile="packs"].s-L [data-fact="guarantee"] { grid-column: 1 / -1; }
 /* Store (render session 91, owner 2026-11-28 point 9): the packs are the
    hero. M: the credits, what they buy and See the whole Store on the left;
    the featured pack (art, price, Buy) filling the right. L: the credits and

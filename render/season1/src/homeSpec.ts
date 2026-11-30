@@ -193,17 +193,20 @@ export const TILES: TileSpec[] = [
     name: "Packs",
     replaces: ["packs"],
     question: "Do I have packs to open for my agent?",
+    // Render 108 (the approved tile sheet): the stack of sealed packs with the count on it is the hero; a tap on it or
+    // Open a pack opens the pick row. M carries no guarantee line (the sheet's M); L keeps the two as meters. Last
+    // pulls move to the binder and the opening's summary (PAGE_FACTS).
     sizes: {
       S: ["unopened"],
-      M: ["unopened", "guarantee"],
-      L: ["unopened", "guarantee", "lastPulls"],
+      M: ["unopened"],
+      L: ["unopened", "guarantee"],
     },
     newPlayer: {
-      S: "3 packs waiting · [Open a pack]",
-      M: "\"3 packs waiting. Open them to add cards your agent can use.\"",
-      L: "As M; the last-pulls strip reads \"Your pulls appear here after your first pack.\"",
+      S: "The stack of 3 with 3 on it · [Open a pack]",
+      M: "As S, with \"3 packs waiting\" and \"Open them to add cards your agent can use.\"",
+      L: "As M, the stack larger, and the two guarantees as meters with their words (a Full Art within 10 packs, a Mythic within 40).",
     },
-    next: { S: "Open a pack", M: "Open a pack", L: "Open a pack" },
+    next: { S: "Open a pack (the pick row)", M: "Open a pack (the pick row)", L: "Open a pack (the pick row); opening ten is on the Packs page, behind the arrow" },
     opens: "store",
     place: "board",
     status: "decided",
@@ -395,6 +398,8 @@ export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch" | "agent" | "c
   playTime: "agent", deck: "agent",
   // Render 106: the showcase's rare finds and cards by faction, in the binder.
   chase: "cards", binder: "cards",
+  // Render 108: Packs' last pulls, in the binder and the opening's summary.
+  lastPulls: "cards",
   playByPlay: "watch",
 };
 /** A fact at S whose answer a bigger size carries inside another fact (so

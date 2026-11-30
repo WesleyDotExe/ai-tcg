@@ -33,8 +33,13 @@
 // every pack has a Buy or how many more credits, never both, and a Buy only
 // when the credits cover its price (the price on the art the same as the
 // one it's bought at); each Buy carries its purchase (data-buy="S0:10").
+// Render 108 (owner 2026-11-30, the Store's layout kept, its packs larger): every pack one width at M and L on each
+// unit, M's pack filling 80% or more of its picture's height and L's 60% or more, every pack and price chip whole
+// inside the picture; L pages every offer on the shared pager (one offer a page, a pause when it pages).
 // Packs adds: every size says the same count; S keeps to the count (no
-// sentence); the fanned packs stay inside the tile.
+// sentence); render 108 (the approved sheet): the stack with the count on it at every size, inside the tile and
+// clear of the button, growing S < M < L; Open a pack is the loop's open step and with the stack opens the pick row;
+// none waiting, Get packs in the Store; L's two guarantees in words with meters; no last pulls.
 // Match history adds (render session 94): every size leads with the last
 // result in words; the rows are the matches before it (S none, M 3, L 6), in
 // order, under a header; L gives a Replay link to each row with a replay.
@@ -56,7 +61,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 106, ladder: 103, store: 91, packs: 91, collection: 107, daily: 104, notif: 94, history: 107 }[TILE];
+const SESSION = { agent: 106, ladder: 103, store: 108, packs: 108, collection: 107, daily: 104, notif: 94, history: 107 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -162,7 +167,16 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     credits: txt('[data-fact="credits"] .big'),
     cosmetic: !!el.querySelector('[data-fact="cosmetics"], .sh-emb, canvas, [data-coin]'),
     offers: sec.dataset.offers ? JSON.parse(sec.dataset.offers) : null, wallet: Number(sec.dataset.credits ?? NaN),
-    pbs: [...el.querySelectorAll('.pb')].map((f) => ({ offer: f.dataset.offer, count: Number(f.dataset.count), price: Number(f.dataset.price), shown: Number((f.querySelector('.pb-p')?.textContent ?? '').replace(/[^\d]/g, '')), buy: f.querySelector('.pb-buy')?.dataset.buy ?? null, need: !!f.querySelector('.pb-need'), hero: f.classList.contains('hero') })),
+    pbs: [...el.querySelectorAll('.pb')].map((f) => ({ offer: f.dataset.offer, count: Number(f.dataset.count), price: Number(f.dataset.price), shown: Number((f.querySelector('.pb-p')?.textContent ?? '').replace(/[^\d]/g, '')), buy: f.querySelector('.pb-buy')?.dataset.buy ?? null, need: !!f.querySelector('.pb-need'), hero: f.classList.contains('hero'),
+      // Render 108 (owner 2026-11-30, the packs larger): each pack's width, how much of its picture's height the pack
+      // (or the 10's fan) fills, whether every pack and the price chip sit whole inside the picture, and the chip
+      // clear of the 10's own count. Measured on the page that shows (a pager's other pages are slid aside).
+      page: f.closest('.pgp')?.getAttribute('aria-hidden') === 'true' ? 'off' : 'on',
+      pw: (() => { const k = f.querySelector('.spk'); return k ? Math.round(k.offsetWidth * 10) / 10 : 0; })(),
+      fill: (() => { const a = f.querySelector('.pb-art').getBoundingClientRect(); const k = f.querySelector('.pk').getBoundingClientRect(); return Math.round((k.height / a.height) * 100) / 100; })(),
+      whole: (() => { const a = f.querySelector('.pb-art').getBoundingClientRect(); return [...f.querySelectorAll('.spk, .pb-p, .pk.pile b')].every((k) => { const q = k.getBoundingClientRect(); return q.left >= a.left - 0.5 && q.right <= a.right + 0.5 && q.top >= a.top - 0.5 && q.bottom <= a.bottom + 0.5; }); })(),
+      chipClear: (() => { const p = f.querySelector('.pb-p')?.getBoundingClientRect(), b = f.querySelector('.pk.pile b')?.getBoundingClientRect(); return !p || !b || !(p.left < b.right && b.left < p.right && p.top < b.bottom && b.top < p.bottom); })() })),
+    shelf: (() => { const p = el.querySelector('.pager.pshelf'); return p ? { per: Number(p.dataset.per), pages: Number(p.dataset.pages), pause: !!p.querySelector('.pz') } : null; })(),
     expect: sec.dataset.expect ? JSON.parse(sec.dataset.expect) : null,
     held: txt('[data-fact="completion"] .big'), ring: !!el.querySelector('.headline .ring'),
     best: [...el.querySelectorAll('[data-fact="bestCards"] .mcard')].map((c) => Math.round(c.getBoundingClientRect().top)),
@@ -228,8 +242,13 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     arows: [...el.querySelectorAll('.al .alink')].map((a) => ({ t: a.querySelector('.at b')?.textContent.trim() ?? '', to: a.dataset.to ?? '', twoLines: !!a.querySelector('.at .sub'), oneLine: [...a.querySelectorAll('.at > *')].every((x) => x.getBoundingClientRect().height <= 18) })),
     moreNew: Number((txt('[data-fact="alerts"] .more').match(/\d+/) ?? [0])[0]), latest: txt('[data-fact="alerts"] .ln1'),
     moreLine: /more pack/.test(txt('[data-fact="buyPacks"] > .sub')),
-    count: txt('[data-fact="unopened"] .big'), why: !!el.querySelector('[data-fact="unopened"] .why'),
-    fanOut: (() => { const f = el.querySelector('.pk-fan'); if (!f) return 0; const q = f.getBoundingClientRect(); return Math.max(0, r.left + pad.l - q.left, q.right - (r.right - pad.r)); })(),
+    count: txt('[data-fact="unopened"] .cnt2'), why: !!el.querySelector('[data-fact="unopened"] .goes'),
+    // Render 108 (Packs from the approved sheet): the stack inside the tile, its height, the count on it, the button.
+    fanOut: (() => { const f = el.querySelector('.stack'); if (!f) return 0; const q = f.getBoundingClientRect(); return Math.max(0, r.left + pad.l - q.left, q.right - (r.right - pad.r), q.bottom - (r.bottom - pad.b)); })(),
+    stack: (() => { const f = el.querySelector('.stack'); if (!f) return null; const q = f.getBoundingClientRect(); const c = f.querySelector('.cnt2').getBoundingClientRect(); const ft = el.querySelector('.foot')?.getBoundingClientRect(); return { h: Math.round(q.height), packs: f.querySelectorAll('.spk').length, countOn: c.left >= q.left - 1 && c.right <= q.right + 1 && c.top >= q.top - 1 && c.bottom <= q.bottom + 1, link: f.tagName === 'A' ? f.getAttribute('href') : null, clearBtn: !ft || !(q.left < ft.right - 1 && ft.left < q.right - 1 && q.top < ft.bottom - 1 && ft.top < q.bottom - 1) }; })(),
+    openBtn: (() => { const b = el.querySelector('.foot .btn'); return b ? { text: b.textContent.trim(), href: b.getAttribute('href'), step: b.dataset.step ?? '', go: b.dataset.go ?? '' } : null; })(),
+    meters: [...el.querySelectorAll('[data-fact="guarantee"] .meter')].map((m) => m.textContent.trim()),
+    lastPulls: !!el.querySelector('[data-fact="lastPulls"]'),
     bg: cs.backgroundImage + ' ' + cs.backgroundColor,
     chart: (() => {
       // The rating chart (render 92, owner 2026-11-28 point 8), in screen px.
@@ -316,13 +335,32 @@ try {
           const M = row.filter((t) => t.size === 'M'), L = row.filter((t) => t.size === 'L'), S = row.filter((t) => t.size === 'S');
           const shown = offers.slice(0, 2);
           check(S.every((t) => t.pbs.length === 0) && M.every((t) => offers.length ? t.pbs.length === 1 && t.pbs[0].hero && t.pbs[0].offer === offers[0].setCode && t.pbs[0].count === 1 : t.pbs.length === 0), `${s}: S draws no pack; M exactly the featured pack${offers.length ? ` (${offers[0].name})` : ' (none on sale)'}`);
-          check(L.every((t) => t.pbs.length === shown.length * 2 && shown.every((o) => t.pbs.some((p) => p.offer === o.setCode && p.count === 1) && t.pbs.some((p) => p.offer === o.setCode && p.count === 10)) && t.moreLine === offers.length > 2), `${s}: L draws 1 and 10 of each of ${shown.length} offer(s)${offers.length > 2 ? ` and names the other ${offers.length - 2}` : ''}`);
+          // Render 108: L pages every offer (1 and 10 a page) on the shared pager, so every pack keeps its size.
+          check(L.every((t) => t.pbs.length === offers.length * 2 && offers.every((o) => t.pbs.some((p) => p.offer === o.setCode && p.count === 1) && t.pbs.some((p) => p.offer === o.setCode && p.count === 10)) && (!offers.length || (t.shelf && t.shelf.per === 2 && t.shelf.pages === offers.length && t.shelf.pause === offers.length > 1)) && t.pbs.filter((p) => p.page === 'on').length === Math.min(2, offers.length * 2)), `${s}: L draws 1 and 10 of each of ${offers.length} offer(s), one offer a page${offers.length > 1 ? ' with a pause control' : ''}`);
+          // The owner's 2026-11-30 ask: the packs larger, every pack one size, the same at M and L, nothing cut off.
+          for (const u of units) {
+            const ws = row.filter((t) => t.unit === u).flatMap((t) => t.pbs.filter((p) => p.page === 'on').map((p) => p.pw));
+            if (ws.length) check(Math.max(...ws) - Math.min(...ws) <= 0.5, `${s}, unit ${u}px: every pack one width at M and L (${Math.min(...ws)}-${Math.max(...ws)} px)`);
+          }
+          const on = row.flatMap((t) => t.pbs.filter((p) => p.page === 'on').map((p) => ({ ...p, size: t.size, unit: t.unit })));
+          if (on.length) {
+            check(on.every((p) => p.whole && p.chipClear), `${s}: every pack and its price chip whole inside the picture, the chip clear of the 10's count (${on.length} packs)`);
+            const M1 = on.filter((p) => p.size === 'M'), L1 = on.filter((p) => p.size === 'L');
+            check(M1.every((p) => p.fill >= 0.8), `${s}: M's pack fills its picture's height (${M1.map((p) => Math.round(p.fill * 100) + '%').join(', ')})`);
+            check(L1.every((p) => p.fill >= 0.6), `${s}: L's packs fill most of the picture's height (${[...new Set(L1.map((p) => Math.round(p.fill * 100) + '%'))].join(', ')})`);
+          }
           const all = row.flatMap((t) => t.pbs);
           check(all.every((p) => (p.buy !== null) !== p.need && (p.buy !== null) === (wallet >= p.price) && p.shown === p.price && (p.buy === null || p.buy === `${p.offer}:${p.count}`)), `${s}: each pack has Buy (carrying its purchase) only when ${wallet} credits cover it, else how many more; the price on the art is the price (${all.length} packs)`);
         } else if (TILE === 'packs') {
           check(new Set(row.map((t) => t.count)).size === 1, `${s}: every size says the same count ("${row[0].count || 'none'}")`);
           check(row.filter((t) => t.size === 'S').every((t) => !t.why), `${s}: S keeps to the count (no sentence)`);
-          check(row.every((t) => t.fanOut <= 1), `${s}: the fanned packs stay inside the tile at every size`);
+          check(row.every((t) => t.fanOut <= 1), `${s}: the stack stays inside the tile at every size`);
+          // Render 108 (the approved sheet): the stack with the count on it is the hero; it opens the pick row.
+          const n = Number(row[0].count);
+          check(row.every((t) => t.stack && t.stack.countOn && t.stack.clearBtn && t.stack.packs === Math.min(3, n) && t.stack.link === (n ? 'pack-pick.html' : null)), `${s}: every size draws the stack (${Math.min(3, n)} packs) with the count on it, clear of the button${n ? ', a tap opening the pick row' : ''}`);
+          for (const u of units) { const h = Object.fromEntries(row.filter((t) => t.unit === u).map((t) => [t.size, t.stack.h])); check(h.S < h.M && h.M < h.L, `${s}, unit ${u}px: the stack grows with the tile (S ${h.S}, M ${h.M}, L ${h.L} px)`); }
+          check(row.every((t) => n ? t.openBtn?.text === 'Open a pack' && t.openBtn.href === 'pack-pick.html' && t.openBtn.step === 'open' : t.openBtn?.text === (t.size === 'S' ? 'Buy packs' : 'Get packs in the Store') && t.openBtn.go === 'cards' && !t.openBtn.step), `${s}: the button is ${n ? '"Open a pack" (the loop\'s open step, to the pick row)' : '"Get packs in the Store" (S "Buy packs"; not a loop step)'}`);
+          check(row.every((t) => !t.lastPulls && (t.size === 'L' ? t.meters.length === 2 && t.meters.every((m) => /^A (Full Art|Mythic) (within \d+ packs|in the next pack)$/.test(m)) : !t.meters.length)), `${s}: L draws the two guarantees in words with their meters, S and M none; no last pulls (${row.find((t) => t.size === 'L').meters.join(' / ')})`);
         } else if (TILE === 'collection') {
           // Render 106 (the approved tile sheet): the showcase is the hero; one card width at every size. Render 107
           // (owner 2026-11-30): "Card showcase", 1 / 3 / 6, the total cards owned in the header, the owner's pins first.

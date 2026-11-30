@@ -5560,7 +5560,7 @@ Next: render 107's hardening pass, then Store and Packs; the showcase changes (s
 
 ---
 
-## 2026-11-30 — Owner: render session 107's three calls (hardening pass; Card showcase; rating-only play): all as recommended
+## 2026-11-30 — Owner: render session 107's three calls (hardening pass; Card showcase; rating-only play): all as recommended (READ 2026-11-30, render session 108: 1-3 kept as built, nothing to change. The next step done as written: Store and Packs, completing the Home's eight tiles; `progress/render/evidence/season1-step-c-s108/review.md`)
 
 Evidence: `progress/render/evidence/season1-hardening-s107/` and the s107 states folders; the calls in `progress/render/checkpoints.md` (render session 107). The owner: "Looks amazing!"
 1. **Keep: rating-only play defaults to 15 min** (30 and 60 one tap away in the line under Start).
@@ -5595,7 +5595,7 @@ Together with the emblem, Ladder L is one picture: the emblem says what the play
 
 ---
 
-## 2026-11-30 — Owner: the Store tile's layout stays; the packs themselves are larger
+## 2026-11-30 — Owner: the Store tile's layout stays; the packs themselves are larger (HANDLED 2026-11-30, render session 108: 1 kept, render 91's layout unchanged (the tile sheet's Crest Store drawing stays as the sheet's record only). 2 built: every pack one width at M and L from the grid's unit (`render/season1/src/homeFacts.ts` `PACK_W`: 66 / 83 / 91 px at 1280 / 1440 / 1024), the 10 three of the same packs fanned, M's pack 91-94% of its picture's height, L's picture sized to the fan so the packs fill it (80-92%), every pack and price chip whole inside its picture; L's shelf now pages one offer at a time on the shared pager (the showcase rule) instead of shrinking a second offer. Checked by `ci/tile-states-check.mjs store`, `season1-store-tile-s108/check.txt` 116 PASS; the design review in `season1-step-c-s108/review.md`. One call at the render checkpoint: the empty band under L's shelf)
 
 Evidence: the owner's marked screenshot of the Home's Store tile (the "1 pack" and "10 packs" panels, the pack art circled in both). The owner: "I really like this layout, but can you make the actual packs larger?"
 1. **Keep: the Store tile's layout** (the "Enough for N packs" line, the packs side by side in their panels with price chips, Buy / "N more credits" under each, "See the whole Store").
