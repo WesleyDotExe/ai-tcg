@@ -1,0 +1,100 @@
+
+=== light ===
+PASS unit 191px, served: S, M and L fit their boxes, nothing spills
+PASS unit 191px, new: S, M and L fit their boxes, nothing spills
+PASS unit 191px, none: S, M and L fit their boxes, nothing spills
+PASS unit 191px, one: S, M and L fit their boxes, nothing spills
+PASS unit 191px, stack: S, M and L fit their boxes, nothing spills
+PASS unit 191px, due: S, M and L fit their boxes, nothing spills
+PASS unit 191px, new-none: S, M and L fit their boxes, nothing spills
+PASS unit 218px, served: S, M and L fit their boxes, nothing spills
+PASS unit 218px, new: S, M and L fit their boxes, nothing spills
+PASS unit 218px, none: S, M and L fit their boxes, nothing spills
+PASS unit 218px, one: S, M and L fit their boxes, nothing spills
+PASS unit 218px, stack: S, M and L fit their boxes, nothing spills
+PASS unit 218px, due: S, M and L fit their boxes, nothing spills
+PASS unit 218px, new-none: S, M and L fit their boxes, nothing spills
+PASS unit 231px, served: S, M and L fit their boxes, nothing spills
+PASS unit 231px, new: S, M and L fit their boxes, nothing spills
+PASS unit 231px, none: S, M and L fit their boxes, nothing spills
+PASS unit 231px, one: S, M and L fit their boxes, nothing spills
+PASS unit 231px, stack: S, M and L fit their boxes, nothing spills
+PASS unit 231px, due: S, M and L fit their boxes, nothing spills
+PASS unit 231px, new-none: S, M and L fit their boxes, nothing spills
+PASS served: every size says the same count ("11")
+PASS served: S keeps to the count (no sentence)
+PASS served: the stack stays inside the tile at every size
+PASS served: every size draws the stack (3 packs) with the count on it, clear of the button, a tap opening the pick row
+PASS served, unit 191px: the stack grows with the tile (S 87, M 123, L 151 px)
+PASS served, unit 218px: the stack grows with the tile (S 114, M 150, L 173 px)
+PASS served, unit 231px: the stack grows with the tile (S 127, M 163, L 183 px)
+PASS served: the button is "Open a pack" (the loop's open step, to the pick row)
+PASS served: L draws the two guarantees in words with their meters, S and M none; no last pulls (A Full Art within 3 packs / A Mythic within 38 packs)
+PASS new: every size says the same count ("3")
+PASS new: S keeps to the count (no sentence)
+PASS new: the stack stays inside the tile at every size
+PASS new: every size draws the stack (3 packs) with the count on it, clear of the button, a tap opening the pick row
+PASS new, unit 191px: the stack grows with the tile (S 87, M 123, L 151 px)
+PASS new, unit 218px: the stack grows with the tile (S 114, M 150, L 173 px)
+PASS new, unit 231px: the stack grows with the tile (S 127, M 163, L 183 px)
+PASS new: the button is "Open a pack" (the loop's open step, to the pick row)
+PASS new: L draws the two guarantees in words with their meters, S and M none; no last pulls (A Full Art within 10 packs / A Mythic within 40 packs)
+PASS none: every size says the same count ("0")
+PASS none: S keeps to the count (no sentence)
+PASS none: the stack stays inside the tile at every size
+PASS none: every size draws the stack (0 packs) with the count on it, clear of the button
+PASS none, unit 191px: the stack grows with the tile (S 87, M 123, L 151 px)
+PASS none, unit 218px: the stack grows with the tile (S 114, M 150, L 173 px)
+PASS none, unit 231px: the stack grows with the tile (S 127, M 163, L 183 px)
+PASS none: the button is "Get packs in the Store" (S "Buy packs"; not a loop step)
+PASS none: L draws the two guarantees in words with their meters, S and M none; no last pulls (A Full Art within 3 packs / A Mythic within 38 packs)
+PASS one: every size says the same count ("1")
+PASS one: S keeps to the count (no sentence)
+PASS one: the stack stays inside the tile at every size
+PASS one: every size draws the stack (1 packs) with the count on it, clear of the button, a tap opening the pick row
+PASS one, unit 191px: the stack grows with the tile (S 87, M 123, L 151 px)
+PASS one, unit 218px: the stack grows with the tile (S 114, M 150, L 173 px)
+PASS one, unit 231px: the stack grows with the tile (S 127, M 163, L 183 px)
+PASS one: the button is "Open a pack" (the loop's open step, to the pick row)
+PASS one: L draws the two guarantees in words with their meters, S and M none; no last pulls (A Full Art within 3 packs / A Mythic within 38 packs)
+PASS stack: every size says the same count ("128")
+PASS stack: S keeps to the count (no sentence)
+PASS stack: the stack stays inside the tile at every size
+PASS stack: every size draws the stack (3 packs) with the count on it, clear of the button, a tap opening the pick row
+PASS stack, unit 191px: the stack grows with the tile (S 87, M 123, L 151 px)
+PASS stack, unit 218px: the stack grows with the tile (S 114, M 150, L 173 px)
+PASS stack, unit 231px: the stack grows with the tile (S 127, M 163, L 183 px)
+PASS stack: the button is "Open a pack" (the loop's open step, to the pick row)
+PASS stack: L draws the two guarantees in words with their meters, S and M none; no last pulls (A Full Art within 3 packs / A Mythic within 38 packs)
+PASS due: every size says the same count ("11")
+PASS due: S keeps to the count (no sentence)
+PASS due: the stack stays inside the tile at every size
+PASS due: every size draws the stack (3 packs) with the count on it, clear of the button, a tap opening the pick row
+PASS due, unit 191px: the stack grows with the tile (S 87, M 123, L 151 px)
+PASS due, unit 218px: the stack grows with the tile (S 114, M 150, L 173 px)
+PASS due, unit 231px: the stack grows with the tile (S 127, M 163, L 183 px)
+PASS due: the button is "Open a pack" (the loop's open step, to the pick row)
+PASS due: L draws the two guarantees in words with their meters, S and M none; no last pulls (A Full Art in the next pack / A Mythic in the next pack)
+PASS new-none: every size says the same count ("0")
+PASS new-none: S keeps to the count (no sentence)
+PASS new-none: the stack stays inside the tile at every size
+PASS new-none: every size draws the stack (0 packs) with the count on it, clear of the button
+PASS new-none, unit 191px: the stack grows with the tile (S 87, M 123, L 151 px)
+PASS new-none, unit 218px: the stack grows with the tile (S 114, M 150, L 173 px)
+PASS new-none, unit 231px: the stack grows with the tile (S 127, M 163, L 183 px)
+PASS new-none: the button is "Get packs in the Store" (S "Buy packs"; not a loop step)
+PASS new-none: L draws the two guarantees in words with their meters, S and M none; no last pulls (A Full Art within 7 packs / A Mythic within 37 packs)
+PASS light: no tile is the hero panel (63 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, unopened "New cards go straight to you")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, unopened "New cards go straight to you")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, unopened "Open them to add cards your ")
+
+=== dark ===
+PASS dark: no tile is the hero panel (63 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.9:1, unopened "New cards go straight to you")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, unopened "Wins pay credits; the Store ")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, unopened "Open them to add cards your ")
+PASS no page errors
+PASS no outside requests
+
+94 PASS, 0 FAIL

@@ -5769,3 +5769,12 @@ Match history S on a phone outweighed Start). Ran: render suite 1324 of 1324, ty
 (`progress/render/evidence/season1-hardening-s107/review.md`). Full entry in `progress/render/log.md`. Blocked:
 nothing.
 
+**2026-11-30 — Render session 108 (render lane, step c finished).** The Season 1 Home's last two tiles: Packs built
+from the approved tile sheet (the stack of sealed packs with the count on it, sized from the grid's unit; a tap or Open
+a pack opens the pick row; L's guarantees as meters with their words; last pulls to the binder), and the Store's packs
+larger with its layout kept (owner 2026-11-30: one pack width at M and L, M's pack 91-94% of its picture, L's shelf one
+offer a page on the shared pager). The Home's eight tiles are all built to the approved design. Ran: render suite 1327 of 1327,
+typecheck clean; packs states 94 PASS, store states 116 PASS, grid 182 PASS fit 128/128, every other states
+sheet and the tile sheet pass; the design review before and after (seven findings fixed,
+`progress/render/evidence/season1-step-c-s108/review.md`). Full entry in `progress/render/log.md`. Blocked: nothing.
+

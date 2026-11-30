@@ -39,6 +39,8 @@ import { TICK, agentState, climbOf, dayMost, featured, homeArt, isPlaced, placem
 import { bCss } from "./homeMockupB.js";
 import { packCss, packHtml } from "./packWrapper.js";
 import { startChoiceHtml } from "./playTime.js";
+import { LIVE_PACK_ODDS } from "@ai-tcg/economy";
+import { pager } from "./pager.js";
 
 export type Size = "S" | "M" | "L";
 export const SHEET_TILES = ["agent", "collection", "ladder", "history", "watch", "daily", "store", "packs"] as const;
@@ -122,23 +124,6 @@ function frame(tile: SheetTile, size: Size, inner: string, extra = "", headExtra
 // from these builders, and its shell follows data-go; the sheet ignores it).
 const btn = (label: string, primary = false, cls = "", go = "") => `<button type="button" class="btn${primary ? " pri" : ""}${cls ? " " + cls : ""}"${go ? ` data-go="${go}"` : ""}>${esc(label)}</button>`;
 const pill = (label: string, tone: string) => `<span class="pill2 ${tone}">${esc(label)}</span>`;
-
-/** The pause control a self-playing row carries (WCAG 2.2.2). */
-const pauseBtn = `<button type="button" class="pz" aria-pressed="false" aria-label="Pause"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/><path class="i-play" d="M4 3l9 5-9 5z" fill="currentColor"/></svg></button>`;
-
-/** A row of things that pages through by itself (the showcase rule): `per`
- * things a page, each the same size at every size of tile. Wheel, trackpad,
- * a swipe and the arrow keys page it; it stops on hover, focus and
- * touch, has a pause button, and never moves under reduced motion. */
-function pager(kind: "show" | "shelf", per: number, items: string[], layout: string): string {
-  const pages: string[][] = [];
-  for (let i = 0; i < items.length; i += per) pages.push(items.slice(i, i + per));
-  const n = pages.length;
-  return `<div class="pager ${kind} ${layout}" data-per="${per}" data-pages="${n}" data-items="${items.length}" tabindex="0" role="region" aria-roledescription="carousel" aria-label="${kind === "show" ? "Showcase" : "Shelf"}, ${plural(items.length, "item")}">` +
-    `<div class="track">${pages.map((p, i) => `<div class="pgp" aria-hidden="${i ? "true" : "false"}">${p.join("")}</div>`).join("")}</div>` +
-    (n > 1 ? `<div class="pctl">${pauseBtn}<span class="pnum">1/${n}</span></div>` : "") +
-    `</div>`;
-}
 
 /* --------------------------------------------------------- My agent */
 
@@ -560,20 +545,52 @@ function storeTile(size: Size, d: OwnerData): string {
 
 /* -------------------------------------------------------------- Packs */
 
-function packsTile(size: Size, d: OwnerData): string {
+/** Where a tap on Packs goes: the pick row (render 95), the Season 1 opening prototype beside home.html. */
+export const PICK_ROW = "pack-pick.html";
+
+/** The guarantees in words, from the live pity table (economy/src/config.ts): how many packs until a Full Art and a
+ * Mythic are certain. */
+export function packGuarantees(d: OwnerData) {
+  const { fullArtAfter, mythicAfter } = LIVE_PACK_ODDS.pity;
+  return [
+    { label: "A Full Art", left: Math.max(1, fullArtAfter - d.packs.pity.packsSinceFullArt), of: fullArtAfter },
+    { label: "A Mythic", left: Math.max(1, mythicAfter - d.packs.pity.packsSinceMythic), of: mythicAfter },
+  ];
+}
+
+/** Packs' inside at one size (render 108: the sheet's frame and the Home's both wrap it). One job, do I have packs to
+ * open: the stack of sealed packs with the count on it is the hero, sized from the grid's unit (PACKS_CSS). S the
+ * stack and Open a pack; M beside it how many wait and where new cards go; L under them the two guarantees as meters
+ * (in words too: the bar is never the only telling). A tap on the stack or Open a pack opens the pick row; Open a pack
+ * is the loop's third step (data-step="open"), the tile's one button (the sheet's "Open 10" is the Packs page's, behind
+ * the arrow: render 108, Part C, absorbed, so every size keeps one action). With none waiting, the stack is an empty outline with 0 and the button
+ * goes to the Store. Last pulls are the binder's and the opening summary's (PAGE_FACTS, "cards"). */
+export function packsBody(size: Size, d: OwnerData): string {
   const n = d.packs.unopened.length;
   const setCode = (d.packs.unopened[0] as { setCode?: string } | undefined)?.setCode ?? "S0";
-  const pity = d.packs.pity;
-  const stack = (px: number) => n
-    ? `<span class="stack" style="--px:${px}px">${Array.from({ length: Math.min(3, n) }, () => sealedPack(setCode, px)).join("")}<b class="cnt2">${n}</b></span>`
-    : `<span class="stack none" style="--px:${px}px"><span class="ghost"></span><b class="cnt2">0</b></span>`;
-  const open = n ? btn("Open a pack", true) : btn("Get packs in the Store");
-  const fa = Math.max(0, 10 - pity.packsSinceFullArt), my = Math.max(0, 40 - pity.packsSinceMythic);
-  if (size === "S") return frame("packs", "S", `<div class="pk-s">${stack(70)}</div><div class="foot">${open}</div>`);
-  const words = n ? `<b class="nm big2">${plural(n, "pack")} waiting</b><small>New cards go straight to your agent.</small>` : `<b class="nm big2">No packs waiting</b><small>Wins pay credits; the Store sells packs.</small>`;
-  if (size === "M") return frame("packs", "M", `<div class="pk-m">${stack(76)}<div class="pk-side">${words}<div class="foot">${open}</div></div></div>`);
-  const meter = (label: string, left: number, of: number) => `<div class="meter"><span>${esc(label)} within <b>${plural(left, "pack")}</b></span><i style="--p:${(100 * (of - left)) / of}%"></i></div>`;
-  return frame("packs", "L", `<div class="pk-l">${stack(118)}<div class="pk-side">${words}${meter("A Full Art", fa, 10)}${meter("A Mythic", my, 40)}<div class="foot">${open}${n >= 10 ? btn("Open 10") : ""}</div></div></div>`);
+  const label = n ? `${plural(n, "pack")} waiting. Open one.` : "No packs waiting";
+  const packs = n ? Array.from({ length: Math.min(3, n) }, () => sealedPack(setCode, "var(--px)")).join("") : `<span class="ghost"></span>`;
+  const stack = n
+    ? `<a class="stack" href="${PICK_ROW}" tabindex="-1" aria-hidden="true">${packs}<b class="cnt2">${n0(n)}</b></a>`
+    : `<span class="stack none" aria-hidden="true">${packs}<b class="cnt2">0</b></span>`;
+  const open = n
+    ? `<a class="btn pri" href="${PICK_ROW}" data-step="open">Open a pack</a>`
+    // S's unit is too narrow for the long words on one line (191 px): "Buy packs", the Store in its accessible name.
+    : `<button type="button" class="btn" data-go="cards"${size === "S" ? ' aria-label="Buy packs in the Store"' : ""}>${size === "S" ? "Buy packs" : "Get packs in the Store"}</button>`;
+  const words = n
+    ? `<p class="pk-n"><b class="nm big2">${plural(n, "pack")} waiting</b></p><small class="goes">${d.collection.recentPulls.length ? "New cards go straight to your agent." : "Open them to add cards your agent can use."}</small>`
+    : `<p class="pk-n"><b class="nm big2">No packs waiting</b></p><small class="goes">Wins pay credits; the Store sells packs.</small>`;
+  const unopened = (inner: string, cls: string) => `<div class="${cls}" data-fact="unopened" role="group" aria-label="${esc(label)}">${inner}</div>`;
+  const foot = () => `<div class="foot">${open}</div>`;
+  if (size === "S") return unopened(stack, "pk-s") + foot();
+  // M: Open a pack under the words, beside the stack (the sheet's M), so the stack takes the tile's whole height.
+  if (size === "M") return `<div class="pk-m">${unopened(`${stack}<div class="pk-side">${words}${foot()}</div>`, "pk-u")}</div>`;
+  const within = (k: number) => (k === 1 ? "<b>in the next pack</b>" : `within <b>${plural(k, "pack")}</b>`);
+  const meters = packGuarantees(d).map((g) => `<div class="meter"><span>${esc(g.label)} ${within(g.left)}</span><i style="--p:${((100 * (g.of - g.left)) / g.of).toFixed(1)}%" aria-hidden="true"></i></div>`).join("");
+  return `<div class="pk-l">${unopened(`${stack}<div class="pk-side">${words}</div>`, "pk-u")}<div class="pk-g" data-fact="guarantee"><b class="lab">Guaranteed</b>${meters}</div></div>${foot()}`;
+}
+function packsTile(size: Size, d: OwnerData): string {
+  return frame("packs", size, packsBody(size, d));
 }
 
 /* --------------------------------------------------------- the sheet */
@@ -599,8 +616,8 @@ export const TILE_NOTES: Record<SheetTile, { job: string; hero: string; moved: s
   history: { job: "How did the last match go?", hero: "The last result as a banner in its colour, both agents' portraits facing; the matches before as a strip of W / L chips.", moved: "The per-match rows (paid, rating) move to Results; the banner keeps the last match's own numbers." },
   watch: { job: "What is on right now?", hero: "The arena itself: stills of the real 3D arena in its tile mode (a real replay), never a drawing of it.", moved: "Also live and the play-by-play move to Watch; the tile keeps a count of the other matches." },
   daily: { job: "What has my agent earned today, and what's next?", hero: "A ring made of the day's pay: one arc per paid win (30, then 10 three times, then 5 six times = 90), filled as it wins; the next arc glows.", moved: "The step list becomes the ring itself; L lists today's paid wins beside it. The free pack is claimed here." },
-  store: { job: "What can I buy?", hero: "The pack art large with its price: Season 1's Crest wrapper. L adds a shelf of the other ways to buy under it, every pack the same size (three a page, paging when there are more).", moved: "Nothing new: the Store's hero is the packs (owner 2026-11-28). Season 1's first set has no price yet; the stand-in is Season 0's 100." },
-  packs: { job: "Do I have packs to open?", hero: "The stack of sealed packs with the count on it; a tap opens the pick row.", moved: "Last pulls move to the binder and the opening's summary; L keeps the two guarantees as meters." },
+  store: { job: "What can I buy?", hero: "The pack art large with its price: Season 1's Crest wrapper. L adds a shelf of the other ways to buy under it, every pack the same size (three a page, paging when there are more).", moved: "Nothing new: the Store's hero is the packs (owner 2026-11-28). Season 1's first set has no price yet; the stand-in is Season 0's 100. Superseded on the Home (owner 2026-11-30, render 108): the Store keeps render 91's layout with its packs larger; this drawing stays as the sheet's record." },
+  packs: { job: "Do I have packs to open?", hero: "The stack of sealed packs with the count on it; a tap opens the pick row.", moved: "Last pulls move to the binder and the opening's summary; L keeps the two guarantees as meters. Built in render 108 (packsBody); opening ten is the Packs page's, so the tile keeps one button." },
 };
 
 /** The four Watch live placements (render 100's call 1), as boards at the
@@ -729,6 +746,44 @@ export const COLLECTION_CSS = `
    hugging the left with an empty band on the right. Render 107: L shows six cards (owner 2026-11-30), no set ring. */
 .tile[data-tile="collection"] { --pg-gut: 30px; }
 .tile[data-tile="collection"]:is(.s-M, .s-L) .pager .pgp { justify-content: center; padding-right: var(--pg-gut); box-sizing: border-box; }
+`;
+
+export const PACKS_CSS = `
+/* Packs (render 108 on the Home, from the approved sheet): the stack of sealed packs with the count on it is the hero.
+   Its size comes from the grid's unit (--px is one pack's width), so it fills S, M and L at 191, 218 and 231 px alike. */
+.tile[data-tile="packs"] { --u: var(--unit, ${SHEET_UNIT}px); }
+.tile[data-tile="packs"].s-S { --px: calc((var(--u) - 104px) / 1.8); }
+.tile[data-tile="packs"].s-M { --px: calc((var(--u) - 68px) / 1.8); }
+.tile[data-tile="packs"].s-L { --px: calc(var(--u) * .44); }
+/* The box holds the turned back packs' corners too (1.8: a pack is 1.6 tall, turned 10 degrees). */
+.stack { position: relative; width: calc(var(--px) * 1.6); height: calc(var(--px) * 1.8); flex: none; display: block; text-decoration: none; cursor: pointer; }
+.stack.none { cursor: default; }
+.stack .spk { position: absolute; top: calc(var(--px) * .08); left: calc(var(--px) * .3); box-shadow: 0 8px 18px rgba(0,0,0,.4); transition: transform .2s ease; }
+.stack .spk:nth-child(1) { transform: rotate(-10deg) translateX(-16%); } .stack .spk:nth-child(2) { transform: rotate(8deg) translateX(16%); }
+.stack:hover .spk:last-of-type { transform: translateY(-4px); }
+/* The count: white on a deep coral (5:1 and more; the brighter coral read 2.6:1). */
+.stack .cnt2 { position: absolute; right: 0; bottom: 0; z-index: 5; min-width: calc(var(--px) * .62); padding: 2px 8px; text-align: center; border-radius: 12px; font: 700 calc(var(--px) * .32)/1.15 var(--sans); color: #fff; background: linear-gradient(135deg, #c4381b, #b3205a); box-shadow: 0 4px 12px rgba(179,32,90,.4), 0 0 0 2px var(--glass-edge); }
+.stack.none .ghost { position: absolute; top: 8%; left: 19%; width: 62%; height: 80%; border-radius: 6px; border: 2px dashed var(--edge); }
+.stack.none .cnt2 { background: #4f5576; box-shadow: none; }
+.pk-s { flex: 1; display: grid; place-items: center; min-height: 0; }
+.tile[data-tile="packs"].s-S .foot { justify-content: center; }
+.pk-u { display: flex; gap: 16px; align-items: center; min-width: 0; }
+.pk-m { flex: 1; display: flex; align-items: center; min-height: 0; } .pk-m .pk-u { flex: 1; }
+/* M: the left back pack turns out past the stack's box by about 5 px; keep it inside the tile's padding. */
+.pk-m .stack { margin-left: 6px; }
+.pk-l { flex: 1; display: flex; flex-direction: column; gap: 10px; min-height: 0; justify-content: center; }
+.pk-l .pk-u { flex-direction: column; align-items: stretch; gap: 8px; } .pk-l .stack { align-self: center; }
+.pk-side { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.pk-m .pk-side .foot { margin-top: 6px; }
+.tile a.btn { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.pk-n { margin: 0; min-width: 0; }
+.tile[data-tile="packs"] .nm { font: 700 19px/1.2 var(--sans); letter-spacing: -.01em; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tile[data-tile="packs"] .goes { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.pk-g { display: flex; flex-direction: column; gap: 6px; } .pk-g .lab { font-size: 12px; font-weight: 700; color: var(--muted); }
+/* The guarantees: the words carry them; the bar is a picture of the same (the amber darkened toward the ink so the
+   fill reads at 3:1 on the glass). */
+.meter { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
+.meter i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, #e9a91c 72%, var(--ink)) var(--p), color-mix(in srgb, var(--ink) 12%, transparent) 0); }
 `;
 
 export const AGENT_CSS = `
@@ -929,19 +984,7 @@ ${DAILY_CSS}
 .shc { margin: 0; flex: 0 0 calc((100% - 16px) / 3); display: flex; flex-direction: column; align-items: center; gap: 3px; text-align: center; min-width: 0; }
 .shc figcaption { display: flex; flex-direction: column; line-height: 1.2; } .shc figcaption b { font-size: 13px; }
 .tile[data-tile="store"] .pager { flex: 0 0 auto; height: 214px; } .st-more { display: flex; flex-direction: column; gap: 4px; } .tile[data-tile="store"].s-L .st-m { flex: 0 0 auto; }
-/* Packs: the stack with the count on it. */
-.stack { position: relative; width: calc(var(--px) * 1.6); height: calc(var(--px) * 1.75); flex: none; display: block; }
-.stack .spk { position: absolute; top: calc(var(--px) * .08); left: calc(var(--px) * .3); box-shadow: 0 8px 18px rgba(0,0,0,.4); }
-.stack .spk:nth-child(1) { transform: rotate(-10deg) translateX(-16%); } .stack .spk:nth-child(2) { transform: rotate(8deg) translateX(16%); }
-.stack .cnt2 { position: absolute; right: 0; bottom: 0; z-index: 5; min-width: calc(var(--px) * .62); padding: 2px 8px; text-align: center; border-radius: 12px; font: 700 calc(var(--px) * .32)/1.15 var(--sans); color: #fff; background: linear-gradient(135deg, #ff7a3d, #e9417a); box-shadow: 0 4px 12px rgba(233,65,122,.45), 0 0 0 2px var(--glass-edge); }
-.stack.none .ghost { position: absolute; top: 8%; left: 19%; width: 62%; height: 80%; border-radius: 6px; border: 2px dashed var(--edge); }
-.stack.none .cnt2 { background: #5a6080; box-shadow: none; }
-.pk-s { flex: 1; display: grid; place-items: center; min-height: 0; }
-.tile[data-tile="packs"].s-S .foot { justify-content: center; }
-.pk-m, .pk-l { display: flex; gap: 16px; align-items: center; flex: 1; min-height: 0; }
-.pk-l { flex-direction: column; align-items: stretch; } .pk-l .stack { align-self: center; }
-.pk-side { display: flex; flex-direction: column; gap: 6px; min-width: 0; flex: 1; }
-.meter { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; } .meter i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, #e9a91c var(--p), color-mix(in srgb, var(--ink) 12%, transparent) 0); }
+${PACKS_CSS}
 /* The board previews (Watch live placements): the 1440 px board, scaled. */
 .boards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
 .bprev h3 { font: 700 15px var(--sans); margin: 0 0 2px; } .bprev p { margin: 0 0 8px; font-size: 13px; color: var(--muted); }

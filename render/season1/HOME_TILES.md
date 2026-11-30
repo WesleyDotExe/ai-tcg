@@ -127,9 +127,14 @@ Phase 1 step 5 prototypes this tile on the Season 1 arena.
 
 | | Shows | A new player sees | Next |
 |---|---|---|---|
-| S | the packs you have and haven't opened | "3 packs waiting · [Open a pack]" | Open a pack |
-| M | + how soon a Full Art and a Mythic are guaranteed ("in the next pack" when due) | "3 packs waiting. Open them to add cards your agent can use." | Open a pack |
-| L | + the last pulls | "Your pulls appear here after your first pack." and what one pack holds (the live table's five slots) | Open a pack |
+| S | the stack of sealed packs with the count on it | the stack of 3 with 3 on it | Open a pack (the pick row) |
+| M | + "N packs waiting" and where new cards go, beside the stack | "3 packs waiting. Open them to add cards your agent can use." | Open a pack |
+| L | + the two guarantees in words with meters ("A Full Art within 3 packs"; "in the next pack" when due) | as M, the stack larger; a Full Art within 10 packs, a Mythic within 40 | Open a pack |
+
+**Render 108 (the approved tile sheet):** the stack is the hero, sized from the grid's unit; a tap on it or Open a pack
+opens the pick row. Last pulls moved to the binder and the opening's summary; opening ten is on the Packs page behind
+the arrow (the tile keeps one button). With none waiting: a dashed outline with 0 and "Get packs in the Store" (S "Buy
+packs").
 
 **Owner 2026-11-22 (replaces render 82 call 2):** each pack action has one home: **claim** in Daily rewards, **open**
 in Packs, **buy** in Store. Packs keeps only the packs you have and haven't opened. With none, its button is "Buy packs
@@ -142,7 +147,7 @@ in Store".
 |---|---|---|---|
 | S | how many packs the credits buy ("Enough for 4 packs"); the balance itself is in the top bar since layout C | "Win matches to earn credits" | Buy a pack (or How to earn credits) |
 | M | + the featured pack as the hero: its art, price and Buy | the pack with "100 more credits" in place of Buy | See the whole Store |
-| L | + the packs on sale as the hero shelf: 1 pack and 10 of each offer (two offers at most, the rest named in one line), art, price and Buy each | as M, both with how many more credits | See the whole Store |
+| L | + the packs on sale as the hero shelf: 1 pack and 10 of an offer side by side, art, price and Buy each; more offers page (one a page, with a pause) | as M, both with how many more credits | See the whole Store |
 
 **Owner 2026-11-28, point 9 (replaces the tile part of 2026-11-22 point 3 and render 86 call 4):** the tile's hero is
 the extra packs, not the cosmetics. The cosmetics (arenas, card backs, boasts, coins, avatars, and this month's
@@ -150,6 +155,10 @@ collection as one row) stay in the Store page, shown when the owner opens it. Cl
 Packs. The art is Season 0's own sealed pack (the one the opening tears). A pack the credits don't cover says how many
 more credits it needs instead of a greyed Buy. A Buy never spends credits itself: it opens the Store with that
 purchase ready to confirm (`POST /api/packs/buy { setCode, count }`, 1 to 10, all or none). Render session 91.
+
+**Owner 2026-11-30 (render 108):** the layout stays; the packs themselves are larger. Every pack is one width at M and
+L (`PACK_W`, from the grid's unit), filling its picture (M 91-94% of its height); the 10 is three of the same packs
+fanned. L's shelf pages one offer at a time on the shared pager instead of shrinking a second offer into the row.
 
 ### Card showcase (Collection + Showcase; "Collection" until layout C, "Your agent's cards" until render 107)
 **Question:** Which of my cards am I showing off, and how many do I own?

@@ -7,6 +7,41 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-11-30 — Render session 108: step (c) finished, Packs from the tile sheet and the Store's packs larger — AWAITING FEEDBACK (three small calls)
+
+**What it delivered.** The Home's last two tiles, so all eight are now built to the approved design. **Packs** from the
+sheet: the stack of sealed packs with the count on it is the hero at every size, sized from the grid's unit; a tap on
+it, or Open a pack, opens the pick row (`output/pack-pick.html`); L adds the two guarantees as meters with their words;
+last pulls moved to the binder. **The Store**, by the owner's 2026-11-30 word: the layout is unchanged and the packs
+are larger. Every pack is one width at M and L (from the unit), the 10 is three of the same packs fanned, M's pack fills
+91-94% of its picture, and L's shelf pages one offer at a time instead of shrinking a second offer into the row. Open
+`render/season1/output/home.html` (All L shows both tiles at L), `output/store-states.html` and
+`output/packs-states.html`.
+
+**Evidence.** `progress/render/evidence/season1-step-c-s108/review.md` (the design review before and after, the
+measures, seven findings): packs states 94 PASS, store states 116 PASS, grid 182 PASS fit 128/128, every other states
+sheet, the tile sheet 37, play style 21, play time 17, Watch live 24; render suite 1327 of 1327.
+
+**Strong:** the packs are larger and measured (one width checked at three units, the fill, nothing cut off), and the
+Store and Packs now share the showcase's pager and the "one size, page for more" rule. **Thin:** the pick row the stack
+opens is the prototype (seven identical packs, not the owner's count); Store S is unchanged (its empty band is still
+OPEN in the fill measure); the 10-pack's Buy still opens the Store page to confirm, as before.
+
+**Calls (each has a recommendation; nothing waits on them):**
+1. **Store L has an empty band under the shelf** (about 90 px at 1440). It's the cost of the packs filling their
+   pictures: stretched to fill the height, the single pack filled under 60% of its picture. *Recommend keep as built
+   (the packs are what the owner asked to be larger).* The other way is taller pictures with the packs filling about
+   two thirds of them.
+2. **Packs L has one button, not two.** The sheet drew "Open 10" beside Open a pack; the Home keeps one action per tile,
+   so opening ten is on the Packs page behind the arrow. *Recommend keep.*
+3. **Packs with none waiting:** a dashed outline with 0 and "Get packs in the Store" (S: "Buy packs", since the long
+   words wrap at a 191 px S). *Recommend keep.*
+
+Next: the Ladder's tier emblem and the ladder drawn as levels (the owner's two 2026-11-30 Ladder entries), with the
+design review.
+
+---
+
 ## 2026-11-30 — Render session 107: the hardening pass; the Card showcase and rating-only play (the owner's 2026-11-30 decisions) — AWAITING FEEDBACK (three small calls)
 
 **What it delivered.** The design review's Part A on the Home and the pack opening (the hardening pass every 5th

@@ -57,7 +57,7 @@ describe("the Season 1 Home tile spec", () => {
   });
 
   it("moves what left a tile to the page behind its arrow, never dropping it (the tile sheet's call 2, render 103)", () => {
-    expect(Object.keys(PAGE_FACTS).sort()).toEqual(["binder", "chase", "deck", "factionWinRate", "form", "playByPlay", "playTime", "ratingSettled", "recentMatches", "standings", "streak", "trend", "winSchedule"]);
+    expect(Object.keys(PAGE_FACTS).sort()).toEqual(["binder", "chase", "deck", "factionWinRate", "form", "lastPulls", "playByPlay", "playTime", "ratingSettled", "recentMatches", "standings", "streak", "trend", "winSchedule"]);
     for (const [f, page] of Object.entries(PAGE_FACTS)) {
       expect(homeOf(f as Fact), f).toHaveLength(0);
       expect(FACTS[f as Fact], f).toBeTruthy();

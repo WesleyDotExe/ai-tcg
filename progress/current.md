@@ -208,6 +208,17 @@ Review fix: a new player's Match history S word 20 px (it outweighed Start on a 
 128/128; showcase states 146; play time 17; agent 156; history 59; tile sheet 37; render suite 1324 of 1324. Three
 small calls at the render checkpoint.
 
+**Render session 108 (step c finished: Packs from the approved tile sheet; the Store's packs larger, 2026-11-30):**
+**the Home's eight tiles are all built to the approved design.** Packs (`render/season1/src/tileSheet.ts` `packsBody`,
+`PACKS_CSS`): the stack of sealed packs with the count on it, sized from the grid's unit (S < M < L at every unit); a
+tap or Open a pack (the loop's open step) opens the pick row; L the two guarantees as meters with their words; last
+pulls to the binder (`PAGE_FACTS`); one button (Open 10 is the Packs page's). The Store (owner 2026-11-30): render 91's
+layout kept, every pack one width at M and L (`src/homeFacts.ts` `PACK_W`), the 10 three of the same packs, M's pack
+91-94% of its picture, L's shelf one offer a page on the shared pager (`src/pager.ts`). Checks: packs states 94 PASS,
+store states 116 PASS, grid 182 PASS fit 128/128, every other states sheet and the tile sheet pass; the design review
+before and after (`progress/render/evidence/season1-step-c-s108/review.md`). Three small calls at the render
+checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -258,15 +269,19 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
 be there).
 
-Next: **render 108, step (c) finishes with Store and Packs** (render 103-106 built Watch live, Ladder, Match
-history, Earned today, My agent and the Card showcase; render 107 was the hardening pass): `storeBody` / `packsBody`
-from `storeTile` / `packsTile`, the Store's L shelf on the shared pager `PAGER_JS` with `SHELF_PER`, add both to
-`FROM_SHEET`, move the old CSS out of `GRID_CSS`, `homeSpec.ts` (comments outside `sizes`), the tests, the states
-sheets and their checks, the design review before and after. Read owner-feedback.md first: render 107's three calls
-may be answered. Also waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98):
-a Season 1 Prototype takeover within the flash budget, and "Open another" to the next waiting pack, else "Get packs"
-to the Store. Phase 1's step 6 (the music spec) is still open. The next render hardening pass is render 112. A call
-only the owner can make goes in the notes as "waiting on owner" and the session moves on.
+Next: **render 109, the Ladder's tier emblem and the ladder as levels** (the owner's two 2026-11-30 Ladder entries,
+unhandled in owner-feedback.md): Ladder L's emblem in the empty area under the rating, replacing the "Platinum" label,
+with a ring of progress to the next step and its pips (three steps a tier below Mythic; Mythic one emblem, no steps);
+six emblems drawn in code in the Home's neon-glass look; the tier ladder (M and L) as levels: tiers below lit, the
+current brightest, above dimmed glass, rungs between, the player's small portrait with "You · 1,774", two tick lines
+a tier, this week's move as a ghost marker and an arrow (words and direction, not colour alone), small emblems in place
+of the text labels. Builders `ladderBody` / `ladderSvg` in `src/tileSheet.ts`; `ladderStates.ts` and
+`ci/tile-states-check.mjs ladder`; the design review (contrast of the dimmed tiers). The steps are a Season 1 ladder
+rule; Season 0 is not changed. Read owner-feedback.md first: render 108's three calls may be answered. Also waiting
+for the next session that touches the opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover
+within the flash budget, and "Open another" to the next waiting pack, else "Get packs" to the Store. Phase 1's step 6
+(the music spec) is still open. The next render hardening pass is render 112. A call only the owner can make goes in
+the notes as "waiting on owner" and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to
