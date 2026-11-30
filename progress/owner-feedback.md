@@ -5592,3 +5592,12 @@ Follows the entry above (the tier emblem). The owner: the tier ladder bar (Ladde
 5. **Decision: small tier emblems at each level in place of the text labels** (the six emblems from the entry above, small; the tier's name stays in their accessible names).
 6. **Not doing: zooming in on the player's tier only.** The bar's job is the whole climb; the emblem covers the player's tier.
 Together with the emblem, Ladder L is one picture: the emblem says what the player has earned, the ladder where it sits in the climb. Run the design review (contrast of the dimmed tiers, nothing by colour alone) on it.
+
+---
+
+## 2026-11-30 — Owner: the Store tile's layout stays; the packs themselves are larger
+
+Evidence: the owner's marked screenshot of the Home's Store tile (the "1 pack" and "10 packs" panels, the pack art circled in both). The owner: "I really like this layout, but can you make the actual packs larger?"
+1. **Keep: the Store tile's layout** (the "Enough for N packs" line, the packs side by side in their panels with price chips, Buy / "N more credits" under each, "See the whole Store").
+2. **Decision: the pack art is larger in each panel:** the pack (and the 10-pack's fanned stack) fills most of its panel's picture area instead of sitting small in the middle, the price chip staying readable on top. Every pack the same size as each other (the 2026-11-29 rule), the same at every tile size that shows them; nothing cut off; run the design review on it.
+For the session building Store and Packs (render 108), or the next one that touches the Store if 108 has already run.
