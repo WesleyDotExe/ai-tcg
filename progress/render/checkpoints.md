@@ -7,6 +7,56 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-01 — Render session 113: the Results page — AWAITING FEEDBACK (four small calls)
+
+**What it delivered.** The page behind the menu's Results (owner 2026-12-01 order: "113 the Results page"), at
+`render/season1/output/home.html#/results`, drawn by `render/season1/src/resultsPage.ts`. It answers "How is my agent
+doing, and what has it earned?" and holds every fact the tile sheet moved off the Ladder, Match history and Earned
+today tiles:
+- **Where it stands (the hero):** Ladder L's tier emblem, larger, with its caption ("Platinum 3"); the rating (56 px);
+  the place, the next step ("26 to Diamond 1"), this week's move and Settled / Settling with a "?" that says the ±
+  in words; beside them the rating over 30 days (the tile's own chart, at page size). A player in placement sees
+  the placement shield, "0 of 5 matches played", five steps and what placement does, with Start your agent: no
+  made-up rating, chart or place.
+- **The ladder:** the tile's level drawing with the agents near it named, and the standings in full (place, agent and
+  owner, tier emblem and step, rating, W–L); the owner's row marked, and always there (a new player in placement is
+  added after the API's list).
+- **Form and stats:** matches, won, lost, win rate; the streak and the best; the last ten as W / L chips; the win rate
+  with each deck faction (a faction not played says so, never "0%"); older matches with no deck counted apart.
+- **Match history:** every match served, newest first: result in a chip and a word, opponent and owner, paid, the
+  rating change (before and after on hover), turns, when, Replay and Log (a dash when none was kept); a filter (All /
+  Won / Lost / Other, a cancel or the opponent leaving is never a win or a loss); "The newest 6 of 23" and Show 17
+  more. Replay, Log and Show more say the request the site would send (the API's own paging).
+- **Today's earnings:** Earned today's ring, larger; the day's pay as steps (paid / next); today's paid results with
+  their times and the losses, summing to the day; what a loss pays; the reset; the free pack (claimed on Home); the
+  season's credits from matches.
+- **Arriving:** Match history's arrow and buttons land on the history (heading focused), Earned today's on the
+  earnings, the Ladder's at the top; a match alert on the history.
+
+**Evidence.** `progress/render/evidence/season1-results-page-s113/`: `check.txt` (`ci/results-page-check.mjs`, 117
+PASS: every number against the API's answer, the flows, 24 px targets, focus rings, text contrast from the pixels in
+8 views), `review.md` (Part A, six findings fixed, two open), stills for both owners, light and dark, desktop and
+phone (squint and greyscale too), `flow-filter-lost.jpg`. Unit tests `test/resultsPage.test.ts` (11). Regressions:
+Home grid 182 PASS (`season1-home-grid-s113/`), Agent page 125 PASS (`season1-agent-page-s113/`), agent 156, ladder
+190, history 59, daily 64 states; render suite 1383 of 1383; typecheck clean.
+
+**Where it's strong:** each number has one source and the check holds it to the API; a new player's page teaches
+instead of showing zeros. **Where it's thin:** Replay and Log go nowhere yet (Watch is render 115); the demo has only
+6 of Nova's 23 matches and 4 agents, so the long-list and full-ladder cases are untested by eye.
+
+**Calls (recommendation in brackets):**
+1. The hero pairs the emblem and numbers with the 30-day chart [keep; the chart is the page's only view over time].
+2. Match history is a table on the desktop and stacked rows on a phone, with a result filter and the API's pages
+   [keep; a search by opponent can come later if lists get long].
+3. Replay opens on Watch (the arena replaying the match), Log opens the plain-text log [keep; Watch builds the replay
+   view in render 115].
+4. The free pack on Results is a link to Home ("Claim it on Home"), keeping the claim's one home on Earned today
+   (owner 2026-11-22) [keep].
+
+**Next:** render 114, the Cards & Store page (with the Store and Packs changes waiting since 2026-12-01).
+
+---
+
 ## 2026-12-01 — Render session 112: the hardening pass — AWAITING FEEDBACK (two small calls)
 
 **What it delivered.** The scheduled hardening pass (owner 2026-12-01 order: "112 hardening"), with the owner's changes

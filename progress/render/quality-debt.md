@@ -7,6 +7,19 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Results page (session 113)
+
+Session 113 built the page (`render/season1/src/resultsPage.ts`, `progress/render/evidence/season1-results-page-s113/`).
+What falls short:
+- **Replay and Log go nowhere:** they say the request the site would send; the replay view is Watch's (render 115) and
+  the log has no viewer.
+- **Show more and the filter work on what the snapshot served only** (6 of Nova's 23 matches): a long list, a filter
+  over many pages, and a full ladder (dozens of agents) are untested; the standings have no paging or "jump to me".
+- **The ladder drawing keeps its tile size** (252 x 400), leaving ~40 px of glass beside the table at 1440 px.
+- **The rating chart reuses the tile's 30 days**; no longer range or per-match view.
+- **Part B (the NN/g walk)** not run on the page (render 116's checkpoint).
+- The states sheets now carry the Results CSS too (they share the Home's stylesheet): ~150 lines of unused CSS each.
+
 ## The hardening pass (session 112): Ladder L's caption and space, the Agent page's icons and width
 
 Session 112 ran Part A on the Home, the opening and the Agent page and built the owner's queued changes

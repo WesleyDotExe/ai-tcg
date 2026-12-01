@@ -273,7 +273,7 @@ function ladderPortrait(name: string, cx: number, cy: number, r: number, start: 
  * where it was a week ago and an arrow to where it is (green up, red down; the arrow's direction and the label carry
  * it too), and at L the agents near it as small dots with their names. Each band is as tall as its span of rating.
  * `dir` v (vertical, top = Mythic) or h (horizontal, right = Mythic). */
-function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "min" | "names"): string {
+export function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "min" | "names"): string {
   const { lo, hi } = ladderSpan(d);
   const len = dir === "v" ? h - 8 : w - 8;
   const pos = (r: number) => 4 + ((Math.max(lo, Math.min(hi, r)) - lo) / (hi - lo)) * len;
@@ -514,7 +514,7 @@ export function paySteps(d: OwnerData): number[] {
  * agent wins. Gaps between arcs; the earned ones in colour, the next one
  * lit (still: it never pulses). Inside, the day's credits from wins and, at
  * S, what the next win pays. */
-function payRing(d: OwnerData, px: number, stroke: number, inside = ""): string {
+export function payRing(d: OwnerData, px: number, stroke: number, inside = ""): string {
   const steps = paySteps(d);
   const total = steps.reduce((a, b) => a + b, 0) || 1;
   const won = Math.min(steps.length, (d.daily.rewardedWins ?? []).length);

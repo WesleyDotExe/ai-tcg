@@ -269,6 +269,20 @@ Ladder entries, 2026-12-01):**
   sheet and the tile sheet pass; render suite 1373 of 1373.
 - **Waiting on the owner:** two small calls at the render checkpoint.
 
+**Render session 113 (the Results page; owner 2026-12-01 point 7, 2026-12-01):**
+- **The page:** `render/season1/src/resultsPage.ts`, drawn at `output/home.html#/results` (no longer a stub). The hero:
+  Ladder L's tier emblem, larger, with its caption, the rating, place, next step, this week, Settled / Settling with
+  its "?", and the 30-day rating chart (placement: the shield, "0 of 5 matches played", five steps, what placement
+  does, Start your agent). The ladder (the tile's level drawing and the full standings, the owner's row always there).
+  Form and stats (totals, streak, the last ten, win rate by deck faction). Match history (every match served, a result
+  filter, Show more on the API's paging, Replay and Log naming their requests). Today's earnings (the ring, the steps,
+  today's paid results, the reset, the free pack's link to Home). Match history's and Earned today's links land on
+  their sections.
+- **Checks:** `ci/results-page-check.mjs` 117 PASS (`progress/render/evidence/season1-results-page-s113/`, with the
+  design review's Part A in `review.md`, six findings fixed); `test/resultsPage.test.ts` 11; Home grid 182, Agent page
+  125, agent / ladder / history / daily states pass; render suite 1383 of 1383.
+- **Waiting on the owner:** four small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -318,12 +332,13 @@ session at a time.
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
 as step 0 says. Read owner-feedback.md (the owner's answer on render 112's two calls may be there).
 
-Next: **render 113, the Results page** (render 112, the hardening pass, is done: the Ladder L caption and space and
-the Agent page's two tidy-ups built). Then: 114 the Cards & Store page (the binder with each set's count, pinning the showcase, the full
-Store, the odds table on the pick page if not already done); 115 the Watch page; 116 the checkpoint before the owner
-flies (the NN/g new-player review and a summary); 117 hardening; 118-119 the music tool build (the spec
-approved 2026-12-01: `render/season1/MUSIC.md`; start with a listening page for every sound, the owner's point 9); then a
-final hardening and summary. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
+Next: **render 114, the Cards & Store page** (render 113, the Results page, is done): the binder with each set's
+count, pinning the showcase, the full Store, the odds table on the pick page (owner 2026-12-01 points 5 and 6), and
+the Store and Packs tile changes below. Then: 115 the Watch page (Results' Replay links point there); 116 the
+checkpoint before the owner flies (the NN/g new-player review and a summary); 117 hardening; 118-119 the music tool
+build (the spec approved 2026-12-01: `render/season1/MUSIC.md`; start with a listening page for every sound, the
+owner's point 9); then a final hardening and summary. After that list, sessions only harden and polish (owner
+2026-12-01 point 8).
 
 Waiting for the next session that touches the Store or Packs (owner 2026-12-01 items 1 and 4):
 - Store L without its empty band: the pack pictures grow taller, so the packs are larger again, and the fanned
@@ -334,7 +349,7 @@ Waiting for the next session that touches the opening (owner 2026-11-29, answers
 - a Season 1 Prototype takeover within the flash budget;
 - "Open another" to the next waiting pack, else "Get packs" to the Store.
 
-Render 112's two calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+Render 112's two calls and render 113's four are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
 "waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but

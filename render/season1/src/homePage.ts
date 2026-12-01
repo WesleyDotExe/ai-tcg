@@ -40,6 +40,7 @@ import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
 import { AGENT_PAGE_CSS, AGENT_PAGE_JS, agentPageHtml } from "./agentPage.js";
+import { RESULTS_PAGE_CSS, RESULTS_PAGE_JS, RESULTS_SECTION, resultsPageHtml } from "./resultsPage.js";
 import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, STYLE_ICON, styleIconSvg, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
 import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
@@ -233,6 +234,7 @@ ${LADDER_CSS}
 ${WATCH_CSS}
 ${HISTORY_CSS}
 ${DAILY_CSS}
+${RESULTS_PAGE_CSS}
 ${PACKS_CSS}
 /* The tiles built from the tile sheet (render session 103, step c): the
    sheet's inside in the Home's frame. Its own foot holds its buttons. */
@@ -522,7 +524,7 @@ export function homePage(data: HomeData): string {
   // board): the new count and the five newest alerts, each a link to the
   // tile or page that owns it, drawn by the same facts as the old tile.
   const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
   for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
@@ -551,6 +553,7 @@ ${art.defs}
 <script>${FACE_SCRIPT}</script>
 <script>${PAGER_JS}</script>
 <script>${AGENT_PAGE_JS}</script>
+<script>${RESULTS_PAGE_JS}</script>
 <script>
 (() => {
   const S = window.SHELL, D = S.D, st = S.st;
@@ -632,6 +635,14 @@ ${art.defs}
     if (!x) return;
     st.playTime[st.owner] = x.value;
     applyPlayTime(document);
+  });
+  // Results (render 113): a link on Match history or Earned today (or a match's alert) opens Results at its section.
+  const SECTION = ${JSON.stringify(RESULTS_SECTION)};
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go="results"], [data-to="history"]');
+    if (!t) return;
+    const tile = t.closest('.tile[data-tile]');
+    st.section = t.dataset.to === 'history' ? 'history' : tile ? SECTION[tile.dataset.tile] || null : null;
   });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-pt], #pt-add');
@@ -775,6 +786,16 @@ ${art.defs}
         if (ps) ps.scrollIntoView({ block: 'start' });
         if (f) f.focus({ preventScroll: true });
       }
+      return;
+    }
+    if (p === 'results') {
+      // The Results page (render session 113): drawn on the server side (resultsPage.ts). A link from Match history
+      // or Earned today lands on its own section (its heading focused); the Ladder's at the top.
+      main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + ex().resultsPage;
+      const sec = st.section && document.getElementById(st.section);
+      st.section = null;
+      if (sec && sec.id !== 'standing') { sec.scrollIntoView({ block: 'start' }); sec.focus({ preventScroll: true }); }
+      else window.scrollTo(0, 0);
       return;
     }
     main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));

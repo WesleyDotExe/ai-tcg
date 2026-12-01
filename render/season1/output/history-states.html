@@ -692,6 +692,159 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .wins li.un, .wins li.ls { color: var(--muted); } .wins li.un { grid-column: span 2; }
 
 
+/* The Results page (render session 113). The Home's width, as the Agent page (render 112). */
+.rs { display: flex; flex-direction: column; gap: 16px; }
+.rs .pg { max-width: none; margin: 0; }
+.rs [hidden] { display: none !important; }
+.rs .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.rs .sub, .rs .why { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 0; }
+.rs .why b { color: var(--ink); }
+.rs .lbl { margin: 14px 0 6px; font-size: 15px; font-weight: 700; color: var(--muted); }
+.rs .mut { color: var(--muted); font-weight: 400; }
+.rs .up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); } .rs .down { color: color-mix(in srgb, var(--live) 50%, var(--ink)); }
+.rs .btn { min-height: 44px; padding: 0 20px; font-size: 16px; display: inline-flex; align-items: center; text-decoration: none; }
+.rs .btn:focus-visible, .rs .lnk:focus-visible, .rs .chipbtn:focus-visible, .rs summary:focus-visible, .rs .rs-sec:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rs .rs-sec:focus:not(:focus-visible) { outline: none; }
+.rs .lnk { border: 0; background: none; padding: 4px 2px; min-height: 24px; font: 700 15px var(--sans); color: color-mix(in srgb, var(--accent) 62%, var(--ink)); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.rs .fdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); margin-right: 6px; vertical-align: 1px; flex: none; }
+.rs .kv { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 16px; }
+.rs .kv > span:first-child { color: var(--muted); min-width: 92px; } .rs .kv small { color: var(--muted); font-size: 14px; }
+/* The hero: the emblem, the numbers, the chart. */
+.rs-hero { position: relative; display: grid; grid-template-columns: auto minmax(220px, 300px) minmax(0, 1fr); gap: 28px; align-items: center; padding: 24px 28px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); }
+.rs-emb { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.rs-emb .temb { --px: 176px; }
+.rs-cap { font: 700 17px/1.2 var(--sans); }
+.rs-nums { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.rs-k { margin: 0; font-size: 15px; font-weight: 700; color: var(--muted); }
+.rs-rt { font: 700 56px/1 var(--sans); letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .rs-rt.sm { font-size: 44px; }
+.rs-tier { margin: 2px 0 8px; font-size: 17px; font-weight: 700; }
+.rs-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.rs-facts li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 16px; }
+.rs-facts li > span { color: var(--muted); min-width: 84px; } .rs-facts small { color: var(--muted); font-size: 14px; }
+.rs-why { display: inline-block; position: relative; }
+.rs-why summary { list-style: none; cursor: pointer; display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; font: 700 13px var(--sans); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); }
+.rs-why summary::-webkit-details-marker { display: none; }
+.rs-why p { position: absolute; z-index: 5; left: 0; top: 30px; width: 280px; margin: 0; padding: 10px 12px; border-radius: 12px; font-size: 14px; line-height: 1.45; background: var(--glass); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); box-shadow: var(--shadow), inset 0 0 0 1px var(--glass-edge); }
+.rs-chart { margin: 0; min-width: 0; align-self: stretch; display: flex; flex-direction: column; gap: 8px; }
+.rs-chart figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 15px; } .rs-chart figcaption small { color: var(--muted); font-size: 14px; }
+/* The rating chart (ratingChart.ts, render 92): the tier names in a gutter of their own, left of the plot, so they
+   never sit on the line; a big day is a step with its value. The Ladder tile's rules (render 92-102), at the page's size. */
+.rs .chartbox { position: relative; display: block; flex: 1 1 auto; min-height: 200px; }
+.rs .floors { position: absolute; left: 0; top: 0; bottom: 0; width: 64px; }
+.rs .floors > span { position: absolute; right: 8px; transform: translateY(-50%); font-size: 13px; font-weight: 700; line-height: 1; white-space: nowrap; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); }
+.rs .plot { position: absolute; left: 64px; right: 6px; top: 6px; bottom: 6px; }
+.rs .chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.rs .enddot { position: absolute; width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--glass); }
+.rs .stepv { position: absolute; font-size: 13px; font-weight: 700; line-height: 16px; padding: 0 2px; white-space: nowrap; font-variant-numeric: tabular-nums; --tx: 0; --ty: 0; transform: translate(var(--tx), var(--ty)); }
+.rs .stepv.down { color: color-mix(in srgb, var(--live) 50%, var(--ink)); } .rs .stepv.up { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
+.rs .stepv[data-ax="r"] { --tx: -100%; } .rs .stepv[data-ax="c"] { --tx: -50%; }
+.rs .stepv[data-ay="b"] { --ty: -100%; } .rs .stepv[data-ay="c"] { --ty: -50%; }
+/* Placement: the matches as five steps, what placement does. */
+.rs-place { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.pips { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
+.pips li { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 16px var(--sans); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--edge); border: 0; }
+.pips li.done { background: var(--accent); color: #fff; box-shadow: none; } .pips li.now { box-shadow: inset 0 0 0 2.5px var(--accent); color: var(--ink); }
+/* Two columns: the ladder, form and stats. */
+.rs-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+.rs-sec h2 { margin: 0 0 4px; }
+.rs-lad { display: flex; gap: 20px; align-items: flex-start; margin-top: 8px; }
+.rs-lad .ld-svg { flex: none; } .rs-lad .ld-svg svg { width: 252px; height: auto; max-width: 100%; max-height: none; }
+.rs-st { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.rs-tab { width: 100%; border-collapse: collapse; font-size: 15px; }
+.rs-tab thead th { text-align: left; font-weight: 400; color: var(--muted); font-size: 14px; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.rs-tab td, .rs-tab tbody th { text-align: left; font-weight: 400; padding: 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.rs-tab .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rs-tab tr.me { background: color-mix(in srgb, var(--accent) 11%, transparent); box-shadow: inset 3px 0 0 var(--accent); }
+.rs-tab .rk { font-weight: 700; width: 1%; white-space: nowrap; }
+.rs-tab .ag { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.rs-tab .av { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a2f6e, #0b0e26); }
+.rs-tab .av svg { width: 74%; height: 74%; }
+.rs-tab .an { display: flex; flex-direction: column; min-width: 0; } .rs-tab .an b { font-weight: 700; overflow-wrap: anywhere; } .rs-tab .an small { color: var(--muted); font-size: 13.5px; }
+.rs-tab .tr { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 700; }
+.rs-tab .tr .emblem, .rs-tab .tr svg { width: 22px; height: 22px; flex: none; }
+.rs-tab .tr.placing { font-weight: 400; color: var(--muted); }
+/* Form and stats. */
+.rs-tot { list-style: none; margin: 12px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 8px; }
+.rs-tot li { display: flex; flex-direction: column; padding: 10px 12px; border-radius: 14px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); }
+.rs-tot b { font: 700 28px/1.1 var(--sans); font-variant-numeric: tabular-nums; } .rs-tot span { font-size: 14px; color: var(--muted); }
+.rs-tot li.win b { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); } .rs-tot li.loss b { color: color-mix(in srgb, var(--live) 50%, var(--ink)); }
+.rs .chips { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+.rs .chip, .rs .chips i { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font: 700 13px var(--sans); font-style: normal; color: #fff; flex: none; }
+.rs .win:is(.chip, i) { background: #1b8a4e; } .rs .loss:is(.chip, i) { background: #c42848; } .rs .draw:is(.chip, i) { background: #6b7393; } .rs .void:is(.chip, i) { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); }
+.rs-fac { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rs-fac li { display: grid; grid-template-columns: 96px minmax(60px, 1fr) 46px minmax(56px, auto); align-items: center; gap: 10px; font-size: 15px; }
+.rs-fac .fn { display: inline-flex; align-items: center; font-weight: 700; }
+.rs-fac .bar { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 10%, transparent); overflow: hidden; }
+.rs-fac .bar i { display: block; height: 100%; border-radius: inherit; background: color-mix(in srgb, var(--fc) 75%, var(--ink)); }
+:root[data-theme="dark"] .rs-fac .bar i { background: var(--fc); }
+.rs-fac b { text-align: right; font-variant-numeric: tabular-nums; } .rs-fac small { color: var(--muted); font-size: 14px; white-space: nowrap; }
+.rs-fac li.none .fn { color: var(--muted); } .rs-fac .np { grid-column: span 2; font-size: 14px; }
+/* Match history. */
+.rs-hd { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; justify-content: space-between; }
+.rs-flt { display: flex; flex-wrap: wrap; gap: 6px; }
+.chipbtn { min-height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); font: 700 14px var(--sans); color: var(--ink); cursor: pointer; }
+.chipbtn small { font-weight: 400; color: var(--muted); margin-left: 2px; }
+.chipbtn[aria-pressed="true"] { background: var(--ink); color: var(--glass-solid, #fff); box-shadow: none; } .chipbtn[aria-pressed="true"] small { color: inherit; opacity: .8; }
+:root[data-theme="dark"] .chipbtn[aria-pressed="true"] { color: #10142e; }
+.chipbtn:disabled { cursor: not-allowed; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line); }
+.rs-tab.mh { margin-top: 8px; }
+.rs-tab.mh .res { white-space: nowrap; width: 1%; } .rs-tab.mh .res .rw { margin-left: 8px; font-weight: 700; }
+.rs-tab.mh .on { display: block; font-weight: 700; } .rs-tab.mh .opp small { color: var(--muted); font-size: 13.5px; }
+.rs-tab.mh .tm { white-space: nowrap; color: var(--muted); }
+.rs-tab.mh .act { white-space: nowrap; text-align: right; } .rs-tab.mh .act > * + * { margin-left: 12px; }
+.rs-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+.rs-foot .why:empty { display: none; }
+.rs-pays { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.rs-pays li { display: flex; gap: 10px; align-items: center; }
+/* Today's earnings. */
+.rs-earn { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 8px; }
+.rs-ring { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.rs-ring .pr-in small { font-size: 14px; color: var(--muted); }
+.rs-ecol .lbl:first-child { margin-top: 0; }
+.rs-steps { list-style: none; margin: 0 0 10px; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.rs-steps li { display: grid; grid-template-columns: 1fr auto 52px; gap: 10px; align-items: baseline; padding: 6px 10px; border-radius: 10px; font-size: 15px; box-shadow: inset 0 0 0 1px var(--line); }
+.rs-steps li b { font-variant-numeric: tabular-nums; } .rs-steps li small { font-size: 13px; color: var(--muted); text-align: right; }
+.rs-steps li.done { background: color-mix(in srgb, var(--ok) 12%, transparent); } .rs-steps li.done small { color: color-mix(in srgb, var(--ok) 50%, var(--ink)); font-weight: 700; }
+.rs-steps li.now { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--ok) 60%, transparent); } .rs-steps li.now small { color: var(--ink); font-weight: 700; }
+.rs-paid { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; font-size: 15px; }
+.rs-paid li { display: flex; justify-content: space-between; gap: 10px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.rs-paid li b { font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
+.rs-paid li.mut b { color: var(--muted); }
+.rs-paid li.tot { border-bottom: 0; font-weight: 700; } .rs-paid li.tot b { color: var(--ink); }
+@media (max-width: 1180px) {
+  .rs-hero { grid-template-columns: auto minmax(0, 1fr); } .rs-hero .rs-chart, .rs-hero .rs-place { grid-column: 1 / -1; }
+  .rs-cols { grid-template-columns: minmax(0, 1fr); }
+  .rs-earn { grid-template-columns: auto minmax(0, 1fr); } .rs-earn > :last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .rs-hero { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 18px; }
+  .rs-emb { flex-direction: row; gap: 14px; } .rs-emb .temb { --px: 112px; }
+  .rs-rt { font-size: 44px; } .rs-rt.sm { font-size: 36px; }
+  .rs .chartbox { min-height: 180px; } .rs .floors { width: 56px; } .rs .plot { left: 56px; }
+  .rs .sub, .rs .why { font-size: 15px; }
+  .rs-why p { width: min(280px, calc(100vw - 72px)); }
+  .rs-lad { flex-direction: column; align-items: stretch; } .rs-lad .ld-svg { align-self: center; } .rs-lad .ld-svg svg { width: 220px; }
+  .rs-fac li { grid-template-columns: 84px minmax(40px, 1fr) 42px; } .rs-fac small, .rs-fac .np { grid-column: 2 / -1; }
+  /* The standings fit a phone: the tier as its emblem (its name in the title), no portraits, the numbers kept. */
+  .rs-tab:not(.mh) .av { display: none; } .rs-tab:not(.mh) .tr:not(.placing) .tw { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .rs-tab:not(.mh) .tr.placing .tw { display: none; } .rs-tab:not(.mh) td, .rs-tab:not(.mh) tbody th, .rs-tab:not(.mh) thead th { padding: 8px 4px; }
+  .rs-tab .an b { overflow-wrap: normal; word-break: normal; }
+  .rs-earn { grid-template-columns: minmax(0, 1fr); } .rs-earn > :last-child { grid-column: auto; }
+  /* Match history as cards: each row a block, its numbers labelled. */
+  .rs-tab.mh thead { display: none; } /* each number carries its own label (data-l) on a phone */
+  .rs-tab.mh, .rs-tab.mh tbody { display: block; }
+  .rs-tab.mh tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .rs-tab.mh tr[hidden] { display: none; }
+  .rs-tab.mh td, .rs-tab.mh tbody th { display: block; padding: 0; border: 0; }
+  .rs-tab.mh .res { width: auto; flex: none; } .rs-tab.mh .res .rw { display: none; } .rs-tab.mh .opp { flex: 1 1 calc(100% - 60px); min-width: 0; } .rs-tab.mh tr { column-gap: 12px; }
+  .rs-tab.mh .act:not(:has(.lnk)) { display: none; }
+  .rs-tot { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; } .rs-tot li { padding: 8px; } .rs-tot b { font-size: 24px; }
+  .rs-tab.mh td.num, .rs-tab.mh td.tm { flex: none; text-align: left; }
+  .rs-tab.mh td[data-l]::before { content: attr(data-l) " "; color: var(--muted); font-weight: 400; }
+  .rs-tab.mh .act { flex: 1 1 100%; text-align: left; }
+}
+
+
 /* Packs (render 108 on the Home, from the approved sheet): the stack of sealed packs with the count on it is the hero.
    Its size comes from the grid's unit (--px is one pack's width), so it fills S, M and L at 191, 218 and 231 px alike. */
 .tile[data-tile="packs"] { --u: var(--unit, 218px); }

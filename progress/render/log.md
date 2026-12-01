@@ -7712,3 +7712,32 @@ What didn't work first time:
   through the browser.
 
 Blocked: nothing. Next: render 113, the Results page.
+
+## 2026-12-01 — Render session 113: the Results page
+
+Lane: render (the owner's 2026-11-22 point 7: every scheduled session is render until the owner says otherwise; the
+last merged PR, #222, was render 112 and contains main's newest work). No open PR in either lane. The owner's
+2026-12-01 order says 113 is the Results page.
+
+Built:
+- `src/resultsPage.ts`: the view (`resultsPageView`, `standingsView`, `matchView`, plain data) and the page: the hero
+  (emblem, rating, place, next step, week, Settled / Settling, the 30-day chart; placement's own version), the ladder
+  (levels and the full standings, the owner's row always present), form and stats, match history (table, result
+  filter, Show more, Replay and Log naming their requests), today's earnings (the ring, the steps, the paid results).
+- `src/tileSheet.ts`: `ladderSvg` and `payRing` exported (the page draws them, not copies).
+- `src/homePage.ts`: the route, the payload, the CSS and script; a link on Match history or Earned today (or a match
+  alert) lands on its section, focused.
+- `ci/results-page-check.mjs` (117 checks), `test/resultsPage.test.ts` (11 tests).
+
+Ran it: `season1-results-page-s113/check.txt` 117 PASS with stills and `review.md` (Part A); Home grid 182 PASS, Agent
+page 125 PASS (check.txt only), agent / ladder / history / daily states 156 / 190 / 59 / 64; render suite 1383 of 1383;
+typecheck clean.
+
+What didn't work first time:
+- on a phone the standings ran 38 px off the screen; then the clipped table head was measured at 3.85:1 by the
+  contrast check; then the chip overlapped "vs" and rows wrapped differently. Fixed in turn (see review.md);
+- Wren was not on her own ladder: the API's standings leave out an agent placing outside the shown rows;
+- the empty-filter line showed under a full list (`hidden` lost to a display rule).
+
+Blocked: nothing. Next: render 114, the Cards & Store page.
+
