@@ -41,6 +41,9 @@ import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type
 import { GRID, GRID_JS } from "./homeGrid.js";
 import { AGENT_PAGE_CSS, AGENT_PAGE_JS, agentPageHtml } from "./agentPage.js";
 import { RESULTS_PAGE_CSS, RESULTS_PAGE_JS, RESULTS_SECTION, resultsPageHtml } from "./resultsPage.js";
+import { CARDS_PAGE_CSS, CARDS_PAGE_JS, CARDS_SECTION, cardsPageFaces, cardsPageHtml, startPins } from "./cardsPage.js";
+import { COIN_SCRIPT } from "../../src/site/siteCoins.js";
+import { boastGlyphSymbols } from "../../src/site/siteFaces.js";
 import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, STYLE_ICON, styleIconSvg, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
 import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
@@ -235,6 +238,7 @@ ${WATCH_CSS}
 ${HISTORY_CSS}
 ${DAILY_CSS}
 ${RESULTS_PAGE_CSS}
+${CARDS_PAGE_CSS}
 ${PACKS_CSS}
 /* The tiles built from the tile sheet (render session 103, step c): the
    sheet's inside in the Home's frame. Its own foot holds its buttons. */
@@ -357,6 +361,12 @@ ${PACKS_CSS}
 .ugrid .tile[data-tile="store"].s-L [data-fact="buyPacks"] { align-self: stretch; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
 .ugrid .tile[data-tile="store"].s-L .pshelf { flex: 1 1 auto; }
 .ugrid .tile[data-tile="store"].s-L .pb.shelf .pb-art { min-height: 0; }
+/* Render 114 (owner 2026-12-01 point 1): L has no empty band, and its packs are larger again. The shelf measures its
+   own width (a container), and every L pack is as wide as the 10's fan allows in half of it (the fan is 1.9 packs wide
+   and must not be clipped), capped by the height; the panels stretch to the shelf's foot and the pictures take the
+   height, the packs centred in them. M keeps PACK_W. */
+.ugrid .tile[data-tile="store"].s-L .pager.pshelf { container-type: inline-size; }
+.ugrid .tile[data-tile="store"].s-L .pb.shelf { --pkw: min(calc((100cqw - 40px) / 2 / 1.86), calc(var(--unit, 218px) * .5)); align-self: stretch; grid-template-rows: minmax(calc(var(--pkw) * 1.72 + 12px), 1fr) auto auto; }
 /* Daily rewards. Today's pay as one row of steps; a paid step keeps its
    words at full contrast, muted with a tick (it was faded to 55%). */
 /* Match history and Notifications (render session 94, phase 2 group 4's
@@ -524,7 +534,7 @@ export function homePage(data: HomeData): string {
   // board): the new count and the five newest alerts, each a link to the
   // tile or page that owns it, drawn by the same facts as the old tile.
   const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), cardsPage: cardsPageHtml(d), cardsFaces: cardsPageFaces(d), pins: startPins(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
   for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
@@ -545,6 +555,7 @@ ${mockStrip("Season 1 Home · layout C prototype (prototype controls, not part o
 </header>
 <main id="main"></main>
 ${art.defs}
+${boastGlyphSymbols()}
 <script id="data" type="application/json">${payload}</script>
 <script>${art.script}</script>
 <script>${SHELL_SCRIPT}</script>
@@ -554,6 +565,8 @@ ${art.defs}
 <script>${PAGER_JS}</script>
 <script>${AGENT_PAGE_JS}</script>
 <script>${RESULTS_PAGE_JS}</script>
+<script>${CARDS_PAGE_JS}</script>
+<script>${COIN_SCRIPT}</script>
 <script>
 (() => {
   const S = window.SHELL, D = S.D, st = S.st;
@@ -566,6 +579,9 @@ ${art.defs}
   // style waiting to be confirmed; st.saved the line shown after Confirm.
   st.style = {}; st.pick = null; st.saved = null;
   const ex = () => D.owners[st.owner].extra;
+  // The Card showcase follows the pins made in the binder (render 114): the pinned cards first, in their order, then
+  // the rest in the server's order (tileSheet.ts showcaseCards, the same rule the server side draws with).
+  const showcase = () => { const pins = (window.S1_CARDS && window.S1_CARDS.pins[st.owner]) || ex().pins; const all = ex().cards; const first = pins.map((id) => all.find((c) => c.cardId === id)).filter(Boolean); return first.concat(all.filter((c) => !pins.includes(c.cardId))); };
   const styleNow = () => (st.style[st.owner] ?? ex().style);
   const styleById = (id) => ex().styles.find((x) => x.id === id) || ex().styles[0];
   const escH = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -635,6 +651,14 @@ ${art.defs}
     if (!x) return;
     st.playTime[st.owner] = x.value;
     applyPlayTime(document);
+  });
+  // Cards & Store (render 114): Packs, Store and the Card showcase open the page at their own section.
+  const CSECTION = ${JSON.stringify(CARDS_SECTION)};
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go="cards"]');
+    if (!t) return;
+    const tile = t.closest('.tile[data-tile]');
+    st.csection = t.dataset.buy ? 'store' : tile ? CSECTION[tile.dataset.tile] || null : null;
   });
   // Results (render 113): a link on Match history or Earned today (or a match's alert) opens Results at its section.
   const SECTION = ${JSON.stringify(RESULTS_SECTION)};
@@ -766,7 +790,7 @@ ${art.defs}
       onePrimary(document.getElementById('grid'), ${JSON.stringify(PRIMARY_ORDER)});
       layout();
       // The Card showcase (render 106; renamed render 107): the showcase's faces from the owner's card list, then its pager.
-      S1_PAGER.faces(main, () => ex().cards);
+      S1_PAGER.faces(main, () => showcase());
       S1_PAGER.init(main);
       return;
     }
@@ -798,7 +822,24 @@ ${art.defs}
       else window.scrollTo(0, 0);
       return;
     }
-    main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));
+    if (p === 'cards') {
+      // The Cards & Store page (render session 114): drawn on the server side (cardsPage.ts); a purchase from the Store
+      // tile waits to be confirmed above it. A tile's link lands on its own section (its heading focused).
+      main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + buyPanel() + ex().cardsPage;
+      const page = main.querySelector('.cs');
+      page.dataset.owner = st.owner; page.dataset.credits = ex().credits;
+      window.S1_CARDS.changed = () => {};
+      window.S1_CARDS.apply(main, st.owner, ex().pins);
+      const F = ex().cardsFaces;
+      S1_PAGER.faces(main, (el) => F[el.dataset.list] || []);
+      const sec = st.csection && document.getElementById(st.csection);
+      st.csection = null;
+      if (main.querySelector('.buy')) main.querySelector('.buy').scrollIntoView({ block: 'start' });
+      else if (sec && sec.id !== 'packs') { sec.scrollIntoView({ block: 'start' }); sec.focus({ preventScroll: true }); }
+      else window.scrollTo(0, 0);
+      return;
+    }
+    main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + S.stub(title, D.pages.find((x) => x.id === p));
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.qb');

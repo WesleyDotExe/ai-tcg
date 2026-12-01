@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { LIVE_PACK_ODDS } from "@ai-tcg/economy";
 import { CARDS_PER_PACK, FACTS, PACK_INSET, PACK_W, SHELF_L, homeArt, nextAction, tileById, tileFacts, type HomeData } from "../src/homeFacts.js";
-import { PICK_ROW, packGuarantees } from "../src/tileSheet.js";
+import { PICK_ROW } from "../src/tileSheet.js";
 import { gridTileHtml } from "../src/homePage.js";
 import { storeStateCases } from "../src/storeStates.js";
 import { packsStateCases } from "../src/packsStates.js";
@@ -107,13 +107,14 @@ describe("the Packs tile (render 108, from the approved tile sheet)", () => {
     expect(text(gridTileHtml("packs", "S", nova).replace(/<p class="q"[^]*?<\/p>/, ""))).not.toMatch(/waiting|New cards/);
     expect(gridTileHtml("packs", "S", nova)).toContain("Do I have packs to open for my agent?");
   });
-  it("L draws the two guarantees as meters with their words, from the live pity table; 'in the next pack' when due", () => {
+  it("no size says anything about the packs' odds or guarantees (owner 2026-12-01 point 4): the stack, the count and one button", () => {
+    for (const c of packsStateCases(data)) for (const s of SIZES) {
+      const h = gridTileHtml("packs", s, c.data);
+      expect(h, `${c.id} ${s}`).not.toMatch(/data-fact="guarantee"|class="meter"|Guaranteed|Full Art|Mythic|within \d+ packs?/);
+    }
+    // "due" (both guarantees one pack away) draws exactly what Nova's served state draws.
     const due = packsStateCases(data).find((c) => c.id === "due")!.data;
-    expect(text(gridTileHtml("packs", "L", due))).toMatch(/A Full Art in the next pack A Mythic in the next pack/);
-    expect(text(gridTileHtml("packs", "L", nova))).toMatch(/A Full Art within 3 packs A Mythic within 38 packs/);
-    expect(packGuarantees(nova).map((g) => g.of)).toEqual([LIVE_PACK_ODDS.pity.fullArtAfter, LIVE_PACK_ODDS.pity.mythicAfter]);
-    expect(gridTileHtml("packs", "M", nova)).not.toContain('data-fact="guarantee"');
-    expect(gridTileHtml("packs", "L", nova)).toMatch(/<i style="--p:70\.0%" aria-hidden="true">/);
+    for (const s of SIZES) expect(gridTileHtml("packs", s, due)).toBe(gridTileHtml("packs", s, nova));
   });
   it("no last pulls on the tile (the binder and the opening's summary have them); one button at every size (Open 10 is the Packs page's)", () => {
     for (const c of packsStateCases(data)) for (const s of SIZES) {

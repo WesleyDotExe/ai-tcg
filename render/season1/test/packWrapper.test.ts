@@ -1,6 +1,7 @@
 // The Season 1 pack-wrapper designs and the pick row (render session 95):
 // the layout's rules, the set-name placeholder, the light's limits (held to
 // the flash check's own measure), and the row's motion.
+import { ODDS_CSS, ODDS_JS } from "../src/packOdds.js";
 import { describe, expect, it } from "vitest";
 import { analyse, blocksOf, FlashTracker } from "../src/flashScan.js";
 import {
@@ -150,7 +151,9 @@ describe("the pages", () => {
   it("the pick page holds one pack per design and nothing that tells packs apart: no seed, no card, no odds line", () => {
     const h = packPickPage();
     expect((h.match(/<template id="tpl-/g) ?? []).length).toBe(3);
-    expect(h).not.toMatch(/seed|same odds|\bodds\b/i);
+    // Render 114 (owner 2026-12-01 point 5): the one odds line is the average table, outside the row (packOdds.ts).
+    expect(h.replace(/<div class="oddsline">[\s\S]*?<\/table>[\s\S]*?<\/div><\/div><\/div>/, "").replace(ODDS_JS, "").replace(ODDS_CSS, "")).not.toMatch(/seed|same odds|\bodds\b/i);
+    expect((h.match(/data-odds>/g) ?? []).length).toBe(1);
   });
   it("the wrapper sheet shows each design large, in the four covers and at the Store's sizes", () => {
     const h = packWrappersPage();

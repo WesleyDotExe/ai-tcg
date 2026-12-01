@@ -7741,3 +7741,35 @@ What didn't work first time:
 
 Blocked: nothing. Next: render 114, the Cards & Store page.
 
+
+## 2026-12-02 — Render session 114: the Cards & Store page
+
+Lane: render (the owner's 2026-11-22 point 7: every scheduled session is render until the owner says otherwise; the
+last merged PR, #223, was render 113 and main holds it). No open PR in either lane. The owner's 2026-12-01 order says
+114 is the Cards & Store page; the same entry's items 1 and 4 (Store L, the Packs tile) waited for this session, and
+5 and 6 (the odds table, the binder's counts) are this page's.
+
+Built:
+- `src/cardsPage.ts`: Packs, the Store and the binder (see the checkpoint); `src/binderData.ts`: a set's binder from
+  the copies held, by the store's own rule; `src/packOdds.ts`: the odds table, measured by `rollPack` under
+  `LIVE_PACK_ODDS`, on the pick page (`src/packWrapperPage.ts`).
+- `src/homePage.ts`: the route, payload (page, faces, pins), CSS and scripts (the page's, the coin painter, the boast
+  emblems); Packs / Store / Card showcase land on their sections; the Card showcase follows the pins.
+- `src/tileSheet.ts`, `src/homeSpec.ts`: the Packs tile without guarantees (`guarantee` moves off the board);
+  `src/homeFacts.ts`, `src/homePage.ts`: Store L's tighter fan, pictures to the shelf's foot, larger packs.
+- `ci/cards-page-check.mjs` (161 checks), `test/cardsPage.test.ts` (14 tests); `ci/tile-states-check.mjs`'s Packs
+  and Store rules updated to the owner's new words; three pick-page tests and `ci/pack-wrapper-check.mjs`,
+  `ci/pack-tear-check.mjs` set aside the one average odds line; `ci/home-grid-check.mjs`'s label floor is 5 (Packs
+  L's "Guaranteed" label went with the guarantees).
+
+Ran it: `season1-cards-page-s114/check.txt` 161 PASS with stills and `review.md` (Part A); Store states 116, Packs 94, Card showcase (collection) 146 (`season1-*-tile-s114/`); Home grid 182 PASS, 0 FAIL, 1 OPEN (`season1-home-grid-s114/`); Agent page 125, Results page 117, tile sheet 37, pack wrappers and pick row 70, grip and tear 75, reveal 37 (run, not kept); render suite 1397 of 1397; typecheck clean.
+
+What didn't work first time:
+- the pin covered each card's cost and the finish chip its name: moved under the card;
+- the odds table ran 240 px off a phone's top and covered the row on a desktop: one-line rows, a sheet on a phone;
+  Escape re-opened it (focus returning to its line);
+- the larger L packs pushed the 10's fan to 4 px from its picture's edges, and Store states failed render 108's "one
+  width at M and L" and "60% of the picture": the fan made tighter, the rule read as the owner's new words;
+- the Home's design test caught weight 600 on the new filters and pins (now 700).
+
+Blocked: nothing (pins and Connect another agent need Season 1 requests: game lane). Next: render 115, the Watch page.

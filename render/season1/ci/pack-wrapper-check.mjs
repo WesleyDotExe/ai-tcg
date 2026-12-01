@@ -249,7 +249,11 @@ for (const design of ['crest', 'window', 'bleed']) {
     const norm = (s) => { const c = s.cloneNode(true); for (const e of [c, ...c.querySelectorAll('*')]) { if (e.classList?.contains('pw')) { e.removeAttribute('style'); e.removeAttribute('data-live'); } } return c.innerHTML; };
     const all = [...document.querySelectorAll('.slot')].map(norm);
     const attrs = [...document.querySelectorAll('.slot')].map((s) => [...s.attributes].map((a) => a.name).filter((n) => !['class', 'style', 'data-slot', 'role', 'aria-label', 'aria-selected'].includes(n)));
-    const html = document.documentElement.outerHTML;
+    // Render 114 (owner 2026-12-01 point 5): the page's one odds line, the average table under the row, is the same for
+    // every pack; set aside with its script and style, nothing else may name odds.
+    const doc = document.documentElement.cloneNode(true);
+    doc.querySelectorAll('.oddsline, script, style').forEach((e) => e.remove());
+    const html = doc.outerHTML;
     return { same: all.every((h) => h === all[0]), extra: attrs.flat(), leaks: (html.match(/seed|same odds|\bodds\b|data-card|cardId/gi) ?? []) };
   });
   ok(same.same && !same.extra.length && !same.leaks.length, `${P}: before the pick nothing tells one pack from another (every slot the same markup, no other attributes, no seed / card / odds in the page)${same.leaks.length ? `: ${same.leaks.join(',')}` : ''}`);

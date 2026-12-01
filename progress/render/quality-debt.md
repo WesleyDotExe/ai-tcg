@@ -7,6 +7,25 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Cards & Store page (session 114)
+
+Session 114 built the page (`render/season1/src/cardsPage.ts`, `progress/render/evidence/season1-cards-page-s114/`),
+the pick page's odds table (`src/packOdds.ts`) and the Store L / Packs tile changes. What falls short:
+- **No card viewer:** a card in the binder is a picture only; each card's copies, salvage and crafting (the menu's
+  promise, Season 0's viewer as the model) aren't built. The page says so.
+- **Pins aren't saved:** they live in the prototype's page state; the owner API has no request to save them (a Season
+  1 request for the game lane, beside `collection.pinned`). The Card showcase's own note on Home ("Your best finishes
+  first...") doesn't change when pins are made on the page (the faces do).
+- **One set only:** the set tabs, the binder's per-set faces (only the first set's faces are made) and the odds table
+  (Season Zero's) are untested with a second set; Season 1's set has no odds table of its own yet.
+- **The binder draws every place at once** (124 places, up to ~50 faces per tab): fine for one set, may want paging.
+- **The odds are measured, not computed:** 200,000 rolls at build time (~0.6 s); a row is good to about two figures
+  (the Jackpot pack's 1 in 1,900 against the config's 1 in 2,000). The test bounds each row against the config.
+- **The binder's Prototype runs don't say how many were found** (a season-wide count the copies can't give; the live
+  site reads it from the binder call).
+- **Store cosmetics:** a boast's preview is its emblem, not the boast playing; the card back / avatar / arena kinds
+  (none on sale in Season 0) would draw a bare hexagon.
+
 ## The Results page (session 113)
 
 Session 113 built the page (`render/season1/src/resultsPage.ts`, `progress/render/evidence/season1-results-page-s113/`).

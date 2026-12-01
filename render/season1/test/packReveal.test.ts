@@ -4,6 +4,7 @@
 // under the flash line with Reduce flashing), the tap rule, the summary's
 // fan, the colours (no saturated red), the stand-in server's answer (no seed,
 // no odds) and the page (no card in it before the tear).
+import { ODDS_CSS, ODDS_JS } from "../src/packOdds.js";
 import { describe, expect, it } from "vitest";
 import { openShowcase } from "../../src/packDemo.js";
 import { FACTION_TELL_HEX, RUNG_OF, TELL_BACKDROPS } from "../../src/packOpening.js";
@@ -144,7 +145,8 @@ describe("the Zero-Day takeover", () => {
 describe("the page", () => {
   const html = packPickPage();
   it("holds no card, seed or odds before the tear: the cards come from the stand-in, asked for once the pack is torn", () => {
-    expect(html).not.toMatch(/seed|\bodds\b|data-card|cardId/i);
+    // Render 114 (owner 2026-12-01 point 5): the one odds line is the pick page's average table, outside the row (packOdds.ts).
+    expect(html.replace(/<div class="oddsline">[\s\S]*?<\/table>[\s\S]*?<\/div><\/div><\/div>/, "").replace(ODDS_JS, "").replace(ODDS_CSS, "")).not.toMatch(/seed|\bodds\b|data-card|cardId/i);
     for (const c of pack("Gold").cards) expect(html).not.toContain(c.face.name);
     expect(html).toContain('<script src="card-face.js"></script>');
     expect(html).not.toContain('src="pack-standin.js"');

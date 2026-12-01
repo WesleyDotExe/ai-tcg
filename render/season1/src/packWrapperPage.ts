@@ -5,6 +5,7 @@
 // Pure: HTML strings out. Self-contained: no outside requests. Fenced off in
 // render/season1/.
 
+import { ODDS_CSS, ODDS_JS, oddsHtml } from "./packOdds.js";
 import { esc } from "../../src/site/siteModel.js";
 import { DESIGNS, LIGHT_JS, MASCOTS, packCss, packHtml, S1_FIRST, type DesignId } from "./packWrapper.js";
 import { PICK_JS, ROW_COUNT, ROW_START } from "./packPick.js";
@@ -185,13 +186,18 @@ export function packPickPage(): string {
   <nav class="designs-nav" aria-label="Wrapper design">${DESIGNS.map((d) => `<a href="?design=${d.id}" data-design-link="${d.id}">${esc(d.name)}</a>`).join("")} <a href="pack-wrappers.html">All three designs</a></nav>
   <div class="stagewrap"><div class="pick" id="pick" tabindex="0" role="listbox" aria-label="Packs to pick from"><div class="row" id="row"></div></div>
   <p class="picked-note" id="note" aria-live="polite"></p></div>
+  <div class="oddsline">${oddsHtml("Season Zero")}</div>
   <div class="controls"><label><input type="checkbox" id="sound" checked> Sound</label><label><input type="checkbox" id="lessflash"> Reduce flashing</label></div>
   <p class="drive" id="drive"></p><button type="button" id="tilt" hidden>Use the phone's tilt</button>
 </main>${templates}${faceSymbols()}<script type="application/json" id="tear-lights">${JSON.stringify(lights)}</script>`;
   // The card face is the website's own face bundle (card-face.js: Season 0's packFaceHtml), loaded as the site loads it;
   // the cards themselves come from the stand-in server (pack-standin.js), asked only once the pack is torn.
-  return shell("Season 1 packs: pick, tear and reveal", body, LIGHT_DRIVER + PICK_CLIENT + TEAR_CLIENT + REVEAL_CLIENT, FACE_CSS + REVEAL_CSS, `<script src="card-face.js"></script>`);
+  return shell("Season 1 packs: pick, tear and reveal", body, LIGHT_DRIVER + PICK_CLIENT + TEAR_CLIENT + REVEAL_CLIENT + ODDS_JS, FACE_CSS + REVEAL_CSS + ODDS_CSS + ODDS_LINE_CSS, `<script src="card-face.js"></script>`);
 }
+
+/** The Probability line sits under the row, centred (render 114, owner 2026-12-01 point 5). The pick page's packs are
+ * Season 1's wrapper over Season 0's stand-in cards, so the table is Season Zero's until Season 1's set has its own. */
+const ODDS_LINE_CSS = `.oddsline { display: flex; justify-content: center; margin-top: 2px; }`;
 
 const PICK_CLIENT = `
 ${PICK_JS}
