@@ -7,6 +7,60 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 115: the Watch page — AWAITING FEEDBACK (five small calls)
+
+**What it delivered.** The page behind the menu's Watch (owner 2026-12-01 order: "115 the Watch page"), at
+`render/season1/output/home.html#/watch`, drawn by `render/season1/src/watchPage.ts`. It answers "What is playing, and
+can I watch it?":
+- **Now watching (the hero):** the match on screen, large: its title and Live (or a replay's result), the scoreboard
+  from the live feed (both agents, their owners and factions, health as bars and numbers, the turn, whose turn, the
+  viewers; no rating or tier, Ladder owns them), the match's speed and **Ask for 2×** only when the owner's agent
+  plays (it names `PUT /api/live/:id/speed` and says a house side agrees), **Full screen** (the arena becomes the
+  full-screen element), and the arena itself in its full mode, with its own Play-by-play | Chat panel, Watch as and
+  transport. The arena plays on arrival, except under reduced motion.
+- **Live now:** a card per live match the API serves, the owner's first ("Your match"), then the featured groups
+  (Tournament, Top rated) as the API orders them; each side's name, owner and health, the turn and viewers; Watch moves
+  it to the hero, the one on screen reads "Watching", pressed.
+- **Your replays:** the owner's served matches that kept a replay, newest first, each with Replay (the hero shows the
+  result in place of Live, names `GET /api/matches/:id/replay`, and offers Back to live); a link to every match, with
+  its log, in Results. A new player: "No replays yet. Each match Moth Lantern plays keeps its replay here".
+- **Nothing live:** "No match is on", when the next round is (or that the ladder isn't running), no empty arena, and
+  Replay your last match.
+- **Results' Replay now opens Watch** with that match replaying, the hero focused under the top bar (owner
+  2026-12-02, call 5). The Watch live tile's arrow, Watch and Full screen open it on the owner's match.
+
+Season 1 streams nothing to the prototype yet, so the arena is one of the two captured replays (`src/build.ts`'s
+pages), taking turns down the API's list; the words under it name the one playing and say the scoreboard is the live
+match's.
+
+**Evidence.** `progress/render/evidence/season1-watch-page-s115/`: `check.txt` (`ci/watch-page-check.mjs`, 165 PASS),
+`review.md` (Part A, five findings fixed), stills for both owners in both themes on desktop and phone (squint and
+greyscale), `flow-replay.jpg`, `flow-quiet.jpg`, `results-check.txt` (Results 117 PASS with its Replay check now
+following the link to Watch). Unit tests `test/watchPage.test.ts` (9). Regressions: Home grid 182 PASS, 0 FAIL, 1
+OPEN; Agent page 125; Cards & Store 161; agent / ladder / store / packs / collection / daily / history / notif states
+156 / 190 / 116 / 94 / 146 / 64 / 59 / 58; render suite 1406 of 1406; typecheck clean.
+
+**Where it's strong:** every number is the feed's or the history's; the arena is the real Season 1 arena, running in
+the page (checked: full mode, playing, no errors in the frame). **Where it's thin:** the arena is a stand-in, so its
+turn differs from the scoreboard's and its transport can scrub, which a live feed can't; Chat is the arena's "coming
+soon" tab; the quiet state is checked by showing its head, not on a quiet snapshot; the viewer count is the snapshot's
+0.
+
+**Calls (recommendation in brackets):**
+1. The hero opens on the owner's own live match, else the first the API lists (the featured groups come after the
+   owner's own) [keep; the Watch live tile does the same].
+2. No filled button on the page: watching isn't a loop step [keep].
+3. The play-by-play and chat stay in the arena's own right panel (under the board on a phone), not a second feed on
+   the page [keep; one feed, the arena's].
+4. "0 viewers" is shown as the API counts it (signed-in owners reading the feed in the last 30 s) [keep].
+5. Your replays lists only matches that kept a replay (Nova: 3 of the 6 served) and says how many didn't; every match
+   is in Results [keep].
+
+**Next:** render 116, the checkpoint before the owner flies (the NN/g new-player review, Part B, and a summary of
+everything built).
+
+---
+
 ## 2026-12-02 — Render session 114: the Cards & Store page — AWAITING FEEDBACK (five small calls)
 
 **What it delivered.** The page behind the menu's Cards & Store (owner 2026-12-01 order: "114 the Cards & Store

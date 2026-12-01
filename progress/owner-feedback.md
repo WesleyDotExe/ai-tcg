@@ -5677,7 +5677,7 @@ Render 113:
 
 ---
 
-## 2026-12-02 — Owner: render session 114's five calls (the Cards & Store page; the odds table): all as recommended
+## 2026-12-02 — Owner: render session 114's five calls (the Cards & Store page; the odds table): all as recommended (READ 2026-12-02, render session 115: 1-3 and 5 kept as built, nothing to change; 4, the card viewer, is queued for the final hardening and summary pass after renders 118–119 in `progress/current.md`)
 
 Evidence: `progress/render/evidence/season1-cards-page-s114/` (stills, `check.txt`, `review.md`, `odds-*.jpg`); the calls in `progress/render/checkpoints.md` (render session 114).
 1. **Keep: the odds table's chances are "at least one in a pack" with the guarantees running as in play, and the guarantees are not named.** (This answers the 2026-12-01 entry's open question, point 5: the guarantees stay out of the table.)

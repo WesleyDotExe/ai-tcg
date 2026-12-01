@@ -6,8 +6,9 @@
 //     one standings row per agent, the owner's marked; the totals, the form strip, the four factions; one history row
 //     per match served, with its pay and rating change; today's paid results summing to today's credits;
 //   - a player in placement gets no made-up rating, chart or record;
-//   - the flows: the result filter (Won / Lost / Other / All, the empty word), Replay, Log and Show more say what the
-//     site would send; a link on Match history or Earned today lands on its section, the Ladder's at the top;
+//   - the flows: the result filter (Won / Lost / Other / All, the empty word), Log and Show more say what the
+//     site would send, Replay opens Watch with the match replaying (render 115);
+//     a link on Match history or Earned today lands on its section, the Ladder's at the top;
 //   - at most one filled button; every control 24 px or more (WCAG 2.5.8); a visible focus ring on every stop;
 //   - text contrast from the pixels (each section shot with its text made transparent): 4.5:1, 3:1 for large text;
 // and writes stills (with squint and greyscale) to the evidence folder.
@@ -215,9 +216,15 @@ for (const owner of ['nova', 'wren']) {
   await page.click('#rs-more');
   let st = await page.textContent('#rs-st');
   ok(st.includes(`GET /api/matches?limit=20&before=${last}`), `Show more names the next page's request: "${st}"`);
+  // Replay opens Watch with that match replaying (owner 2026-12-02, call 5; render 115). The Watch check follows it further.
+  const rid = await page.getAttribute('#history tbody tr .lnk:has-text("Replay")', 'data-replay');
   await page.click('#history tbody tr .lnk:has-text("Replay")');
-  st = await page.textContent('#rs-st');
-  ok(/GET \/api\/matches\/[\w-]+\/replay/.test(st), `Replay names its request: "${st}"`);
+  await page.waitForSelector('.wpg');
+  await page.waitForTimeout(200);
+  const rp = await page.evaluate(() => ({ hash: location.hash, now: document.querySelector('.wt-hero').dataset.now, st: document.getElementById('wt-st').textContent }));
+  ok(rp.hash === '#/watch' && rp.now === `replay:${rid}` && rp.st.includes(`GET /api/matches/${rid}/replay`), `Replay opens Watch with ${rid} replaying, naming its request: "${rp.st}"`);
+  await page.goto(`${PAGE}?owner=nova&theme=light#/results`);
+  await page.waitForSelector('.rs');
   ok(await page.evaluate(() => [...document.querySelectorAll('#history tbody tr')].every((r) => !!r.querySelector('.lnk') === !r.querySelector('.act .mut'))), 'a match without a kept replay or log shows a dash, not a dead link');
   // The "Settling" explainer opens with the keyboard.
   await page.focus('.rs-why summary');

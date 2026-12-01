@@ -7,6 +7,21 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Watch page (session 115)
+
+Session 115 built the page (`render/season1/src/watchPage.ts`, `progress/render/evidence/season1-watch-page-s115/`).
+What falls short:
+- **The arena is a stand-in:** one of two captured replays plays under the live scoreboard, so its turn, board and
+  health differ from the scoreboard's; the words say so. Season 1's live feed (`GET /api/live/:id?from=N`) isn't wired
+  in (it needs Season 1's server; the arena would play the feed's steps as they are released).
+- **The arena's transport is a replay's** (back, scrub, 1x/2x) even under a live match; a live view can't scrub past
+  the last released move, and its speed is the 2× vote, not a local button.
+- **Chat** is the arena panel's "coming soon" tab.
+- **The quiet state** (nothing live) is checked by showing its head on the page, not on a quiet snapshot; the viewer
+  count is the snapshot's 0 everywhere; no featured group (Tournament, Top rated) is in the snapshot, so the groups'
+  order is unit-tested only.
+- **Your replays** lists what the history call served (6 of Nova's 23); no paging here (Results has it).
+
 ## The Cards & Store page (session 114)
 
 Session 114 built the page (`render/season1/src/cardsPage.ts`, `progress/render/evidence/season1-cards-page-s114/`),
@@ -30,8 +45,8 @@ the pick page's odds table (`src/packOdds.ts`) and the Store L / Packs tile chan
 
 Session 113 built the page (`render/season1/src/resultsPage.ts`, `progress/render/evidence/season1-results-page-s113/`).
 What falls short:
-- **Replay and Log go nowhere:** they say the request the site would send; the replay view is Watch's (render 115) and
-  the log has no viewer.
+- **Log goes nowhere:** it says the request the site would send; the log has no viewer. (Replay opens Watch since
+  render 115.)
 - **Show more and the filter work on what the snapshot served only** (6 of Nova's 23 matches): a long list, a filter
   over many pages, and a full ladder (dozens of agents) are untested; the standings have no paging or "jump to me".
 - **The ladder drawing keeps its tile size** (252 x 400), leaving ~40 px of glass beside the table at 1440 px.

@@ -1,0 +1,137 @@
+PASS 1280 px: the Results page spans the Home's width (page 26-1254, Home's grid 26-1254)
+PASS 1440 px: the Results page spans the Home's width (page 26-1414, Home's grid 26-1414)
+PASS 1920 px: the Results page spans the Home's width (page 266-1654, Home's grid 266-1654)
+
+== nova light desktop
+PASS nova light desktop: no script errors 
+PASS nova light desktop: no sideways scroll (1440 px in 1440)
+PASS nova light desktop: the hero's rating is the API's (1,774)
+PASS nova light desktop: the place is the API's (#1)
+PASS nova light desktop: this week is the API's -68 ("−68 points")
+PASS nova light desktop: the 30-day rating chart is drawn
+PASS nova light desktop: one standings row per agent in the API's order with its W–L (4, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS nova light desktop: the totals are the API's (matches 23, won 21, lost 2, win rate 91%)
+PASS nova light desktop: the form strip shows the last 10 results
+PASS nova light desktop: a row for each of the 4 factions, played or not
+PASS nova light desktop: one history row per match served (6), each with its pay and rating change
+PASS nova light desktop: today's paid results sum to today's credits (+69)
+PASS nova light desktop: at most one filled button (none)
+PASS nova light desktop: every control 24 px or more 
+PASS nova light desktop: text contrast over 182 lines, lowest 5.32:1 ("Nova · you") 
+
+== nova light phone
+PASS nova light phone: no script errors 
+PASS nova light phone: no sideways scroll (390 px in 390)
+PASS nova light phone: the hero's rating is the API's (1,774)
+PASS nova light phone: the place is the API's (#1)
+PASS nova light phone: this week is the API's -68 ("−68 points")
+PASS nova light phone: the 30-day rating chart is drawn
+PASS nova light phone: one standings row per agent in the API's order with its W–L (4, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS nova light phone: the totals are the API's (matches 23, won 21, lost 2, win rate 91%)
+PASS nova light phone: the form strip shows the last 10 results
+PASS nova light phone: a row for each of the 4 factions, played or not
+PASS nova light phone: one history row per match served (6), each with its pay and rating change
+PASS nova light phone: today's paid results sum to today's credits (+69)
+PASS nova light phone: at most one filled button (none)
+PASS nova light phone: every control 24 px or more 
+PASS nova light phone: text contrast over 160 lines, lowest 5.32:1 ("Nova · you") 
+
+== nova dark desktop
+PASS nova dark desktop: no script errors 
+PASS nova dark desktop: no sideways scroll (1440 px in 1440)
+PASS nova dark desktop: the hero's rating is the API's (1,774)
+PASS nova dark desktop: the place is the API's (#1)
+PASS nova dark desktop: this week is the API's -68 ("−68 points")
+PASS nova dark desktop: the 30-day rating chart is drawn
+PASS nova dark desktop: one standings row per agent in the API's order with its W–L (4, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS nova dark desktop: the totals are the API's (matches 23, won 21, lost 2, win rate 91%)
+PASS nova dark desktop: the form strip shows the last 10 results
+PASS nova dark desktop: a row for each of the 4 factions, played or not
+PASS nova dark desktop: one history row per match served (6), each with its pay and rating change
+PASS nova dark desktop: today's paid results sum to today's credits (+69)
+PASS nova dark desktop: at most one filled button (none)
+PASS nova dark desktop: every control 24 px or more 
+PASS nova dark desktop: text contrast over 182 lines, lowest 5.56:1 ("win rate") 
+
+== nova dark phone
+PASS nova dark phone: no script errors 
+PASS nova dark phone: no sideways scroll (390 px in 390)
+PASS nova dark phone: the hero's rating is the API's (1,774)
+PASS nova dark phone: the place is the API's (#1)
+PASS nova dark phone: this week is the API's -68 ("−68 points")
+PASS nova dark phone: the 30-day rating chart is drawn
+PASS nova dark phone: one standings row per agent in the API's order with its W–L (4, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS nova dark phone: the totals are the API's (matches 23, won 21, lost 2, win rate 91%)
+PASS nova dark phone: the form strip shows the last 10 results
+PASS nova dark phone: a row for each of the 4 factions, played or not
+PASS nova dark phone: one history row per match served (6), each with its pay and rating change
+PASS nova dark phone: today's paid results sum to today's credits (+69)
+PASS nova dark phone: at most one filled button (none)
+PASS nova dark phone: every control 24 px or more 
+PASS nova dark phone: text contrast over 160 lines, lowest 5.62:1 ("1:22 pm") 
+
+== wren light desktop
+PASS wren light desktop: no script errors 
+PASS wren light desktop: no sideways scroll (1440 px in 1440)
+PASS wren light desktop: in placement: "0 of 5" matches, no rating, chart or place made up
+PASS wren light desktop: one placement step per match (5), 0 done
+PASS wren light desktop: one standings row per agent in the API's order with its W–L (5, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS wren light desktop: no match yet: no totals or form drawn
+PASS wren light desktop: one history row per match served (0), each with its pay and rating change
+PASS wren light desktop: at most one filled button (Start your agent)
+PASS wren light desktop: every control 24 px or more 
+PASS wren light desktop: text contrast over 82 lines, lowest 5.36:1 ("Placing · 0 of 5") 
+
+== wren light phone
+PASS wren light phone: no script errors 
+PASS wren light phone: no sideways scroll (390 px in 390)
+PASS wren light phone: in placement: "0 of 5" matches, no rating, chart or place made up
+PASS wren light phone: one placement step per match (5), 0 done
+PASS wren light phone: one standings row per agent in the API's order with its W–L (5, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS wren light phone: no match yet: no totals or form drawn
+PASS wren light phone: one history row per match served (0), each with its pay and rating change
+PASS wren light phone: at most one filled button (Start your agent)
+PASS wren light phone: every control 24 px or more 
+PASS wren light phone: text contrast over 77 lines, lowest 5.36:1 ("Wren · you") 
+
+== wren dark desktop
+PASS wren dark desktop: no script errors 
+PASS wren dark desktop: no sideways scroll (1440 px in 1440)
+PASS wren dark desktop: in placement: "0 of 5" matches, no rating, chart or place made up
+PASS wren dark desktop: one placement step per match (5), 0 done
+PASS wren dark desktop: one standings row per agent in the API's order with its W–L (5, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS wren dark desktop: no match yet: no totals or form drawn
+PASS wren dark desktop: one history row per match served (0), each with its pay and rating change
+PASS wren dark desktop: at most one filled button (Start your agent)
+PASS wren dark desktop: every control 24 px or more 
+PASS wren dark desktop: text contrast over 82 lines, lowest 6.67:1 ("This season") 
+
+== wren dark phone
+PASS wren dark phone: no script errors 
+PASS wren dark phone: no sideways scroll (390 px in 390)
+PASS wren dark phone: in placement: "0 of 5" matches, no rating, chart or place made up
+PASS wren dark phone: one placement step per match (5), 0 done
+PASS wren dark phone: one standings row per agent in the API's order with its W–L (5, the owner's own added when the API's list leaves it out), the owner's marked once
+PASS wren dark phone: no match yet: no totals or form drawn
+PASS wren dark phone: one history row per match served (0), each with its pay and rating change
+PASS wren dark phone: at most one filled button (Start your agent)
+PASS wren dark phone: every control 24 px or more 
+PASS wren dark phone: text contrast over 77 lines, lowest 6.75:1 ("No match has finished today yet. Each wi") 
+
+== flows (nova light desktop)
+PASS history's arrow opens Results at #history (top at 0 px, focused true)
+PASS daily's arrow opens Results at #earnings (top at 418 px, focused true)
+PASS ladder's arrow opens Results at #standing (scrolled 0)
+PASS Match history's "All matches" lands on the history
+PASS the win filter shows the 5 wins only, pressed
+PASS the loss filter shows the 1 losses only, pressed
+PASS "Other" is off when no match of that kind was served (0)
+PASS All shows every row again, the empty word hidden
+PASS Show more names the next page's request: "Prototype: the site sends GET /api/matches?limit=20&before=demo-live-004 and adds the next 20 matches under these."
+PASS Replay opens Watch with demo-live-007 replaying, naming its request: "Prototype: the site sends GET /api/matches/demo-live-007/replay and plays it here."
+PASS a match without a kept replay or log shows a dash, not a dead link
+PASS the rating's explainer opens with Enter and says the ± in words
+PASS every focus stop on the page shows a 2 px ring (21 stops)
+PASS no script errors in the flows 
+
+117 PASS, 0 FAIL

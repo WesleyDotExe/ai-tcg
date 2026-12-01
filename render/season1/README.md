@@ -167,3 +167,15 @@ Every board tile of layout C at S / M / L, light and dark, for the owner to mark
     node render/season1/ci/arena-stills.mjs          # the real arena's stills, once
     npx tsx season1/mockup/buildTileSheet.ts         # (in render/) -> season1/output/tile-sheet.html
     node render/season1/ci/tile-sheet-check.mjs      # -> progress/render/evidence/season1-tile-sheet-s101/
+
+## The Watch page (render session 115)
+
+The menu's Watch, at `output/home.html#/watch`: the match on screen (the live feed's scoreboard, Ask for 2× in the
+owner's own match, Full screen, the arena page in its full mode as a named stand-in for the live feed), every live
+match, the owner's replays, a quiet state. Results' Replay opens it with that match.
+
+- `src/watchPage.ts`: the view and the page (a head per live match and per replay; `WATCH_PAGE_JS` shows one).
+- `test/watchPage.test.ts`; `ci/watch-page-check.mjs` (headless Chromium, both owners, both themes, desktop and phone).
+
+    npx tsx season1/mockup/buildHome.ts                # (in render/)
+    node render/season1/ci/watch-page-check.mjs         # -> progress/render/evidence/season1-watch-page-s115/
