@@ -5616,3 +5616,16 @@ Evidence: `progress/render/evidence/season1-step-c-s108/`, `season1-store-tile-s
 7. **Decision: the order of the remaining render sessions** (one scheduled session a night; a guide): 109 the Ladder's tier emblem and ladder as levels; **110 the music tool spec, design only, for the owner's approval before 10 Dec**; 111 the Agent page; 112 hardening; 113 the Results page; 114 the Cards & Store page (the binder with set counts, pinning the showcase, the full Store, the odds table if not already done); 115 the Watch page; **116 the checkpoint before the owner flies** (the NN/g new-player review and a summary of everything built); 117 hardening; 118–119 the music tool build, only if the owner approved the spec; then a final hardening and summary. Items 1 and 4 above go in with the next session that touches the Store or Packs.
 8. **Decision: when this list is done, sessions only harden and polish what exists** (fixes, tests, the design review, quality debt). No new features, tiles, pages or rules without the owner's word in this file.
 9. **Decision (the art list's decision 1): only the new launch set gets real card art at Season 1's launch.** Season Zero's 124 cards keep their code-made art (the "prototype era"). **Not decided:** the size of each monthly set (the art list's decision 2).
+
+---
+
+## 2026-12-01 — Owner: render session 109's five calls (the tier emblem and the ladder as levels): call 1 changed, 2–5 as recommended; fill Ladder L's empty space
+
+Evidence: `progress/render/evidence/season1-ladder-tile-s109/` (the close-ups) and `season1-step-c-s109/review.md`; the calls in `progress/render/checkpoints.md` (render session 109). The owner agreed with the reviewer's take on each.
+1. **Change (call 1): a small caption under the emblem names the tier and step** ("Platinum 3"; "Mythic" at the top). New players haven't learnt the emblems yet; the word beats recalling a shape.
+2. **Keep (call 2): L's small text names the next step** ("26 to Diamond 1"); S and M name the next tier.
+3. **Keep (call 3): in placement every tier is dimmed**, "You start here" at 1,500.
+4. **Keep (call 4): Bronze's steps are as wide as Silver's**; under 1,250 is Bronze 1.
+5. **Keep (call 5): a small week's move draws the arrowhead alone, no ghost.**
+6. **Change: Ladder L uses its space.** The ladder became a thin column beside a large empty area under "This week"; make the ladder column wider (the tiers as broad glass levels, the names beside them still readable) and balance the emblem side so nothing sits as empty glass. Nothing added: the same pieces, laid out to fill the tile. Run the design review on it.
+For the next session that touches the Ladder (a hardening pass will do); tonight's session stays the music tool spec.
