@@ -7773,3 +7773,34 @@ What didn't work first time:
 - the Home's design test caught weight 600 on the new filters and pins (now 700).
 
 Blocked: nothing (pins and Connect another agent need Season 1 requests: game lane). Next: render 115, the Watch page.
+
+
+## 2026-12-02 — Render session 115: the Watch page
+
+Lane: render (the owner's 2026-11-22 point 7: every scheduled session is render until the owner says otherwise; the
+last merged PR, #224, was render 114 and main holds it). No open PR in either lane. The owner's 2026-12-01 order says
+115 is the Watch page; the 2026-12-02 entry's call 5 says Results' Replay opens on it.
+
+Built:
+- `src/watchPage.ts`: the view (`liveViews`, `replayViews`, `watchPageView`, plain data) and the page: the hero (a head
+  per live match and per replay, plus the quiet head; the scoreboard, speed and Ask for 2×, Full screen; the arena
+  page in its full mode as a stand-in, named), Live now, Your replays; `WATCH_PAGE_JS` shows one head and points the
+  arena at its stand-in.
+- `src/homePage.ts`: the route, payload, CSS and script; Results' Replay (`data-replay`) lands on Watch with that
+  match; Your replays' link lands on Results' match history.
+- `src/resultsPage.ts`: Replay is a link to Watch (was a line naming the request).
+- `ci/watch-page-check.mjs` (165 checks), `test/watchPage.test.ts` (9 tests); `ci/results-page-check.mjs`'s Replay
+  check follows the link to Watch.
+
+Ran it: `season1-watch-page-s115/check.txt` 165 PASS with stills and `review.md` (Part A); Results 117 PASS
+(`results-check.txt` there; render 113's evidence left as it was); Home grid 182 PASS, 0 FAIL, 1 OPEN; Agent page
+125; Cards & Store 161; eight tile-state sheets all PASS (run, not kept); render suite 1406 of 1406; typecheck clean.
+
+What didn't work first time:
+- the page's root class `.wt` was already Watch live S's turn pill (a dark fill): every section sat on a dark disc in
+  light theme and the contrast check measured its muted text at 2.2:1. Renamed `.wpg`;
+- arriving from Results scrolled the hero's title under the sticky top bar: the page now lands below the bar;
+- the live cards cut both names at 1440 px and on a phone; the replay rows split "Won" from its opponent.
+
+Blocked: nothing (the live feed and replays for Season 1 are the game lane's, with Season 1's server). Next: render
+116, the checkpoint before the owner flies.

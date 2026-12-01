@@ -284,7 +284,7 @@ function historyHtml(v: ResultsView): string {
     const said = `${m.word} vs ${m.opp} (${m.oppOwner})${v.agents ? `, played by ${m.agent}` : ""}, ended ${m.ended}`;
     const rt = m.rating === null ? `<span class="mut">not rated</span>` : `<span class="${moveOf(m.rating)}"${m.before !== null && m.after !== null ? ` title="${n0(m.before)} to ${n0(m.after)}"` : ""}>${signed(m.rating)}</span>`;
     const replay = m.replay
-      ? `<button type="button" class="lnk" data-rs-api="GET /api/matches/${esc(m.id)}/replay" data-rs-say="opens on Watch, the arena replaying it" aria-label="${esc(`Replay: ${said}`)}">Replay</button>`
+      ? `<a class="lnk" href="#/watch" data-go="watch" data-replay="${esc(m.id)}" aria-label="${esc(`Replay on Watch: ${said}`)}">Replay</a>`
       : `<span class="mut" title="No replay kept for this match">–</span>`;
     const log = m.log
       ? `<button type="button" class="lnk" data-rs-api="GET /api/matches/${esc(m.id)}/log" data-rs-say="opens the match log as text" aria-label="${esc(`Log: ${said}`)}">Log</button>`
@@ -335,7 +335,8 @@ export function resultsPageHtml(d: OwnerData): string {
  * Results): Match history's at the history, Earned today's at the earnings, the Ladder's at the top. */
 export const RESULTS_SECTION: Record<string, string> = { ladder: "standing", history: "history", daily: "earnings" };
 
-/** The page's script: the result filter, and what Replay, Log and Show more would send (the prototype sends nothing). */
+/** The page's script: the result filter, and what Log and Show more would send (the prototype sends nothing). Replay opens
+ * Watch with that match replaying (render 115). */
 export const RESULTS_PAGE_JS = `(() => {
   document.addEventListener('click', (e) => {
     const f = e.target.closest('.rs [data-filter]');

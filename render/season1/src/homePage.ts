@@ -42,6 +42,7 @@ import { GRID, GRID_JS } from "./homeGrid.js";
 import { AGENT_PAGE_CSS, AGENT_PAGE_JS, agentPageHtml } from "./agentPage.js";
 import { RESULTS_PAGE_CSS, RESULTS_PAGE_JS, RESULTS_SECTION, resultsPageHtml } from "./resultsPage.js";
 import { CARDS_PAGE_CSS, CARDS_PAGE_JS, CARDS_SECTION, cardsPageFaces, cardsPageHtml, startPins } from "./cardsPage.js";
+import { WATCH_PAGE_CSS, WATCH_PAGE_JS, watchPageHtml } from "./watchPage.js";
 import { COIN_SCRIPT } from "../../src/site/siteCoins.js";
 import { boastGlyphSymbols } from "../../src/site/siteFaces.js";
 import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, STYLE_ICON, styleIconSvg, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
@@ -239,6 +240,7 @@ ${HISTORY_CSS}
 ${DAILY_CSS}
 ${RESULTS_PAGE_CSS}
 ${CARDS_PAGE_CSS}
+${WATCH_PAGE_CSS}
 ${PACKS_CSS}
 /* The tiles built from the tile sheet (render session 103, step c): the
    sheet's inside in the Home's frame. Its own foot holds its buttons. */
@@ -534,7 +536,7 @@ export function homePage(data: HomeData): string {
   // board): the new count and the five newest alerts, each a link to the
   // tile or page that owns it, drawn by the same facts as the old tile.
   const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), cardsPage: cardsPageHtml(d), cardsFaces: cardsPageFaces(d), pins: startPins(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), cardsPage: cardsPageHtml(d), watchPage: watchPageHtml(d), cardsFaces: cardsPageFaces(d), pins: startPins(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
   for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
@@ -566,6 +568,7 @@ ${boastGlyphSymbols()}
 <script>${AGENT_PAGE_JS}</script>
 <script>${RESULTS_PAGE_JS}</script>
 <script>${CARDS_PAGE_JS}</script>
+<script>${WATCH_PAGE_JS}</script>
 <script>${COIN_SCRIPT}</script>
 <script>
 (() => {
@@ -660,13 +663,18 @@ ${boastGlyphSymbols()}
     const tile = t.closest('.tile[data-tile]');
     st.csection = t.dataset.buy ? 'store' : tile ? CSECTION[tile.dataset.tile] || null : null;
   });
+  // Watch (render 115): Replay in Results opens Watch with that match replaying (owner 2026-12-02, call 5).
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-go="watch"][data-replay]');
+    if (t) st.watch = 'replay:' + t.dataset.replay;
+  });
   // Results (render 113): a link on Match history or Earned today (or a match's alert) opens Results at its section.
   const SECTION = ${JSON.stringify(RESULTS_SECTION)};
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-go="results"], [data-to="history"]');
     if (!t) return;
     const tile = t.closest('.tile[data-tile]');
-    st.section = t.dataset.to === 'history' ? 'history' : tile ? SECTION[tile.dataset.tile] || null : null;
+    st.section = t.dataset.to === 'history' || t.dataset.toSec === 'history' ? 'history' : tile ? SECTION[tile.dataset.tile] || null : null;
   });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-pt], #pt-add');
@@ -837,6 +845,15 @@ ${boastGlyphSymbols()}
       if (main.querySelector('.buy')) main.querySelector('.buy').scrollIntoView({ block: 'start' });
       else if (sec && sec.id !== 'packs') { sec.scrollIntoView({ block: 'start' }); sec.focus({ preventScroll: true }); }
       else window.scrollTo(0, 0);
+      return;
+    }
+    if (p === 'watch') {
+      // The Watch page (render session 115): drawn on the server side (watchPage.ts). It opens on the owner's live
+      // match (else the first live one); a Replay in Results opens it with that match replaying, its heading focused.
+      main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + ex().watchPage;
+      const want = st.watch; st.watch = null;
+      window.S1_WATCH.show(want, { focus: !!want });
+      if (!want) window.scrollTo(0, 0);
       return;
     }
     main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + S.stub(title, D.pages.find((x) => x.id === p));

@@ -299,6 +299,20 @@ Ladder entries, 2026-12-01):**
   regressions in the render log.
 - **Waiting on the owner:** five small calls at the render checkpoint.
 
+**Render session 115 (the Watch page; owner 2026-12-01 point 7 and 2026-12-02 call 5, 2026-12-02):**
+- **The page:** `render/season1/src/watchPage.ts`, at `output/home.html#/watch` (no longer a stub). The match on screen
+  as the hero: the live feed's scoreboard (names, owners, factions, health, the turn, viewers; no rating or tier), the
+  speed and Ask for 2× in the owner's own match, Full screen, and the Season 1 arena in its full mode (its own
+  play-by-play and chat panel, Watch as, transport), a captured replay standing in for the live feed and saying so.
+  Live now (every live match, the owner's first; Watch moves one to the hero), Your replays (Replay shows the result
+  and names its request; Back to live), and a quiet state when nothing is live.
+- **Results' Replay** opens Watch with that match replaying (owner 2026-12-02, call 5); the Watch live tile opens it on
+  the owner's match.
+- **Checks:** `ci/watch-page-check.mjs` 165 PASS (`progress/render/evidence/season1-watch-page-s115/`, `review.md` with
+  five findings fixed); `test/watchPage.test.ts` 9; Results 117 PASS, render suite 1406 of 1406, typecheck clean;
+  regressions in the render log.
+- **Waiting on the owner:** five small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -346,26 +360,30 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (the owner's answer on render 112's two calls may be there).
+as step 0 says. Read owner-feedback.md (the owner's answer on render 115's five calls may be there).
 
-Next: **render 115, the Watch page** (render 114, the Cards & Store page, is done; Results' Replay links point to
-Watch). Then: 116 the checkpoint before the owner flies (the NN/g new-player review and a summary of everything
-built); 117 hardening; 118-119 the music tool build (the spec approved 2026-12-01: `render/season1/MUSIC.md`; start
+Next: **render 116, the checkpoint before the owner flies** (render 115, the Watch page, is done: every page behind
+the menu is built): the NN/g new-player review (Part B) and a summary of everything built. Then: 117 hardening; 118-119 the music tool build (the spec approved 2026-12-01: `render/season1/MUSIC.md`; start
 with a listening page for every sound, the owner's point 9); then a final hardening and summary. After that list,
 sessions only harden and polish (owner 2026-12-01 point 8).
 
 Waiting for the next hardening pass (render 117):
 - the Results page at 1440 px: "Form and stats" evened with "The ladder" beside it (owner 2026-12-02, point 7);
-- render 114's open items in `progress/render/quality-debt.md` (no card viewer; the binder draws every place at once).
+- render 114's and 115's open items in `progress/render/quality-debt.md` (the binder draws every place at once; Watch's
+  arena transport is a replay's under a live match).
+
+Waiting for the final hardening and summary pass after 118-119 (owner 2026-12-02, call 4 on render 114): the card
+viewer on Cards & Store (each card's copies, salvage and crafting, Season 0's viewer as the model).
 
 Game lane, when it resumes: the owner API has no request to save the Card showcase's pins (`collection.pinned`, a
-Season 1 field the page and the showcase read); Connect another agent has none either (render 111).
+Season 1 field the page and the showcase read); Connect another agent has none either (render 111); Watch plays a
+captured replay until Season 1's live feed and replays are served to it (render 115).
 
 Waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98):
 - a Season 1 Prototype takeover within the flash budget;
 - "Open another" to the next waiting pack, else "Get packs" to the Store.
 
-Render 114's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+Render 115's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
 "waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but

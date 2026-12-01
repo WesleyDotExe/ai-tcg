@@ -5856,3 +5856,13 @@ filters, pins up to six leading the Home's Card showcase), built from the store'
 2026-12-01 point 5); Store L without its empty band and with larger packs (point 1); the Packs tile without
 guarantees (point 4). Ran it: the new browser check 161 PASS, 14 unit tests, Store states 116 PASS, render suite 1397
 of 1397, typecheck clean; regressions in `progress/render/log.md`. Season 0 untouched; nothing blocked.
+
+**2026-12-02 — Render session 115 (the Watch page).** Render lane by the owner's 2026-11-22 point 7 (the last merged
+PR, #224, was render 114; no open PR). Built the page behind the menu's Watch (`render/season1/src/watchPage.ts`, at
+`render/season1/output/home.html#/watch`): the match on screen as the hero (the live feed's scoreboard, Ask for 2× in
+the owner's own match, Full screen, the real Season 1 arena in its full mode with its play-by-play and chat panel, a
+captured replay standing in for the live feed and saying so), every live match (the owner's first, Watch moves it to
+the hero), the owner's replays (Replay shows the result and names its request), and a quiet state. Results' Replay
+now opens Watch with that match (owner 2026-12-02 call 5). Ran it: the new browser check 165 PASS, 9 unit tests,
+Results 117 PASS, render suite 1406 of 1406, typecheck clean; regressions in `progress/render/log.md`. Season 0
+untouched; nothing blocked.
