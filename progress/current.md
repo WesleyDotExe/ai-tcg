@@ -233,6 +233,18 @@ Ladder entries, 2026-12-01):**
   (`progress/render/evidence/season1-step-c-s109/review.md`).
 - Five small calls at the render checkpoint.
 
+**Render session 110 (the music tool spec, design only; owner 2026-12-01 point 7, 2026-12-01):**
+- **The spec:** `render/season1/MUSIC.md`: a drum machine (six rows, one bar of 16 steps) over four chord loops in A
+  minor, with pad, bass, arpeggio in a faction's voice and bells, a tempo nudge and a groove, in the game's code-made
+  sounds; seven presets (Lobby, the site's menu music; the arena's calm / building / peak; three more; Blank); five
+  save slots on the account; loops play on the site's pages, Watch keeps the match music; the top-bar button and
+  panel, an optional Home tile at S / M / L, the loop maker (a large panel; half a bar at a time on a phone).
+- **The model:** `render/season1/src/musicSpec.ts`, tests `test/musicSpec.test.ts` (20): the arena's music is proved
+  to be three presets of it, step for step against `musStep`.
+- **Drawn:** `render/season1/output/music-sheet.html`; checked by `ci/music-sheet-check.mjs`, 66 PASS
+  (`progress/render/evidence/season1-music-spec-s110/`).
+- **Waiting on the owner:** approve the spec (before 10 Dec) and seven small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -280,16 +292,21 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
-be there).
+as step 0 says. Read owner-feedback.md (the owner's answer on the music spec and render 110's seven calls may be
+there).
 
-Next: **render 110, the music tool spec, design only, for the owner's approval before 10 Dec** (owner 2026-12-01
-point 7; phase 1's step 6, the Music button in the top bar is waiting on it). Then, as the owner's order says: 111 the
-Agent page; 112 hardening (the design review's Part A); 113 the Results page; 114 the Cards & Store page (the binder
-with each set's count, pinning the showcase, the full Store, the odds table on the pick page if not already done); 115
-the Watch page; 116 the checkpoint before the owner flies (the NN/g new-player review and a summary); 117 hardening;
-118-119 the music tool build, only if the owner approved the spec; then a final hardening and summary. After that list,
-sessions only harden and polish (owner 2026-12-01 point 8).
+Next: **render 111, the Agent page** (owner 2026-12-01 point 7). Then: 112 hardening (the design review's Part A);
+113 the Results page; 114 the Cards & Store page (the binder with each set's count, pinning the showcase, the full
+Store, the odds table on the pick page if not already done); 115 the Watch page; 116 the checkpoint before the owner
+flies (the NN/g new-player review and a summary); 117 hardening; 118-119 the music tool build, only if the owner
+approved the spec (`render/season1/MUSIC.md`; start with a listening page for Clap, Perc and the chord loops); then a
+final hardening and summary. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
+
+Waiting for the next session that touches the Ladder (owner 2026-12-01, render 109's calls; 112's hardening pass at
+the latest):
+- a small caption under the emblem naming the tier and step ("Platinum 3"; "Mythic" at the top);
+- Ladder L uses its space: a wider ladder column (broad glass levels, names beside them readable) and the emblem side
+  balanced so no empty glass; nothing added; run the design review on it.
 
 Waiting for the next session that touches the Store or Packs (owner 2026-12-01 items 1 and 4):
 - Store L without its empty band: the pack pictures grow taller, so the packs are larger again, and the fanned
@@ -300,7 +317,7 @@ Waiting for the next session that touches the opening (owner 2026-11-29, answers
 - a Season 1 Prototype takeover within the flash budget;
 - "Open another" to the next waiting pack, else "Get packs" to the Store.
 
-Render 109's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+Render 110's seven calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
 "waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but

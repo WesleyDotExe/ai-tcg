@@ -7597,3 +7597,42 @@ What didn't work first time:
   at 2x).
 
 Blocked: nothing. Next: render 110, the music tool spec, design only, for the owner's approval before 10 Dec.
+
+## 2026-12-01 — Render session 110: the music tool spec, design only (owner 2026-11-22 plan step 6; 2026-12-01 point 7)
+
+Lane: render (the owner's 2026-11-22 point 7: every scheduled session is a render session; the last merged PR, #219,
+was a render slice). No open PR from either lane. The owner's 2026-12-01 order: 110 is the music tool spec, design
+only, for approval before 10 Dec. Nothing is built into the Home and nothing plays (decision 24).
+
+Built:
+- `render/season1/MUSIC.md` (new): the spec. A loop is one bar of drums on six rows, repeated, over four chord loops
+  in A minor, with pad, bass, arpeggio (in a faction's voice) and bells, a tempo nudge (84–132 in 4s) and a groove.
+  Seven presets, the arena's three levels among them and Lobby as the site's menu music. Five save slots on the
+  account. What plays where (site pages: the owner's choice; Watch: the match music). The sizes: the top-bar button,
+  its panel, an optional Home tile at S / M / L, the loop maker (a large panel; on a phone half a bar at a time). The
+  server routes the build would need. Seven calls.
+- `render/season1/src/musicSpec.ts` (new): the model as data: `Loop`, `checkLoop` (plain reasons; refuses unknown
+  keys, so no URL or sample can get in), `encodeLoop` (about 285 bytes, 512 max), `checkName`, `PRESETS`, `arenaLoop`,
+  `playable` (an empty slot falls back to Lobby), `PLAYER_FACTS`, and `arenaDrumsAt` (musStep's voices read back as
+  drum rows).
+- `render/season1/test/musicSpec.test.ts` (new, 20 tests): the arena presets equal `musStep`'s drums on 64 sixteenths
+  at every layer threshold, and `musLayers`' pad, bass and arpeggio; presets valid and within size; nine refusals;
+  names; slots; each size contains the one before.
+- `render/season1/src/musicSheet.ts`, `mockup/buildMusicSheet.ts` (new) -> `output/music-sheet.html`: the spec drawn,
+  light and dark, for Nova and Wren. Steps toggle and the half-bar switch works; nothing else does anything.
+- `render/season1/ci/music-sheet-check.mjs` (new).
+
+Ran it:
+- `ci/music-sheet-check.mjs` 66 PASS, 0 FAIL (`progress/render/evidence/season1-music-spec-s110/check.txt`, stills);
+- `test/musicSpec.test.ts` 20 of 20; the render suite 1357 of 1357 (was 1337), typecheck clean.
+
+What didn't work first time (the check caught all of it):
+- L's steps were 23.6 px apart (under WCAG 2.5.8's 24): the gap and label width retuned to 24 px exactly;
+- an off step's outline read 1.7:1 in light and 2.2:1 in dark: now 2 px at 72% ink (6.7:1 light); the measure first
+  sampled a single 1 px column that can land on an antialiased blend, it now takes the strongest of three;
+- the 1440 px loop maker made a phone scroll sideways (900 px in 390): the drawings sit in their own scroll boxes;
+- the phone's second half-bar showed under the first (`hidden` lost to `display: flex`);
+- beat gaps by margin pushed steps into their neighbours on the desktop grid: removed (the beat steps' heavier
+  outline marks the beat).
+
+Blocked: nothing; waiting on the owner's approval of the spec. Next: render 111, the Agent page.

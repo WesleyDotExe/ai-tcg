@@ -5604,7 +5604,7 @@ For the session building Store and Packs (render 108), or the next one that touc
 
 ---
 
-## 2026-12-01 — Owner: render session 108's calls; no pack info on the Packs tile; an odds table on the pick page; the binder's set counts; the plan to the end of the list; art for the launch set only (READ 2026-12-01, render session 109: 2 and 3 kept as built, nothing to change; 7 followed: 109 was the Ladder's emblem and levels, 110 the music tool spec next; 1 and 4 wait for the next session that touches the Store or Packs, as the entry says; 5 and 6 for render 114 (or earlier if a session touches the pick page); 8 and 9 standing)
+## 2026-12-01 — Owner: render session 108's calls; no pack info on the Packs tile; an odds table on the pick page; the binder's set counts; the plan to the end of the list; art for the launch set only (READ 2026-12-01, render session 109: 2 and 3 kept as built, nothing to change; 7 followed: 109 was the Ladder's emblem and levels; render 110 the music tool spec, design only (`render/season1/MUSIC.md`, `output/music-sheet.html`, waiting on the owner's approval); 111 the Agent page next; 1 and 4 wait for the next session that touches the Store or Packs, as the entry says; 5 and 6 for render 114 (or earlier if a session touches the pick page); 8 and 9 standing)
 
 Evidence: `progress/render/evidence/season1-step-c-s108/`, `season1-store-tile-s108/`, `season1-packs-tile-s108/`, `season1-home-grid-s108/`; the calls in `progress/render/checkpoints.md` (render session 108).
 1. **Change (call 1): Store L has no empty band.** The pack pictures grow taller into the band, so the packs are larger again (the owner's 2026-11-30 ask), and the fanned 10-pack's side packs are **not clipped** by their picture's edges. Every pack still one width.
@@ -5629,3 +5629,5 @@ Evidence: `progress/render/evidence/season1-ladder-tile-s109/` (the close-ups) a
 5. **Keep (call 5): a small week's move draws the arrowhead alone, no ghost.**
 6. **Change: Ladder L uses its space.** The ladder became a thin column beside a large empty area under "This week"; make the ladder column wider (the tiers as broad glass levels, the names beside them still readable) and balance the emblem side so nothing sits as empty glass. Nothing added: the same pieces, laid out to fill the tile. Run the design review on it.
 For the next session that touches the Ladder (a hardening pass will do); tonight's session stays the music tool spec.
+
+(READ 2026-12-01, render session 110: queued for the next session that touches the Ladder (render 112's hardening pass at the latest), in `progress/current.md`; 110 was the music tool spec as the entry says.)

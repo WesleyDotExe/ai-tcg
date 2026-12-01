@@ -273,6 +273,10 @@ This is the owner's point 14. Its S / M / L split (the track playing; the 5 save
 creator) is a placeholder for the music spec (phase 1 step 6). Per plan item 24, nothing is built until the owner
 approves that spec.
 
+**Render session 110:** the spec is written, `MUSIC.md`, and drawn, `output/music-sheet.html`: the top-bar button and
+its panel, an optional tile (S what is playing; M the choices; L the drum grid, tempo and groove), and the loop maker.
+Waiting on the owner's approval; the placeholder facts here stay until the build.
+
 ## 3b. Layout C (owner 2026-11-29; built in render session 100)
 
 The Home follows the player's loop: set a play style and start the agent, check the rating and the ladder, check
