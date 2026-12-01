@@ -7669,3 +7669,46 @@ What didn't work first time:
 - two old checks wrote into session 90's and 106's evidence folders by default; restored, re-run into `-s111`.
 
 Blocked: nothing (Connect waits on a game-lane request, noted). Next: render 112, the hardening pass.
+
+## 2026-12-01 — Render session 112: the hardening pass (Part A on the Home, the opening and the Agent page; the owner's queued Ladder L and Agent page changes)
+
+Lane: render (the owner's 2026-11-22 point 7: every scheduled session is a render session; the last merged PR, #221,
+was "Render:"; no PR open). Started from origin/main at 9be474d, which contains #221. owner-feedback.md: render 111's
+calls all kept with two tidy-ups for a hardening pass, and render 109's Ladder entry waiting for this pass; both built
+and marked HANDLED.
+
+Built (`render/season1/`):
+- `src/tileSheet.ts`: Ladder L's caption under the emblem ("Platinum 3", "Mythic"; none in placement); the vertical
+  ladder's levels broad (46 of 252 units, were 20 of 236), the names beside them; the emblem side kept at 168 px and
+  spread top to foot, the emblem growing into the column's height (container query units). `STYLE_ICON` exported with
+  `styleIconSvg`, so the tile and the Agent page draw one set of icons.
+- `src/homePage.ts`: the Play style panel's cards carry the icons (the current one filled, as on the tile); Ladder L's
+  button on one line.
+- `src/agentPage.ts`: no width cap of its own: the page spans the Home's content box.
+- `ci/tile-states-check.mjs ladder`: the caption, the ladder's share and level width, the largest empty run on the
+  emblem side (session folder now `-s112`). `ci/agent-page-check.mjs`: the icons against the tile's own markup, the
+  width against the Home's grid at 1280 / 1440 / 1920 px.
+- Tests: `test/tierEmblem.test.ts` (+2), `test/agentPage.test.ts` (+2).
+
+Ran it:
+- the design review's Part A, before and after: `progress/render/evidence/season1-hardening-s112/` (`review.md`,
+  `home-before/`, `home-after/`, `packs/`); seven findings, the four majors and minors from the owner's queue fixed,
+  two minors listed;
+- ladder states 190 PASS, levels contrast 2 PASS (`season1-ladder-tile-s112/`, close-ups with main's for comparison);
+  agent page 125 PASS; Home grid 182 PASS (1 OPEN, as before); agent states 156, play style 21, play time 17, tile
+  sheet 37; store 116, packs 94, collection 146, daily 64, notif 58, history 59 (check.txt only for those six); render
+  suite 1373 of 1373, typecheck clean.
+
+What didn't work first time:
+- the caption's class `.ecap` was already the placement shield's SVG text class: the check read "placed" as the
+  caption; renamed `.tcap`;
+- the first wide ladder squeezed the emblem side so "How placement works" broke onto three lines at 1280 px; the side
+  now keeps 168 px and the button one line;
+- spreading the side did nothing at first: the shared `.tile.sheet .foot { margin-top: auto }` took all the free space
+  above the button; overridden for Ladder L;
+- capping the ladder's width letterboxed it vertically (the drawing keeps its shape), leaving glass above and below;
+  the ladder now takes the width the side leaves, up to its full height;
+- the icon check compared source markup with the browser's serialization (`<rect/>` vs `<rect></rect>`); both now go
+  through the browser.
+
+Blocked: nothing. Next: render 113, the Results page.

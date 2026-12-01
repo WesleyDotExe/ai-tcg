@@ -7,6 +7,39 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-01 — Render session 112: the hardening pass — AWAITING FEEDBACK (two small calls)
+
+**What it delivered.** The scheduled hardening pass (owner 2026-12-01 order: "112 hardening"), with the owner's changes
+queued for it:
+- **Ladder L names its tier:** a caption under the emblem, "Platinum 3" ("Mythic" at the top). None in placement: the
+  rating's own line already says "Placement".
+- **Ladder L uses its space:** the tiers are broad glass levels (34-46 px on screen, were 18-20) with the names beside
+  them; the emblem side runs from the rating at the top to the button at the foot, the emblem growing into the height
+  there is. The largest empty run on that side is 14-51 px (main: 95-190 px). Nothing added.
+- **The Agent page's play style cards carry My agent L's icons** (one set of icons for both).
+- **The Agent page is the Home's width** (no strip on the right at 1440 px).
+- **The design review's Part A** on the Home, the pack opening and the Agent page: nothing new rose to a blocker; the
+  numbers are unchanged on the Home's default board, the opening as at render 107, the Agent page 4.69:1 lowest text.
+
+**Evidence.** `progress/render/evidence/season1-hardening-s112/review.md` (the checks table and seven findings; the
+Home before and after, the opening's stills); `season1-ladder-tile-s112/` 190 PASS with close-ups beside main's
+(`before-s109-placed-218-light.png`, `close-L-*.png`); `season1-agent-page-s112/` 125 PASS (icons 6 of 6 the tile's;
+the width against the Home's grid at 1280, 1440 and 1920 px); every other states sheet, the Home grid and the tile
+sheet pass; render suite 1373 of 1373.
+
+**Where it's strong:** Ladder L reads top to bottom as one answer (rating, emblem with its name, next step, place,
+week); the ladder is now the tile's biggest thing. **Where it's thin:** at 1280 px the ladder is a little shorter than
+its column; at 1024 px (the largest unit) a band of glass is left under Bronze, since the levels keep their shape.
+
+**Calls (recommendation in brackets):**
+1. In placement Ladder L shows no caption under the dashed shield (the rating line says "Placement" just above it)
+   [keep; the alternative is "Placement" twice].
+2. Ladder L's emblem side is centred (short single lines: rating, caption, next step, place, week, button); the rest
+   of the Home's tiles are left-aligned [keep centred: it sits under the emblem, which is centred in its column].
+
+**Next:** render 113, the Results page.
+
+
 ## 2026-12-01 — Render session 111: the Agent page — AWAITING FEEDBACK (five small calls)
 
 **What it delivered.** The owner's 2026-12-01 order, point 7: "111 the Agent page". The Season 1 menu's Agent is a

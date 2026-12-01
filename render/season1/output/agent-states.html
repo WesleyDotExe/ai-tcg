@@ -478,7 +478,8 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 
 
 /* The Agent page (render session 111). */
-.ap { display: flex; flex-direction: column; gap: 16px; max-width: 1180px; }
+/* Render 112 (owner 2026-12-01 tidy-up 7): the Home's width (the grid fills the same content box), no strip on the right. */
+.ap { display: flex; flex-direction: column; gap: 16px; max-width: none; }
 .ap .pg { max-width: none; }
 .ap-hero { display: flex; gap: 28px; align-items: center; padding: 24px 28px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); }
 .ap-hero .port { --px: 168px; }
@@ -581,6 +582,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
 .ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
 .ld-emb { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; } .ld-emb .nx { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.ld-emb .tcap { font: 700 14px/1.2 var(--sans); color: var(--ink); margin-top: 2px; }
 
 /* The tier emblem (render 109, owner 2026-11-30): Ladder L's hero beside the ladder. Its size is a share of the
    grid's unit, so it fits at 191, 218 and 231 px alike. The ring is the progress to the next step, in the tier's
@@ -610,7 +612,17 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ld-svg.h svg { width: 100%; height: auto; }
 /* M: the horizontal ladder takes the height left under the numbers, so a 188-191 px unit (1280 px) keeps it inside. */
 .ld-m .ld-svg.h { flex: 1 1 0; min-height: 0; } .ld-m .ld-svg.h svg { height: 100%; max-height: 84px; }
-.ld-l { display: flex; gap: 6px; flex: 1; min-height: 0; } .ld-l .ld-n { justify-content: flex-start; padding-top: 6px; gap: 7px; flex: 1; } .ld-l .foot { margin-top: auto; }
+/* L (render 112, owner 2026-12-01: "Ladder L uses its space"): the ladder takes the larger share with broad levels;
+   the emblem side spreads top to foot (the rating, the emblem with its caption and next step centred in the room
+   between, the place and the week, the button), so no band of empty glass is left under "This week". */
+.ld-l { display: flex; gap: 10px; flex: 1; min-height: 0; } .ld-l .ld-n { justify-content: space-between; padding-top: 4px; gap: 6px; flex: 1 0 168px; min-height: 0; }
+/* The emblem side keeps 168 px (its button on one line at a 188-191 px unit); the ladder takes the rest, up to its full
+   height. The parts spread evenly top to foot (no auto margin pushing one big gap above the button). */
+.ld-l .ld-n { container-type: size; } .tile .ld-l .ld-n > .foot { margin-top: 0; justify-content: center; } .ld-l .ld-svg.v { flex: 0 1 auto; min-width: 0; } .ld-l .ld-svg.v svg { max-width: 100%; }
+/* The emblem grows into the height the column has (a taller L at a larger unit), never past its width. */
+.ld-l .ld-emb { align-items: center; text-align: center; } .ld-l .ld-emb .temb { --px: max(calc(var(--unit, 218px) * .5), min(92cqw, calc(100cqh - 180px))); }
+.ld-l .ld-n { align-items: center; text-align: center; } .ld-l .ld-n .kv { gap: 10px; }
+.ld-k { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 
 
 /* Watch live. */
@@ -725,8 +737,8 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .tile.sheet .kv { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 13px; } .tile.sheet .kv span { color: var(--muted); font-size: 12px; min-width: 64px; } .tile.sheet .kv b { font-weight: 700; }
 .tile.sheet small { font-size: 12px; color: var(--muted); }
 .tile.sheet .ws small { color: #fff; }
-/* Ladder L at a 188-191 px unit: the ladder keeps its height, so the side column is narrower; its button may wrap. */
-.tile[data-tile="ladder"] .ld-l .foot .btn { white-space: normal; text-align: center; }
+/* Ladder L: the button keeps one line (render 112: the ladder is capped at 52% of the width, so the side column holds it at a 188-191 px unit). */
+.tile[data-tile="ladder"] .ld-l .foot .btn { white-space: nowrap; text-align: center; padding-inline: 9px; }
 /* Watch live: the real arena in its tile mode (an iframe of the arena page),
    the still under it while it loads; the pause control beside Full screen. */
 .tile[data-tile="watch"] .w-img { position: relative; }
@@ -922,7 +934,10 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ps { margin-bottom: 16px; } .ps h2 .subt { font: 700 13px var(--sans); color: var(--muted); margin-left: 6px; }
 .ps .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; list-style: none; margin: 10px 0; padding: 0; }
 .ps .opt { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); font: 13px/1.35 var(--sans); color: var(--ink); cursor: pointer; }
-.ps .opt b { font-size: 14px; } .ps .opt span { flex: 1 1 100%; color: var(--muted); }
+.ps .opt b { font-size: 14px; } .ps .opt > span:not(.si) { flex: 1 1 100%; color: var(--muted); }
+/* Render 112: the play style's icon, drawn as on My agent L's cards (the tile's .si). */
+.ps .opt { align-items: center; } .ps .opt .si { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ps .opt.now .si { color: #fff; background: var(--accent); }
 .ps .opt .cur { font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
 .ps .opt:hover { box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent); }
 .ps .opt:active { transform: scale(.99); }

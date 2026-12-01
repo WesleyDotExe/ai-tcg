@@ -1,0 +1,70 @@
+
+=== light ===
+PASS unit 191px, served: S, M and L fit their boxes, nothing spills
+PASS unit 191px, new: S, M and L fit their boxes, nothing spills
+PASS unit 191px, claimed: S, M and L fit their boxes, nothing spills
+PASS unit 191px, two-packs: S, M and L fit their boxes, nothing spills
+PASS unit 191px, maxed: S, M and L fit their boxes, nothing spills
+PASS unit 191px, losses: S, M and L fit their boxes, nothing spills
+PASS unit 218px, served: S, M and L fit their boxes, nothing spills
+PASS unit 218px, new: S, M and L fit their boxes, nothing spills
+PASS unit 218px, claimed: S, M and L fit their boxes, nothing spills
+PASS unit 218px, two-packs: S, M and L fit their boxes, nothing spills
+PASS unit 218px, maxed: S, M and L fit their boxes, nothing spills
+PASS unit 218px, losses: S, M and L fit their boxes, nothing spills
+PASS unit 231px, served: S, M and L fit their boxes, nothing spills
+PASS unit 231px, new: S, M and L fit their boxes, nothing spills
+PASS unit 231px, claimed: S, M and L fit their boxes, nothing spills
+PASS unit 231px, two-packs: S, M and L fit their boxes, nothing spills
+PASS unit 231px, maxed: S, M and L fit their boxes, nothing spills
+PASS unit 231px, losses: S, M and L fit their boxes, nothing spills
+PASS served: every size says the same credits from wins ("65"), inside the ring
+PASS served: the ring has one arc per paid win (10), 5 earned, the next one lit, inside the tile (S 92px, M 124px, L 150px, S 92px, M 124px, L 150px, S 92px, M 124px, L 150px)
+PASS served: every size says what the next win pays (+5: "next +5" / "Next win+5" / "Next win+5" / "next +5" / "Next win+5" / "Next win+5" / "next +5" / "Next win+5" / "Next win+5")
+PASS served: Claim free pack (filled, the loop's claim step) only when one waits (1 waiting); else "claimed"
+PASS served: no step list on the tile (the ring is the steps; the list is on Results)
+PASS served: L lists today's results (6)
+PASS new: every size says the same credits from wins ("0"), inside the ring
+PASS new: the ring has one arc per paid win (10), 0 earned, the next one lit, inside the tile (S 92px, M 124px, L 150px, S 92px, M 124px, L 150px, S 92px, M 124px, L 150px)
+PASS new: every size says what the next win pays (+30: "next +30" / "First win+30" / "First win+30" / "next +30" / "First win+30" / "First win+30" / "next +30" / "First win+30" / "First win+30")
+PASS new: Claim free pack (filled, the loop's claim step) only when one waits (1 waiting); else "claimed"
+PASS new: no step list on the tile (the ring is the steps; the list is on Results)
+PASS new: L lists today's results (none yet)
+PASS claimed: every size says the same credits from wins ("30"), inside the ring
+PASS claimed: the ring has one arc per paid win (10), 1 earned, the next one lit, inside the tile (S 92px, M 124px, L 150px, S 92px, M 124px, L 150px, S 92px, M 124px, L 150px)
+PASS claimed: every size says what the next win pays (+10: "next +10" / "Next win+10" / "Next win+10" / "next +10" / "Next win+10" / "Next win+10" / "next +10" / "Next win+10" / "Next win+10")
+PASS claimed: Claim free pack (filled, the loop's claim step) only when one waits (0 waiting); else "claimed"
+PASS claimed: no step list on the tile (the ring is the steps; the list is on Results)
+PASS claimed: L lists today's results (1)
+PASS two-packs: every size says the same credits from wins ("40"), inside the ring
+PASS two-packs: the ring has one arc per paid win (10), 2 earned, the next one lit, inside the tile (S 92px, M 124px, L 150px, S 92px, M 124px, L 150px, S 92px, M 124px, L 150px)
+PASS two-packs: every size says what the next win pays (+10: "next +10" / "Next win+10" / "Next win+10" / "next +10" / "Next win+10" / "Next win+10" / "next +10" / "Next win+10" / "Next win+10")
+PASS two-packs: Claim free pack (filled, the loop's claim step) only when one waits (2 waiting); else "claimed"
+PASS two-packs: no step list on the tile (the ring is the steps; the list is on Results)
+PASS two-packs: L lists today's results (3)
+PASS maxed: every size says the same credits from wins ("90"), inside the ring
+PASS maxed: the ring has one arc per paid win (10), 10 earned, none lit (every paid win in), inside the tile (S 92px, M 124px, L 150px, S 92px, M 124px, L 150px, S 92px, M 124px, L 150px)
+PASS maxed: every size says what the next win pays (all in: "all in" / "Next winAll earned today" / "Next winAll earned today" / "all in" / "Next winAll earned today" / "Next winAll earned today" / "all in" / "Next winAll earned today" / "Next winAll earned today")
+PASS maxed: Claim free pack (filled, the loop's claim step) only when one waits (0 waiting); else "claimed"
+PASS maxed: no step list on the tile (the ring is the steps; the list is on Results)
+PASS maxed: L lists today's results (12)
+PASS losses: every size says the same credits from wins ("0"), inside the ring
+PASS losses: the ring has one arc per paid win (10), 0 earned, the next one lit, inside the tile (S 92px, M 124px, L 150px, S 92px, M 124px, L 150px, S 92px, M 124px, L 150px)
+PASS losses: every size says what the next win pays (+30: "next +30" / "First win+30" / "First win+30" / "next +30" / "First win+30" / "First win+30" / "next +30" / "First win+30" / "First win+30")
+PASS losses: Claim free pack (filled, the loop's claim step) only when one waits (0 waiting); else "claimed"
+PASS losses: no step list on the tile (the ring is the steps; the list is on Results)
+PASS losses: L lists today's results (1)
+PASS light: no tile is the hero panel (54 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, paidToday "10 losses")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, header "Claim one so the next can co")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, header "Claim one so the next can co")
+
+=== dark ===
+PASS dark: no tile is the hero panel (54 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, paidToday "10 losses")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, header "Claim one so the next can co")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, header "Claim one so the next can co")
+PASS no page errors
+PASS no outside requests
+
+64 PASS, 0 FAIL

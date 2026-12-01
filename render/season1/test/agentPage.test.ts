@@ -7,6 +7,8 @@ import { CARD_REGISTRY } from "@ai-tcg/engine";
 import { agentPageHtml, agentPageView, deckView, reasonWords, COST_BUCKETS } from "../src/agentPage.js";
 import { agentState, type HomeData, type OwnerData } from "../src/homeFacts.js";
 import { from } from "../src/statesSheet.js";
+import { homePage } from "../src/homePage.js";
+import { STYLE_ICON, styleIconSvg } from "../src/tileSheet.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const data = JSON.parse(readFileSync(join(here, "..", "mockup", "data", "home-data.json"), "utf8")) as HomeData;
@@ -99,5 +101,24 @@ describe("agentPageView", () => {
     const html = agentPageHtml(d);
     expect(html).not.toContain("<b>Moth</b>");
     expect(html.match(/class="btn pri"/g)?.length ?? 0).toBeLessThanOrEqual(1);
+  });
+});
+
+describe("render 112: the owner's 2026-12-01 tidy-ups on the Agent page", () => {
+  const html = homePage(data);
+  it("6: the Play style cards carry My agent L's icons (one map, STYLE_ICON, for both)", () => {
+    const m = html.match(/const STYLE_ICONS = (\{.*?\});\n/);
+    expect(m).not.toBeNull();
+    const icons = JSON.parse(m![1]!) as Record<string, string>;
+    expect(Object.keys(icons).sort()).toEqual(nova.play.playStyles.map((p) => p.id).sort());
+    for (const [id, svg] of Object.entries(icons)) {
+      expect(svg).toBe(styleIconSvg(id));
+      expect(svg).toContain(STYLE_ICON[id]!);
+    }
+    expect(html).toContain("<span class=\"si\">' + (STYLE_ICONS[p.id]");
+  });
+  it("7: the page has no width cap of its own (it spans the Home's content box)", () => {
+    expect(html).toMatch(/\.ap \{ display: flex; flex-direction: column; gap: 16px; max-width: none; \}/);
+    expect(html).not.toMatch(/\.ap \{[^}]*max-width: 1180px/);
   });
 });

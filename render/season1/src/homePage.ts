@@ -40,7 +40,7 @@ import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
 import { AGENT_PAGE_CSS, AGENT_PAGE_JS, agentPageHtml } from "./agentPage.js";
-import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
+import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, STYLE_ICON, styleIconSvg, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
 import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
 
@@ -243,8 +243,8 @@ ${PACKS_CSS}
 .tile.sheet .kv { margin: 0; display: flex; gap: 8px; align-items: baseline; font-size: 13px; } .tile.sheet .kv span { color: var(--muted); font-size: 12px; min-width: 64px; } .tile.sheet .kv b { font-weight: 700; }
 .tile.sheet small { font-size: 12px; color: var(--muted); }
 .tile.sheet .ws small { color: #fff; }
-/* Ladder L at a 188-191 px unit: the ladder keeps its height, so the side column is narrower; its button may wrap. */
-.tile[data-tile="ladder"] .ld-l .foot .btn { white-space: normal; text-align: center; }
+/* Ladder L: the button keeps one line (render 112: the ladder is capped at 52% of the width, so the side column holds it at a 188-191 px unit). */
+.tile[data-tile="ladder"] .ld-l .foot .btn { white-space: nowrap; text-align: center; padding-inline: 9px; }
 /* Watch live: the real arena in its tile mode (an iframe of the arena page),
    the still under it while it loads; the pause control beside Full screen. */
 .tile[data-tile="watch"] .w-img { position: relative; }
@@ -440,7 +440,10 @@ ${PACKS_CSS}
 .ps { margin-bottom: 16px; } .ps h2 .subt { font: 700 13px var(--sans); color: var(--muted); margin-left: 6px; }
 .ps .opts { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px; list-style: none; margin: 10px 0; padding: 0; }
 .ps .opt { width: 100%; height: 100%; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; text-align: left; padding: 9px 12px; border: 0; border-radius: 12px; background: var(--soft); box-shadow: var(--soft-edge), inset 0 0 0 1px var(--line); font: 13px/1.35 var(--sans); color: var(--ink); cursor: pointer; }
-.ps .opt b { font-size: 14px; } .ps .opt span { flex: 1 1 100%; color: var(--muted); }
+.ps .opt b { font-size: 14px; } .ps .opt > span:not(.si) { flex: 1 1 100%; color: var(--muted); }
+/* Render 112: the play style's icon, drawn as on My agent L's cards (the tile's .si). */
+.ps .opt { align-items: center; } .ps .opt .si { flex: none; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; color: color-mix(in srgb, var(--accent) 70%, var(--ink)); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.ps .opt.now .si { color: #fff; background: var(--accent); }
 .ps .opt .cur { font: 700 11px var(--sans); letter-spacing: .08em; text-transform: uppercase; color: color-mix(in srgb, var(--accent) 55%, var(--ink)); }
 .ps .opt:hover { box-shadow: 0 3px 10px rgba(30,30,90,.14), inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 50%, transparent); }
 .ps .opt:active { transform: scale(.99); }
@@ -582,13 +585,15 @@ ${art.defs}
   }
   // My agent's Play style section: the six as choices, the picked one ready
   // to confirm.
+  // Render 112 (owner 2026-12-01 tidy-up 6): the same icons as My agent L's play style cards (tileSheet.ts STYLE_ICON).
+  const STYLE_ICONS = ${JSON.stringify(Object.fromEntries(Object.keys(STYLE_ICON).map((k) => [k, styleIconSvg(k)])))};
   function stylePanel() {
     const x = ex();
     if (!x.agent) return '<section class="pg ps" id="playstyle" aria-labelledby="ps-h"><h2 id="ps-h">Play style <span class="subt">personality</span></h2><p class="sub">Connect an agent first; then choose how it plays.</p></section>';
     const now = styleNow();
     const pick = st.pick && st.pick !== now ? st.pick : null;
     const sel = pick || now;
-    const opts = x.styles.map((p) => '<li><button type="button" class="opt' + (p.id === now ? ' now' : '') + '" data-pick="' + p.id + '" aria-pressed="' + (p.id === sel) + '"><b>' + escH(p.name) + '</b>' + (p.id === now ? '<i class="cur">Current</i>' : '') + '<span>' + escH(p.summary) + '</span></button></li>').join('');
+    const opts = x.styles.map((p) => '<li><button type="button" class="opt' + (p.id === now ? ' now' : '') + '" data-pick="' + p.id + '" aria-pressed="' + (p.id === sel) + '"><span class="si">' + (STYLE_ICONS[p.id] || STYLE_ICONS.calculator) + '</span><b>' + escH(p.name) + '</b>' + (p.id === now ? '<i class="cur">Current</i>' : '') + '<span>' + escH(p.summary) + '</span></button></li>').join('');
     const msg = st.saved ? '<p class="saved" role="status">' + escH(st.saved) + '</p>' : '';
     const ask = pick
       ? '<div class="confirm" role="group" aria-label="Confirm the play style"><p><b>Play as ' + escH(styleById(pick).name) + '?</b> ' + escH(x.agent.name) + ' plays this way from its next match' + (x.live ? '; the match on now finishes as ' + escH(styleById(now).name) : '') + '.</p><button type="button" class="btn pri" id="ps-ok">Confirm ' + escH(styleById(pick).name) + '</button><button type="button" class="btn" id="ps-keep">Keep ' + escH(styleById(now).name) + '</button></div>'

@@ -128,7 +128,9 @@ const pill = (label: string, tone: string) => `<span class="pill2 ${tone}">${esc
 
 /* --------------------------------------------------------- My agent */
 
-const STYLE_ICON: Record<string, string> = {
+/** The six play styles' icons (render 105). Exported (render 112, owner 2026-12-01 tidy-up 6) so the Agent page's
+ * Play style cards carry the same icons as My agent L's: the same thing looks the same everywhere. */
+export const STYLE_ICON: Record<string, string> = {
   calculator: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h0M15 11h1M8 15h2M12 15h0M15 15h1M8 18h2M12 18h4"/>',
   rusher: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
   controller: '<circle cx="12" cy="12" r="8"/><path d="M12 4v4M12 16v4M4 12h4M16 12h4"/><circle cx="12" cy="12" r="2"/>',
@@ -136,6 +138,11 @@ const STYLE_ICON: Record<string, string> = {
   fortress: '<path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5z"/><path d="M9 12l2 2 4-4"/>',
   gambler: '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/><circle cx="16" cy="16" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="16" cy="8" r="1.4" fill="currentColor"/><circle cx="8" cy="16" r="1.4" fill="currentColor"/>',
 };
+
+/** One play style's icon as an inline SVG (the tile's choice cards and the Agent page's Play style cards). */
+export function styleIconSvg(id: string): string {
+  return `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STYLE_ICON[id] ?? STYLE_ICON.calculator}</svg>`;
+}
 
 /** The agent's portrait in its state ring; its size is the tile's (AGENT_CSS: a share of the grid's unit). */
 function portrait(d: OwnerData): string {
@@ -180,7 +187,7 @@ export function agentBody(size: Size, d: OwnerData): string {
   const card = (p: OwnerData["play"]["playStyles"][number]) => {
     const on = !!ag && p.id === style.id;
     return `<li><a class="choice${on ? " on" : ""}" href="#/agent" data-go="agent" data-style="${esc(p.id)}" title="${esc(p.summary)}${on ? " (its play style now)" : " Tap to choose it on Agent."}"${on ? ' aria-current="true"' : ""}>` +
-      `<span class="si"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${STYLE_ICON[p.id] ?? STYLE_ICON.calculator}</svg></span>` +
+      `<span class="si">${styleIconSvg(p.id)}</span>` +
       `<i class="cur"><i class="tick" aria-hidden="true">${TICK}</i>Current</i><b>${esc(p.name)}</b><small class="ct">${esc(styleTag(p))}</small></a></li>`;
   };
   const styles = `<div class="ag-ps-l" data-fact="personality"><p class="styles-h"><b>Play style</b><span class="subt">personality</span><small>${ag ? "It changes how your agent plays, from its next match." : "Connect an agent, then choose how it plays."}</small></p>` +
@@ -276,7 +283,9 @@ function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "
   const me = placed ? d.rating.rating.rating : 1500;
   const mine = placed ? d.rating.rating.tier : null;
   const cur = tiers.findIndex((t) => t.tier === mine);
-  const railW = dir === "v" ? 20 : 18;
+  // Render 112 (owner 2026-12-01, "Ladder L uses its space"): the vertical ladder's levels are broad glass, not a
+  // thin rail; the small emblems keep their gutter on the left and the names sit beside the levels on the right.
+  const railW = dir === "v" ? 46 : 18;
   const railX = dir === "v" ? 32 : 0;
   const railY = dir === "h" ? 34 : 0;
   const GAP = 1.6, EMB = dir === "v" ? 24 : 20;
@@ -306,9 +315,9 @@ function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "
   const others = detail === "names" ? d.ladder.standings.filter((s) => s.ownerName !== d.ladder.you.ownerName) : [];
   const cx = (r: number) => (dir === "v" ? railX + railW / 2 : at(r));
   const cy = (r: number) => (dir === "v" ? at(r) : railY + railW / 2);
-  const R = dir === "v" ? 13 : 12;
+  const R = dir === "v" ? 14 : 12;
   const name = d.play.connectedAgent?.name ?? "No agent"; // the same portrait as My agent's
-  const otherDots = others.map((s) => `<g class="oth"><circle cx="${cx(s.rating).toFixed(1)}" cy="${cy(s.rating).toFixed(1)}" r="4.5"/></g>`).join("");
+  const otherDots = others.map((s) => `<g class="oth"><circle cx="${cx(s.rating).toFixed(1)}" cy="${cy(s.rating).toFixed(1)}" r="${dir === "v" ? 5 : 4.5}"/></g>`).join("");
   // This week's move (owner point 4): a ghost where the agent was a week ago and an arrow to where it is now. When the
   // move is too short to clear the portrait, the arrowhead alone sits on the portrait's edge, pointing the way it went.
   const week = placed ? d.stats.rating.weekChange : 0;
@@ -334,11 +343,11 @@ function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "
     for (let i = 1; i < ls.length; i++) if (ls[i]!.y - ls[i - 1]!.y < 16) ls[i]!.y = ls[i - 1]!.y + 16;
     const over = ls.length ? ls[ls.length - 1]!.y - (h - 4) : 0;
     if (over > 0) for (const l of ls) l.y -= over;
-    const lx = railX + railW + 18;
+    const lx = railX + railW + 12;
     // A long name is shortened with an ellipsis so its rating stays inside the ladder (its row on Results has it whole).
     const room = Math.floor((w - lx - 2) / 6.3);
     for (const l of ls) if (l.cls === "oth" && l.label.length > room) { const [nm, rt] = l.label.split(" · "); l.label = `${nm!.slice(0, Math.max(4, room - rt!.length - 4)).trimEnd()}… · ${rt}`; }
-    labels = ls.map((l) => `${Math.abs(l.y - 4 - l.y0) > 2 ? `<path class="lead" d="M${railX + railW + (l.cls === "me" ? R - 6 : 3)} ${l.y0.toFixed(1)} L${lx - 3} ${(l.y - 4).toFixed(1)}"/>` : ""}<text x="${lx}" y="${l.y.toFixed(1)}" class="${l.cls === "me" ? "mel" : "othl"}">${esc(l.label)}</text>`).join("");
+    labels = ls.map((l) => `${Math.abs(l.y - 4 - l.y0) > 2 ? `<path class="lead" d="M${railX + railW + 3} ${l.y0.toFixed(1)} L${lx - 3} ${(l.y - 4).toFixed(1)}"/>` : ""}<text x="${lx}" y="${l.y.toFixed(1)}" class="${l.cls === "me" ? "mel" : "othl"}">${esc(l.label)}</text>`).join("");
   } else if (dir === "h") {
     const p = at(me);
     labels = `<text x="${Math.min(w - 2, Math.max(2, p)).toFixed(1)}" y="${railY - 8}" text-anchor="${p < 60 ? "start" : p > w - 60 ? "end" : "middle"}" class="mel">${meText}</text>`;
@@ -384,8 +393,12 @@ export function ladderBody(size: Size, d: OwnerData): string {
   // next step and absorbs the "Next" line, whose number stays as small text under it.
   const step = tierStepOf(d.ladder.tiers, r.rating, { placed, ...p });
   const rating = placed ? `<b class="rt" data-fact="rating">${n0(r.rating)}</b>` : `<b class="rt sm" data-fact="rating">Placement</b>`;
-  const badge = `<div class="ld-emb">${emblemBadge(step)}<small class="nx" data-fact="climb">${esc(stepWords(step))}</small></div>`;
-  return `<div class="ld-l"${ab}>${lad(236, 372, "v", "names")}<div class="ld-n">${rating}${badge}${rk}${placed ? `<p class="kv" data-fact="weekChange"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">The first ${p.of} matches place it.</p>`}<div class="foot">${btn(placed ? "Open Results" : "How placement works", false, "", "results")}</div></div></div>`;
+  // Render 112 (owner 2026-12-01, call 1 changed): a small caption under the emblem names the tier and step
+  // ("Platinum 3"; "Mythic" at the top), since a new player hasn't learnt the shapes yet. In placement the rating's
+  // own line already says "Placement", so the caption isn't repeated.
+  const cap = step.kind === "placement" ? "" : `<b class="tcap" aria-hidden="true">${esc(step.kind === "step" ? step.name : step.tier)}</b>`;
+  const badge = `<div class="ld-emb">${emblemBadge(step)}${cap}<small class="nx" data-fact="climb">${esc(stepWords(step))}</small></div>`;
+  return `<div class="ld-l"${ab}>${lad(252, 372, "v", "names")}<div class="ld-n">${rating}${badge}<div class="ld-k">${rk}${placed ? `<p class="kv" data-fact="weekChange"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">The first ${p.of} matches place it.</p>`}</div><div class="foot">${btn(placed ? "Open Results" : "How placement works", false, "", "results")}</div></div></div>`;
 }
 function ladderTile(size: Size, d: OwnerData): string {
   return frame("ladder", size, ladderBody(size, d));
@@ -753,6 +766,7 @@ export const LADDER_CSS = `
 .ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
 .ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
 .ld-emb { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; } .ld-emb .nx { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+.ld-emb .tcap { font: 700 14px/1.2 var(--sans); color: var(--ink); margin-top: 2px; }
 ${EMBLEM_CSS}
 .ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
 .ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
@@ -770,7 +784,17 @@ ${EMBLEM_CSS}
 .ld-svg.h svg { width: 100%; height: auto; }
 /* M: the horizontal ladder takes the height left under the numbers, so a 188-191 px unit (1280 px) keeps it inside. */
 .ld-m .ld-svg.h { flex: 1 1 0; min-height: 0; } .ld-m .ld-svg.h svg { height: 100%; max-height: 84px; }
-.ld-l { display: flex; gap: 6px; flex: 1; min-height: 0; } .ld-l .ld-n { justify-content: flex-start; padding-top: 6px; gap: 7px; flex: 1; } .ld-l .foot { margin-top: auto; }
+/* L (render 112, owner 2026-12-01: "Ladder L uses its space"): the ladder takes the larger share with broad levels;
+   the emblem side spreads top to foot (the rating, the emblem with its caption and next step centred in the room
+   between, the place and the week, the button), so no band of empty glass is left under "This week". */
+.ld-l { display: flex; gap: 10px; flex: 1; min-height: 0; } .ld-l .ld-n { justify-content: space-between; padding-top: 4px; gap: 6px; flex: 1 0 168px; min-height: 0; }
+/* The emblem side keeps 168 px (its button on one line at a 188-191 px unit); the ladder takes the rest, up to its full
+   height. The parts spread evenly top to foot (no auto margin pushing one big gap above the button). */
+.ld-l .ld-n { container-type: size; } .tile .ld-l .ld-n > .foot { margin-top: 0; justify-content: center; } .ld-l .ld-svg.v { flex: 0 1 auto; min-width: 0; } .ld-l .ld-svg.v svg { max-width: 100%; }
+/* The emblem grows into the height the column has (a taller L at a larger unit), never past its width. */
+.ld-l .ld-emb { align-items: center; text-align: center; } .ld-l .ld-emb .temb { --px: max(calc(var(--unit, 218px) * .5), min(92cqw, calc(100cqh - 180px))); }
+.ld-l .ld-n { align-items: center; text-align: center; } .ld-l .ld-n .kv { gap: 10px; }
+.ld-k { display: flex; flex-direction: column; align-items: center; gap: 4px; }
 `;
 export const WATCH_CSS = `
 /* Watch live. */

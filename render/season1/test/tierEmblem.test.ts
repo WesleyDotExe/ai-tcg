@@ -76,6 +76,25 @@ describe("the emblems (decisions 1, 2 and 4)", () => {
       expect(h).not.toContain('class="temb"');
     }
   });
+
+  it("render 112 (owner 2026-12-01, call 1 changed): a caption under L's emblem names the tier and step; none in placement", () => {
+    expect(gridTileHtml("ladder", "L", byId.placed!)).toMatch(/<b class="tcap" aria-hidden="true">Platinum 3<\/b>/);
+    const ids = Object.keys(byId);
+    const top = ids.map((id) => gridTileHtml("ladder", "L", byId[id]!)).find((h) => h.includes("the top rank"));
+    expect(top).toMatch(/<b class="tcap"[^>]*>Mythic<\/b>/);
+    for (const id of ids) {
+      const h = gridTileHtml("ladder", "L", byId[id]!);
+      if (h.includes("temb placing")) expect(h).not.toContain('class="tcap"');
+      else expect(h).toMatch(/class="tcap"[^>]*>(Bronze|Silver|Gold|Platinum|Diamond) [123]<|class="tcap"[^>]*>Mythic</);
+      for (const s of ["S", "M"] as const) expect(gridTileHtml("ladder", s, byId[id]!)).not.toContain('class="tcap"');
+    }
+  });
+
+  it("render 112 (owner 2026-12-01, Ladder L uses its space): the levels are broad (46 of 252), not a 20-wide rail", () => {
+    const l = gridTileHtml("ladder", "L", byId.placed!);
+    expect(l).toMatch(/<svg class="ladr v" viewBox="0 0 252 372"/);
+    expect(l).toMatch(/<rect class="band lit" x="32" y="[\d.]+" width="46"/);
+  });
 });
 
 describe("the ladder as levels (owner 2026-11-30, the second Ladder entry)", () => {

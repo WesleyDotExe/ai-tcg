@@ -257,6 +257,18 @@ Ladder entries, 2026-12-01):**
   play style 21, play time 17; render suite 1369 of 1369.
 - **Waiting on the owner:** five small calls at the render checkpoint; Connect needs a game-lane request.
 
+**Render session 112 (the hardening pass; owner 2026-12-01 point 7 and the queued Ladder and Agent page changes, 2026-12-01):**
+- **Ladder L:** a caption under the emblem ("Platinum 3"; "Mythic"; none in placement); the tiers as broad levels
+  (34-46 px, were 18-20), the emblem side spread top to foot with the emblem growing into the height, the largest
+  empty run there 14-51 px (main 95-190) (`render/season1/src/tileSheet.ts`).
+- **The Agent page:** the play style cards carry My agent L's icons (`STYLE_ICON`, one map); the page spans the
+  Home's width (`src/agentPage.ts`, `src/homePage.ts`).
+- **The design review's Part A** on the Home, the opening and the Agent page:
+  `progress/render/evidence/season1-hardening-s112/review.md` (seven findings; no blocker).
+- **Checks:** ladder states 190 PASS (`season1-ladder-tile-s112/`), agent page 125 PASS, Home grid 182, every states
+  sheet and the tile sheet pass; render suite 1373 of 1373.
+- **Waiting on the owner:** two small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -304,21 +316,14 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (the owner's answer on render 111's five Agent page calls may be there).
+as step 0 says. Read owner-feedback.md (the owner's answer on render 112's two calls may be there).
 
-Next: **render 112, the hardening pass** (the design review's Part A on the Home, the pack opening and the new Agent
-page; with it the Ladder L caption and space below). Then:
-113 the Results page; 114 the Cards & Store page (the binder with each set's count, pinning the showcase, the full
+Next: **render 113, the Results page** (render 112, the hardening pass, is done: the Ladder L caption and space and
+the Agent page's two tidy-ups built). Then: 114 the Cards & Store page (the binder with each set's count, pinning the showcase, the full
 Store, the odds table on the pick page if not already done); 115 the Watch page; 116 the checkpoint before the owner
 flies (the NN/g new-player review and a summary); 117 hardening; 118-119 the music tool build (the spec
 approved 2026-12-01: `render/season1/MUSIC.md`; start with a listening page for every sound, the owner's point 9); then a
 final hardening and summary. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
-
-Waiting for the next session that touches the Ladder (owner 2026-12-01, render 109's calls; 112's hardening pass at
-the latest):
-- a small caption under the emblem naming the tier and step ("Platinum 3"; "Mythic" at the top);
-- Ladder L uses its space: a wider ladder column (broad glass levels, names beside them readable) and the emblem side
-  balanced so no empty glass; nothing added; run the design review on it.
 
 Waiting for the next session that touches the Store or Packs (owner 2026-12-01 items 1 and 4):
 - Store L without its empty band: the pack pictures grow taller, so the packs are larger again, and the fanned
@@ -329,7 +334,7 @@ Waiting for the next session that touches the opening (owner 2026-11-29, answers
 - a Season 1 Prototype takeover within the flash budget;
 - "Open another" to the next waiting pack, else "Get packs" to the Store.
 
-Render 111's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+Render 112's two calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
 "waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but

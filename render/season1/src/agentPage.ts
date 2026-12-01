@@ -312,7 +312,8 @@ export const AGENT_PAGE_JS = `(() => {
 
 export const AGENT_PAGE_CSS = `
 /* The Agent page (render session 111). */
-.ap { display: flex; flex-direction: column; gap: 16px; max-width: 1180px; }
+/* Render 112 (owner 2026-12-01 tidy-up 7): the Home's width (the grid fills the same content box), no strip on the right. */
+.ap { display: flex; flex-direction: column; gap: 16px; max-width: none; }
 .ap .pg { max-width: none; }
 .ap-hero { display: flex; gap: 28px; align-items: center; padding: 24px 28px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); }
 .ap-hero .port { --px: 168px; }

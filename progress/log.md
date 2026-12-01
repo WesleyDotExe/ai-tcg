@@ -5824,3 +5824,13 @@ pixels, target sizes, focus rings) and the design review's Part A (nine findings
 182 PASS, agent states 156, play style 21, play time 17; render suite 1369 of 1369. The music spec's approval is marked
 READ. Blocked: connecting another agent has no owner-API request (noted for the game lane). Next: render 112, the
 hardening pass.
+
+## 2026-12-01 — Render session 112 (render lane): the hardening pass
+
+Render lane by the owner's 2026-11-22 point 7 (every scheduled session is a render session); the last merged PR (#221)
+was "Render:", none open. The design review's Part A on the Season 1 Home, the pack opening and the Agent page
+(`progress/render/evidence/season1-hardening-s112/review.md`), and the owner's changes queued for this pass: Ladder L's
+caption under the emblem ("Platinum 3") and Ladder L using its space (broad levels; the emblem side spread top to foot,
+its largest empty run 14-51 px, main 95-190), the Agent page's play style cards with My agent L's icons, and the page
+at the Home's width. Ran: ladder states 190 PASS, agent page 125 PASS, Home grid 182, every states sheet and the tile
+sheet pass, render suite 1373 of 1373. Season 0 untouched; nothing blocked. Details in `progress/render/log.md`.
