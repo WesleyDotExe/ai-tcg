@@ -110,6 +110,19 @@ Render session 89 merged two pairs of facts: placement + next tier became **clim
 you + top of the ladder became **standings** (with few ranked agents they were the same rows twice). Every state at
 every size: `output/ladder-states.html`, checked by `ci/tile-states-check.mjs ladder`.
 
+Render session 103 rebuilt it from the approved tile sheet (S the four numbers, M and L the tier ladder; the chart,
+form and standings moved to Results). **Render session 109 (the owner's two 2026-11-30 Ladder entries):** at L the
+tier is a **tier emblem** in place of the "Platinum" label, one of six drawn in code (`src/tierEmblem.ts`), its ring
+the progress to the next **step** and the points under it ("26 to Diamond 1"), which absorbs the "Next" line. Every
+tier below Mythic has **three steps**, numbered upwards (Silver 2, Silver 3, Gold 1), its band split in thirds, shown
+as one to three lit pips on the emblem; Mythic is the top rank, one emblem and no steps; a player still placing sees
+the emblem dimmed and outlined with "3/5". The **ladder (M and L) reads as levels**: earned tiers lit, the agent's own
+brightest, the rest dimmed glass with a faint outline, thin gaps like rungs, two ticks a tier for the steps, a small
+emblem at each level in place of the text labels (the names in the ladder's accessible name), the agent's small
+portrait in its ring with "You · 1,774", and this week's move as a ghost marker and an arrow (green up, red down; the
+direction and the words carry it too). S and M keep the tier's label and the next tier. The steps are a Season 1
+ladder rule; the server side waits for Season 1's server; Season 0 is not changed.
+
 ### Watch live
 **Question:** What is playing right now, and can I watch it?
 

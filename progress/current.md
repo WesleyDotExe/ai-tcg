@@ -219,6 +219,20 @@ store states 116 PASS, grid 182 PASS fit 128/128, every other states sheet and t
 before and after (`progress/render/evidence/season1-step-c-s108/review.md`). Three small calls at the render
 checkpoint.
 
+**Render session 109 (the Ladder's tier emblem, three steps a tier and the ladder as levels; the owner's two 2026-11-30
+Ladder entries, 2026-12-01):**
+- **Ladder L's tier is now an emblem** (`render/season1/src/tierEmblem.ts`), one of six drawn in code, each its own
+  silhouette. It replaces the label. Its ring is the way through the current step, one to three pips show the step, and
+  the points sit under it ("26 to Diamond 1"), absorbing the Next line. Mythic has no steps; placement is a dashed
+  shield with "3/5".
+- **The ladder (M and L) reads as levels** (`src/tileSheet.ts` `ladderSvg`): earned tiers lit, the agent's own
+  brightest, the rest dimmed with an outline (3.48:1 or more), rungs, two ticks a tier, small emblems in place of the
+  labels, the agent's portrait with "You · 1,774", and the week's move as a ghost and an arrow.
+- **Checks:** ladder states 172 PASS; the new levels contrast measure 2 PASS; grid 182 PASS; every states sheet and
+  the tile sheet pass; render suite 1337 of 1337; the design review before and after
+  (`progress/render/evidence/season1-step-c-s109/review.md`).
+- Five small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -269,19 +283,25 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's marks on the tile sheet and answers to render 101's five calls may
 be there).
 
-Next: **render 109, the Ladder's tier emblem and the ladder as levels** (the owner's two 2026-11-30 Ladder entries,
-unhandled in owner-feedback.md): Ladder L's emblem in the empty area under the rating, replacing the "Platinum" label,
-with a ring of progress to the next step and its pips (three steps a tier below Mythic; Mythic one emblem, no steps);
-six emblems drawn in code in the Home's neon-glass look; the tier ladder (M and L) as levels: tiers below lit, the
-current brightest, above dimmed glass, rungs between, the player's small portrait with "You · 1,774", two tick lines
-a tier, this week's move as a ghost marker and an arrow (words and direction, not colour alone), small emblems in place
-of the text labels. Builders `ladderBody` / `ladderSvg` in `src/tileSheet.ts`; `ladderStates.ts` and
-`ci/tile-states-check.mjs ladder`; the design review (contrast of the dimmed tiers). The steps are a Season 1 ladder
-rule; Season 0 is not changed. Read owner-feedback.md first: render 108's three calls may be answered. Also waiting
-for the next session that touches the opening (owner 2026-11-29, answers to render 98): a Season 1 Prototype takeover
-within the flash budget, and "Open another" to the next waiting pack, else "Get packs" to the Store. Phase 1's step 6
-(the music spec) is still open. The next render hardening pass is render 112. A call only the owner can make goes in
-the notes as "waiting on owner" and the session moves on.
+Next: **render 110, the music tool spec, design only, for the owner's approval before 10 Dec** (owner 2026-12-01
+point 7; phase 1's step 6, the Music button in the top bar is waiting on it). Then, as the owner's order says: 111 the
+Agent page; 112 hardening (the design review's Part A); 113 the Results page; 114 the Cards & Store page (the binder
+with each set's count, pinning the showcase, the full Store, the odds table on the pick page if not already done); 115
+the Watch page; 116 the checkpoint before the owner flies (the NN/g new-player review and a summary); 117 hardening;
+118-119 the music tool build, only if the owner approved the spec; then a final hardening and summary. After that list,
+sessions only harden and polish (owner 2026-12-01 point 8).
+
+Waiting for the next session that touches the Store or Packs (owner 2026-12-01 items 1 and 4):
+- Store L without its empty band: the pack pictures grow taller, so the packs are larger again, and the fanned
+  10-pack's side packs are not clipped;
+- no guarantee information on the Packs tile: the two bars go, with no line in their place.
+
+Waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98):
+- a Season 1 Prototype takeover within the flash budget;
+- "Open another" to the next waiting pack, else "Get packs" to the Store.
+
+Render 109's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+"waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to
