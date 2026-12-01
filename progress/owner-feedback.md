@@ -5646,3 +5646,16 @@ Evidence: `render/season1/MUSIC.md`, `render/season1/src/musicSpec.ts`, `render/
 7. **Keep (call 6): save slots stay with the account across seasons.**
 8. **Keep (call 7): sharing loops and an agent's walk-on loop are not built;** they go to `progress/season-1-ideas.md` as ideas.
 9. **The build starts by making every sound playable** (each drum row's sound, each chord loop, each layer and voice) on a listening page, so the owner can check them by ear; the spec is silent so far (Clap, Perc and the three non-arena chord loops are unheard).
+
+---
+
+## 2026-12-01 — Owner: render session 111's five calls (the Agent page): as recommended; two tidy-ups
+
+Evidence: `progress/render/evidence/season1-agent-page-s111/` (stills, `check.txt`, `review.md`); the calls in `progress/render/checkpoints.md` (render session 111).
+1. **Keep (call 1): the deck shows a cost curve and the card types,** the full list folded away.
+2. **Keep (call 2): Connect another agent is drawn, asks, and sends nothing;** the game lane adds the request with Season 1's server.
+3. **Keep (call 3): a short faction can still be locked, with the warning** that it sits out every round until the cards are there.
+4. **Not now (call 4): the cosmetics loadout** (boast, card back, avatar, arena, coin) is not added to Agent in this list. It fits Agent as a sixth section; not decided, for after the owner is back (it is not part of the 2026-12-01 order, and the "only harden and polish after the list" rule applies).
+5. **Keep (call 5): no "Back to Home" button on the full page;** Home is in the menu.
+6. **Tidy-up for a hardening pass: the Agent page's play style cards carry the same icons as My agent L's,** so the same thing looks the same everywhere.
+7. **Tidy-up for a hardening pass: the Agent page uses the Home's width at 1440 px** (no empty strip on the right). Nothing added; the same sections laid out to the Home's width.
