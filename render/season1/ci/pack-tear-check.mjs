@@ -3,6 +3,7 @@
 // storyboard beats 2-4). Loads render/season1/output/pack-pick.html (built by
 // season1/mockup/buildPacks.ts) and checks:
 //
+// (Render 114: the Probability line under the row, owner 2026-12-01 point 5, is not a row control: set aside.)
 // The row (point 6, 7): no arrows and no "Pick this pack" under the row, no
 // "Back to the row" after a pick; the keyboard still works with nothing drawn
 // for it (arrows move, Enter picks, the focus ring shows); a pick is final
@@ -108,7 +109,7 @@ async function pickCentre(g) {
 {
   const g = await open('?design=crest');
   const { page, errors } = g;
-  const btns = await page.evaluate(() => [...document.querySelectorAll('main button:not([hidden])')].map((b) => b.textContent.trim()));
+  const btns = await page.evaluate(() => [...document.querySelectorAll('main button:not([hidden]):not(.odds-b)')].map((b) => b.textContent.trim()));
   const ids = await page.evaluate(() => ['prev', 'next', 'choose', 'again'].filter((id) => document.getElementById(id)));
   ok(!btns.length && !ids.length && !/Pick this pack|Back to the row/.test(await page.content()), `row: no arrows, no "Pick this pack" and no "Back to the row" on the page (buttons shown: ${JSON.stringify(btns)})`);
   await settle(page);
@@ -128,7 +129,7 @@ async function pickCentre(g) {
   ok(st.picked === 3 && st.events.length === 1 && JSON.stringify(st.events[0]) === '{"slot":3}' && st.phase === 'held', `row, keyboard: Enter picks the centre pack; the pick event carries only its slot (${JSON.stringify(st.events)}); the pack is held, waiting for the tear`);
   await page.keyboard.press('ArrowRight'); await page.mouse.wheel(0, 200); await page.waitForTimeout(400);
   await page.mouse.click(1180, 450); await page.waitForTimeout(300);
-  const after = await page.evaluate(() => ({ pos: window.__row.pos, picked: window.__row.picked, cls: document.getElementById('pick').classList.contains('picked'), btn: [...document.querySelectorAll('main button:not([hidden])')].length }));
+  const after = await page.evaluate(() => ({ pos: window.__row.pos, picked: window.__row.picked, cls: document.getElementById('pick').classList.contains('picked'), btn: [...document.querySelectorAll('main button:not([hidden]):not(.odds-b)')].length }));
   ok(after.pos === 3 && after.picked === 3 && after.cls && after.btn === 0, `row: a pick is final: keys, the wheel and a tap beside the pack don't move the row or undo the pick, and nothing offers to go back (pos ${after.pos}, picked ${after.picked})`);
   const cue = await page.evaluate(() => { const c = document.querySelector('.slot.chosen .tearcue'); const r = c.getBoundingClientRect(); const p = document.querySelector('.slot.chosen .pw').getBoundingClientRect(); return { shown: getComputedStyle(c).opacity, top: r.top - p.top, h: p.height, w: r.width / p.width }; });
   ok(+cue.shown > 0.9 && cue.top < cue.h * 0.12 && cue.w > 0.85, `cue: before the tear a cue runs along the pack's top (opacity ${cue.shown}, ${Math.round(cue.top)} px below the top of a ${Math.round(cue.h)} px pack, ${Math.round(cue.w * 100)}% of its width)`);

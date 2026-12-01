@@ -39,7 +39,6 @@ import { TICK, agentState, climbOf, dayMost, featured, homeArt, isPlaced, placem
 import { bCss } from "./homeMockupB.js";
 import { packCss, packHtml } from "./packWrapper.js";
 import { startChoiceHtml } from "./playTime.js";
-import { LIVE_PACK_ODDS } from "@ai-tcg/economy";
 import { pager } from "./pager.js";
 import { EMBLEM_CSS, emblemBadge, emblemSvg, stepTicks, stepWords, tierStepOf } from "./tierEmblem.js";
 
@@ -619,20 +618,11 @@ function storeTile(size: Size, d: OwnerData): string {
 /** Where a tap on Packs goes: the pick row (render 95), the Season 1 opening prototype beside home.html. */
 export const PICK_ROW = "pack-pick.html";
 
-/** The guarantees in words, from the live pity table (economy/src/config.ts): how many packs until a Full Art and a
- * Mythic are certain. */
-export function packGuarantees(d: OwnerData) {
-  const { fullArtAfter, mythicAfter } = LIVE_PACK_ODDS.pity;
-  return [
-    { label: "A Full Art", left: Math.max(1, fullArtAfter - d.packs.pity.packsSinceFullArt), of: fullArtAfter },
-    { label: "A Mythic", left: Math.max(1, mythicAfter - d.packs.pity.packsSinceMythic), of: mythicAfter },
-  ];
-}
-
 /** Packs' inside at one size (render 108: the sheet's frame and the Home's both wrap it). One job, do I have packs to
  * open: the stack of sealed packs with the count on it is the hero, sized from the grid's unit (PACKS_CSS). S the
- * stack and Open a pack; M beside it how many wait and where new cards go; L under them the two guarantees as meters
- * (in words too: the bar is never the only telling). A tap on the stack or Open a pack opens the pick row; Open a pack
+ * stack and Open a pack; M beside it how many wait and where new cards go; L the same, the stack larger (owner
+ * 2026-12-01 point 4: no information about the packs on the tile, so render 114 took L's two guarantee meters off and
+ * gave their room to the stack). A tap on the stack or Open a pack opens the pick row; Open a pack
  * is the loop's third step (data-step="open"), the tile's one button (the sheet's "Open 10" is the Packs page's, behind
  * the arrow: render 108, Part C, absorbed, so every size keeps one action). With none waiting, the stack is an empty outline with 0 and the button
  * goes to the Store. Last pulls are the binder's and the opening summary's (PAGE_FACTS, "cards"). */
@@ -656,9 +646,7 @@ export function packsBody(size: Size, d: OwnerData): string {
   if (size === "S") return unopened(stack, "pk-s") + foot();
   // M: Open a pack under the words, beside the stack (the sheet's M), so the stack takes the tile's whole height.
   if (size === "M") return `<div class="pk-m">${unopened(`${stack}<div class="pk-side">${words}${foot()}</div>`, "pk-u")}</div>`;
-  const within = (k: number) => (k === 1 ? "<b>in the next pack</b>" : `within <b>${plural(k, "pack")}</b>`);
-  const meters = packGuarantees(d).map((g) => `<div class="meter"><span>${esc(g.label)} ${within(g.left)}</span><i style="--p:${((100 * (g.of - g.left)) / g.of).toFixed(1)}%" aria-hidden="true"></i></div>`).join("");
-  return `<div class="pk-l">${unopened(`${stack}<div class="pk-side">${words}</div>`, "pk-u")}<div class="pk-g" data-fact="guarantee"><b class="lab">Guaranteed</b>${meters}</div></div>${foot()}`;
+  return `<div class="pk-l">${unopened(`${stack}<div class="pk-side">${words}</div>`, "pk-u")}</div>${foot()}`;
 }
 function packsTile(size: Size, d: OwnerData): string {
   return frame("packs", size, packsBody(size, d));
@@ -688,7 +676,7 @@ export const TILE_NOTES: Record<SheetTile, { job: string; hero: string; moved: s
   watch: { job: "What is on right now?", hero: "The arena itself: stills of the real 3D arena in its tile mode (a real replay), never a drawing of it.", moved: "Also live and the play-by-play move to Watch; the tile keeps a count of the other matches." },
   daily: { job: "What has my agent earned today, and what's next?", hero: "A ring made of the day's pay: one arc per paid win (30, then 10 three times, then 5 six times = 90), filled as it wins; the next arc glows.", moved: "The step list becomes the ring itself; L lists today's paid wins beside it. The free pack is claimed here." },
   store: { job: "What can I buy?", hero: "The pack art large with its price: Season 1's Crest wrapper. L adds a shelf of the other ways to buy under it, every pack the same size (three a page, paging when there are more).", moved: "Nothing new: the Store's hero is the packs (owner 2026-11-28). Season 1's first set has no price yet; the stand-in is Season 0's 100. Superseded on the Home (owner 2026-11-30, render 108): the Store keeps render 91's layout with its packs larger; this drawing stays as the sheet's record." },
-  packs: { job: "Do I have packs to open?", hero: "The stack of sealed packs with the count on it; a tap opens the pick row.", moved: "Last pulls move to the binder and the opening's summary; L keeps the two guarantees as meters. Built in render 108 (packsBody); opening ten is the Packs page's, so the tile keeps one button." },
+  packs: { job: "Do I have packs to open?", hero: "The stack of sealed packs with the count on it; a tap opens the pick row.", moved: "Last pulls move to the binder and the opening's summary; L has no information about the packs (owner 2026-12-01: the stack, the count and Open a pack). Built in render 108 (packsBody); opening ten is the Packs page's, so the tile keeps one button." },
 };
 
 /** The four Watch live placements (render 100's call 1), as boards at the
@@ -852,7 +840,8 @@ export const PACKS_CSS = `
 .tile[data-tile="packs"] { --u: var(--unit, ${SHEET_UNIT}px); }
 .tile[data-tile="packs"].s-S { --px: calc((var(--u) - 104px) / 1.8); }
 .tile[data-tile="packs"].s-M { --px: calc((var(--u) - 68px) / 1.8); }
-.tile[data-tile="packs"].s-L { --px: calc(var(--u) * .44); }
+.tile[data-tile="packs"].s-L { --px: calc(var(--u) * .62); }
+/* L (render 114, owner 2026-12-01 point 4): no guarantees, so the stack takes their room: one pack .62 of the unit. */
 /* The box holds the turned back packs' corners too (1.8: a pack is 1.6 tall, turned 10 degrees). */
 .stack { position: relative; width: calc(var(--px) * 1.6); height: calc(var(--px) * 1.8); flex: none; display: block; text-decoration: none; cursor: pointer; }
 .stack.none { cursor: default; }
@@ -877,11 +866,6 @@ export const PACKS_CSS = `
 .pk-n { margin: 0; min-width: 0; }
 .tile[data-tile="packs"] .nm { font: 700 19px/1.2 var(--sans); letter-spacing: -.01em; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile[data-tile="packs"] .goes { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
-.pk-g { display: flex; flex-direction: column; gap: 6px; } .pk-g .lab { font-size: 12px; font-weight: 700; color: var(--muted); }
-/* The guarantees: the words carry them; the bar is a picture of the same (the amber darkened toward the ink so the
-   fill reads at 3:1 on the glass). */
-.meter { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
-.meter i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, #e9a91c 72%, var(--ink)) var(--p), color-mix(in srgb, var(--ink) 12%, transparent) 0); }
 `;
 
 export const AGENT_CSS = `

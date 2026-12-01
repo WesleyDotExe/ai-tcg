@@ -32,11 +32,11 @@ export function packsStateCases(data: HomeData): StateCase[] {
     { id: "none", name: "None waiting, pulls to show", data: from(nova, (d) => waiting(d, 0)) },
     { id: "one", name: "One waiting", data: from(nova, (d) => waiting(d, 1)) },
     { id: "stack", name: "A long stack: 128 waiting", data: from(nova, (d) => waiting(d, 128)) },
-    { id: "due", name: "A Full Art and a Mythic both due in the next pack", data: from(nova, (d) => { d.packs.pity.packsSinceFullArt = fullArtAfter - 1; d.packs.pity.packsSinceMythic = mythicAfter - 1; }) },
+    { id: "due", name: "A Full Art and a Mythic both due (the tile says nothing of it, owner 2026-12-01)", data: from(nova, (d) => { d.packs.pity.packsSinceFullArt = fullArtAfter - 1; d.packs.pity.packsSinceMythic = mythicAfter - 1; }) },
     { id: "new-none", name: "A new player who opened their 3 (no match yet, none waiting)", data: from(wren, (d) => { d.collection.recentPulls = nova.collection.recentPulls.slice(0, 3); waiting(d, 0); d.packs.pity.packsSinceFullArt = 3; d.packs.pity.packsSinceMythic = 3; }) },
   ];
 }
 
 export function packsStatesPage(data: HomeData): string {
-  return statesSheet({ tile: "packs", title: "Packs", session: 91, cases: packsStateCases(data), note: (c) => `${c.data.packs.unopened.length} waiting · ${c.data.collection.recentPulls.length} recent openings · ${c.data.packs.pity.packsSinceFullArt} since a Full Art` });
+  return statesSheet({ tile: "packs", title: "Packs", session: 91, cases: packsStateCases(data), note: (c) => `${c.data.packs.unopened.length} waiting · ${c.data.collection.recentPulls.length} recent openings` });
 }

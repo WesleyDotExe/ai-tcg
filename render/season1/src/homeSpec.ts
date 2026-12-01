@@ -194,17 +194,17 @@ export const TILES: TileSpec[] = [
     replaces: ["packs"],
     question: "Do I have packs to open for my agent?",
     // Render 108 (the approved tile sheet): the stack of sealed packs with the count on it is the hero; a tap on it or
-    // Open a pack opens the pick row. M carries no guarantee line (the sheet's M); L keeps the two as meters. Last
+    // Open a pack opens the pick row. No size carries the guarantees (owner 2026-12-01 point 4, render 114). Last
     // pulls move to the binder and the opening's summary (PAGE_FACTS).
     sizes: {
       S: ["unopened"],
       M: ["unopened"],
-      L: ["unopened", "guarantee"],
+      L: ["unopened"],
     },
     newPlayer: {
       S: "The stack of 3 with 3 on it · [Open a pack]",
       M: "As S, with \"3 packs waiting\" and \"Open them to add cards your agent can use.\"",
-      L: "As M, the stack larger, and the two guarantees as meters with their words (a Full Art within 10 packs, a Mythic within 40).",
+      L: "As M, the stack larger (no guarantees on the tile, owner 2026-12-01).",
     },
     next: { S: "Open a pack (the pick row)", M: "Open a pack (the pick row)", L: "Open a pack (the pick row); opening ten is on the Packs page, behind the arrow" },
     opens: "store",
@@ -400,6 +400,9 @@ export const PAGE_FACTS: Partial<Record<Fact, "results" | "watch" | "agent" | "c
   chase: "cards", binder: "cards",
   // Render 108: Packs' last pulls, in the binder and the opening's summary.
   lastPulls: "cards",
+  // Render 114 (owner 2026-12-01 point 4): no guarantees on the Packs tile. They belong to the pack pages; whether the
+  // pick page's odds table names them is the owner's open question (point 5), so no page draws them yet.
+  guarantee: "cards",
   playByPlay: "watch",
 };
 /** A fact at S whose answer a bigger size carries inside another fact (so

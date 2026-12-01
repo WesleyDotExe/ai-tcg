@@ -1,0 +1,122 @@
+
+=== light ===
+PASS unit 191px, served: S, M and L fit their boxes, nothing spills
+PASS unit 191px, new: S, M and L fit their boxes, nothing spills
+PASS unit 191px, short: S, M and L fit their boxes, nothing spills
+PASS unit 191px, one: S, M and L fit their boxes, nothing spills
+PASS unit 191px, ten: S, M and L fit their boxes, nothing spills
+PASS unit 191px, two-offers: S, M and L fit their boxes, nothing spills
+PASS unit 191px, three-offers: S, M and L fit their boxes, nothing spills
+PASS unit 191px, none: S, M and L fit their boxes, nothing spills
+PASS unit 218px, served: S, M and L fit their boxes, nothing spills
+PASS unit 218px, new: S, M and L fit their boxes, nothing spills
+PASS unit 218px, short: S, M and L fit their boxes, nothing spills
+PASS unit 218px, one: S, M and L fit their boxes, nothing spills
+PASS unit 218px, ten: S, M and L fit their boxes, nothing spills
+PASS unit 218px, two-offers: S, M and L fit their boxes, nothing spills
+PASS unit 218px, three-offers: S, M and L fit their boxes, nothing spills
+PASS unit 218px, none: S, M and L fit their boxes, nothing spills
+PASS unit 231px, served: S, M and L fit their boxes, nothing spills
+PASS unit 231px, new: S, M and L fit their boxes, nothing spills
+PASS unit 231px, short: S, M and L fit their boxes, nothing spills
+PASS unit 231px, one: S, M and L fit their boxes, nothing spills
+PASS unit 231px, ten: S, M and L fit their boxes, nothing spills
+PASS unit 231px, two-offers: S, M and L fit their boxes, nothing spills
+PASS unit 231px, three-offers: S, M and L fit their boxes, nothing spills
+PASS unit 231px, none: S, M and L fit their boxes, nothing spills
+PASS served: no size draws the credit balance (the top bar has it)
+PASS served: no cosmetic on the tile at any size (the packs are the hero)
+PASS served: S draws no pack; M exactly the featured pack (Season Zero)
+PASS served: L draws 1 and 10 of each of 1 offer(s), one offer a page
+PASS served, unit 191px: every pack one width within M and within L, L's at least M's (M 66 px, L 87-87 px)
+PASS served, unit 218px: every pack one width within M and within L, L's at least M's (M 83 px, L 102-102 px)
+PASS served, unit 231px: every pack one width within M and within L, L's at least M's (M 91 px, L 109-109 px)
+PASS served: every pack and its price chip whole inside the picture, the chip clear of the 10's count (9 packs)
+PASS served: M's pack fills its picture's height (91%, 93%, 94%)
+PASS served: L's packs fill most of the picture's height (65% or more since render 114, was 60%) (80%, 87%, 71%, 77%, 69%, 74%)
+PASS served: each pack has Buy (carrying its purchase) only when 449 credits cover it, else how many more; the price on the art is the price (9 packs)
+PASS new: no size draws the credit balance (the top bar has it)
+PASS new: no cosmetic on the tile at any size (the packs are the hero)
+PASS new: S draws no pack; M exactly the featured pack (Season Zero)
+PASS new: L draws 1 and 10 of each of 1 offer(s), one offer a page
+PASS new, unit 191px: every pack one width within M and within L, L's at least M's (M 66 px, L 87-87 px)
+PASS new, unit 218px: every pack one width within M and within L, L's at least M's (M 83 px, L 102-102 px)
+PASS new, unit 231px: every pack one width within M and within L, L's at least M's (M 91 px, L 109-109 px)
+PASS new: every pack and its price chip whole inside the picture, the chip clear of the 10's count (9 packs)
+PASS new: M's pack fills its picture's height (91%, 93%, 94%)
+PASS new: L's packs fill most of the picture's height (65% or more since render 114, was 60%) (81%, 87%, 72%, 77%, 69%, 74%)
+PASS new: each pack has Buy (carrying its purchase) only when 0 credits cover it, else how many more; the price on the art is the price (9 packs)
+PASS short: no size draws the credit balance (the top bar has it)
+PASS short: no cosmetic on the tile at any size (the packs are the hero)
+PASS short: S draws no pack; M exactly the featured pack (Season Zero)
+PASS short: L draws 1 and 10 of each of 1 offer(s), one offer a page
+PASS short, unit 191px: every pack one width within M and within L, L's at least M's (M 66 px, L 87-87 px)
+PASS short, unit 218px: every pack one width within M and within L, L's at least M's (M 83 px, L 102-102 px)
+PASS short, unit 231px: every pack one width within M and within L, L's at least M's (M 91 px, L 109-109 px)
+PASS short: every pack and its price chip whole inside the picture, the chip clear of the 10's count (9 packs)
+PASS short: M's pack fills its picture's height (91%, 93%, 94%)
+PASS short: L's packs fill most of the picture's height (65% or more since render 114, was 60%) (81%, 87%, 72%, 77%, 69%, 74%)
+PASS short: each pack has Buy (carrying its purchase) only when 60 credits cover it, else how many more; the price on the art is the price (9 packs)
+PASS one: no size draws the credit balance (the top bar has it)
+PASS one: no cosmetic on the tile at any size (the packs are the hero)
+PASS one: S draws no pack; M exactly the featured pack (Season Zero)
+PASS one: L draws 1 and 10 of each of 1 offer(s), one offer a page
+PASS one, unit 191px: every pack one width within M and within L, L's at least M's (M 66 px, L 87-87 px)
+PASS one, unit 218px: every pack one width within M and within L, L's at least M's (M 83 px, L 102-102 px)
+PASS one, unit 231px: every pack one width within M and within L, L's at least M's (M 91 px, L 109-109 px)
+PASS one: every pack and its price chip whole inside the picture, the chip clear of the 10's count (9 packs)
+PASS one: M's pack fills its picture's height (91%, 93%, 94%)
+PASS one: L's packs fill most of the picture's height (65% or more since render 114, was 60%) (80%, 87%, 71%, 77%, 69%, 74%)
+PASS one: each pack has Buy (carrying its purchase) only when 100 credits cover it, else how many more; the price on the art is the price (9 packs)
+PASS ten: no size draws the credit balance (the top bar has it)
+PASS ten: no cosmetic on the tile at any size (the packs are the hero)
+PASS ten: S draws no pack; M exactly the featured pack (Season Zero)
+PASS ten: L draws 1 and 10 of each of 1 offer(s), one offer a page
+PASS ten, unit 191px: every pack one width within M and within L, L's at least M's (M 66 px, L 87-87 px)
+PASS ten, unit 218px: every pack one width within M and within L, L's at least M's (M 83 px, L 102-102 px)
+PASS ten, unit 231px: every pack one width within M and within L, L's at least M's (M 91 px, L 109-109 px)
+PASS ten: every pack and its price chip whole inside the picture, the chip clear of the 10's count (9 packs)
+PASS ten: M's pack fills its picture's height (91%, 93%, 94%)
+PASS ten: L's packs fill most of the picture's height (65% or more since render 114, was 60%) (80%, 86%, 71%, 77%, 69%, 74%)
+PASS ten: each pack has Buy (carrying its purchase) only when 2350 credits cover it, else how many more; the price on the art is the price (9 packs)
+PASS two-offers: no size draws the credit balance (the top bar has it)
+PASS two-offers: no cosmetic on the tile at any size (the packs are the hero)
+PASS two-offers: S draws no pack; M exactly the featured pack (Season One)
+PASS two-offers: L draws 1 and 10 of each of 2 offer(s), one offer a page with a pause control
+PASS two-offers, unit 191px: every pack one width within M and within L, L's at least M's (M 66 px, L 87-87 px)
+PASS two-offers, unit 218px: every pack one width within M and within L, L's at least M's (M 83 px, L 102-102 px)
+PASS two-offers, unit 231px: every pack one width within M and within L, L's at least M's (M 91 px, L 109-109 px)
+PASS two-offers: every pack and its price chip whole inside the picture, the chip clear of the 10's count (9 packs)
+PASS two-offers: M's pack fills its picture's height (91%, 93%, 94%)
+PASS two-offers: L's packs fill most of the picture's height (65% or more since render 114, was 60%) (80%, 87%, 71%, 77%, 69%, 74%)
+PASS two-offers: each pack has Buy (carrying its purchase) only when 1000 credits cover it, else how many more; the price on the art is the price (15 packs)
+PASS three-offers: no size draws the credit balance (the top bar has it)
+PASS three-offers: no cosmetic on the tile at any size (the packs are the hero)
+PASS three-offers: S draws no pack; M exactly the featured pack (Season One)
+PASS three-offers: L draws 1 and 10 of each of 3 offer(s), one offer a page with a pause control
+PASS three-offers, unit 191px: every pack one width within M and within L, L's at least M's (M 66 px, L 87-87 px)
+PASS three-offers, unit 218px: every pack one width within M and within L, L's at least M's (M 83 px, L 102-102 px)
+PASS three-offers, unit 231px: every pack one width within M and within L, L's at least M's (M 91 px, L 109-109 px)
+PASS three-offers: every pack and its price chip whole inside the picture, the chip clear of the 10's count (9 packs)
+PASS three-offers: M's pack fills its picture's height (91%, 93%, 94%)
+PASS three-offers: L's packs fill most of the picture's height (65% or more since render 114, was 60%) (80%, 87%, 71%, 77%, 69%, 74%)
+PASS three-offers: each pack has Buy (carrying its purchase) only when 449 credits cover it, else how many more; the price on the art is the price (21 packs)
+PASS none: no size draws the credit balance (the top bar has it)
+PASS none: no cosmetic on the tile at any size (the packs are the hero)
+PASS none: S draws no pack; M exactly the featured pack (none on sale)
+PASS none: L draws 1 and 10 of each of 0 offer(s), one offer a page
+PASS none: each pack has Buy (carrying its purchase) only when 449 credits cover it, else how many more; the price on the art is the price (0 packs)
+PASS light: no tile is the hero panel (72 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.2:1, buyPacks "1 pack · 5 cards")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.1:1, buyPacks "100 more credits")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.1:1, buyPacks "100 more credits")
+
+=== dark ===
+PASS dark: no tile is the hero panel (72 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.3:1, buyPacks "100 more credits")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.1:1, buyPacks "100 more credits")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.1:1, buyPacks "100 more credits")
+PASS no page errors
+PASS no outside requests
+
+116 PASS, 0 FAIL

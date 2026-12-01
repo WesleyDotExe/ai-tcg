@@ -7,6 +7,63 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 114: the Cards & Store page — AWAITING FEEDBACK (five small calls)
+
+**What it delivered.** The page behind the menu's Cards & Store (owner 2026-12-01 order: "114 the Cards & Store
+page"), at `render/season1/output/home.html#/cards`, drawn by `render/season1/src/cardsPage.ts`; with it the three
+changes the owner queued for "the next session that touches the Store or Packs" and the pick page's odds table:
+- **Packs:** the stack with its count, where the packs came from ("10 weekly challenge · 1 bought"), Open a pack (to
+  the pick row) and Open 10 (only with ten waiting; it names its request), the free daily pack as a link to its claim
+  on Home, and the last three openings card by card (the site's own faces).
+- **Store:** credits, pack points, what they buy; 1 and 10 of every pack offer (the Store tile's panels, larger); every
+  cosmetic with its own preview (each coin painted by the game's coin code, a boast's emblem), what it is, its
+  price and Buy (a confirm, then the request it would send), Owned, or how many more credits.
+- **The binder (owner point 6):** "Season Zero · 49 of 124" on the heading line and on the set's tab; Season 0's
+  numbered empty places, All / Owned / Missing, the faction filter, the Set / Secrets / Prototypes / Promos tabs; a
+  Pin under every card held, up to six, numbered in order, the seventh refused in words, Unpin all; the Home's Card
+  showcase follows the pins. The binder is the store's own rule over the copies held (`src/binderData.ts`), tested
+  against a real store opening 40 packs.
+- **The odds table (owner point 5):** a "Probability" line under the pick row opens a table of 13 tiers (Common to
+  the Jackpot pack) with the chance a pack holds each: measured over 200,000 packs by the game's own `rollPack`
+  under the live table (S0-odds-3), so no number is restated (Mythic 18.3%, Full Art 1 in 10, Gold 1 in 130, Zero-Day
+  1 in 470, Prototype 1 in 1,000, Jackpot 1 in 1,900). Hover, focus or tap opens it; a sheet on a phone.
+- **Store L (owner point 1):** no empty band; the pictures stretch to the shelf's foot, and with the 10's fan tighter
+  (1.65 packs wide, was 1.9) the packs are larger: 87 / 102 / 109 px at the three units (M 66 / 83 / 91), 69-87% of
+  their picture's height, the side packs 12 px clear (measured; Store states 116 PASS). One width within each size;
+  L's now larger than M's (render 108 held them equal; the owner's "larger again" read as L's own).
+- **Packs tile (owner point 4):** no guarantee at any size; L's stack takes the room.
+
+**Evidence.** `progress/render/evidence/season1-cards-page-s114/`: `check.txt` (`ci/cards-page-check.mjs`, 161 PASS),
+`review.md` (Part A, six findings fixed), stills for both owners in both themes on desktop and phone (squint and
+greyscale), `flow-store.jpg`, `odds-desktop.jpg`, `odds-phone.jpg`. Unit tests `test/cardsPage.test.ts` (14).
+Regressions: Store states 116, Packs 94, Card showcase 146 (`season1-*-tile-s114/`), Home grid 182 PASS, 0 FAIL
+(`season1-home-grid-s114/`), Agent page 125, Results 117, tile sheet 37, pack wrappers and pick row 70, grip and
+tear 75, reveal 37; render suite 1397 of 1397; typecheck clean. Four older checks were updated to the owner's new
+words (Store L's widths, no guarantees on Packs, the pick page's one odds line, the Home's label count), each noted
+in its file.
+
+**Where it's strong:** every number on the page comes from the API's answers or the game's own code (the binder from
+the store's rule, the odds from the pack roll, the coins from the coin code), and the checks hold each one to it.
+**Where it's thin:** no card viewer yet (salvage and crafting); pins aren't saved (no request for them exists); one
+set only, so the set tabs are untested with two; the odds table is Season Zero's (the Season 1 set has no table yet).
+
+**Calls (recommendation in brackets):**
+1. The odds table's chances are "at least one in a pack", measured with the guarantees running as they do in play
+   (so Full Art reads 1 in 10, a little above the shine slot's 9%), and the guarantees themselves aren't named
+   [keep; name them only if you decide they belong in it, point 5's open question].
+2. Rows show "Every pack" and percentages down to 10%, then "1 in N packs" rounded to two figures [keep; easier to
+   compare at the rare end].
+3. Pins: a Pin button under every held card in the Set tab only (not on a secret, Glitch or Gold version), up to six
+   [keep for now; pinning a special version is a small add if you want it].
+4. The card viewer (each card's copies, salvage, crafting), the menu's last promise for this page, isn't built; the
+   page says so [build it in the final hardening/summary pass after 119, or leave Season 0's viewer as the model for
+   later; your pick].
+5. The last openings show three packs (the snapshot's `recentPacks=3`) [keep].
+
+**Next:** render 115, the Watch page (Results' Replay links point there).
+
+---
+
 ## 2026-12-01 — Render session 113: the Results page — AWAITING FEEDBACK (four small calls)
 
 **What it delivered.** The page behind the menu's Results (owner 2026-12-01 order: "113 the Results page"), at

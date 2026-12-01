@@ -216,7 +216,9 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .pb-art .spk { z-index: 1; box-shadow: 0 8px 18px rgba(0,0,0,.5), 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
 .pk { position: relative; z-index: 1; display: grid; place-items: center; }
 /* The 10 (render 108, owner 2026-11-30): three of the same packs fanned, each the single pack's size (--pkw). */
-.pk.pile { width: calc(var(--pkw) * 1.9); height: calc(var(--pkw) * 1.78); } .pk.pile .spk { position: absolute; top: calc(var(--pkw) * .09); left: calc(var(--pkw) * .45); } .pk.pile .spk:nth-child(1) { transform: translateX(-34%) rotate(-11deg); } .pk.pile .spk:nth-child(2) { transform: translateX(34%) rotate(11deg); }
+/* Render 114 (owner 2026-12-01 point 1): a tighter fan (1.65 packs wide, was 1.9), so L's packs can be larger in the
+   same half of the shelf. */
+.pk.pile { width: calc(var(--pkw) * 1.65); height: calc(var(--pkw) * 1.72); } .pk.pile .spk { position: absolute; top: calc(var(--pkw) * .06); left: calc(var(--pkw) * .325); } .pk.pile .spk:nth-child(1) { transform: translateX(-22%) rotate(-7deg); } .pk.pile .spk:nth-child(2) { transform: translateX(22%) rotate(7deg); }
 .pk.pile b { position: absolute; right: 0; top: 38%; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 .pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .pb figcaption { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
@@ -845,12 +847,95 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 }
 
 
+/* The Cards & Store page (render session 114). The Home's width, as Agent and Results. */
+.cs { display: flex; flex-direction: column; gap: 16px; }
+.cs .pg { max-width: none; margin: 0; }
+.cs [hidden] { display: none !important; }
+.cs .vh, .cs .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.cs .sub { font-size: 16px; line-height: 1.5; color: var(--muted); margin: 0; }
+.cs .mut { color: var(--muted); font-weight: 400; }
+.cs .lbl { margin: 18px 0 8px; font-size: 17px; font-weight: 700; }
+.cs .btn { min-height: 44px; padding: 0 20px; font-size: 16px; display: inline-flex; align-items: center; text-decoration: none; }
+.cs .btn.sm { min-height: 40px; padding: 0 16px; font-size: 15px; }
+.cs .btn:focus-visible, .cs .lnk:focus-visible, .cs .seg button:focus-visible, .cs .bset:focus-visible, .cs .pin:focus-visible, .cs-jump a:focus-visible, .cs .cs-sec:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cs .cs-sec:focus:not(:focus-visible) { outline: none; }
+.cs .lnk { border: 0; background: none; padding: 4px 2px; min-height: 24px; font: 700 15px var(--sans); color: color-mix(in srgb, var(--accent) 62%, var(--ink)); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.cs-big { margin: 0; font: 700 26px/1.2 var(--sans); letter-spacing: -.01em; }
+.cs-jump { display: flex; gap: 6px; flex-wrap: wrap; }
+.cs-jump a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 16px; border-radius: 999px; font-weight: 700; font-size: 15px; color: var(--ink); text-decoration: none; box-shadow: inset 0 0 0 1.5px var(--edge); }
+/* 1. Packs: the stack as the hero, its words and buttons beside it. */
+.cs-packs { display: flex; gap: 28px; align-items: center; flex-wrap: wrap; }
+.cs-stackbox { --px: 120px; flex: none; padding: 4px 10px; }
+.cs-pw { display: flex; flex-direction: column; gap: 8px; min-width: 260px; flex: 1; }
+.cs-from { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 16px; }
+.cs-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+.cs-why { font-size: 15px; }
+.cs-free { margin: 4px 0 0; font-size: 16px; }
+.cs-none { margin-top: 16px !important; }
+.cs-pulls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px 24px; }
+.cs-when { margin: 0 0 6px; font-size: 15px; color: var(--muted); } .cs-when b { color: var(--ink); }
+.cs-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.cs .cface { display: block; width: 100%; aspect-ratio: 5 / 7; border-radius: 9px; overflow: hidden; container-type: inline-size; }
+/* 2. Store */
+.cs-bal { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; } .cs-bal p { margin: 0; font-size: 16px; } .cs-bal .coin { margin-right: 6px; width: .9em; height: .9em; }
+.cs-offers { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 260px)); gap: 14px; }
+.cs-offers .pb { --pkw: 92px; } .cs-offers .pb.shelf { grid-template-rows: calc(var(--pkw) * 1.78 + 18px) auto auto; }
+.cs-offers .pb figcaption b { font-size: 15px; } .cs-offers .pb figcaption small { font-size: 13.5px; }
+.cs-offers .pb-buy { min-height: 40px; font-size: 15px; } .cs-offers .pb-need { font-size: 14px; } .cs-offers .pb-p { font-size: 13px; }
+.cs-cos-n { margin-top: -4px !important; margin-bottom: 10px !important; }
+.cs-cosl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+.cs-cos { --c: #8f8cff; display: flex; flex-direction: column; gap: 4px; padding: 8px 8px 12px; border-radius: 16px; background: color-mix(in srgb, var(--c) 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 28%, transparent); }
+.cs-art { position: relative; display: grid; place-items: center; height: 124px; border-radius: 11px; overflow: hidden; margin-bottom: 4px;
+  background: radial-gradient(ellipse 70% 70% at 50% 55%, color-mix(in srgb, var(--c) 45%, transparent), transparent 72%), linear-gradient(180deg, #0b0f2a, #161a44); }
+.cs-art .sh-emb svg { width: 84px; height: 84px; } .cs-art .sh-hex { fill: color-mix(in srgb, var(--c) 30%, #0b0f2a); stroke: color-mix(in srgb, var(--c) 80%, #fff); stroke-width: .8; } .cs-art .sh-glyph { color: #fff; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cs-art .si-pv { display: block; } .cs-art canvas { display: block; }
+.cs-kind { font-size: 13.5px; font-weight: 700; color: var(--muted); padding: 0 4px; }
+.cs-name { font-size: 17px; padding: 0 4px; }
+.cs-desc { font-size: 14.5px; line-height: 1.45; color: var(--muted); padding: 0 4px; flex: 1; }
+.cs-act { padding: 6px 4px 0; } .cs-need { font-size: 14.5px; color: var(--muted); }
+.cs-confirm { margin-top: 14px; padding: 14px 16px; border-radius: 16px; box-shadow: inset 0 0 0 1.5px var(--accent); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.cs-confirm p { margin: 0; flex: 1 1 280px; font-size: 16px; }
+/* 3. The binder */
+.bd-hd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 16px; } .bd-hd h2 { margin: 0; }
+.bd-count { margin: 0; font: 700 19px/1.3 var(--sans); }
+.bsets { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0 10px; }
+.bset { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; min-height: 52px; padding: 6px 16px; border: 0; border-radius: 14px; font: 15px/1.25 var(--sans); color: var(--ink); background: none; cursor: pointer; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.bset[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.bset span { font-size: 14px; color: var(--muted); }
+.bfil { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-bottom: 10px; }
+.cs .seg { display: inline-flex; flex-wrap: wrap; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--edge); padding: 2px; }
+.cs .seg button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; font: 700 14.5px var(--sans); color: var(--ink); background: none; cursor: pointer; }
+.cs .seg button[aria-pressed="true"] { color: #fff; background: color-mix(in srgb, var(--accent) 82%, #000); }
+.bpins { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 2px 0 12px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.bpins p { margin: 0; font-size: 15.5px; }
+.bblock { margin-top: 18px; } .bblock:first-child { margin-top: 6px; }
+.bh { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; } .bh h3 { margin: 0; font-size: 18px; }
+.bheld { font-size: 15px; color: var(--muted); } .bheld b { color: var(--ink); }
+.bbar { flex: 0 1 180px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--ink) 12%, transparent); overflow: hidden; } .bbar i { display: block; height: 100%; background: color-mix(in srgb, var(--accent) 80%, var(--ink)); }
+.bh + .sub { margin: 4px 0 10px; font-size: 15px; }
+.binder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 12px; }
+.bs { position: relative; min-width: 0; } .bs.miss { padding-bottom: 40px; }
+.bmiss { --c: #8f8cff; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px; aspect-ratio: 5 / 7; padding: 8px; border-radius: 9px; text-align: center; border: 1.5px dashed color-mix(in srgb, var(--c) 55%, var(--muted)); background: color-mix(in srgb, var(--c) 5%, transparent); }
+.bmiss b { font: 700 15px var(--sans); font-variant-numeric: tabular-nums; } .bmiss small { font-size: 12.5px; line-height: 1.3; color: var(--muted); overflow-wrap: anywhere; }
+.bmiss i { width: 8px; height: 8px; border-radius: 50%; background: #8a93b5; } .bmiss i.r-Uncommon { background: #3fb6a8; } .bmiss i.r-Rare { background: #e2b33c; } .bmiss i.r-Mythic { background: #e0533c; }
+.bfoot { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 36px; padding-top: 4px; }
+.bmeta { font-size: 13px; font-weight: 700; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The pin: under the card, never over its cost or name (render 114's review). */
+.pin { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; height: 32px; padding: 0 9px; border: 0; border-radius: 16px; cursor: pointer; flex: none; font: 700 13px var(--sans); color: var(--ink); background: none; box-shadow: inset 0 0 0 1.5px var(--edge); }
+.pin:hover { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.pin[aria-pressed="true"] { color: #fff; background: color-mix(in srgb, var(--accent) 82%, #000); box-shadow: none; }
+.pin[aria-pressed="true"] .pw { display: none; }
+.pin .pn { font: 700 13px var(--sans); } .pin .pn:empty { display: none; }
+@media (max-width: 720px) { .binder { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px; } .cs-row { gap: 6px; } .cs-stackbox { --px: 92px; } .cs-packs { gap: 14px; } }
+
+
 /* Packs (render 108 on the Home, from the approved sheet): the stack of sealed packs with the count on it is the hero.
    Its size comes from the grid's unit (--px is one pack's width), so it fills S, M and L at 191, 218 and 231 px alike. */
 .tile[data-tile="packs"] { --u: var(--unit, 218px); }
 .tile[data-tile="packs"].s-S { --px: calc((var(--u) - 104px) / 1.8); }
 .tile[data-tile="packs"].s-M { --px: calc((var(--u) - 68px) / 1.8); }
-.tile[data-tile="packs"].s-L { --px: calc(var(--u) * .44); }
+.tile[data-tile="packs"].s-L { --px: calc(var(--u) * .62); }
+/* L (render 114, owner 2026-12-01 point 4): no guarantees, so the stack takes their room: one pack .62 of the unit. */
 /* The box holds the turned back packs' corners too (1.8: a pack is 1.6 tall, turned 10 degrees). */
 .stack { position: relative; width: calc(var(--px) * 1.6); height: calc(var(--px) * 1.8); flex: none; display: block; text-decoration: none; cursor: pointer; }
 .stack.none { cursor: default; }
@@ -875,11 +960,6 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .pk-n { margin: 0; min-width: 0; }
 .tile[data-tile="packs"] .nm { font: 700 19px/1.2 var(--sans); letter-spacing: -.01em; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tile[data-tile="packs"] .goes { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
-.pk-g { display: flex; flex-direction: column; gap: 6px; } .pk-g .lab { font-size: 12px; font-weight: 700; color: var(--muted); }
-/* The guarantees: the words carry them; the bar is a picture of the same (the amber darkened toward the ink so the
-   fill reads at 3:1 on the glass). */
-.meter { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; }
-.meter i { height: 6px; border-radius: 3px; background: linear-gradient(90deg, color-mix(in srgb, #e9a91c 72%, var(--ink)) var(--p), color-mix(in srgb, var(--ink) 12%, transparent) 0); }
 
 /* The tiles built from the tile sheet (render session 103, step c): the
    sheet's inside in the Home's frame. Its own foot holds its buttons. */
@@ -1002,6 +1082,12 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ugrid .tile[data-tile="store"].s-L [data-fact="buyPacks"] { align-self: stretch; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
 .ugrid .tile[data-tile="store"].s-L .pshelf { flex: 1 1 auto; }
 .ugrid .tile[data-tile="store"].s-L .pb.shelf .pb-art { min-height: 0; }
+/* Render 114 (owner 2026-12-01 point 1): L has no empty band, and its packs are larger again. The shelf measures its
+   own width (a container), and every L pack is as wide as the 10's fan allows in half of it (the fan is 1.9 packs wide
+   and must not be clipped), capped by the height; the panels stretch to the shelf's foot and the pictures take the
+   height, the packs centred in them. M keeps PACK_W. */
+.ugrid .tile[data-tile="store"].s-L .pager.pshelf { container-type: inline-size; }
+.ugrid .tile[data-tile="store"].s-L .pb.shelf { --pkw: min(calc((100cqw - 40px) / 2 / 1.86), calc(var(--unit, 218px) * .5)); align-self: stretch; grid-template-rows: minmax(calc(var(--pkw) * 1.72 + 12px), 1fr) auto auto; }
 /* Daily rewards. Today's pay as one row of steps; a paid step keeps its
    words at full contrast, muted with a tick (it was faded to 55%). */
 /* Match history and Notifications (render session 94, phase 2 group 4's

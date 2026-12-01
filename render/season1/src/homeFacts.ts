@@ -812,7 +812,9 @@ export function homeArt(): { css: string; defs: string; script: string } {
 .pb-art .spk { z-index: 1; box-shadow: 0 8px 18px rgba(0,0,0,.5), 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
 .pk { position: relative; z-index: 1; display: grid; place-items: center; }
 /* The 10 (render 108, owner 2026-11-30): three of the same packs fanned, each the single pack's size (--pkw). */
-.pk.pile { width: calc(var(--pkw) * 1.9); height: calc(var(--pkw) * 1.78); } .pk.pile .spk { position: absolute; top: calc(var(--pkw) * .09); left: calc(var(--pkw) * .45); } .pk.pile .spk:nth-child(1) { transform: translateX(-34%) rotate(-11deg); } .pk.pile .spk:nth-child(2) { transform: translateX(34%) rotate(11deg); }
+/* Render 114 (owner 2026-12-01 point 1): a tighter fan (1.65 packs wide, was 1.9), so L's packs can be larger in the
+   same half of the shelf. */
+.pk.pile { width: calc(var(--pkw) * 1.65); height: calc(var(--pkw) * 1.72); } .pk.pile .spk { position: absolute; top: calc(var(--pkw) * .06); left: calc(var(--pkw) * .325); } .pk.pile .spk:nth-child(1) { transform: translateX(-22%) rotate(-7deg); } .pk.pile .spk:nth-child(2) { transform: translateX(22%) rotate(7deg); }
 .pk.pile b { position: absolute; right: 0; top: 38%; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
 .pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
 .pb figcaption { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }

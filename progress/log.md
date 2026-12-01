@@ -5845,3 +5845,14 @@ check 117 PASS (every number against the API, the flows, targets, focus, contras
 1383 of 1383, Home grid 182 and Agent page 125 unchanged. Season 0 untouched; nothing blocked. Details in
 `progress/render/log.md`.
 
+
+**2026-12-02 — Render session 114 (the Cards & Store page).** Render lane by the owner's 2026-11-22 point 7 (the last
+merged PR, #223, was render 113; no open PR). Built the page behind the menu's Cards & Store
+(`render/season1/src/cardsPage.ts`, at `render/season1/output/home.html#/cards`): Packs (the stack, sources, Open a
+pack / Open 10, the last openings card by card), the Store (balance, 1 and 10 of each offer, every cosmetic with its
+preview and Buy), the binder (the set's count "Season Zero · 49 of 124", numbered empty places, Season 0's tabs and
+filters, pins up to six leading the Home's Card showcase), built from the store's own binder rule over the copies held
+(tested against a real store). Also: the pick page's odds table, measured by the game's own pack roll (owner
+2026-12-01 point 5); Store L without its empty band and with larger packs (point 1); the Packs tile without
+guarantees (point 4). Ran it: the new browser check 161 PASS, 14 unit tests, Store states 116 PASS, render suite 1397
+of 1397, typecheck clean; regressions in `progress/render/log.md`. Season 0 untouched; nothing blocked.

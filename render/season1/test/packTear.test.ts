@@ -2,6 +2,7 @@
 // asked for (2026-11-28 point 9), the gesture (any direction, a slant, a
 // crooked path), the tremble, the torn edge, the honest tell's light, and the
 // page (no row buttons, no way back after a pick: points 6-7).
+import { ODDS_CSS, ODDS_JS } from "../src/packOdds.js";
 import { describe, expect, it } from "vitest";
 import { cutLength, cutRun, cutShape, FOIL, inZone, isHit, liningWidths, OPEN, pieceLips, TEAR, TEAR_JS, TEAR_Y, tearLight, tearProgress, tearZone, tipFlecks, tornClips, tornEdge, tornFibres, trembleAmp, trembleAt } from "../src/packTear.js";
 import { packPickPage } from "../src/packWrapperPage.js";
@@ -221,6 +222,8 @@ describe("the page", () => {
     const lights = JSON.parse(/<script type="application\/json" id="tear-lights">(.*?)<\/script>/.exec(h)![1]!);
     expect(lights.gold.full).toEqual(tearLight("gold", false));
     expect(lights.zeroDay.reduced).toEqual(tearLight("zeroDay", true));
-    expect(h).not.toMatch(/seed|same odds|\bodds\b/i);
+    // Render 114 (owner 2026-12-01 point 5): the one odds line is the average table, outside the row (packOdds.ts).
+    expect(h.replace(/<div class="oddsline">[\s\S]*?<\/table>[\s\S]*?<\/div><\/div><\/div>/, "").replace(ODDS_JS, "").replace(ODDS_CSS, "")).not.toMatch(/seed|same odds|\bodds\b/i);
+    expect((h.match(/data-odds>/g) ?? []).length).toBe(1);
   });
 });

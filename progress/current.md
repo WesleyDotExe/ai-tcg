@@ -283,6 +283,22 @@ Ladder entries, 2026-12-01):**
   125, agent / ladder / history / daily states pass; render suite 1383 of 1383.
 - **Waiting on the owner:** four small calls at the render checkpoint.
 
+**Render session 114 (the Cards & Store page; owner 2026-12-01 points 1 and 4-7, 2026-12-02):**
+- **The page:** `render/season1/src/cardsPage.ts`, at `output/home.html#/cards` (no longer a stub). Packs (the stack,
+  where the packs came from, Open a pack and Open 10, the free pack's link to Home, the last openings card by card);
+  the Store (balance, 1 and 10 of each offer, every cosmetic with its preview, Buy with a confirm); the binder
+  ("Season Zero · 49 of 124" above it and on its tab, numbered empty places, Season 0's tabs and filters, a Pin under
+  every card held, up to six, leading the Home's Card showcase). The binder is the store's rule over the copies held
+  (`src/binderData.ts`, tested against a real store). Packs, Store and the Card showcase open their own sections.
+- **The odds table:** a "Probability" line on the pick page (`src/packOdds.ts`): 13 tiers with the chance a pack holds
+  each, measured over 200,000 packs by the game's own pack roll (S0-odds-3); hover, focus or tap; a sheet on a phone.
+- **The tiles:** Store L without its empty band (the 10's fan tighter, L's packs larger, 12 px clear); Packs with no
+  guarantees at any size.
+- **Checks:** `ci/cards-page-check.mjs` 161 PASS (`progress/render/evidence/season1-cards-page-s114/`, `review.md` with
+  six findings fixed); `test/cardsPage.test.ts` 14; Store states 116, render suite 1397 of 1397, typecheck clean;
+  regressions in the render log.
+- **Waiting on the owner:** five small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -332,24 +348,24 @@ session at a time.
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
 as step 0 says. Read owner-feedback.md (the owner's answer on render 112's two calls may be there).
 
-Next: **render 114, the Cards & Store page** (render 113, the Results page, is done): the binder with each set's
-count, pinning the showcase, the full Store, the odds table on the pick page (owner 2026-12-01 points 5 and 6), and
-the Store and Packs tile changes below. Then: 115 the Watch page (Results' Replay links point there); 116 the
-checkpoint before the owner flies (the NN/g new-player review and a summary); 117 hardening; 118-119 the music tool
-build (the spec approved 2026-12-01: `render/season1/MUSIC.md`; start with a listening page for every sound, the
-owner's point 9); then a final hardening and summary. After that list, sessions only harden and polish (owner
-2026-12-01 point 8).
+Next: **render 115, the Watch page** (render 114, the Cards & Store page, is done; Results' Replay links point to
+Watch). Then: 116 the checkpoint before the owner flies (the NN/g new-player review and a summary of everything
+built); 117 hardening; 118-119 the music tool build (the spec approved 2026-12-01: `render/season1/MUSIC.md`; start
+with a listening page for every sound, the owner's point 9); then a final hardening and summary. After that list,
+sessions only harden and polish (owner 2026-12-01 point 8).
 
-Waiting for the next session that touches the Store or Packs (owner 2026-12-01 items 1 and 4):
-- Store L without its empty band: the pack pictures grow taller, so the packs are larger again, and the fanned
-  10-pack's side packs are not clipped;
-- no guarantee information on the Packs tile: the two bars go, with no line in their place.
+Waiting for the next hardening pass (render 117):
+- the Results page at 1440 px: "Form and stats" evened with "The ladder" beside it (owner 2026-12-02, point 7);
+- render 114's open items in `progress/render/quality-debt.md` (no card viewer; the binder draws every place at once).
+
+Game lane, when it resumes: the owner API has no request to save the Card showcase's pins (`collection.pinned`, a
+Season 1 field the page and the showcase read); Connect another agent has none either (render 111).
 
 Waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98):
 - a Season 1 Prototype takeover within the flash budget;
 - "Open another" to the next waiting pack, else "Get packs" to the Store.
 
-Render 112's two calls and render 113's four are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+Render 114's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
 "waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
