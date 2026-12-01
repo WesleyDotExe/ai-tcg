@@ -39,6 +39,7 @@ import { CARDS_PER_PACK, featured, homeArt, nextAction, tileById, tileFacts, typ
 import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
+import { AGENT_PAGE_CSS, AGENT_PAGE_JS, agentPageHtml } from "./agentPage.js";
 import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
 import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
@@ -227,6 +228,7 @@ ${FACE_CSS}
 ${PAGER_CSS}
 ${COLLECTION_CSS}
 ${AGENT_CSS}
+${AGENT_PAGE_CSS}
 ${LADDER_CSS}
 ${WATCH_CSS}
 ${HISTORY_CSS}
@@ -517,7 +519,7 @@ export function homePage(data: HomeData): string {
   // board): the new count and the five newest alerts, each a link to the
   // tile or page that owns it, drawn by the same facts as the old tile.
   const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
   for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
@@ -545,6 +547,7 @@ ${art.defs}
 <script>${ONE_PRIMARY_JS}</script>
 <script>${FACE_SCRIPT}</script>
 <script>${PAGER_JS}</script>
+<script>${AGENT_PAGE_JS}</script>
 <script>
 (() => {
   const S = window.SHELL, D = S.D, st = S.st;
@@ -638,7 +641,7 @@ ${art.defs}
     const t = e.target.closest('[data-style], [data-pick], #ps-ok, #ps-keep');
     if (!t) return;
     // A style on the tile: remember it; the shell then opens My agent.
-    if (t.dataset.style !== undefined) { st.pick = t.dataset.style || null; st.saved = null; return; }
+    if (t.dataset.style !== undefined) { st.pick = t.dataset.style || null; st.saved = null; st.arrive = true; return; }
     if (t.dataset.pick) { st.pick = t.dataset.pick; st.saved = null; }
     else if (t.id === 'ps-ok') { st.style[st.owner] = st.pick; st.saved = 'Saved: ' + ex().agent.name + ' plays as ' + styleById(st.pick).name + ' from its next match.'; st.pick = null; }
     else { st.pick = null; st.saved = null; }
@@ -752,7 +755,24 @@ ${art.defs}
       return;
     }
     const title = S.titleOf(p);
-    main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + (p === 'agent' ? timePanel() + stylePanel() : '') + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));
+    if (p === 'agent') {
+      // The Agent page (render session 111): drawn on the server side (agentPage.ts); Play time and Play style are
+      // the panels above, filled into their places.
+      main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + ex().agentPage;
+      document.getElementById('ap-time').outerHTML = timePanel();
+      document.getElementById('ap-style').outerHTML = stylePanel().replace('<button type="button" class="btn" data-go="home">Back to Home</button>', '');
+      applyPlayTime(main);
+      // A style tapped on the My agent tile opens this page with it ready to confirm: show that section, focus on
+      // the picked style (on a phone it sits under the hero and Play time).
+      if (st.arrive) {
+        st.arrive = false;
+        const ps = document.getElementById('playstyle'), f = ps && ps.querySelector('[aria-pressed="true"]');
+        if (ps) ps.scrollIntoView({ block: 'start' });
+        if (f) f.focus({ preventScroll: true });
+      }
+      return;
+    }
+    main.innerHTML = '<div class="top"><div><h1>' + title + '</h1></div></div>' + (p === 'cards' ? buyPanel() : '') + S.stub(title, D.pages.find((x) => x.id === p));
   }
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.qb');

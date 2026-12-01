@@ -7,6 +7,22 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Agent page (session 111)
+
+Session 111 built the page (`render/season1/src/agentPage.ts`, `progress/render/evidence/season1-agent-page-s111/`).
+What falls short:
+- **Connect sends nothing anywhere:** no connect request exists in the owner API (notes for the owner, session 111).
+- **Start / Stop on the hero don't change the prototype's state**, as on the Home tile; the flows that do change
+  (deck, lock, connect, style) are confirmed in words only.
+- **A full-page screenshot redraws the page** (the capture resizes the window and the shell's breakpoint listener
+  redraws), dropping any open confirm. Checks take viewport shots; a person resizing past 720 px would lose an open
+  confirm the same way. The shell should only redraw when the phone breakpoint actually flips.
+- **The cosmetics loadout has no Season 1 home yet** (call 4).
+- **Rebuild now's job is not read back:** the prototype says "Building..." and stays there; the site would poll
+  `GET /api/play/rebuild` and show done or failed (the failed text is drawn from `rebuild.job.error`, untested in a
+  browser because the snapshot has no failed job).
+- **Part B (the NN/g walk) not run on this page**; render 116's checkpoint should include it.
+
 ## The music tool spec (session 110, design only)
 
 Session 110 wrote and drew the spec (`render/season1/MUSIC.md`, `output/music-sheet.html`). What falls short:

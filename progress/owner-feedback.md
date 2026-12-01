@@ -5634,7 +5634,7 @@ For the next session that touches the Ladder (a hardening pass will do); tonight
 
 ---
 
-## 2026-12-01 — Owner: the music tool spec is APPROVED (render session 110); its seven calls
+## 2026-12-01 — Owner: the music tool spec is APPROVED (render session 110); its seven calls (READ 2026-12-01, render session 111: 1-8 noted, nothing to change in the spec; the build is renders 118–119 as the 2026-12-01 order says, and 9 is its first step, a listening page for every sound; 8's two ideas are already in `progress/season-1-ideas.md`'s music section or go there with the build. 111 was the Agent page)
 
 Evidence: `render/season1/MUSIC.md`, `render/season1/src/musicSpec.ts`, `render/season1/output/music-sheet.html`, `progress/render/evidence/season1-music-spec-s110/`; the calls in `progress/render/checkpoints.md` (render session 110). The owner: "I like it! Let's approve the spec."
 1. **Decision: the spec is approved as written.** Renders 118–119 build it (the 2026-12-01 session order, point 7).

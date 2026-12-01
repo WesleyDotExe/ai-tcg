@@ -10,6 +10,8 @@ Each entry: the date, who raised it, one or two lines on what it is.
 
 - **Music tools:** music management, a drum machine and a loop creator, with up to 5 save slots for music
   (small, medium and large widget versions).
+  Two ideas from the approved spec's call 7 (owner 2026-12-01; not built, not in `render/season1/MUSIC.md`):
+  **sharing loops** between owners, and **an agent's walk-on loop** that plays as its match starts.
 - **Agent art creation:** an area where the agent spends a few minutes creating an artwork based on its daily
   performance once it has finished its rewards, then goes back to playing. (Note: the game must never call
   Replicate at runtime, so this needs its own design.)

@@ -7,6 +7,48 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-01 — Render session 111: the Agent page — AWAITING FEEDBACK (five small calls)
+
+**What it delivered.** The owner's 2026-12-01 order, point 7: "111 the Agent page". The Season 1 menu's Agent is a
+real page now (`render/season1/output/home.html#/agent`), not a stub. Its five sections, from the owner API's own
+answers (`GET /api/play`; nothing invented):
+- **The agent (the hero):** the portrait in its state ring, the name, the state in words (the tile's own function, so
+  they never disagree), Start with the play-time choice or Stop, "Watch its match" while it plays, today's record.
+- **Play time** and **Play style:** the panels render 90 and 106 drew, kept as built. A style tapped on the Home tile
+  now lands on its section with the style focused (on a phone it had been off screen).
+- **Deck:** who picks it (your agent builds it, or a deck you picked, with your saved decks); the deck it plays, with
+  its faction, a cost curve and its card types from the engine's own cards, and every card behind "All 26 different
+  cards"; whether a rebuild is due and why, in words (Rebuild now); the faction it builds for, each faction marked
+  "Enough cards for a deck" or "16 of 20 cards: 4 short" with a ! mark.
+- **Your agents:** the connected one and the others (Connect), and adding one (comes with Season 1's sign-up).
+Every change asks first, in its own words, and says what the site would send; nothing is sent.
+
+**Evidence.** `progress/render/evidence/season1-agent-page-s111/`: `check.txt` 113 PASS (Nova and Wren, light and
+dark, 1440 px and a phone: the hero agrees with the tile; the curve and the list both sum to the deck's 40; one row
+per card; the lock's words and marks; one filled button at most; every control 24 px+; a focus ring on all 40 Tab
+stops; text contrast from the pixels, lowest 4.73:1; the flows: faction ask / Keep / OK, a saved deck, Rebuild now,
+Connect, the play style). `review.md`: the design review's Part A, nine findings fixed. Stills of every view, with
+squint and greyscale. `render/season1/test/agentPage.test.ts` 12 tests. Regressions: Home grid 182 PASS, agent
+states 156, play style 21, play time 17 (all in `-s111` folders); render suite 1369 of 1369.
+
+**Where it's strong:** the deck is finally visible to its owner (what the agent plays, its curve, why it rebuilds);
+the faction lock tells the truth about short factions before you lock one. **Where it's thin:** Connect has no
+request in the owner API yet; the cosmetics loadout isn't on any Season 1 page; Start / Stop don't change the
+prototype's state (as on the Home).
+
+**Calls (recommendation in brackets):**
+1. The deck shows a cost curve and the card types, with the full list folded away [keep].
+2. Connect another agent: the owner API has no request for it (Season 0 connects only at setup). Drawn, asks, sends
+   nothing [keep drawn; the game lane adds the request with Season 1's server].
+3. A short faction can still be locked, with the warning that it sits out every round until you have the cards (the
+   server allows it, owner 2026-11-14) [keep, warned].
+4. The cosmetics loadout (boast, card back, avatar, arena, coin) is not on Agent. It fits Agent ("how it looks") or
+   Cards & Store [Agent, a sixth section, in a later session if wanted].
+5. Play style's "Back to Home" button is gone on the full page (Home is in the menu) [keep].
+
+**Next:** render 112, the hardening pass (with the Ladder L caption and space from the owner's 2026-12-01 entry).
+
+
 ## 2026-12-01 — Render session 110: the music tool spec, design only — AWAITING FEEDBACK (approve the spec; seven calls)
 
 **What it delivered.** The owner's plan, phase 1 step 6, scheduled for approval before 10 Dec (owner 2026-12-01

@@ -5809,3 +5809,18 @@ slice).** The music tool spec, design only, for the owner's approval before 10 D
 Ran it: spec tests 20 of 20; the sheet's browser check 66 PASS after fixing what it caught (L's steps 23.6 px apart,
 a faint off-step outline, a phone scrolling sideways, the half-bar switch). Nothing built or heard. Blocked: the build
 waits on the owner's approval. Next: render 111, the Agent page.
+
+**2026-12-01 — Render session 111 (render lane: the owner's 2026-11-22 point 7; the last merged PR, #220, was a render
+slice).** The Season 1 Agent page (owner 2026-12-01 point 7), in `render/season1/src/agentPage.ts`, drawn at
+`render/season1/output/home.html#/agent`:
+- the agent as the hero (its portrait in the state ring, the state in words, Start or Stop, today's record);
+- Play time and Play style (the existing panels; a style tapped on the Home tile now lands on its section);
+- the deck: who picks it, the deck it plays with its cost curve, types and full list from the engine's cards, the
+  rebuild and its reasons, the faction lock with each faction marked buildable or short;
+- your agents (connect, add).
+
+Ran it: the page's browser check 113 PASS (both owners, both themes, desktop and phone, the flows, contrast from the
+pixels, target sizes, focus rings) and the design review's Part A (nine findings fixed); 12 new unit tests; Home grid
+182 PASS, agent states 156, play style 21, play time 17; render suite 1369 of 1369. The music spec's approval is marked
+READ. Blocked: connecting another agent has no owner-API request (noted for the game lane). Next: render 112, the
+hardening pass.

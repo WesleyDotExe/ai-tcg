@@ -873,12 +873,12 @@ export const AGENT_CSS = `
 .tile[data-tile="agent"] .ag-nm .big { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font: 700 20px/1.1 var(--sans); letter-spacing: -.01em; }
 .tile[data-tile="agent"] .ag-nm .big.long { font-size: 16px; }
 .tile[data-tile="agent"] .ag-st { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.tile[data-tile="agent"] .pill2 { display: inline-flex; width: max-content; max-width: 100%; align-items: center; gap: 6px; font: 700 12px var(--sans); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
-.tile[data-tile="agent"] .pill2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
-.tile[data-tile="agent"] .pill2.live { color: color-mix(in srgb, var(--live) 45%, var(--ink)); background: color-mix(in srgb, var(--live) 14%, transparent); }
-.tile[data-tile="agent"] .pill2.ok { color: color-mix(in srgb, var(--ok) 45%, var(--ink)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
-.tile[data-tile="agent"] .pill2.warn { color: color-mix(in srgb, var(--warn) 45%, var(--ink)); background: color-mix(in srgb, var(--warn) 16%, transparent); }
-.tile[data-tile="agent"] .pill2.off { color: var(--muted); background: var(--soft); }
+.tile[data-tile="agent"] .pill2, .ap .pill2 { display: inline-flex; width: max-content; max-width: 100%; align-items: center; gap: 6px; font: 700 12px var(--sans); padding: 1px 9px; border-radius: 999px; white-space: nowrap; }
+.tile[data-tile="agent"] .pill2::before, .ap .pill2::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; flex: none; }
+.tile[data-tile="agent"] .pill2.live, .ap .pill2.live { color: color-mix(in srgb, var(--live) 45%, var(--ink)); background: color-mix(in srgb, var(--live) 14%, transparent); }
+.tile[data-tile="agent"] .pill2.ok, .ap .pill2.ok { color: color-mix(in srgb, var(--ok) 45%, var(--ink)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.tile[data-tile="agent"] .pill2.warn, .ap .pill2.warn { color: color-mix(in srgb, var(--warn) 45%, var(--ink)); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.tile[data-tile="agent"] .pill2.off, .ap .pill2.off { color: var(--muted); background: var(--soft); }
 .tile[data-tile="agent"] .why { line-height: 1.3; }
 .tile[data-tile="agent"] .ag-ps { min-width: 0; } .tile[data-tile="agent"] .ag-ps .sn { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tile[data-tile="agent"] .chg { flex: none; font-size: 12px; font-weight: 700; color: color-mix(in srgb, var(--accent) 62%, var(--ink)); text-decoration: none; cursor: pointer; }
@@ -901,11 +901,11 @@ export const AGENT_CSS = `
 .tile[data-tile="agent"].s-S .foot:has(.ptl) { flex-direction: column; gap: 0; }
 .tile[data-tile="agent"].s-S:has(.ptl) .ag-s { gap: 3px; } .tile[data-tile="agent"].s-S:has(.ptl) .ag-s .port { --px: calc(var(--unit, 218px) * .22); }
 .tile[data-tile="agent"].s-S .ptl select { min-height: 22px; padding: 0 14px 0 2px; font-size: 11.5px; background-position: calc(100% - 7px) 55%, calc(100% - 3px) 55%; }
-.tile[data-tile="agent"] .ptl { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; position: relative; }
-.tile[data-tile="agent"] .ptl select { appearance: none; -webkit-appearance: none; max-width: 100%; min-height: 24px; margin: 0; padding: 2px 18px 2px 4px; border: 0; border-radius: 8px; background: transparent; font: 400 12px var(--sans); color: var(--muted); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer;
+.tile[data-tile="agent"] .ptl, .ap .ptl { display: inline-flex; align-items: center; min-width: 0; max-width: 100%; position: relative; }
+.tile[data-tile="agent"] .ptl select, .ap .ptl select { appearance: none; -webkit-appearance: none; max-width: 100%; min-height: 24px; margin: 0; padding: 2px 18px 2px 4px; border: 0; border-radius: 8px; background: transparent; font: 400 12px var(--sans); color: var(--muted); text-overflow: ellipsis; white-space: nowrap; overflow: hidden; cursor: pointer;
   background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 9px) 55%, calc(100% - 5px) 55%; background-size: 4px 4px; background-repeat: no-repeat; }
-.tile[data-tile="agent"] .ptl select:hover { color: var(--ink); background-color: var(--soft); }
-.tile[data-tile="agent"] .ptl select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.tile[data-tile="agent"] .ptl select:hover, .ap .ptl select:hover { color: var(--ink); background-color: var(--soft); }
+.tile[data-tile="agent"] .ptl select:focus-visible, .ap .ptl select:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .tile[data-tile="agent"] .ptl option { color: #111; background: #fff; }
 .tile[data-tile="agent"].s-S .foot .btn { padding: 5px 14px; }
 /* M: the portrait as tall as the tile allows, the name, state, style and buttons beside it. */
