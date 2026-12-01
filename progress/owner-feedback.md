@@ -5659,3 +5659,18 @@ Evidence: `progress/render/evidence/season1-agent-page-s111/` (stills, `check.tx
 5. **Keep (call 5): no "Back to Home" button on the full page;** Home is in the menu.
 6. **Tidy-up for a hardening pass: the Agent page's play style cards carry the same icons as My agent L's,** so the same thing looks the same everywhere.
 7. **Tidy-up for a hardening pass: the Agent page uses the Home's width at 1440 px** (no empty strip on the right). Nothing added; the same sections laid out to the Home's width.
+
+---
+
+## 2026-12-02 — Owner: render sessions 112 and 113's six calls (hardening; the Results page): all as recommended
+
+Evidence: `progress/render/evidence/season1-hardening-s112/`, `season1-ladder-tile-s112/`, `season1-agent-page-s112/`, `season1-results-page-s113/`; the calls in `progress/render/checkpoints.md` (render sessions 112 and 113).
+Render 112:
+1. **Keep: in placement Ladder L shows no caption under the dashed shield** (the rating line already says "Placement").
+2. **Keep: Ladder L's emblem side is centred** under the emblem.
+Render 113:
+3. **Keep: the Results hero pairs the emblem and numbers with the 30-day rating chart.**
+4. **Keep: Match history is a table on a computer and stacked rows on a phone,** with the result filter and the API's pages (a search by opponent can come later).
+5. **Keep: Replay opens on Watch** (the arena replaying the match, built in render 115); **Log opens the plain-text log.**
+6. **Keep: the free pack on Results links to Home** ("Claim it on Home"); the claim keeps its one home on Earned today.
+7. **Tidy-up for a hardening pass:** on the Results page at 1440 px, "Form and stats" is shorter than "The ladder" beside it and leaves a gap under it; even the pair up (nothing added).
