@@ -1,0 +1,145 @@
+PASS My agent L's six play style icons read from its states sheet (calculator, rusher, controller, tempo, fortress, gambler)
+PASS 1280 px: the Agent page spans the Home's width (page 26-1254, Home's grid 26-1254)
+PASS 1440 px: the Agent page spans the Home's width (page 26-1414, Home's grid 26-1414)
+PASS 1920 px: the Agent page spans the Home's width (page 266-1654, Home's grid 266-1654)
+
+== nova light desktop
+PASS nova light desktop: no script errors 
+PASS nova light desktop: no sideways scroll (1440 px in 1440)
+PASS nova light desktop: the hero names the connected agent (Vector Halcyon)
+PASS nova light desktop: the hero's state is the tile's ("Playing now")
+PASS nova light desktop: at most one filled button (none)
+PASS nova light desktop: the curve (40) and the list (40) sum to the deck's 40 cards
+PASS nova light desktop: one row per card in the API's list (26 of 26)
+PASS nova light desktop: two agents, one connected, the other with Connect
+PASS nova light desktop: Any faction (pressed, the lock is null) and four factions
+PASS nova light desktop: every short faction says "short" and carries the ! mark (Swarm, Aegis, Null)
+PASS nova light desktop: the Play time and Play style sections are on the page
+PASS nova light desktop: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS nova light desktop: every control 24 px or more 
+PASS nova light desktop: text contrast over 80 lines, lowest 5.44:1 ("From the cards you hold, for its play st") 
+
+== nova light phone
+PASS nova light phone: no script errors 
+PASS nova light phone: no sideways scroll (390 px in 390)
+PASS nova light phone: the hero names the connected agent (Vector Halcyon)
+PASS nova light phone: the hero's state is the tile's ("Playing now")
+PASS nova light phone: at most one filled button (none)
+PASS nova light phone: the curve (40) and the list (40) sum to the deck's 40 cards
+PASS nova light phone: one row per card in the API's list (26 of 26)
+PASS nova light phone: two agents, one connected, the other with Connect
+PASS nova light phone: Any faction (pressed, the lock is null) and four factions
+PASS nova light phone: every short faction says "short" and carries the ! mark (Swarm, Aegis, Null)
+PASS nova light phone: the Play time and Play style sections are on the page
+PASS nova light phone: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS nova light phone: every control 24 px or more 
+PASS nova light phone: text contrast over 80 lines, lowest 5.41:1 ("Weighs every move on the board as it sta") 
+
+== nova dark desktop
+PASS nova dark desktop: no script errors 
+PASS nova dark desktop: no sideways scroll (1440 px in 1440)
+PASS nova dark desktop: the hero names the connected agent (Vector Halcyon)
+PASS nova dark desktop: the hero's state is the tile's ("Playing now")
+PASS nova dark desktop: at most one filled button (none)
+PASS nova dark desktop: the curve (40) and the list (40) sum to the deck's 40 cards
+PASS nova dark desktop: one row per card in the API's list (26 of 26)
+PASS nova dark desktop: two agents, one connected, the other with Connect
+PASS nova dark desktop: Any faction (pressed, the lock is null) and four factions
+PASS nova dark desktop: every short faction says "short" and carries the ! mark (Swarm, Aegis, Null)
+PASS nova dark desktop: the Play time and Play style sections are on the page
+PASS nova dark desktop: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS nova dark desktop: every control 24 px or more 
+PASS nova dark desktop: text contrast over 80 lines, lowest 4.96:1 ("From the cards you hold, for its play st") 
+
+== nova dark phone
+PASS nova dark phone: no script errors 
+PASS nova dark phone: no sideways scroll (390 px in 390)
+PASS nova dark phone: the hero names the connected agent (Vector Halcyon)
+PASS nova dark phone: the hero's state is the tile's ("Playing now")
+PASS nova dark phone: at most one filled button (none)
+PASS nova dark phone: the curve (40) and the list (40) sum to the deck's 40 cards
+PASS nova dark phone: one row per card in the API's list (26 of 26)
+PASS nova dark phone: two agents, one connected, the other with Connect
+PASS nova dark phone: Any faction (pressed, the lock is null) and four factions
+PASS nova dark phone: every short faction says "short" and carries the ! mark (Swarm, Aegis, Null)
+PASS nova dark phone: the Play time and Play style sections are on the page
+PASS nova dark phone: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS nova dark phone: every control 24 px or more 
+PASS nova dark phone: text contrast over 80 lines, lowest 4.86:1 ("Weighs every move on the board as it sta") 
+
+== wren light desktop
+PASS wren light desktop: no script errors 
+PASS wren light desktop: no sideways scroll (1440 px in 1440)
+PASS wren light desktop: the hero names the connected agent (Moth Lantern)
+PASS wren light desktop: the hero's state is the tile's ("Ready, not playing yet")
+PASS wren light desktop: at most one filled button (Start)
+PASS wren light desktop: no deck yet, drawn as none (no invented list)
+PASS wren light desktop: the rebuild is due, with the store's reason in words
+PASS wren light desktop: Any faction (pressed, the lock is null) and four factions
+PASS wren light desktop: every short faction says "short" and carries the ! mark (Cortex, Aegis, Null)
+PASS wren light desktop: the Play time and Play style sections are on the page
+PASS wren light desktop: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS wren light desktop: every control 24 px or more 
+PASS wren light desktop: text contrast over 62 lines, lowest 5.44:1 ("From the cards you hold, for its play st") 
+
+== wren light phone
+PASS wren light phone: no script errors 
+PASS wren light phone: no sideways scroll (390 px in 390)
+PASS wren light phone: the hero names the connected agent (Moth Lantern)
+PASS wren light phone: the hero's state is the tile's ("Ready, not playing yet")
+PASS wren light phone: at most one filled button (Start)
+PASS wren light phone: no deck yet, drawn as none (no invented list)
+PASS wren light phone: the rebuild is due, with the store's reason in words
+PASS wren light phone: Any faction (pressed, the lock is null) and four factions
+PASS wren light phone: every short faction says "short" and carries the ! mark (Cortex, Aegis, Null)
+PASS wren light phone: the Play time and Play style sections are on the page
+PASS wren light phone: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS wren light phone: every control 24 px or more 
+PASS wren light phone: text contrast over 62 lines, lowest 5.36:1 ("10 paid wins left today: 90 credits") 
+
+== wren dark desktop
+PASS wren dark desktop: no script errors 
+PASS wren dark desktop: no sideways scroll (1440 px in 1440)
+PASS wren dark desktop: the hero names the connected agent (Moth Lantern)
+PASS wren dark desktop: the hero's state is the tile's ("Ready, not playing yet")
+PASS wren dark desktop: at most one filled button (Start)
+PASS wren dark desktop: no deck yet, drawn as none (no invented list)
+PASS wren dark desktop: the rebuild is due, with the store's reason in words
+PASS wren dark desktop: Any faction (pressed, the lock is null) and four factions
+PASS wren dark desktop: every short faction says "short" and carries the ! mark (Cortex, Aegis, Null)
+PASS wren dark desktop: the Play time and Play style sections are on the page
+PASS wren dark desktop: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS wren dark desktop: every control 24 px or more 
+PASS wren dark desktop: text contrast over 62 lines, lowest 4.97:1 ("From the cards you hold, for its play st") 
+
+== wren dark phone
+PASS wren dark phone: no script errors 
+PASS wren dark phone: no sideways scroll (390 px in 390)
+PASS wren dark phone: the hero names the connected agent (Moth Lantern)
+PASS wren dark phone: the hero's state is the tile's ("Ready, not playing yet")
+PASS wren dark phone: at most one filled button (Start)
+PASS wren dark phone: no deck yet, drawn as none (no invented list)
+PASS wren dark phone: the rebuild is due, with the store's reason in words
+PASS wren dark phone: Any faction (pressed, the lock is null) and four factions
+PASS wren dark phone: every short faction says "short" and carries the ! mark (Cortex, Aegis, Null)
+PASS wren dark phone: the Play time and Play style sections are on the page
+PASS wren dark phone: every play style card carries My agent L's icon for it (6 of 6 the same as the tile's)
+PASS wren dark phone: every control 24 px or more 
+PASS wren dark phone: text contrast over 62 lines, lowest 4.69:1 ("10 paid wins left today: 90 credits") 
+
+== flows (nova light desktop)
+PASS faction Swarm asks in its own words: "Lock it to Swarm? You hold 16 of the 20 cards a deck needs, so until you have 4 more it sits out every round."
+PASS the confirm takes the focus
+PASS Keep puts it back (Any faction still current and pressed)
+PASS OK says what the site sends: "Saved (prototype: the site sends PUT /api/play/faction-lock {faction:Cortex})."
+PASS Cortex is now the current lock
+PASS after "A deck you picked" the saved decks show
+PASS the saved decks are the API's, without the agent's own
+PASS Rebuild now: building, and what the site sends ("Building now (prototype: the site sends POST /api/play/rebui...")
+PASS Connect asks, naming the live match: "Connect Quill Static? It takes over on the ladder from the next round, after the match on now; your cards, credits and rating stay with you."
+PASS the play style confirms on the Agent page
+PASS no script errors in the flows 
+PASS every focus stop on the page shows a 2 px ring (40 stops)
+PASS the card list opens with Enter
+
+125 PASS, 0 FAIL

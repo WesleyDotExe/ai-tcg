@@ -5834,3 +5834,14 @@ caption under the emblem ("Platinum 3") and Ladder L using its space (broad leve
 its largest empty run 14-51 px, main 95-190), the Agent page's play style cards with My agent L's icons, and the page
 at the Home's width. Ran: ladder states 190 PASS, agent page 125 PASS, Home grid 182, every states sheet and the tile
 sheet pass, render suite 1373 of 1373. Season 0 untouched; nothing blocked. Details in `progress/render/log.md`.
+
+**2026-12-01 — Render session 113 (the Results page).** Render lane by the owner's 2026-11-22 point 7 (the last merged PR,
+#222, was render 112; no open PR). Built the page behind the menu's Results (`render/season1/src/resultsPage.ts`, at
+`render/season1/output/home.html#/results`): where the agent stands (the tier emblem, rating, place, next step, week,
+how settled, the 30-day chart; placement's own version for a new player), the ladder (levels and full standings),
+form and stats, match history (filter, the API's paging, Replay and Log), today's earnings. Ran it: the new browser
+check 117 PASS (every number against the API, the flows, targets, focus, contrast from the pixels; stills in
+`progress/render/evidence/season1-results-page-s113/` with the design review's Part A), 11 unit tests, render suite
+1383 of 1383, Home grid 182 and Agent page 125 unchanged. Season 0 untouched; nothing blocked. Details in
+`progress/render/log.md`.
+
