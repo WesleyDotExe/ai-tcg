@@ -5631,3 +5631,18 @@ Evidence: `progress/render/evidence/season1-ladder-tile-s109/` (the close-ups) a
 For the next session that touches the Ladder (a hardening pass will do); tonight's session stays the music tool spec.
 
 (READ 2026-12-01, render session 110: queued for the next session that touches the Ladder (render 112's hardening pass at the latest), in `progress/current.md`; 110 was the music tool spec as the entry says.)
+
+---
+
+## 2026-12-01 — Owner: the music tool spec is APPROVED (render session 110); its seven calls
+
+Evidence: `render/season1/MUSIC.md`, `render/season1/src/musicSpec.ts`, `render/season1/output/music-sheet.html`, `progress/render/evidence/season1-music-spec-s110/`; the calls in `progress/render/checkpoints.md` (render session 110). The owner: "I like it! Let's approve the spec."
+1. **Decision: the spec is approved as written.** Renders 118–119 build it (the 2026-12-01 session order, point 7).
+2. **Keep (call 1): the Home tile is optional**, added with Edit board.
+3. **Keep (call 2): the loop maker is a large panel over the page**, no new menu item.
+4. **Keep (call 3): loops play on the site's pages only** (Home, Agent, Results, Cards & Store); Watch keeps the match music.
+5. **Keep (call 4): six drum rows, one bar of 16 steps.**
+6. **Keep (call 5): four chord loops, all in A minor**, for Season 1.
+7. **Keep (call 6): save slots stay with the account across seasons.**
+8. **Keep (call 7): sharing loops and an agent's walk-on loop are not built;** they go to `progress/season-1-ideas.md` as ideas.
+9. **The build starts by making every sound playable** (each drum row's sound, each chord loop, each layer and voice) on a listening page, so the owner can check them by ear; the spec is silent so far (Clap, Perc and the three non-arena chord loops are unheard).
