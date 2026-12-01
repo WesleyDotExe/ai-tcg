@@ -477,12 +477,40 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 @media (prefers-reduced-motion: reduce) { .tile[data-tile="agent"] .choice { transition: none; } .tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov, :active, .prs) { transform: none; } }
 
 
-/* Ladder. */
-.ladr .sep { fill: var(--glass); }
-.ladr .tl { font: 700 11px var(--sans); fill: var(--muted); }
-.ladr .me circle { fill: var(--ink); stroke: var(--glass); stroke-width: 3; } .ladr .me.start circle { fill: none; stroke: var(--ink); stroke-dasharray: 3 3; stroke-width: 2; }
+/* Ladder (render 109, owner 2026-11-30: the tiers as levels). Earned tiers solid and lit, the agent's own brightest
+   with a glow, the ones still to climb dimmed glass with a faint outline in their colour pulled toward the ink (so the
+   edge reads on the glass in light and dark); thin gaps between, like rungs. */
+.ladr { --halo: #fff; } :root[data-theme="dark"] .ladr { --halo: #161a40; }
+.ladr .band.lit { fill: var(--tc); }
+.ladr .band.cur { fill: var(--tc); stroke: color-mix(in srgb, var(--tc) 45%, #fff); stroke-width: 1.2; }
+.ladr .band.glow { fill: none; stroke: var(--tc); stroke-width: 3; opacity: .45; filter: blur(2px); }
+.ladr .band.dim { fill: color-mix(in srgb, var(--tc) 14%, transparent); stroke: color-mix(in srgb, var(--tc) 55%, var(--ink)); stroke-width: 1.2; }
+.ladr .emblem.lv.dim { opacity: .5; }
+.ladr .tick { stroke-width: 1.2; stroke-linecap: round; } .ladr .tick.lit, .ladr .tick.cur { stroke: rgba(11,14,38,.45); } .ladr .tick.dim { stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
+.ladr .me .pr { fill: var(--halo); stroke: color-mix(in srgb, var(--ink) 85%, transparent); stroke-width: 2.4; } .ladr .me .pa { color: #e8ecff; }
+.ladr .me.start .pr { fill: none; stroke-dasharray: 3 3; stroke-width: 2; } .ladr .me.start .pa { opacity: .55; }
+.ladr .wk .ghost { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 2.5 2.5; opacity: .75; }
+.ladr .wk .shaft { fill: none; stroke-width: 3; stroke-linecap: round; } .ladr .wk .shaft.halo { stroke: var(--halo); stroke-width: 6; opacity: .8; }
+.ladr .wk.up .shaft:not(.halo) { stroke: var(--ok); } .ladr .wk.down .shaft:not(.halo) { stroke: var(--live); }
+.ladr .wk.up .ah { fill: var(--ok); } .ladr .wk.down .ah { fill: var(--live); }
+/* The arrowhead keeps a halo so it reads on any tier's colour (green on Platinum's teal, red on Bronze). */
+.ladr .wk .ah { stroke: var(--halo); stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
 .ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
 .ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
+.ld-emb { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; } .ld-emb .nx { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
+/* The tier emblem (render 109, owner 2026-11-30): Ladder L's hero beside the ladder. Its size is a share of the
+   grid's unit, so it fits at 191, 218 and 231 px alike. The ring is the progress to the next step, in the tier's
+   colour pulled toward the ink so it reads on the glass in light and dark. */
+.temb { --px: calc(var(--unit, 218px) * .5); position: relative; width: var(--px); height: var(--px); flex: none; display: grid; place-items: center; }
+.temb .ering { position: absolute; inset: 0; width: 100%; height: 100%; }
+.temb .ering circle { fill: none; stroke-width: 4.5; } .temb .ering .trk { stroke: color-mix(in srgb, var(--ink) 14%, transparent); }
+.temb .ering .prg { stroke: color-mix(in srgb, var(--tc) 62%, var(--ink)); stroke-linecap: round; }
+.temb .emi { width: 80%; height: 80%; display: grid; place-items: center; filter: drop-shadow(0 0 calc(var(--px) * .06) color-mix(in srgb, var(--tc) 55%, transparent)); }
+.temb .emi svg { width: 100%; height: 100%; overflow: visible; }
+.temb.placing .emi { filter: none; color: var(--muted); }
+.emblem .ecount { font: 700 22px var(--sans); fill: var(--ink); } .emblem .ecap { font: 700 11px var(--sans); fill: var(--muted); }
+
 .ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
 .ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
 /* Scoped to the Ladder: the Home's Match history has its own .rt (render 103: the sheet's rule had grown it 4 px). */

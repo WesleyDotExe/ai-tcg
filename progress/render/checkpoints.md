@@ -7,6 +7,50 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-01 — Render session 109: the Ladder's tier emblem, three steps a tier and the ladder as levels — AWAITING FEEDBACK (five small calls)
+
+**What it delivered.** The owner's two 2026-11-30 Ladder entries, built into the Season 1 Home:
+- **Ladder L's tier is an emblem**, one of six drawn in code, each its own shape. A ring around it shows the progress
+  through the current step, one to three lit pips show the step, and the points to the next step sit under it ("26 to
+  Diamond 1").
+- **Every tier below Mythic has three steps.** Mythic is one emblem, with no steps.
+- **The ladder (M and L) reads as levels:** earned tiers lit, the agent's own brightest, the rest dimmed glass, and
+  rungs between them. It has two ticks a tier, small emblems in place of the labels, the agent's portrait with "You ·
+  1,774", and this week's move as a ghost and an arrow.
+
+Open `render/season1/output/ladder-states.html` (nine states at S, M and L) or `output/home.html` with All L; close-ups
+are in `progress/render/evidence/season1-ladder-tile-s109/close-*.png`.
+
+**Evidence.** `progress/render/evidence/season1-step-c-s109/review.md` has the design review before and after, with
+greyscale stills for "nothing by colour alone". Other results:
+- ladder states 172 PASS;
+- the dimmed tiers' outlines from the pixels: 3.48:1 lowest in light, 7.66:1 in dark;
+- grid 182 PASS; every other states sheet, the tile sheet, play style, play time and Watch live pass;
+- render suite 1337 of 1337.
+
+**Strong:** the climb reads at a glance, even in greyscale: lit vs outlined, each tier its own shape, the step as pips
+and ticks, and the week as an arrow's direction. **Thin:**
+- the emblems are code-drawn placeholders;
+- the steps exist only on the Season 1 Home (no server, as decided);
+- a move under about 20 points has no ghost.
+
+**Calls (each has a recommendation; nothing waits on them):**
+1. **No visible tier name at L.** The emblem replaces "Platinum", as asked. The name is in its accessible name, its
+   hover title and the points line's next step. *Recommend keep.* The alternative is a small caption, "Platinum 3",
+   under the emblem.
+2. **L's small text names the next step, S and M the next tier.** Nova at 1,716 reads "34 to Platinum 3" at L, while S
+   and M read "84 points to Diamond". The ring measures the step, so its number should match. *Recommend keep.*
+3. **In placement every tier is dimmed**, because nothing is earned yet; "You start here" sits at 1,500. *Recommend
+   keep.*
+4. **Bronze's steps:** Bronze has no floor, so its thirds are as wide as Silver's (1,250 / 1,300 / 1,350), and
+   anything under 1,250 is Bronze 1. *Recommend keep.*
+5. **A small week's move** (shorter than the portrait, about 20 points) draws the arrowhead alone on the portrait's
+   edge, with no ghost. *Recommend keep.*
+
+Next: render 110, the music tool spec (design only, for the owner's approval before 10 Dec).
+
+---
+
 ## 2026-11-30 — Render session 108: step (c) finished, Packs from the tile sheet and the Store's packs larger — AWAITING FEEDBACK (three small calls)
 
 **What it delivered.** The Home's last two tiles, so all eight are now built to the approved design. **Packs** from the

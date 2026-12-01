@@ -41,6 +41,7 @@ import { packCss, packHtml } from "./packWrapper.js";
 import { startChoiceHtml } from "./playTime.js";
 import { LIVE_PACK_ODDS } from "@ai-tcg/economy";
 import { pager } from "./pager.js";
+import { EMBLEM_CSS, emblemBadge, emblemSvg, stepTicks, stepWords, tierStepOf } from "./tierEmblem.js";
 
 export type Size = "S" | "M" | "L";
 export const SHEET_TILES = ["agent", "collection", "ladder", "history", "watch", "daily", "store", "packs"] as const;
@@ -248,54 +249,106 @@ function ladderSpan(d: OwnerData) {
   return { lo, hi };
 }
 
-/** The tier ladder as an SVG: a rail of tier bands (each in its colour, its
- * height its span of rating), the agent's marker, and at L the agents near
- * it. `dir` v (vertical, top = Mythic) or h (horizontal, right = Mythic). */
+/** The agent's small portrait in its ring on the ladder (render 109, owner 2026-11-30 point 2: "the agent's small
+ * portrait in its ring (as on My agent)" in place of the dot). An avatar SVG nested at (cx, cy), clipped round. */
+let ladUid = 0;
+function ladderPortrait(name: string, cx: number, cy: number, r: number, start: boolean): string {
+  const id = `lp${++ladUid}`, s = 2 * (r - 2.5);
+  const av = avatarSvg(name).replace(/^<svg /, `<svg x="${(cx - s / 2).toFixed(1)}" y="${(cy - s / 2).toFixed(1)}" width="${s}" height="${s}" `).replace(' role="img" aria-label="avatar"', "");
+  return `<g class="me${start ? " start" : ""}"><clipPath id="${id}"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${(r - 2.5).toFixed(1)}"/></clipPath><circle class="pr" cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}"/><g class="pa" clip-path="url(#${id})"><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${r}" fill="#0b0e26"/>${av}</g></g>`;
+}
+
+/** The tier ladder as an SVG (render 109, owner 2026-11-30, "the tier ladder graphic should feel like a ladder, not
+ * a chart"): the tiers as levels with thin gaps between them like rungs (below the agent's tier solid and lit, its own
+ * tier brightest with a glow, above dimmed glass with a faint outline; in placement every tier is still to climb),
+ * each tier below Mythic split in thirds by two faint ticks (its three steps), a small emblem at each level in place
+ * of the text label, the agent's small portrait in its ring with "You · 1,774", this week's move as a ghost marker
+ * where it was a week ago and an arrow to where it is (green up, red down; the arrow's direction and the label carry
+ * it too), and at L the agents near it as small dots with their names. Each band is as tall as its span of rating.
+ * `dir` v (vertical, top = Mythic) or h (horizontal, right = Mythic). */
 function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "min" | "names"): string {
   const { lo, hi } = ladderSpan(d);
-  const len = dir === "v" ? h : w;
-  const pos = (r: number) => ((r - lo) / (hi - lo)) * len;
+  const len = dir === "v" ? h - 8 : w - 8;
+  const pos = (r: number) => 4 + ((Math.max(lo, Math.min(hi, r)) - lo) / (hi - lo)) * len;
   const at = (r: number) => (dir === "v" ? h - pos(r) : pos(r));
   const tiers = d.ladder.tiers.map((t, i, all) => ({ tier: t.tier, from: t.from ?? lo, to: all[i + 1]?.from ?? hi }));
-  const railW = dir === "v" ? (detail === "names" ? 22 : 18) : 22;
-  const railX = dir === "v" ? (detail === "names" ? 64 : 4) : 0;
-  const railY = dir === "h" ? h - 38 : 0;
-  const bands = tiers.map((t) => {
-    const a = at(t.from), b = at(t.to);
-    const c = TIER_HEX[t.tier] ?? "#9aa0b8";
-    const r = dir === "v" ? `<rect x="${railX}" y="${b.toFixed(1)}" width="${railW}" height="${(a - b).toFixed(1)}" fill="${c}"/>` : `<rect x="${a.toFixed(1)}" y="${railY}" width="${(b - a).toFixed(1)}" height="${railW}" fill="${c}"/>`;
-    const mid = (a + b) / 2;
-    const label = detail === "names" && dir === "v" ? `<text x="${railX - 8}" y="${(mid + 4).toFixed(1)}" text-anchor="end" class="tl">${esc(t.tier)}</text>` : dir === "h" ? `<text x="${mid.toFixed(1)}" y="${h - 4}" text-anchor="middle" class="tl">${esc(t.tier)}</text>` : "";
-    return r + label;
-  }).join("");
-  const sep = tiers.slice(1).map((t) => (dir === "v" ? `<rect x="${railX}" y="${(at(t.from) - 0.75).toFixed(1)}" width="${railW}" height="1.5" class="sep"/>` : `<rect x="${(at(t.from) - 0.75).toFixed(1)}" y="${railY}" width="1.5" height="${railW}" class="sep"/>`)).join("");
   const placed = isPlaced(d);
   const me = placed ? d.rating.rating.rating : 1500;
-  const others = detail === "names" ? d.ladder.standings.filter((s) => s.ownerName !== d.ladder.you.ownerName) : [];
-  // The dots, and (vertical, with names) their labels, spread so no two
-  // labels overlap (a thin leader joins a moved label to its dot).
-  const pts = [
-    ...others.map((s) => ({ r: s.rating, cls: "oth", label: `${s.ownerName} · ${n0(s.rating)}` })),
-    { r: me, cls: placed ? "me" : "me start", label: placed ? `You · ${n0(me)}` : "You start here · 1,500" },
-  ];
-  const dots = pts.map((q) => {
-    const p = at(q.r);
-    return dir === "v" ? `<g class="${q.cls}"><circle cx="${railX + railW / 2}" cy="${p.toFixed(1)}" r="${q.cls.startsWith("me") ? 9 : 5}"/></g>` : `<g class="${q.cls}"><circle cx="${p.toFixed(1)}" cy="${railY + railW / 2}" r="${q.cls.startsWith("me") ? 9 : 5}"/></g>`;
+  const mine = placed ? d.rating.rating.tier : null;
+  const cur = tiers.findIndex((t) => t.tier === mine);
+  const railW = dir === "v" ? 20 : 18;
+  const railX = dir === "v" ? 32 : 0;
+  const railY = dir === "h" ? 34 : 0;
+  const GAP = 1.6, EMB = dir === "v" ? 24 : 20;
+  // A band's state: lit (earned, below the agent's tier), cur (its tier), dim (still to climb).
+  const state = (i: number) => (cur < 0 ? "dim" : i < cur ? "lit" : i === cur ? "cur" : "dim");
+  const bands = tiers.map((t, i) => {
+    const a = at(t.from), b = at(t.to);
+    const c = TIER_HEX[t.tier] ?? "#9aa0b8";
+    const st = state(i);
+    const [p0, p1] = dir === "v" ? [b + GAP, a - GAP] : [a + GAP, b - GAP];
+    const rect = (cls: string, grow = 0) => (dir === "v"
+      ? `<rect class="${cls}" x="${railX - grow}" y="${(p0 - grow).toFixed(1)}" width="${railW + 2 * grow}" height="${(p1 - p0 + 2 * grow).toFixed(1)}" rx="3" style="--tc:${c}"/>`
+      : `<rect class="${cls}" x="${(p0 - grow).toFixed(1)}" y="${railY - grow}" width="${(p1 - p0 + 2 * grow).toFixed(1)}" height="${railW + 2 * grow}" rx="3" style="--tc:${c}"/>`);
+    const mid = (a + b) / 2;
+    const box = dir === "v" ? { x: railX - EMB - 5, y: mid - EMB / 2, s: EMB } : { x: mid - EMB / 2, y: railY + railW + 5, s: EMB };
+    // Room for the emblem in the band's span (a squeezed Bronze or Mythic at the ladder's ends keeps it inside).
+    if (dir === "v") box.y = Math.max(0, Math.min(h - EMB, box.y)); else box.x = Math.max(0, Math.min(w - EMB, box.x));
+    const emb = emblemSvg(t.tier, { box, cls: `lv ${st}` });
+    return (st === "cur" ? rect("band glow", 3) : "") + rect(`band ${st}`) + emb;
   }).join("");
+  // The steps: two ticks a tier below the top, at its thirds (the emblem's pips).
+  const ticks = stepTicks(d.ladder.tiers).filter((r) => r > lo && r < hi).map((r) => {
+    const i = tiers.findIndex((t) => r >= t.from && r < t.to);
+    const p = at(r), cls = `tick ${state(i)}`;
+    return dir === "v" ? `<line class="${cls}" x1="${railX + 3}" x2="${railX + railW - 3}" y1="${p.toFixed(1)}" y2="${p.toFixed(1)}"/>` : `<line class="${cls}" y1="${railY + 3}" y2="${railY + railW - 3}" x1="${p.toFixed(1)}" x2="${p.toFixed(1)}"/>`;
+  }).join("");
+  const others = detail === "names" ? d.ladder.standings.filter((s) => s.ownerName !== d.ladder.you.ownerName) : [];
+  const cx = (r: number) => (dir === "v" ? railX + railW / 2 : at(r));
+  const cy = (r: number) => (dir === "v" ? at(r) : railY + railW / 2);
+  const R = dir === "v" ? 13 : 12;
+  const name = d.play.connectedAgent?.name ?? "No agent"; // the same portrait as My agent's
+  const otherDots = others.map((s) => `<g class="oth"><circle cx="${cx(s.rating).toFixed(1)}" cy="${cy(s.rating).toFixed(1)}" r="4.5"/></g>`).join("");
+  // This week's move (owner point 4): a ghost where the agent was a week ago and an arrow to where it is now. When the
+  // move is too short to clear the portrait, the arrowhead alone sits on the portrait's edge, pointing the way it went.
+  const week = placed ? d.stats.rating.weekChange : 0;
+  let move = "";
+  if (placed && Math.round(week) !== 0) {
+    const up = week > 0, then = me - week;
+    const g0 = dir === "v" ? cy(then) : cx(then), g1 = dir === "v" ? cy(me) : cx(me);
+    const sgn = Math.sign(g1 - g0) || 1; // direction of travel on screen
+    const tip = g1 - sgn * (R + 2);
+    const head = (t: number) => (dir === "v"
+      ? `<path class="ah" d="M${railX + railW / 2 - 5} ${(t - sgn * 6).toFixed(1)} L${railX + railW / 2} ${t.toFixed(1)} L${railX + railW / 2 + 5} ${(t - sgn * 6).toFixed(1)} Z"/>`
+      : `<path class="ah" d="M${(t - sgn * 6).toFixed(1)} ${railY + railW / 2 - 5} L${t.toFixed(1)} ${railY + railW / 2} L${(t - sgn * 6).toFixed(1)} ${railY + railW / 2 + 5} Z"/>`);
+    const ghost = Math.abs(g1 - g0) > R + 8;
+    const line = (x0: number, x1: number) => (dir === "v" ? `M${railX + railW / 2} ${x0.toFixed(1)} V${x1.toFixed(1)}` : `M${x0.toFixed(1)} ${railY + railW / 2} H${x1.toFixed(1)}`);
+    move = `<g class="wk ${up ? "up" : "down"}">${ghost ? `<circle class="ghost" cx="${dir === "v" ? cx(0) : g0.toFixed(1)}" cy="${dir === "v" ? g0.toFixed(1) : cy(0)}" r="6"/><path class="shaft halo" d="${line(g0 + sgn * 6, tip - sgn * 3)}"/><path class="shaft" d="${line(g0 + sgn * 6, tip - sgn * 3)}"/>${head(tip)}` : head(g1 - sgn * (R + 1.5))}</g>`;
+  }
+  const meG = ladderPortrait(name, cx(me), cy(me), R, !placed);
+  const meText = placed ? `You · ${n0(me)}` : "You start here · 1,500";
   let labels = "";
   if (dir === "v" && detail === "names") {
+    const pts = [...others.map((s) => ({ r: s.rating, cls: "oth", label: `${s.ownerName} · ${n0(s.rating)}` })), { r: me, cls: "me", label: meText }];
     const ls = pts.map((q) => ({ ...q, y: at(q.r) + 4, y0: at(q.r) })).sort((a, b) => a.y - b.y);
     for (let i = 1; i < ls.length; i++) if (ls[i]!.y - ls[i - 1]!.y < 16) ls[i]!.y = ls[i - 1]!.y + 16;
     const over = ls.length ? ls[ls.length - 1]!.y - (h - 4) : 0;
     if (over > 0) for (const l of ls) l.y -= over;
-    const lx = railX + railW + 14;
-    labels = ls.map((l) => `${Math.abs(l.y - 4 - l.y0) > 2 ? `<path class="lead" d="M${railX + railW + 3} ${l.y0.toFixed(1)} L${lx - 3} ${(l.y - 4).toFixed(1)}"/>` : ""}<text x="${lx}" y="${l.y.toFixed(1)}" class="${l.cls.startsWith("me") ? "mel" : "othl"}">${esc(l.label)}</text>`).join("");
+    const lx = railX + railW + 18;
+    // A long name is shortened with an ellipsis so its rating stays inside the ladder (its row on Results has it whole).
+    const room = Math.floor((w - lx - 2) / 6.3);
+    for (const l of ls) if (l.cls === "oth" && l.label.length > room) { const [nm, rt] = l.label.split(" · "); l.label = `${nm!.slice(0, Math.max(4, room - rt!.length - 4)).trimEnd()}… · ${rt}`; }
+    labels = ls.map((l) => `${Math.abs(l.y - 4 - l.y0) > 2 ? `<path class="lead" d="M${railX + railW + (l.cls === "me" ? R - 6 : 3)} ${l.y0.toFixed(1)} L${lx - 3} ${(l.y - 4).toFixed(1)}"/>` : ""}<text x="${lx}" y="${l.y.toFixed(1)}" class="${l.cls === "me" ? "mel" : "othl"}">${esc(l.label)}</text>`).join("");
   } else if (dir === "h") {
     const p = at(me);
-    labels = `<text x="${Math.min(w - 4, Math.max(4, p)).toFixed(1)}" y="${railY - 8}" text-anchor="${p < 30 ? "start" : p > w - 30 ? "end" : "middle"}" class="mel">${placed ? "You" : "You start here"}</text>`;
+    labels = `<text x="${Math.min(w - 2, Math.max(2, p)).toFixed(1)}" y="${railY - 8}" text-anchor="${p < 60 ? "start" : p > w - 60 ? "end" : "middle"}" class="mel">${meText}</text>`;
   }
-  const label = placed ? `the tiers from Bronze to Mythic; your agent at ${n0(me)}, ${d.rating.rating.tier}` : "the tiers from Bronze to Mythic; your agent starts at 1,500 once placed";
-  return `<svg class="ladr ${dir}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">${bands}${sep}${dots}${labels}</svg>`;
+  const step = tierStepOf(d.ladder.tiers, me, { placed, ...placementOf(d) });
+  const wk = placed && Math.round(week) ? `; this week ${week > 0 ? "up" : "down"} ${Math.abs(Math.round(week))} from ${n0(me - week)}` : "";
+  const label = placed
+    ? `The tier ladder, Bronze, Silver, Gold, Platinum, Diamond, Mythic, from the bottom; three steps in each tier below Mythic; your agent at ${n0(me)}, ${step.kind === "step" ? step.name : d.rating.rating.tier}${wk}`
+    : "The tier ladder, Bronze, Silver, Gold, Platinum, Diamond, Mythic, from the bottom; three steps in each tier below Mythic; your agent starts at 1,500 once placed";
+  return `<svg class="ladr ${dir}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="${esc(label)}">${bands}${ticks}${otherDots}${move}${meG}${labels}</svg>`;
 }
 
 /** The Ladder's inside at one size (render session 103: the sheet's frame and the Home's both wrap it). Each fact
@@ -327,7 +380,12 @@ export function ladderBody(size: Size, d: OwnerData): string {
   const lad = (w: number, h: number, dir: "v" | "h", detail: "min" | "names") => `<div class="ld-svg ${dir}" data-fact="tierLadder">${ladderSvg(d, w, h, dir, detail)}</div>`;
   if (size === "M") return `<div class="ld-m"${ab}><div class="ld-top"><div>${head}</div><div class="ld-r">${rank ? `<span data-fact="rank"><b>#${rank}</b><small>of ${ranked} ranked</small></span>` : ""}<small data-fact="climb">${esc(next)}</small></div></div>${lad(420, 84, "h", "min")}</div>`;
   const week = d.stats.rating.weekChange;
-  return `<div class="ld-l"${ab}>${lad(236, 372, "v", "names")}<div class="ld-n">${head}${rk}<p class="kv" data-fact="climb"><span>Next</span><b>${esc(next)}</b></p>${placed ? `<p class="kv" data-fact="weekChange"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">Your agent's first ${p.of} matches place it; then it climbs from 1,500.</p>`}<div class="foot">${btn(placed ? "Open Results" : "How placement works", false, "", "results")}</div></div></div>`;
+  // Render 109 (owner 2026-11-30, the tier emblem): L's tier is the emblem, not a label; its ring is the way to the
+  // next step and absorbs the "Next" line, whose number stays as small text under it.
+  const step = tierStepOf(d.ladder.tiers, r.rating, { placed, ...p });
+  const rating = placed ? `<b class="rt" data-fact="rating">${n0(r.rating)}</b>` : `<b class="rt sm" data-fact="rating">Placement</b>`;
+  const badge = `<div class="ld-emb">${emblemBadge(step)}<small class="nx" data-fact="climb">${esc(stepWords(step))}</small></div>`;
+  return `<div class="ld-l"${ab}>${lad(236, 372, "v", "names")}<div class="ld-n">${rating}${badge}${rk}${placed ? `<p class="kv" data-fact="weekChange"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">The first ${p.of} matches place it.</p>`}<div class="foot">${btn(placed ? "Open Results" : "How placement works", false, "", "results")}</div></div></div>`;
 }
 function ladderTile(size: Size, d: OwnerData): string {
   return frame("ladder", size, ladderBody(size, d));
@@ -612,7 +670,7 @@ export function tileHtml(tile: SheetTile, size: Size, d: OwnerData, stills: Reco
 export const TILE_NOTES: Record<SheetTile, { job: string; hero: string; moved: string }> = {
   agent: { job: "Is my agent playing, and how do I steer it?", hero: "The agent's portrait in a ring that is its state: red and \"Live\" while it plays, green when ready, amber when it stopped for a reason.", moved: "Play time and the deck move to Agent (behind the arrow). L keeps the six play styles, now six small cards with an icon each." },
   collection: { job: "Which cards am I showing off?", hero: "The showcase: the owner's chosen cards (up to six pinned, then the best finishes) as Season 0's own card faces, 1 at S, 3 at M, 6 at L, the same size at every size; more page through by themselves (4 s a page), with a pause.", moved: "A set's progress, rare finds and cards by faction move to the binder. The header holds the total cards owned (owner 2026-11-30)." },
-  ladder: { job: "Where does my agent stand?", hero: "The tier ladder, Bronze to Mythic, each band as tall as its span of rating, with the agent on it; L names the agents just above and below on the rail itself. S has no ladder (owner 2026-11-29): the rating, the tier, the place and the points to the next tier.", moved: "The 30-day rating chart and the form chips move to Results (one hero; the chart was the owner's point 8, so this is call 3)." },
+  ladder: { job: "Where does my agent stand?", hero: "The tier ladder, Bronze to Mythic, as levels (render 109: earned lit, yours brightest, the rest dimmed; three steps a tier; a small emblem at each level; your portrait and this week's move), each band as tall as its span of rating; L names the agents just above and below on the rail itself, and the tier emblem with its ring to the next step stands beside it. S has no ladder (owner 2026-11-29): the rating, the tier, the place and the points to the next tier.", moved: "The 30-day rating chart and the form chips move to Results (one hero; the chart was the owner's point 8, so this is call 3)." },
   history: { job: "How did the last match go?", hero: "The last result as a banner in its colour, both agents' portraits facing; the matches before as a strip of W / L chips.", moved: "The per-match rows (paid, rating) move to Results; the banner keeps the last match's own numbers." },
   watch: { job: "What is on right now?", hero: "The arena itself: stills of the real 3D arena in its tile mode (a real replay), never a drawing of it.", moved: "Also live and the play-by-play move to Watch; the tile keeps a count of the other matches." },
   daily: { job: "What has my agent earned today, and what's next?", hero: "A ring made of the day's pay: one arc per paid win (30, then 10 three times, then 5 six times = 90), filled as it wins; the next arc glows.", moved: "The step list becomes the ring itself; L lists today's paid wins beside it. The free pack is claimed here." },
@@ -674,12 +732,28 @@ export function placeLanes(board: BoardTile[]) {
 
 /** The Ladder's and Watch live's own styles (shared with the Home since render 103). */
 export const LADDER_CSS = `
-/* Ladder. */
-.ladr .sep { fill: var(--glass); }
-.ladr .tl { font: 700 11px var(--sans); fill: var(--muted); }
-.ladr .me circle { fill: var(--ink); stroke: var(--glass); stroke-width: 3; } .ladr .me.start circle { fill: none; stroke: var(--ink); stroke-dasharray: 3 3; stroke-width: 2; }
+/* Ladder (render 109, owner 2026-11-30: the tiers as levels). Earned tiers solid and lit, the agent's own brightest
+   with a glow, the ones still to climb dimmed glass with a faint outline in their colour pulled toward the ink (so the
+   edge reads on the glass in light and dark); thin gaps between, like rungs. */
+.ladr { --halo: #fff; } :root[data-theme="dark"] .ladr { --halo: #161a40; }
+.ladr .band.lit { fill: var(--tc); }
+.ladr .band.cur { fill: var(--tc); stroke: color-mix(in srgb, var(--tc) 45%, #fff); stroke-width: 1.2; }
+.ladr .band.glow { fill: none; stroke: var(--tc); stroke-width: 3; opacity: .45; filter: blur(2px); }
+.ladr .band.dim { fill: color-mix(in srgb, var(--tc) 14%, transparent); stroke: color-mix(in srgb, var(--tc) 55%, var(--ink)); stroke-width: 1.2; }
+.ladr .emblem.lv.dim { opacity: .5; }
+.ladr .tick { stroke-width: 1.2; stroke-linecap: round; } .ladr .tick.lit, .ladr .tick.cur { stroke: rgba(11,14,38,.45); } .ladr .tick.dim { stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
+.ladr .me .pr { fill: var(--halo); stroke: color-mix(in srgb, var(--ink) 85%, transparent); stroke-width: 2.4; } .ladr .me .pa { color: #e8ecff; }
+.ladr .me.start .pr { fill: none; stroke-dasharray: 3 3; stroke-width: 2; } .ladr .me.start .pa { opacity: .55; }
+.ladr .wk .ghost { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-dasharray: 2.5 2.5; opacity: .75; }
+.ladr .wk .shaft { fill: none; stroke-width: 3; stroke-linecap: round; } .ladr .wk .shaft.halo { stroke: var(--halo); stroke-width: 6; opacity: .8; }
+.ladr .wk.up .shaft:not(.halo) { stroke: var(--ok); } .ladr .wk.down .shaft:not(.halo) { stroke: var(--live); }
+.ladr .wk.up .ah { fill: var(--ok); } .ladr .wk.down .ah { fill: var(--live); }
+/* The arrowhead keeps a halo so it reads on any tier's colour (green on Platinum's teal, red on Bronze). */
+.ladr .wk .ah { stroke: var(--halo); stroke-width: 2.4; stroke-linejoin: round; paint-order: stroke; }
 .ladr .mel { font: 700 12.5px var(--sans); fill: var(--ink); } .ladr .lead { stroke: var(--muted); stroke-width: 1; fill: none; }
 .ladr .oth circle { fill: var(--muted); stroke: var(--glass); stroke-width: 2; } .ladr .othl { font: 400 11.5px var(--sans); fill: var(--muted); }
+.ld-emb { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; } .ld-emb .nx { font-size: 12.5px; color: var(--muted); font-weight: 700; }
+${EMBLEM_CSS}
 .ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
 .ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
 /* Scoped to the Ladder: the Home's Match history has its own .rt (render 103: the sheet's rule had grown it 4 px). */

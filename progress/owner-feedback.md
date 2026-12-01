@@ -5570,7 +5570,7 @@ Next session: render 108, Store and Packs from the approved tile sheet, completi
 
 ---
 
-## 2026-11-30 — Owner: a tier emblem on the Ladder; three steps per tier; Mythic is the top
+## 2026-11-30 — Owner: a tier emblem on the Ladder; three steps per tier; Mythic is the top (HANDLED 2026-12-01, render session 109: 1-4 built for the render lane on the Season 1 Home: Ladder L's emblem in the empty area, replacing the tier label (its name in its accessible name and title), a ring of progress to the next step with the points as small text under it ("26 to Diamond 1"), which absorbs the "Next" line; M and S unchanged; a player placing sees the shield dimmed and dashed with "3/5". Six emblems drawn in code, each its own silhouette (`render/season1/src/tierEmblem.ts`); three steps a tier below Mythic, the band in thirds (Bronze measured over Silver's span), shown as one to three lit pips; Mythic one emblem, no pips, "Top tier". 5: the steps are drawn only in `render/season1/`; no server or Season 0 change. 6 not built (not decided). Checks `progress/render/evidence/season1-ladder-tile-s109/`)
 
 Evidence: the owner's marked screenshot of the Home (Ladder L, the empty area under the rating and beside the tier ladder, circled). The owner: that blank area could be an award showing the current level (Platinum); a badge for each level; as you progress each level has 3 steps; Mythic is just the top rank with no further tiers.
 1. **Decision: Ladder L gets a tier emblem in that empty area.** It **replaces the "Platinum" label** (one mark of the tier, not two). A ring around the emblem shows the progress to the next step, absorbing the "Next: 26 to Diamond" line (the number stays as small text under it). At L only for now (M keeps the coloured ladder; S stays the plain numbers the owner chose). A player still placing sees the emblem dimmed and outlined with the placement count.
@@ -5582,7 +5582,7 @@ Evidence: the owner's marked screenshot of the Home (Ladder L, the empty area un
 
 ---
 
-## 2026-11-30 — Owner: the tier ladder graphic should feel like a ladder, not a chart (with the emblem)
+## 2026-11-30 — Owner: the tier ladder graphic should feel like a ladder, not a chart (with the emblem) (HANDLED 2026-12-01, render session 109: 1-5 built on Ladder M and L: earned tiers lit, the agent's own brightest with a glow, the rest dimmed glass with an outline measured 3.5:1 or more on the glass in light (7.7:1 in dark), thin gaps like rungs; the agent's small portrait in its ring with "You · 1,774" in place of the dot, others small dots; two ticks a tier for the steps; this week's move as a dashed ghost a week back and an arrow (green up, red down, with a halo; the arrow's direction, L's "This week" number and the ladder's accessible name carry it too; a move too short to clear the portrait draws the arrowhead alone); small emblems at each level in place of the text labels, the names in the ladder's accessible name. 6 not done, as decided. The design review on it: `progress/render/evidence/season1-step-c-s109/review.md`)
 
 Follows the entry above (the tier emblem). The owner: the tier ladder bar (Ladder M and L) is missing something. Approved, for the same session that builds the emblem:
 1. **Decision: the tiers read as levels.** Tiers below the player's are solid and lit; the current tier glows brightest; tiers above are dimmed glass with a faint outline. Thin gaps between tiers, like rungs.
@@ -5604,7 +5604,7 @@ For the session building Store and Packs (render 108), or the next one that touc
 
 ---
 
-## 2026-12-01 — Owner: render session 108's calls; no pack info on the Packs tile; an odds table on the pick page; the binder's set counts; the plan to the end of the list; art for the launch set only
+## 2026-12-01 — Owner: render session 108's calls; no pack info on the Packs tile; an odds table on the pick page; the binder's set counts; the plan to the end of the list; art for the launch set only (READ 2026-12-01, render session 109: 2 and 3 kept as built, nothing to change; 7 followed: 109 was the Ladder's emblem and levels, 110 the music tool spec next; 1 and 4 wait for the next session that touches the Store or Packs, as the entry says; 5 and 6 for render 114 (or earlier if a session touches the pick page); 8 and 9 standing)
 
 Evidence: `progress/render/evidence/season1-step-c-s108/`, `season1-store-tile-s108/`, `season1-packs-tile-s108/`, `season1-home-grid-s108/`; the calls in `progress/render/checkpoints.md` (render session 108).
 1. **Change (call 1): Store L has no empty band.** The pack pictures grow taller into the band, so the packs are larger again (the owner's 2026-11-30 ask), and the fanned 10-pack's side packs are **not clipped** by their picture's edges. Every pack still one width.

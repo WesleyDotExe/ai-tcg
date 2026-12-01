@@ -5778,3 +5778,22 @@ typecheck clean; packs states 94 PASS, store states 116 PASS, grid 182 PASS fit 
 sheet and the tile sheet pass; the design review before and after (seven findings fixed,
 `progress/render/evidence/season1-step-c-s108/review.md`). Full entry in `progress/render/log.md`. Blocked: nothing.
 
+
+**2026-12-01 — Render session 109 (render lane: the owner's 2026-11-22 point 7; the last merged PR, #218, was a render
+slice).** Built the owner's two 2026-11-30 Ladder entries into the Season 1 Home:
+- Ladder L's tier is one of six code-drawn emblems, each its own shape, with a ring for the progress to the next step,
+  one to three pips for the step and the points under it. Every tier below Mythic has three steps; Mythic has none.
+- The ladder (M and L) reads as levels: earned tiers lit, its own brightest, the rest dimmed with an outline, rungs,
+  two ticks a tier, small emblems in place of the labels, the agent's portrait, and this week's move as a ghost and an
+  arrow.
+
+Ran it:
+- render suite 1337 of 1337, typecheck clean;
+- ladder states 172 PASS; a new measure of the dimmed tiers' outline from the pixels (3.48:1 lowest in light, 7.66:1
+  in dark);
+- grid 182 PASS; every states sheet and the tile sheet pass;
+- the design review before and after (`progress/render/evidence/season1-step-c-s109/`).
+
+What didn't work first time: a CSS class collision with the sealed pack (renamed); the dimmed outline at 2.4:1 (made
+opaque); a short week's move hid its arrowhead. Five calls at the render checkpoint. Blocked: nothing. Next: render
+110, the music tool spec.

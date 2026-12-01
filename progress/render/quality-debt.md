@@ -7,6 +7,21 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The Ladder's emblem and levels (session 109)
+
+Session 109 built the tier emblem, the three steps and the ladder as levels (`progress/render/evidence/season1-step-c-s109/review.md`).
+What falls short:
+- **The emblems are code-drawn placeholders**, six SVG silhouettes; the January art plan may replace them with
+  commissioned art.
+- **The steps live only on the Season 1 Home.** No server computes them yet, and the tile derives them from the rating
+  and the tier floors. When Season 1's server exists, the step should come from it, or the two may disagree at a
+  boundary.
+- **A week's move under about 20 rating points draws no ghost**, only the arrowhead on the portrait's edge (call 5).
+- **The ladder's names are shortened by a character estimate** (6.3 px a character), not measured. The states check
+  passes, but a wide-glyph name could still run long.
+- **Store L's empty band and the Packs tile's guarantee bars** (owner 2026-12-01 items 1 and 4) wait for the next
+  session that touches the Store or Packs.
+
 ## Step (c) finished (session 108): Packs, the Store's packs larger
 
 Session 108 built Packs from the sheet and the Store's larger packs (`progress/render/evidence/season1-step-c-s108/review.md`).
@@ -15,7 +30,7 @@ What falls short:
   their Season 0 wrapper; a real pick row reads `packs.unopened`.
 - **Store L has an empty band under the shelf** (about 90 px at 1440, call 1), and **Store S's band** is still OPEN in
   the grid check's fill measure (51%), unchanged by the owner's word on the Store's layout.
-- **The Ladder's tier emblem and the ladder as levels** (two owner entries, 2026-11-30) are not built yet: next.
+- (Session 109: the Ladder's tier emblem and the ladder as levels built; see above.)
 - **The sheet's own Store drawing is now a record only** (the Home keeps render 91's layout); the sheet and the Home
   differ on that one tile on purpose.
 

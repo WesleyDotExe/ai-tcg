@@ -38,7 +38,7 @@ export const FACTS = {
   deck: "the deck it plays (since render 105 on Agent)",
   // The ladder tile (Ladder + Rating & form).
   rating: "your rating",
-  tier: "your tier",
+  tier: "your tier (L: the tier emblem, its pips the step in the tier and its ring the way to the next step, render 109)",
   rank: "your place on the ladder (#n of N)",
   climb: "the next step up: placement progress (n of 5) until placed, then how far to the next tier",
   ratingSettled: "how settled the rating is (Season 0's ±)",
@@ -48,7 +48,7 @@ export const FACTS = {
   trend: "the rating chart with the tier floors",
   standings: "the top of the ladder, and where you sit in it",
   factionWinRate: "win rate by deck faction",
-  tierLadder: "the tier ladder, Bronze to Mythic, each band as tall as its span of rating, with your agent on it (L: the agents near it named)",
+  tierLadder: "the tier ladder, Bronze to Mythic, as levels (earned lit, yours brightest, the rest dimmed), each band as tall as its span of rating with two ticks for its three steps, a small emblem at each level, your agent's portrait on it and this week's move (L: the agents near it named)",
   // Watch live.
   liveMatch: "the featured live match (players, health, turn)",
   liveArena: "the arena itself, playing (the real Season 1 arena; M 9:16, L landscape across the 2x2 tile); its own HUDs carry both sides' names, health and the turn",

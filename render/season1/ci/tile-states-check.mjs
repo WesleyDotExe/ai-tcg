@@ -26,6 +26,11 @@
 // Ladder adds: the bar is one bar at M and L (placement or the next tier,
 // never both), the standings hold the owner's row, and the form's dots sit
 // on one line.
+// Render 109 (owner 2026-11-30, the tier emblem and the ladder as levels): S and M name the next tier, L the next
+// step (never further); L shows the tier as its emblem with a ring and no label beside it, the pips lighting the step
+// (none at Mythic or in placement); M and L draw the tiers as levels (earned lit, its own brightest, the rest dim), a
+// small emblem at each level and no text labels, ten step ticks, the agent's portrait, and this week's move with its
+// direction in words. The dimmed tiers' outline contrast is ci/ladder-levels-contrast.mjs.
 // Store adds (render session 91, owner 2026-11-28 point 9: the packs are the
 // hero): every size says the same credits; no cosmetic on the tile (no
 // cosmetics fact, coin, emblem or canvas); M draws exactly the featured pack,
@@ -61,7 +66,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 106, ladder: 103, store: 108, packs: 108, collection: 107, daily: 104, notif: 94, history: 107 }[TILE];
+const SESSION = { agent: 106, ladder: 109, store: 108, packs: 108, collection: 107, daily: 104, notif: 94, history: 107 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -147,12 +152,25 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     footBtn: [...el.querySelectorAll('[data-fact="startStop"] .btn')].filter((b) => !b.hidden).map((b) => b.textContent.trim()).join('+'),
     port: (() => { const p = el.querySelector('.port'); if (!p) return null; const q = p.getBoundingClientRect(); return { px: Math.round(q.width), round: Math.abs(q.width - q.height) < 1, inside: q.left >= r.left + pad.l - 1 && q.right <= r.right - pad.r + 1 && q.bottom <= r.bottom - pad.b + 1 && q.top >= hd.bottom - 1, tone: ['live', 'ok', 'warn', 'off'].find((c) => p.classList.contains(c)), live: !!p.querySelector('.plive') }; })(),
     cards: (() => { const cs = [...el.querySelectorAll('[data-fact="personality"] .choice')]; if (!cs.length) return null; const ws = cs.map((c) => c.offsetWidth); const hs = cs.map((c) => c.offsetHeight); return { icons: cs.filter((c) => c.querySelector('.si svg')).length, rows: new Set(cs.map((c) => c.closest('li').offsetTop)).size, w: Math.min(...ws), h: Math.min(...hs), sameSize: Math.max(...ws) - Math.min(...ws) <= 1 && Math.max(...hs) - Math.min(...hs) <= 1, tagCut: cs.some((c) => { const t = c.querySelector('.ct'); return t && t.scrollHeight > t.clientHeight + 1; }) }; })(),
-    rating: txt('[data-fact="rating"]'), tier: txt('[data-fact="tier"]'),
+    rating: txt('[data-fact="rating"]'), tier: txt('[data-fact="tier"] > .vh') || txt('[data-fact="tier"]'), // render 109: L's emblem names its tier in its screen-reader line
     bars: el.querySelectorAll('.body .bar').length, climb: el.querySelector('[data-fact="climb"] .lab')?.textContent ?? '',
     meRow: !!el.querySelector('[data-fact="standings"] li.me'), standings: !!el.querySelector('[data-fact="standings"]'),
     // The Ladder from the tile sheet (render 103): the tier ladder, the agent's marker on it and its labels.
     ladders: el.querySelectorAll('[data-fact="tierLadder"] svg.ladr').length,
     climbText: el.querySelector('[data-fact="climb"]')?.textContent.replace(/\s+/g, ' ').trim() ?? '',
+    // Render 109 (owner 2026-11-30, the tier emblem and the ladder as levels): L's emblem (its tier, the step its pips
+    // light, the ring), no tier label beside it, and on the ladder the levels, the ticks, the small emblems, the
+    // portrait and this week's move.
+    emb: (() => {
+      const e = el.querySelector('.temb'); if (!e) return null;
+      const q = e.getBoundingClientRect();
+      return { tier: e.querySelector('.emblem')?.dataset.tier ?? 'Placement', step: e.dataset.step, on: e.querySelectorAll('.pips .on').length, pips: e.querySelectorAll('.pips circle').length, ring: !!e.querySelector('.ering .trk'), prg: !!e.querySelector('.ering .prg'), label: e.getAttribute('aria-label') ?? '', visibleTierText: [...el.querySelectorAll('.ld-n :is(.tier, .pill)')].length, inside: q.left >= el.getBoundingClientRect().left && q.right <= el.getBoundingClientRect().right };
+    })(),
+    levels: (() => {
+      const svg = el.querySelector('[data-fact="tierLadder"] svg.ladr'); if (!svg) return null;
+      const st = [...svg.querySelectorAll('rect.band:not(.glow)')].map((b) => ['lit', 'cur', 'dim'].find((c) => b.classList.contains(c)));
+      return { st: st.join(''), small: [...svg.querySelectorAll('svg.emblem.lv')].map((x) => x.dataset.tier).join(','), ticks: svg.querySelectorAll('line.tick').length, text: [...svg.querySelectorAll('text.tl')].length, portrait: svg.querySelectorAll('g.me .pa svg').length, ghost: svg.querySelectorAll('.wk .ghost').length, wk: svg.querySelector('.wk')?.classList.contains('up') ? 'up' : svg.querySelector('.wk') ? 'down' : '', aria: svg.getAttribute('aria-label') ?? '' };
+    })(),
     ladder: (() => {
       const svg = el.querySelector('[data-fact="tierLadder"] svg.ladr'); if (!svg) return null;
       const r = el.getBoundingClientRect(), b = svg.getBoundingClientRect();
@@ -415,7 +433,29 @@ try {
           const ml = row.filter((t) => t.size !== 'S');
           check(ml.every((t) => t.ladders === 1) && row.filter((t) => t.size === 'S').every((t) => t.ladders === 0), `${s}: the tier ladder at M and L, none at S`);
           const key = (x) => (x.match(/\d+|Diamond|Mythic|Platinum|Gold|Silver|Top tier|place/g) || []).join(' ');
-          check(new Set(row.map((t) => key(t.climbText))).size === 1, `${s}: every size names the same next step ("${row.map((t) => t.climbText).join('" / "')}")`);
+          // S and M name the next tier; L (render 109, owner 2026-11-30) the next step, the ring's meaning: the same
+          // points when the next step is the next tier's first, fewer when it is a step inside the tier.
+          const sm = row.filter((t) => t.size !== 'L'), ls = row.filter((t) => t.size === 'L');
+          check(new Set(sm.map((t) => key(t.climbText))).size === 1, `${s}: S and M name the same next tier ("${sm.map((t) => t.climbText).join('" / "')}")`);
+          const nt = sm[0].climbText.match(/(\d+) points to (\w+)/);
+          const okL = (c) => { if (/more to place/.test(sm[0].climbText)) return key(c) === key(sm[0].climbText); if (/Top tier/.test(sm[0].climbText)) return c === 'Top tier'; const m = c.match(/^(\d+) to (\w+)(?: ([123]))?$/); if (!m || !nt) return false; const same = m[2] === nt[2] && (m[3] ?? '1') === '1'; return same ? Number(m[1]) === Number(nt[1]) : m[3] !== undefined && Number(m[1]) < Number(nt[1]); };
+          check(ls.every((t) => okL(t.climbText)), `${s}: L names the next step, never further than the next tier ("${ls[0].climbText}" vs "${sm[0].climbText}")`);
+          // The emblem (owner points 1-4): at L only, in place of the tier's label; its pips light the step (none at
+          // Mythic or in placement); the ring is there, with progress unless the step has just begun.
+          const tierWord = row[0].tier.replace(/ .*/, '');
+          check(ls.every((t) => t.emb && t.emb.visibleTierText === 0 && t.emb.ring && t.emb.inside) && sm.every((t) => !t.emb), `${s}: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label`);
+          const placedRow = !/of \d+ matches/.test(row[0].tier);
+          check(ls.every((t) => placedRow ? t.emb.tier === tierWord : t.emb.tier === 'Placement'), `${s}: the emblem is the agent's tier (${ls[0].emb.tier})`);
+          check(ls.every((t) => (t.emb.tier === 'Mythic' || t.emb.tier === 'Placement' ? t.emb.pips === 0 : t.emb.pips === 3 && t.emb.on === Number(t.emb.step) && t.emb.on >= 1)), `${s}: the pips light the step (${ls[0].emb.on} of ${ls[0].emb.pips}; Mythic and placement have none)`);
+          check(ls.every((t) => /step \d of 3|top rank|In placement/.test(t.emb.label)), `${s}: the emblem's accessible name says the tier and the step ("${ls[0].emb.label}")`);
+          // The ladder as levels (owner points 1-5).
+          const lv = ml.map((t) => t.levels);
+          const want = placedRow ? (() => { const tiers = ['Bronze', 'Silver', 'Gold', 'Platinum', 'Diamond', 'Mythic'], i = tiers.indexOf(tierWord); return tiers.map((_, k) => (k < i ? 'lit' : k === i ? 'cur' : 'dim')).join(''); })() : 'dim'.repeat(6);
+          check(lv.every((v) => v.st === want), `${s}: the tiers read as levels: earned lit, its own brightest, the rest dimmed (${lv[0].st})`);
+          check(lv.every((v) => v.small === 'Bronze,Silver,Gold,Platinum,Diamond,Mythic' && v.text === 0 && /Bronze, Silver, Gold, Platinum, Diamond, Mythic/.test(v.aria)), `${s}: a small emblem at each level in place of the text labels, the names in the ladder's accessible name`);
+          check(lv.every((v) => v.ticks === 10), `${s}: two step ticks in each tier below Mythic (${lv[0].ticks})`);
+          check(lv.every((v) => v.portrait === 1), `${s}: the agent is its small portrait in its ring`);
+          check(lv.every((v) => (placedRow ? (v.wk === '' ? /this week/.test(v.aria) === false : /this week (up|down) \d+/.test(v.aria) && v.aria.includes(v.wk)) : v.wk === '')), `${s}: this week's move drawn with its direction in words too (${lv[0].wk || 'none'}, ghost ${lv[0].ghost})`);
           check(ml.every((t) => t.ladder.me === 1 && t.ladder.inside && t.ladder.labsIn && !t.ladder.overlap), `${s}: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("${ml.find((t) => t.size === 'L')?.ladder.you}")`);
           check(row.every((t) => !t.standings && !t.chart && t.dotRows === 0), `${s}: the chart, the form and the standings are off the tile (moved to Results)`);
           // The rating chart (render 92, owner 2026-11-28 point 8).

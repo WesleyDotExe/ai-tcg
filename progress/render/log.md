@@ -7554,3 +7554,46 @@ back packs 2-5 px past the tile; "Get packs in the Store" wrapped at a 191 px S;
 evidence folders (restored, re-run into this session's). Blocked: nothing. Next: the Ladder's tier emblem and the
 ladder as levels.
 
+
+## 2026-12-01 — Render session 109: the Ladder's tier emblem, three steps a tier and the ladder as levels (owner 2026-11-30)
+
+Lane: render. The owner's 2026-11-22 point 7 still holds: every scheduled session is render-lane. The last merged PR,
+#218, was "Render:", and no PR was open. Started from origin/main at a3d4e76, which contains #218. owner-feedback.md:
+- the two 2026-11-30 Ladder entries are built here;
+- render 108's calls 2 and 3 are kept;
+- the 2026-12-01 order is followed (109 the Ladder, 110 the music tool spec);
+- items 1 and 4 of that entry (Store L's band, no pack info on Packs) wait for the next session that touches the
+  Store or Packs, as it says.
+
+Built (`render/season1/`):
+- `src/tierEmblem.ts` (new): the six emblems, each its own silhouette, the steps (`tierBands`, `stepTicks`,
+  `tierStepOf`, `stepWords`) and L's badge with its ring and pips (`emblemBadge`, `EMBLEM_CSS`).
+- `src/tileSheet.ts`:
+  - `ladderSvg` rewritten as levels: lit / current / dim, rungs, ticks, small emblems in place of the labels,
+    `ladderPortrait`, the week's ghost and arrow, long names shortened;
+  - `ladderBody` L: the emblem in place of the tier label and the Next line;
+  - `LADDER_CSS`.
+- `src/homeSpec.ts`, `HOME_TILES.md`: the facts' words.
+- `ci/tile-states-check.mjs` ladder, at session 109: S and M name the next tier, L the next step (never further); the
+  emblem, its pips and ring, and no label at L; the levels, the ticks, the small emblems, the portrait and the week's
+  move. The tier is read from the emblem's screen-reader line.
+- `ci/ladder-levels-contrast.mjs` (new): the dimmed tiers' outline against the glass, from the pixels.
+- `test/tierEmblem.test.ts` (new, 10 tests).
+
+Ran it:
+- render suite 1337 of 1337, typecheck clean;
+- ladder states 172 PASS (was 82); levels contrast 2 PASS (lowest 3.48:1 light, 7.66:1 dark);
+- grid 182 PASS, 0 FAIL;
+- agent 156, store 116, packs 94, showcase 146, daily 64, notif 58, history 59;
+- tile sheet 37, play style 21, play time 17, Watch live 24;
+- the design review before and after (`progress/render/evidence/season1-step-c-s109/review.md`).
+
+What didn't work first time:
+- my `.emb` class collided with the sealed pack's set-symbol `.emb` and pushed the tile sheet's Packs M 9 px past its
+  box (renamed `.temb`);
+- the dimmed outline at 70% was about 2.4:1 in light (now opaque, 3.48:1 measured);
+- a short week's move hid its arrowhead under the portrait;
+- the levels measure first sampled antialiased stroke in a 3 px rung gap (it now samples the glass beside the rail,
+  at 2x).
+
+Blocked: nothing. Next: render 110, the music tool spec, design only, for the owner's approval before 10 Dec.
