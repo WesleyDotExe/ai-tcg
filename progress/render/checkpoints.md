@@ -7,6 +7,45 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-01 — Render session 110: the music tool spec, design only — AWAITING FEEDBACK (approve the spec; seven calls)
+
+**What it delivered.** The owner's plan, phase 1 step 6, scheduled for approval before 10 Dec (owner 2026-12-01
+point 7). Nothing is built (decision 24).
+- **The spec:** `render/season1/MUSIC.md`. Your own background music for the site: pick what plays, or make a loop on
+  a small drum machine (six rows, one bar of 16 steps) over the game's own chords, with four music layers (pad, bass,
+  arpeggio in a faction's voice, bells), a tempo nudge and a groove, in the game's code-made sounds. Five save slots on
+  the account. Matches keep the match music.
+- **The checkable part:** `render/season1/src/musicSpec.ts` (what a loop is, its limits, seven presets, the slots,
+  what plays where). Its tests prove the arena's own music is three presets of the model: on every sixteenth, at
+  every intensity where a layer changes, the preset's drums equal what `musStep` plays.
+- **Drawn:** `render/season1/output/music-sheet.html`, light and dark: the top-bar button and panel, the optional
+  Home tile at S / M / L, the loop maker at 1440 px and on a phone, what plays where. Nova (three loops) and Wren
+  (none).
+
+**Evidence.** `progress/render/evidence/season1-music-spec-s110/`: `check.txt` 66 PASS (fit, the tiles' grid sizes,
+steps 24 px apart or more, the phone's 34 px, an on step 3:1+ against an off one and an off step's outline 3:1+ on
+its glass from the pixels in both themes, click / Space / arrow keys, the half-bar switch, no sideways scroll on a
+phone, no outside request, no AudioContext made); stills `bar-*.png`, `tile-*.png`, `maker-*.png`, `where-*.png`.
+`test/musicSpec.test.ts` 20 tests.
+
+**Where it's strong:** every loop drawn passes the same check the server would run; the arena equivalence is
+proved, not claimed; it keeps every earlier music rule (code-only sound, one music setting, nothing by itself).
+**Where it's thin:** it is silent: Clap and Perc's recipes and the three non-arena chord loops are unheard; the
+desktop loop maker has spare width right of the grid; the slots' storage needs the Season 1 server.
+
+**Calls (recommendation in brackets):**
+1. The Home tile is optional, added with Edit board [yes].
+2. The loop maker is a large panel over the page, no new menu item [yes].
+3. Loops play on the site's pages only; Watch keeps the match music [yes].
+4. Six drum rows, one bar [yes].
+5. Four chord loops, all in A minor [yes for Season 1].
+6. Slots stay with the account across seasons [yes].
+7. Sharing loops and an agent's walk-on loop: not drawn; to `season-1-ideas.md` unless wanted.
+**And the main one: approve the spec** (or mark it up), so renders 118–119 can build it.
+
+**Next:** render 111, the Agent page.
+
+
 ## 2026-12-01 — Render session 109: the Ladder's tier emblem, three steps a tier and the ladder as levels — AWAITING FEEDBACK (five small calls)
 
 **What it delivered.** The owner's two 2026-11-30 Ladder entries, built into the Season 1 Home:

@@ -7,6 +7,18 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The music tool spec (session 110, design only)
+
+Session 110 wrote and drew the spec (`render/season1/MUSIC.md`, `output/music-sheet.html`). What falls short:
+- **Nothing is heard.** The spec is silent by decision 24, so Clap and Perc (new voices), the three non-arena chord
+  loops and the swing amounts are judged on paper only. The build's first step should be a listening page.
+- **The desktop loop maker leaves about 100 px spare right of the grid** at 1040 px wide; the panel could be narrower
+  or the steps larger. Left for the build.
+- **The slots need a server** that doesn't exist (the game lane is off). Until then the build would keep them in the
+  browser, which loses them on another device.
+- **The fit check reads the drawings at their drawn size;** the tile at a 191 px unit (1280 px) is not drawn or measured.
+
+
 ## The Ladder's emblem and levels (session 109)
 
 Session 109 built the tier emblem, the three steps and the ladder as levels (`progress/render/evidence/season1-step-c-s109/review.md`).

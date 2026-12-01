@@ -5,6 +5,13 @@ separate from the shared `progress/notes-for-owner.md`).
 
 ---
 
+## 2026-12-01 — Render session 110: waiting on owner
+
+1. **Approve the music tool spec (before 10 Dec), or mark it up.** `render/season1/MUSIC.md`, drawn in
+   `render/season1/output/music-sheet.html`. Seven small calls in the render checkpoint, session 110. Renders 118–119
+   build it only once approved.
+
+
 ## 2026-11-30 — Render session 106: waiting on owner
 
 1. **Season 1 play time, after the day's rewards are done:** may an owner still start a 15 / 30 / 60 min session that

@@ -5797,3 +5797,15 @@ Ran it:
 What didn't work first time: a CSS class collision with the sealed pack (renamed); the dimmed outline at 2.4:1 (made
 opaque); a short week's move hid its arrowhead. Five calls at the render checkpoint. Blocked: nothing. Next: render
 110, the music tool spec.
+
+**2026-12-01 — Render session 110 (render lane: the owner's 2026-11-22 point 7; the last merged PR, #219, was a render
+slice).** The music tool spec, design only, for the owner's approval before 10 Dec (owner 2026-12-01 point 7):
+- `render/season1/MUSIC.md`: a drum machine (six rows, one bar) over four chord loops with four layers, tempo and
+  groove, in the game's code-made sounds; five save slots; loops play on the site's pages, Watch keeps the match
+  music; the top-bar button, its panel, an optional tile at S / M / L, the loop maker. Seven calls.
+- `render/season1/src/musicSpec.ts`: the model, with a proof that the arena's music is three presets of it.
+- `render/season1/output/music-sheet.html`: the spec drawn, light and dark, for Nova and Wren.
+
+Ran it: spec tests 20 of 20; the sheet's browser check 66 PASS after fixing what it caught (L's steps 23.6 px apart,
+a faint off-step outline, a phone scrolling sideways, the half-bar switch). Nothing built or heard. Blocked: the build
+waits on the owner's approval. Next: render 111, the Agent page.
