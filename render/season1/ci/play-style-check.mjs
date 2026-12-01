@@ -97,7 +97,7 @@ try {
   await page.click('#ps-ok');
   p = await panel(page);
   check(/Tempo from its next match/.test(p.saved) && !p.confirm && p.now.join() === 'tempo', `confirmed: "${p.saved}"`);
-  await page.click('#playstyle .btn[data-go="home"]');
+  await page.click('.topnav .nav[data-go="home"]');
   await page.waitForTimeout(100);
   t = await tileState(page);
   check(t.on.join() === 'tempo' && t.marked && t.name === 'Tempo', `back on Home, L marks Tempo current (${JSON.stringify(t)})`);
@@ -121,7 +121,7 @@ try {
   check(p.pressed.join() === 'tempo' && !p.confirm, `after Keep, Tempo is still the one (${p.pressed})`);
 
   say('\n=== a tap on the current style says so ===');
-  await page.click('#playstyle .btn[data-go="home"]');
+  await page.click('.topnav .nav[data-go="home"]');
   await board(page, 'L');
   await page.click(`${AGENT} .choice[data-style="tempo"]`);
   await page.waitForTimeout(100);
@@ -129,7 +129,7 @@ try {
   check(p && p.hash === '#/agent' && !p.confirm && /Tempo is its play style now/.test(p.text), 'the current style opens My agent: "Tempo is its play style now", nothing to confirm');
 
   say('\n=== the keyboard ===');
-  await page.click('#playstyle .btn[data-go="home"]');
+  await page.click('.topnav .nav[data-go="home"]');
   await board(page, 'recommended');
   // Real keys from the tile's own "?" button, as a keyboard user gets there.
   await page.focus(`${AGENT} .qb`);
@@ -146,7 +146,7 @@ try {
   check(await page.evaluate(() => document.activeElement?.closest('#playstyle') !== null), 'focus stays in the Play style section after the pick');
 
   say('\n=== the other owner, and dark ===');
-  await page.click('#playstyle .btn[data-go="home"]');
+  await page.click('.topnav .nav[data-go="home"]');
   await page.click('#m-owner button[data-owner="wren"]');
   await page.waitForTimeout(100);
   t = await tileState(page);

@@ -5,6 +5,15 @@ separate from the shared `progress/notes-for-owner.md`).
 
 ---
 
+## 2026-12-01 — Render session 111: waiting on owner
+
+1. **Five small calls on the new Agent page** (render checkpoint, session 111). The one that needs the game lane:
+   **connecting another agent has no request in the owner API** (Season 0 connects an agent only at setup and sign-up,
+   in the store). The page draws Connect and asks; a Season 1 server needs something like
+   `PUT /api/play/connected-agent { agentId }` (refused during a live match, or switching after it).
+2. **The music spec is approved (thank you):** renders 118–119 build it, starting with the listening page.
+
+
 ## 2026-12-01 — Render session 110: waiting on owner
 
 1. **Approve the music tool spec (before 10 Dec), or mark it up.** `render/season1/MUSIC.md`, drawn in

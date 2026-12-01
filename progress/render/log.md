@@ -7636,3 +7636,36 @@ What didn't work first time (the check caught all of it):
   outline marks the beat).
 
 Blocked: nothing; waiting on the owner's approval of the spec. Next: render 111, the Agent page.
+
+## 2026-12-01 — Render session 111: the Agent page (owner 2026-12-01 point 7)
+
+Lane: render (the owner's 2026-11-22 point 7: every scheduled session is a render session; the last merged PR, #220,
+was "Render:"; no PR open). Started from origin/main at a66f529, which contains #220. owner-feedback.md: the music
+spec is approved (2026-12-01): renders 118–119 build it, a listening page first; marked READ. The Ladder entry waits
+for render 112, as planned.
+
+Built (`render/season1/`):
+- `src/agentPage.ts` (new): the view (`agentPageView`, `deckView`, `reasonWords`), the page's HTML, CSS and its one
+  generic confirm script. Five sections: the agent (hero), Play time, Play style (the existing panels), Deck (who
+  picks it, the deck it plays with its curve, types and list from `CARD_REGISTRY`, the rebuild and its reasons, the
+  faction lock from `lockable`), Your agents (connect, add).
+- `src/homePage.ts`: the Agent route draws the page (no stub); a style tapped on the tile lands on its section with
+  the focus on it; the panel's "Back to Home" dropped on the full page.
+- `src/tileSheet.ts`: the agent tile's pill and play-time select styles shared with the page (`.ap`).
+- `ci/agent-page-check.mjs` (new); `ci/play-style-check.mjs` goes back by the menu instead of the removed button.
+- `test/agentPage.test.ts` (new, 12 tests).
+
+Ran it:
+- agent page 113 PASS (`progress/render/evidence/season1-agent-page-s111/`, with `review.md`, nine findings fixed);
+- Home grid 182 PASS, agent states 156, play style 21, play time 17 (each in an `-s111` folder);
+- render suite 1369 of 1369, typecheck clean.
+
+What didn't work first time:
+- the cost curve's numbers floated at the top of the plot, far from short bars;
+- a buildable faction read "40 of 20 cards: enough";
+- a style tapped on the Home tile opened the page with its confirm off screen (the play style check caught it);
+- the contrast measure read 2.68:1 on the dark phone: an element shot taller than the window made the capture resize
+  it and the page redraw, dropping the transparent-text class; measured now with the window as tall as the page;
+- two old checks wrote into session 90's and 106's evidence folders by default; restored, re-run into `-s111`.
+
+Blocked: nothing (Connect waits on a game-lane request, noted). Next: render 112, the hardening pass.
