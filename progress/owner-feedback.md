@@ -5674,3 +5674,14 @@ Render 113:
 5. **Keep: Replay opens on Watch** (the arena replaying the match, built in render 115); **Log opens the plain-text log.**
 6. **Keep: the free pack on Results links to Home** ("Claim it on Home"); the claim keeps its one home on Earned today.
 7. **Tidy-up for a hardening pass:** on the Results page at 1440 px, "Form and stats" is shorter than "The ladder" beside it and leaves a gap under it; even the pair up (nothing added).
+
+---
+
+## 2026-12-02 — Owner: render session 114's five calls (the Cards & Store page; the odds table): all as recommended
+
+Evidence: `progress/render/evidence/season1-cards-page-s114/` (stills, `check.txt`, `review.md`, `odds-*.jpg`); the calls in `progress/render/checkpoints.md` (render session 114).
+1. **Keep: the odds table's chances are "at least one in a pack" with the guarantees running as in play, and the guarantees are not named.** (This answers the 2026-12-01 entry's open question, point 5: the guarantees stay out of the table.)
+2. **Keep: "Every pack" and percentages down to 10%, then "1 in N packs"** rounded to two figures.
+3. **Keep for now: a Pin under every held card in the Set tab only** (not on a Secret, Glitch or Gold version), up to six.
+4. **Decision: build the card viewer** (each card's copies, salvage and crafting, with Season 0's viewer as the model) **in the final hardening and summary pass after renders 118–119.** It is the Cards & Store page's own promise, not a new feature.
+5. **Keep: "Your last openings" shows three packs.**
