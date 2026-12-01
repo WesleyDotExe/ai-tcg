@@ -7,6 +7,19 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The hardening pass (session 112): Ladder L's caption and space, the Agent page's icons and width
+
+Session 112 ran Part A on the Home, the opening and the Agent page and built the owner's queued changes
+(`progress/render/evidence/season1-hardening-s112/review.md`). What falls short:
+- **Ladder L at a 191 px unit (1280 px) letterboxes its ladder:** the drawing keeps its proportions, so with the
+  emblem side held at 168 px the ladder is shorter than its column there (`close-L-new-191-light.png`).
+- **The ladder's levels are capped at 372 px tall** (the drawing's own height), so at a 231 px unit a band of glass sits
+  under Bronze, beside the button (`close-L-placed-231-light.png`). The cap keeps the levels from stretching; a taller drawing at larger units would close it.
+- **The Agent page's faction lock lays out 4 + 1 at 1440 px** now the page is wider (Null alone on a second row).
+- **The emblem's size now follows the column's height** (container query units): any browser without them falls back
+  to half the unit, as before (no break, just the old empty band).
+- **Part B (the NN/g walk)** was not run in this pass, as the checklist says (it is for render 116's checkpoint).
+
 ## The Agent page (session 111)
 
 Session 111 built the page (`render/season1/src/agentPage.ts`, `progress/render/evidence/season1-agent-page-s111/`).

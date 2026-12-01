@@ -66,7 +66,7 @@ import { contrast, NOTEXT_CSS } from './contrast.mjs';
 const here = dirname(fileURLToPath(import.meta.url));
 const season1 = resolve(here, '..');
 const TILE = process.argv[2] ?? 'agent';
-const SESSION = { agent: 106, ladder: 109, store: 108, packs: 108, collection: 107, daily: 104, notif: 94, history: 107 }[TILE];
+const SESSION = { agent: 106, ladder: 112, store: 108, packs: 108, collection: 107, daily: 104, notif: 94, history: 107 }[TILE];
 if (!SESSION) throw new Error(`no states sheet for "${TILE}" (agent, ladder, store, packs, collection, daily, notif or history)`);
 const OUT = resolve(process.argv[3] ?? join(season1, '..', '..', 'progress', 'render', 'evidence', `season1-${TILE}-tile-s${SESSION}`));
 mkdirSync(OUT, { recursive: true });
@@ -164,7 +164,13 @@ const measure = () => [...document.querySelectorAll('.case')].flatMap((sec) => [
     emb: (() => {
       const e = el.querySelector('.temb'); if (!e) return null;
       const q = e.getBoundingClientRect();
-      return { tier: e.querySelector('.emblem')?.dataset.tier ?? 'Placement', step: e.dataset.step, on: e.querySelectorAll('.pips .on').length, pips: e.querySelectorAll('.pips circle').length, ring: !!e.querySelector('.ering .trk'), prg: !!e.querySelector('.ering .prg'), label: e.getAttribute('aria-label') ?? '', visibleTierText: [...el.querySelectorAll('.ld-n :is(.tier, .pill)')].length, inside: q.left >= el.getBoundingClientRect().left && q.right <= el.getBoundingClientRect().right };
+      return { tier: e.querySelector('.emblem')?.dataset.tier ?? 'Placement', step: e.dataset.step, on: e.querySelectorAll('.pips .on').length, pips: e.querySelectorAll('.pips circle').length, ring: !!e.querySelector('.ering .trk'), prg: !!e.querySelector('.ering .prg'), label: e.getAttribute('aria-label') ?? '', visibleTierText: [...el.querySelectorAll('.ld-n :is(.tier, .pill)')].length, inside: q.left >= el.getBoundingClientRect().left && q.right <= el.getBoundingClientRect().right,
+        // Render 112 (owner 2026-12-01, call 1 changed): the caption under the emblem, and L using its space: the
+        // ladder's share of the body's width and the largest run of empty glass between the emblem side's parts.
+        cap: el.querySelector('.ld-emb .tcap')?.textContent.trim() ?? '', placing: e.classList.contains('placing'), title: e.getAttribute('title') ?? '',
+        ladShare: (() => { const s = el.querySelector('.ld-svg.v'), bd = el.querySelector('.ld-l'); return s && bd ? Math.round((s.getBoundingClientRect().width / bd.getBoundingClientRect().width) * 100) : 0; })(),
+        level: Math.round(el.querySelector('.ld-svg.v rect.band:not(.glow)')?.getBoundingClientRect().width ?? 0),
+        maxGap: (() => { const kids = [...el.querySelectorAll('.ld-l > .ld-n > *')].map((k) => k.getBoundingClientRect()).filter((k) => k.height > 0); let g = 0; for (let i = 1; i < kids.length; i++) g = Math.max(g, kids[i].top - kids[i - 1].bottom); return Math.round(g); })() };
     })(),
     levels: (() => {
       const svg = el.querySelector('[data-fact="tierLadder"] svg.ladr'); if (!svg) return null;
@@ -447,6 +453,8 @@ try {
           const placedRow = !/of \d+ matches/.test(row[0].tier);
           check(ls.every((t) => placedRow ? t.emb.tier === tierWord : t.emb.tier === 'Placement'), `${s}: the emblem is the agent's tier (${ls[0].emb.tier})`);
           check(ls.every((t) => (t.emb.tier === 'Mythic' || t.emb.tier === 'Placement' ? t.emb.pips === 0 : t.emb.pips === 3 && t.emb.on === Number(t.emb.step) && t.emb.on >= 1)), `${s}: the pips light the step (${ls[0].emb.on} of ${ls[0].emb.pips}; Mythic and placement have none)`);
+          check(ls.every((t) => (t.emb.placing ? t.emb.cap === '' : t.emb.cap === (t.emb.tier === 'Mythic' ? 'Mythic' : `${t.emb.tier} ${t.emb.step}`) && t.emb.cap === t.emb.title)), `${s}: L's caption under the emblem names the tier and step ("${ls[0].emb.cap || 'none in placement'}")`);
+          check(ls.every((t) => t.emb.ladShare >= 50 && t.emb.level >= 32 && t.emb.maxGap <= 64), `${s}: L uses its space: the ladder ${ls.map((t) => t.emb.ladShare).join('/')}% of the width (50+, was a thin column), its levels ${ls.map((t) => t.emb.level).join('/')} px broad (32+; main 18-20), the emblem side's largest empty run ${ls.map((t) => t.emb.maxGap).join('/')} px (64 or less)`);
           check(ls.every((t) => /step \d of 3|top rank|In placement/.test(t.emb.label)), `${s}: the emblem's accessible name says the tier and the step ("${ls[0].emb.label}")`);
           // The ladder as levels (owner points 1-5).
           const lv = ml.map((t) => t.levels);

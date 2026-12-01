@@ -1,4 +1,6 @@
 // The Agent page's browser check (render session 111; the owner's 2026-12-01 order, point 7).
+// Render 112 (owner 2026-12-01 tidy-ups 6 and 7): the play style cards carry My agent L's icons; the page spans the
+// Home's width at 1280, 1440 and 1920 px.
 // Loads render/season1/output/home.html#/agent in headless Chromium for Nova (weeks in, playing, two agents, two
 // decks) and Wren (just signed up, no deck yet), light and dark, at 1440 px and a phone (390 px), and checks:
 //   - the page draws with no script error and no sideways scroll;
@@ -15,7 +17,7 @@
 //
 //   node render/season1/ci/agent-page-check.mjs progress/render/evidence/season1-agent-page-s111
 
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { NOTEXT_CSS } from './contrast.mjs';
@@ -89,6 +91,28 @@ async function textContrast(page) {
 }
 
 const shots = [];
+// My agent L's play style icons, read from its states sheet (the tile's own markup), by style.
+const TILE_ICONS = (() => {
+  const html = readFileSync(join(season1, 'output', 'agent-states.html'), 'utf8');
+  const out = {};
+  for (const m of html.matchAll(/data-style="(\w+)"[^>]*>\s*<span class="si"><svg[^>]*>(.*?)<\/svg>/g)) out[m[1]] ??= m[2];
+  return out;
+})();
+ok(Object.keys(TILE_ICONS).length === 6, `My agent L's six play style icons read from its states sheet (${Object.keys(TILE_ICONS).join(', ')})`);
+
+// Render 112 (owner 2026-12-01 tidy-up 7): the page uses the Home's width (no empty strip on the right).
+for (const w of [1280, 1440, 1920]) {
+  const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+  await page.goto(`${PAGE}?owner=nova&theme=light#/`);
+  await page.waitForTimeout(300);
+  const g = await page.evaluate(() => { const r = document.querySelector('.ugrid').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; });
+  await page.evaluate(() => { location.hash = '#/agent'; });
+  await page.waitForTimeout(300);
+  const a = await page.evaluate(() => { const r = document.querySelector('.ap').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; });
+  ok(Math.abs(a[0] - g[0]) <= 1 && Math.abs(a[1] - g[1]) <= 1, `${w} px: the Agent page spans the Home's width (page ${a[0]}-${a[1]}, Home's grid ${g[0]}-${g[1]})`);
+  await page.close();
+}
+
 for (const owner of ['nova', 'wren']) {
   for (const theme of ['light', 'dark']) {
     for (const [w, h, dev] of [[1440, 900, 'desktop'], [390, 844, 'phone']]) {
@@ -103,7 +127,9 @@ for (const owner of ['nova', 'wren']) {
       const sw = await page.evaluate(() => document.documentElement.scrollWidth);
       ok(sw <= w, `${tag}: no sideways scroll (${sw} px in ${w})`);
 
-      const f = await page.evaluate(() => {
+      const f = await page.evaluate((TILE) => {
+        // The tile's icons through the same serializer as the page's (self-closing tags come back as pairs).
+        const norm = (m) => { const g = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); g.innerHTML = m; return g.innerHTML; };
         const D = JSON.parse(document.getElementById('data').textContent);
         const o = D.owners[new URLSearchParams(location.search).get('owner')];
         const vis = (e) => e && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
@@ -119,10 +145,13 @@ for (const owner of ['nova', 'wren']) {
           lock: [...document.querySelectorAll('.lk .opt')].map((b) => ({ t: b.querySelector('b').textContent, short: b.classList.contains('short'), mark: !!b.querySelector('.warnmark'), word: /short/.test(b.textContent), pressed: b.getAttribute('aria-pressed') })),
           agents: [...document.querySelectorAll('.agrow')].map((r) => ({ on: r.classList.contains('on'), btn: !!r.querySelector('.btn') })),
           time: !!document.getElementById('playtime'), style: !!document.getElementById('playstyle'),
+          // Render 112 (owner 2026-12-01 tidy-up 6): each play style card's icon, by its style.
+          icons: Object.fromEntries([...document.querySelectorAll('#playstyle .opt[data-pick]')].map((b) => [b.dataset.pick, b.querySelector('.si svg')?.innerHTML ?? ''])),
+          tileIcons: Object.fromEntries(Object.entries(TILE).map(([k, v]) => [k, norm(v)])),
           small: [...document.querySelectorAll('.ap button, .ap a, .ap summary, .ap select')].filter(vis).map((e) => { const r = e.getBoundingClientRect(); return { t: (e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 30), w: r.width, h: r.height }; }).filter((r) => r.w < 24 || r.h < 24),
           api: o.extra ? null : null,
         };
-      });
+      }, TILE_ICONS);
       const want = await page.evaluate(() => {
         const o = JSON.parse(document.getElementById('data').textContent).owners[new URLSearchParams(location.search).get('owner')];
         return { agent: o.extra.agent?.name ?? 'No agent yet' };
@@ -143,6 +172,10 @@ for (const owner of ['nova', 'wren']) {
       ok(f.lock.length === 5 && f.lock[0].t === 'Any faction' && f.lock[0].pressed === 'true', `${tag}: Any faction (pressed, the lock is null) and four factions`);
       ok(f.lock.every((l) => l.short === l.mark && l.short === l.word), `${tag}: every short faction says "short" and carries the ! mark (${f.lock.filter((l) => l.short).map((l) => l.t).join(', ')})`);
       ok(f.time && f.style, `${tag}: the Play time and Play style sections are on the page`);
+      if (Object.keys(f.icons).length) {
+        const same = Object.entries(f.icons).filter(([id, svg]) => svg && svg === f.tileIcons[id]).length;
+        ok(same === 6 && Object.keys(f.icons).length === 6, `${tag}: every play style card carries My agent L's icon for it (${same} of ${Object.keys(f.icons).length} the same as the tile's)`);
+      }
       ok(f.small.length === 0, `${tag}: every control 24 px or more ${f.small.map((s) => `${s.t} ${s.w.toFixed(0)}x${s.h.toFixed(0)}`).join('; ')}`);
 
       // Measured with the window as tall as the page: an element shot taller than the window makes the capture resize

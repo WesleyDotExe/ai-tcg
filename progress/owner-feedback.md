@@ -5619,7 +5619,7 @@ Evidence: `progress/render/evidence/season1-step-c-s108/`, `season1-store-tile-s
 
 ---
 
-## 2026-12-01 — Owner: render session 109's five calls (the tier emblem and the ladder as levels): call 1 changed, 2–5 as recommended; fill Ladder L's empty space
+## 2026-12-01 — Owner: render session 109's five calls (the tier emblem and the ladder as levels): call 1 changed, 2–5 as recommended; fill Ladder L's empty space (HANDLED 2026-12-01, render session 112: 2-5 kept as built, nothing to change. 1: a caption under Ladder L's emblem names the tier and step ("Platinum 3"; "Mythic" at the top; none in placement, where the rating's line already reads "Placement"). 6: Ladder L's tiers are broad glass levels (34-46 px on screen, were 18-20), the names beside them, the emblem side spread top to foot with the emblem growing into the height there is, so the largest empty run there is 14-51 px (main: 95-190 px); nothing added; `render/season1/src/tileSheet.ts`; checked by `ci/tile-states-check.mjs ladder`, `progress/render/evidence/season1-ladder-tile-s112/` 190 PASS with close-ups; the design review in `season1-hardening-s112/review.md`)
 
 Evidence: `progress/render/evidence/season1-ladder-tile-s109/` (the close-ups) and `season1-step-c-s109/review.md`; the calls in `progress/render/checkpoints.md` (render session 109). The owner agreed with the reviewer's take on each.
 1. **Change (call 1): a small caption under the emblem names the tier and step** ("Platinum 3"; "Mythic" at the top). New players haven't learnt the emblems yet; the word beats recalling a shape.
@@ -5649,7 +5649,7 @@ Evidence: `render/season1/MUSIC.md`, `render/season1/src/musicSpec.ts`, `render/
 
 ---
 
-## 2026-12-01 — Owner: render session 111's five calls (the Agent page): as recommended; two tidy-ups
+## 2026-12-01 — Owner: render session 111's five calls (the Agent page): as recommended; two tidy-ups (HANDLED 2026-12-01, render session 112: 1-3 and 5 kept as built, nothing to change; 4 noted, not added (after the owner is back). 6: the Agent page's play style cards carry the same icons as My agent L's (one map, `STYLE_ICON`, drawn by both; the current one filled on both). 7: the page spans the Home's content box (26-1414 px at 1440, was 26-1206), measured against the Home's grid at 1280, 1440 and 1920 px. `render/season1/src/agentPage.ts`, `src/homePage.ts`, `src/tileSheet.ts`; `ci/agent-page-check.mjs`, `progress/render/evidence/season1-agent-page-s112/` 125 PASS)
 
 Evidence: `progress/render/evidence/season1-agent-page-s111/` (stills, `check.txt`, `review.md`); the calls in `progress/render/checkpoints.md` (render session 111).
 1. **Keep (call 1): the deck shows a cost curve and the card types,** the full list folded away.
