@@ -5740,3 +5740,14 @@ Evidence: `progress/render/evidence/season1-music-listen-s118/` (`check.txt`, `l
 2. **Keep: Clap raised to sit with the Snare** (1.9 dB under it).
 3. **Keep: the listening page stays the place to audition sounds**, not on the menu.
 **Not yet done:** the owner's ear check of the 40 sounds (the page was sent to the owner; no sound has been reported as off so far). A sound the owner marks later is fixed in the next music or hardening session.
+
+---
+
+## 2026-12-02 — Owner: render session 119's four calls (the LM-01 loop maker and the Music panel): all kept; frost the case more
+
+Evidence: `progress/render/evidence/season1-loop-maker-s119/` (`check.txt`, `review.md`, stills); the calls in `progress/render/checkpoints.md` (render session 119).
+1. **Keep: in the light theme the orange is the deeper #d9600a,** so an on key holds 3:1 against an off key.
+2. **Keep: picked layer options use the screen's tint, not orange;** orange stays for the spec's four uses.
+3. **Keep: loading over unsaved edits offers Undo** instead of asking first.
+4. **Keep: Pause in the Music panel is remembered as music off.**
+5. **Fix (next session that touches the loop maker, or the final pass): the case is more frosted.** At 1440 px the Home's tiles show through the case and make it busy; raise the case's blur and opacity (light and dark) so it reads as one solid glass object, still glass. Nothing else changes; re-measure the contrast checks after.
