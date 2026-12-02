@@ -5751,3 +5751,15 @@ Evidence: `progress/render/evidence/season1-loop-maker-s119/` (`check.txt`, `rev
 3. **Keep: loading over unsaved edits offers Undo** instead of asking first.
 4. **Keep: Pause in the Music panel is remembered as music off.**
 5. **Fix (next session that touches the loop maker, or the final pass): the case is more frosted.** At 1440 px the Home's tiles show through the case and make it busy; raise the case's blur and opacity (light and dark) so it reads as one solid glass object, still glass. Nothing else changes; re-measure the contrast checks after.
+
+---
+
+## 2026-12-02 — Owner: render session 120's five calls (the optional Music tile; the LM-01 case frosted more): all as recommended
+
+Evidence: `progress/render/evidence/season1-music-tile-s120/` (`check.txt`, `fit.txt`, `review.md`, stills); the calls in `progress/render/checkpoints.md` (render session 120).
+1. **Keep: Add puts Music at M at the end of the column with the least on it;** the owner moves it with Edit board.
+2. **Keep: only an optional tile can leave Home** (Remove on Music only); the eight default tiles move and resize but stay.
+3. **Keep: L's tries stay while paused and go when what plays changes.**
+4. **Keep: M and L's choices keep to one row** (Lobby and the saved slots, names shortened when there are many; the Music panel lists everything).
+5. **Keep: the picked choice's deeper blue** on the tile and in the Music panel (4.5:1 for its white text).
+The frosted case (render 119, point 5) is done. Next: render 121, the final hardening and summary pass (the card viewer; the 2026-12-02 wording and button fixes; a summary), then only hardening and polish (2026-12-01, point 8).
