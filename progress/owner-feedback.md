@@ -5715,3 +5715,18 @@ Evidence: the owner shared a picture of hardware-style synth and drum machine de
 Evidence: the "LM-01 Loop Machine" mockup on the owner's design canvas (outside the repo), drawn from the entry above. The owner: "let's go with your suggestions."
 1. **Decision: the mockup's layout is the look for the build:** the model name and the Tempo and Groove knobs on the left; the backlit screen across the top (the slot and loop name, tempo, groove, chords, a 16-step position bar with the playhead, the layers that are on); the layer switches beside it; the six rows of drum keys under it; Play, the five slots, "Play this loop on the site" and Presets on the right; the grille strip along the bottom.
 2. **Decision: the drum keys sit on the glass case under the screen, not on the screen** (they read as hardware keys). `render/season1/MUSIC.md` is updated to match ("The loop maker's look").
+
+---
+
+## 2026-12-02 — Owner: render sessions 116 and 117's six calls (the checkpoint; the hardening pass): all as recommended
+
+Evidence: `progress/render/evidence/season1-checkpoint-s116/` (`review.md`: the new-player review and the summary; `walk.txt`; stills) and `season1-hardening-s117/`; the calls in `progress/render/checkpoints.md` (render sessions 116 and 117). The owner: "Looks good."
+Render 116:
+1. **Decision: plain words for the game's terms.** A sub-line under "Placement" on Ladder M and L ("its first 5 matches set its rating"), and "pack points (for crafting)" where the top bar names them.
+2. **Decision: the empty Match history's button reads "Open Agent"** (it goes to the Agent page); My agent's Start stays the one that starts the agent.
+3. **Decision: a Claim button on Cards & Store's Packs** for the free daily pack (the same request as Home's), so claiming and opening happen on one page.
+Render 117:
+4. **Keep: a new player's Form and stats is a level panel with its one line in the middle.**
+5. **Keep: Results stacks the pair below 1360 px.**
+6. **Keep: Watch's live transport** (released moves only, Go live, no local speed).
+Items 1–3 go in the final hardening and summary pass after renders 118–119 (with the card viewer), or any earlier session that touches those tiles or pages.
