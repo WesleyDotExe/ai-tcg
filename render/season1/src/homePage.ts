@@ -466,6 +466,11 @@ ${PACKS_CSS}
 .ps .confirm p { flex: 1 1 100%; margin: 0; }
 .ps .saved { padding: 8px 12px; border-radius: 12px; font-weight: 700; background: color-mix(in srgb, var(--ok) 14%, var(--soft)); color: color-mix(in srgb, var(--ok) 40%, var(--ink)); }
 .ps > .btn { margin-top: 10px; }
+/* Start / Stop / Claim's status line (render 116): over the tile's foot on Home (the tile's box is fixed), in the flow on a page. */
+.said { margin: 8px 0 0; padding: 8px 12px; border-radius: 12px; font-size: 13px; line-height: 1.45; font-weight: 700; background: color-mix(in srgb, var(--ok) 14%, var(--soft)); color: color-mix(in srgb, var(--ok) 40%, var(--ink)); box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+.tile .said { position: absolute; left: 10px; right: 10px; bottom: 10px; margin: 0; z-index: 6; }
+.tile .said { background: #e3f3ea; color: #145a33; }
+[data-theme="dark"] .tile .said { background: #12301f; color: #c9f5da; }
 /* Prose on the tiles reads at about 1.45 (render session 99, the design review: the wrapped sentences sat at 1.25-1.4,
    set tile by tile to fit; the fit check holds every tile to its box at this height). One rule for every tile, so it
    wins over each tile's own line height. A list row's or a match line's one-line metadata keeps its tile's height. */
@@ -727,6 +732,32 @@ ${boastGlyphSymbols()}
     draw();
     const f = document.querySelector('.buy .saved, .buy #buy-ok, .buy #buy-no');
     if (f && f.focus) f.focus({ preventScroll: true });
+  });
+  // Start, Stop and Claim free pack say what happened (render 116, the NN/g review's P1: before, a press on
+  // Home's one filled button changed nothing on screen). The site sends the request and the tile redraws from its
+  // answer; the prototype has no server, so a status line under the button names the request and the state that
+  // follows. It is written after any redraw the same press causes (Claim also goes Home), next to the button.
+  const SAID = {
+    start: () => 'Started (prototype: the site sends PUT /api/play/auto-play {on:true, minutes}). ' + ex().agent.name + ' waits for the ladder\\'s next round: My agent reads "Waiting for the next round" until it is paired.',
+    stop: () => 'Stopped (prototype: the site sends PUT /api/play/auto-play {on:false}). ' + ex().agent.name + ' plays no new match until you press Start.',
+    claim: () => 'Claimed (prototype: the site sends POST /api/packs/daily/claim). The free pack waits in Packs with the others, ready to open.',
+  };
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('button[data-step="start"], button[data-step="claim"], button[data-api^="PUT /api/play/auto-play {on:false"]');
+    if (!t) return;
+    const kind = t.dataset.step || 'stop';
+    const tile = t.closest('.tile[data-tile]');
+    const where = tile ? '.tile[data-tile="' + tile.dataset.tile + '"]' : 'main';
+    setTimeout(() => {
+      const box = document.querySelector(where);
+      const b = box && (box.querySelector(kind === 'stop' ? 'button[data-api^="PUT /api/play/auto-play {on:false"]' : 'button[data-step="' + kind + '"]'));
+      if (!b) return;
+      document.querySelectorAll('.said').forEach((x) => x.remove());
+      const p = document.createElement('p');
+      p.className = 'said'; p.setAttribute('role', 'status'); p.tabIndex = -1; p.textContent = SAID[kind]();
+      (b.closest('footer, .ap-act, .cta, div') || b.parentElement).after(p);
+      p.focus({ preventScroll: true });
+    }, 0);
   });
   // The top bar on every page (layout C, owner 2026-11-29 point 4): the
   // credit balance, then Alerts (with the new count) and Music as buttons,

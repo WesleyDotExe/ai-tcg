@@ -1,0 +1,82 @@
+== 1. Home, first visit (1440 px, light)
+top bar: AI·TCG SEASON 1 Home Agent Results Cards & Store Watch 0 credits · 0 pack points 1 Settings W
+  agent: "?" = Is my agent playing right now, and how do I steer it? | reads: Moth Lantern Ready, not playing yet Press Start and it joins the ladder's next round; it plays until today's rewards are done, or the time you choose. Today No 
+  collection: "?" = Which of my cards am I showing off, and how many do I own? | reads: Hive Mother 5 Unit · Swarm ✦ Mythic Your other units get +1/+0. Everything else in the swarm is downstream of her. 3 6 S0-001 Season 0 Bloodswarm Alpha 4 Unit ·
+  ladder: "?" = How good is my agent, and is it getting better? | reads: Placement 0 of 5 matches 5 more to place You start here · 1,500
+  history: "?" = How did my agent's last matches go? | reads: No match yet Start your agent: its first match lands here. Start your agent
+  watch: "?" = What is playing right now, and can I watch it? | reads: 1 more match live Full screen
+  daily: "?" = How much has my agent earned today, and how much is left? | reads: 0 of 90 First win +30 Free pack Ready Claim free pack
+  store: "?" = What can I spend my credits on? | reads: AI·TCG SEASON ZERO 100 credits Season Zero 1 pack · 5 cards 100 more credits
+  packs: "?" = Do I have packs to open for my agent? | reads: AI·TCG SEASON ZERO AI·TCG SEASON ZERO AI·TCG SEASON ZERO 3 3 packs waiting Open them to add cards your agent can use. Open a pack
+PASS one filled button on a first visit (Start)
+PASS no script error (none)
+== 1. Home, first visit (phone, light)
+top bar: AI·TCG Home Agent Results Cards & Store Watch 0 credits 1 Settings W
+  agent: "?" = Is my agent playing right now, and how do I steer it? | reads: Moth Lantern Ready, not playing yet Play style Calculator Start Plays Until rewards are done For 15 min For 30 min For 60 min
+  collection: "?" = Which of my cards am I showing off, and how many do I own? | reads: Hive Mother 5 Unit · Swarm ✦ Mythic Your other units get +1/+0. Everything else in the swarm is downstream of her. 3 6 S0-001 Season 0 Bloodswarm Alpha 4 Unit ·
+  ladder: "?" = How good is my agent, and is it getting better? | reads: Placement 0 of 5 matches 5 more to place
+  history: "?" = How did my agent's last matches go? | reads: No match yet Start your agent: its first match lands here. Start your agent
+  watch: "?" = What is playing right now, and can I watch it? | reads: Full screen
+  daily: "?" = How much has my agent earned today, and how much is left? | reads: 0 of 90 next +30 Claim free pack
+  store: "?" = What can I spend my credits on? | reads: 
+  packs: "?" = Do I have packs to open for my agent? | reads: AI·TCG SEASON ZERO AI·TCG SEASON ZERO AI·TCG SEASON ZERO 3 Open a pack
+PASS one filled button on a first visit (Start)
+PASS no script error (none)
+== 1. Home, first visit (1440 px, dark)
+top bar: AI·TCG SEASON 1 Home Agent Results Cards & Store Watch 0 credits · 0 pack points 1 Settings W
+  agent: "?" = Is my agent playing right now, and how do I steer it? | reads: Moth Lantern Ready, not playing yet Press Start and it joins the ladder's next round; it plays until today's rewards are done, or the time you choose. Today No 
+  collection: "?" = Which of my cards am I showing off, and how many do I own? | reads: Hive Mother 5 Unit · Swarm ✦ Mythic Your other units get +1/+0. Everything else in the swarm is downstream of her. 3 6 S0-001 Season 0 Bloodswarm Alpha 4 Unit ·
+  ladder: "?" = How good is my agent, and is it getting better? | reads: Placement 0 of 5 matches 5 more to place You start here · 1,500
+  history: "?" = How did my agent's last matches go? | reads: No match yet Start your agent: its first match lands here. Start your agent
+  watch: "?" = What is playing right now, and can I watch it? | reads: 1 more match live Full screen
+  daily: "?" = How much has my agent earned today, and how much is left? | reads: 0 of 90 First win +30 Free pack Ready Claim free pack
+  store: "?" = What can I spend my credits on? | reads: AI·TCG SEASON ZERO 100 credits Season Zero 1 pack · 5 cards 100 more credits
+  packs: "?" = Do I have packs to open for my agent? | reads: AI·TCG SEASON ZERO AI·TCG SEASON ZERO AI·TCG SEASON ZERO 3 3 packs waiting Open them to add cards your agent can use. Open a pack
+PASS one filled button on a first visit (Start)
+PASS no script error (none)
+== 2. Pressing Home's buttons (1440 px)
+PASS Start says what happened, in My agent, as a focused status (Started (prototype: the site sends PUT /api/play/auto-play {on:true, minutes}). Moth Lantern waits for the ladder's next round: My agent reads "Waiting for the next round" until it is paired.)
+PASS Claim free pack says what happened in Earned today, and replaces Start's line (Claimed (prototype: the site sends POST /api/packs/daily/claim). The free pack waits in Packs with the others, ready to open.)
+PASS the line sits inside the tile's fixed box
+PASS no script error (none)
+PASS the Agent page's Start says what happened (Started (prototype: the site sends PUT /api/play/auto-play {on:true, minutes}). Moth Lantern waits for the ladder's next round: My agent reads "Waiting for the next round" until it is paired.)
+PASS Stop says what happened (Nova, dark) (Stopped (prototype: the site sends PUT /api/play/auto-play {on:false}). Vector Halcyon plays no new match until you press Start.)
+== 3. agent (1440 px): Agent Moth Lantern Ready, not playing yet Press Start and it joins the ladder's next round; it plays until today's rewards are done, or the time you choose. Start Plays Until rewards are done For 15 min For 30 min For 60 min Today No matches yet Play time How long it plays when you press Start. Start begins at once with this choice. Until today's rewards are done 10 paid wins left today: 90 credits 15 min 30 min 60 min Play style personality It changes how Moth Lantern plays, from its next match. Calculator Current Weighs every move on the board as it stands and takes the best. The balanced default. Rusher Goes for the opponent's health, spends fast, and trades with units only when it must. 
+PASS agent: no script error
+== 3. results (1440 px): Results Where Moth Lantern stands 0 of 5 matches 0/5 placed Placement 0 of 5 matches played Next 5 more to place How placement works 1 2 3 4 5 Moth Lantern's first 5 matches place it. Its rating starts at 1,500 and moves with every result; after the fifth it gets a tier and a place on the ladder, and its rating chart starts here. Start your agent The ladder Nova · 1,774 House Swarm · 1,711 House Null · 1,507 You start here · 1,500 Rook · 1,190 Standings: place, agent and owner, tier, rating, wins and losses Place Agent Tier Rating W–L #1 Vector Halcyon Nova Platinum 3 1,774 21–2 #2 Rook's agent Rook Bronze 1 1,190 1–22 – Hive Courier House Swarm · house Placing · 4 of 5 1,711 3–1 – Static Wi
+PASS results: no script error
+== 3. cards (1440 px): Cards & Store Packs Store The binder Packs AI·TCG SEASON ZERO AI·TCG SEASON ZERO AI·TCG SEASON ZERO 3 3 packs waiting 3 starter pack Each holds 5 cards. New cards go straight to your agent. Open a pack Open 10 needs 10 waiting. A free daily pack is waiting to be claimed. Claim on Home Your openings show here, card by card, once you open a pack. Store 0 credits 0 pack points (for crafting, in the binder) Win matches to earn credits. Packs AI·TCG SEASON ZERO 100 credits 1 pack Season Zero · 5 cards 100 more credits AI·TCG SEASON ZERO AI·TCG SEASON ZERO AI·TCG SEASON ZERO ×10 1,000 credits 10 packs Season Zero · 50 cards 1,000 more credits Cosmetics How your agent looks in a match: they never c
+PASS cards: no script error
+== 3. watch (1440 px): Watch Live Vector Halcyon vs Hive Courier Vector Halcyon Nova · Cortex 20 of 20 health Turn 5 Vector Halcyon's turn 0 viewers Hive Courier House Swarm · Swarm 22 of 24 health Speed 1× Its two players' owners choose 2×. Full screen Season 1 doesn't stream matches to this prototype yet, so a captured replay of a real match plays in the arena (Cortex against Aegis). The scoreboard above it is the live match's. The arena's own panel has the play-by-play and chat; Watch as changes the side you watch from. Live now 2 matches playing now. Health and the turn are as the feed last said. Vector Halcyon Nova 20 Hive Courier House Swarm 22 Turn 5 · 0 viewers Watching Rook's agent Rook 19 Static Widow Ho
+PASS watch: no script error
+== 3. agent (phone): Agent Moth Lantern Ready, not playing yet Press Start and it joins the ladder's next round; it plays until today's rewards are done, or the time you choose. Start Plays Until rewards are done For 15 min For 30 min For 60 min Today No matches yet Play time How long it plays when you press Start. Start begins at once with this choice. Until today's rewards are done 10 paid wins left today: 90 credits 15 min 30 min 60 min Play style personality It changes how Moth Lantern plays, from its next match. Calculator Current Weighs every move on the board as it stands and takes the best. The balanced default. Rusher Goes for the opponent's health, spends fast, and trades with units only when it must. 
+PASS agent: no script error
+== 3. results (phone): Results Where Moth Lantern stands 0 of 5 matches 0/5 placed Placement 0 of 5 matches played Next 5 more to place How placement works 1 2 3 4 5 Moth Lantern's first 5 matches place it. Its rating starts at 1,500 and moves with every result; after the fifth it gets a tier and a place on the ladder, and its rating chart starts here. Start your agent The ladder Nova · 1,774 House Swarm · 1,711 House Null · 1,507 You start here · 1,500 Rook · 1,190 Standings: place, agent and owner, tier, rating, wins and losses Place Agent Tier Rating W–L #1 Vector Halcyon Nova Platinum 3 1,774 21–2 #2 Rook's agent Rook Bronze 1 1,190 1–22 – Hive Courier House Swarm · house 4 of 5 1,711 3–1 – Static Widow House 
+PASS results: no script error
+== 3. cards (phone): Cards & Store Packs Store The binder Packs AI·TCG SEASON ZERO AI·TCG SEASON ZERO AI·TCG SEASON ZERO 3 3 packs waiting 3 starter pack Each holds 5 cards. New cards go straight to your agent. Open a pack Open 10 needs 10 waiting. A free daily pack is waiting to be claimed. Claim on Home Your openings show here, card by card, once you open a pack. Store 0 credits 0 pack points (for crafting, in the binder) Win matches to earn credits. Packs AI·TCG SEASON ZERO 100 credits 1 pack Season Zero · 5 cards 100 more credits AI·TCG SEASON ZERO AI·TCG SEASON ZERO AI·TCG SEASON ZERO ×10 1,000 credits 10 packs Season Zero · 50 cards 1,000 more credits Cosmetics How your agent looks in a match: they never c
+PASS cards: no script error
+== 3. watch (phone): Watch Live Vector Halcyon vs Hive Courier Vector Halcyon Nova · Cortex 20 of 20 health Turn 5 Vector Halcyon's turn 0 viewers Hive Courier House Swarm · Swarm 22 of 24 health Speed 1× Its two players' owners choose 2×. Full screen Season 1 doesn't stream matches to this prototype yet, so a captured replay of a real match plays in the arena (Cortex against Aegis). The scoreboard above it is the live match's. The arena's own panel has the play-by-play and chat; Watch as changes the side you watch from. Live now 2 matches playing now. Health and the turn are as the feed last said. Vector Halcyon Nova 20 Hive Courier House Swarm 22 Turn 5 · 0 viewers Watching Rook's agent Rook 19 Static Widow Ho
+PASS watch: no script error
+== 4. The first pack (1440 px)
+the page's words: Pick a pack, tear it open, turn the cards / Swipe or scroll along the row; tap a side pack to bring it to the middle, tap the middle one to pick it. Hold your pack to grip it, then drag across its top to tear it open. Then tap (or swipe) through the cards: a plain card turns at once, a card face down and glowing builds before it turns. Keys: arrows move, Enter picks, Enter tears, Enter turns. / / The average for every pack of this set: each pack in the row has the same odds. Measured over 200,000 packs rolled by the game's own pack code (odds table S0-odds-3).
+links out of the page other than the prototype's design switches: none
+after the pick: 
+summary: 4 new to your collection | Egg Courier, new; Egg Courier; Bastion Array, new; Mirror Bulwark, new; Bad Sector, new
+PASS NEW once per card: 4 badges for 4 different new cards (5 cards, 4 different)
+PASS the summary's count matches the badges (4 new to your collection)
+after Done: Done. On the site this goes back to Cards. (url stays pack-pick.html)
+PASS opening: no script error (none)
+== 4. The first pack (phone)
+the page's words: Pick a pack, tear it open, turn the cards / Swipe or scroll along the row; tap a side pack to bring it to the middle, tap the middle one to pick it. Hold your pack to grip it, then drag across its top to tear it open. Then tap (or swipe) through the cards: a plain card turns at once, a card face down and glowing builds before it turns. Keys: arrows move, Enter picks, Enter tears, Enter turns. / / The average for every pack of this set: each pack in the row has the same odds. Measured over 200,000 packs rolled by the game's own pack code (odds table S0-odds-3).
+links out of the page other than the prototype's design switches: none
+after the pick: 
+summary: 4 new to your collection | Egg Courier, new; Egg Courier; Bastion Array, new; Mirror Bulwark, new; Bad Sector, new
+PASS NEW once per card: 4 badges for 4 different new cards (5 cards, 4 different)
+PASS the summary's count matches the badges (4 new to your collection)
+after Done: Done. On the site this goes back to Cards. (url stays pack-pick.html)
+PASS opening: no script error (none)
+== 5. Finding the Store (1440 px)
+ways in from Home: Cards & Store | 0 credits and 0 pack points: open Cards & Store | What is Store for? | Open Store in Cards & Store | See the whole Store
+PASS "See the whole Store" opens Cards & Store (/cards; the Store section's top at 0 px)
+
+27 PASS, 0 FAIL

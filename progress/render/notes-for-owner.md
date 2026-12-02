@@ -5,6 +5,16 @@ separate from the shared `progress/notes-for-owner.md`).
 
 ---
 
+## 2026-12-02 — Render session 116: waiting on owner (none blocks; safe to read after the trip)
+
+1. **Three small calls from the new-player review** (render checkpoint, session 116; `season1-checkpoint-s116/review.md`):
+   a plain sub-line for "Placement" (and "pack points" named for crafting); the empty Match history's "Start your agent"
+   (it opens Agent while My agent's Start starts); a Claim button on Cards & Store's Packs.
+2. **For the site build (the game lane, when it resumes):** each press's failure in plain words (the server's 409
+   messages already say what happened and when the next pack comes) and each tile's "couldn't load" with a retry.
+
+---
+
 ## 2026-12-01 — Render session 111: waiting on owner
 
 1. **Five small calls on the new Agent page** (render checkpoint, session 111). The one that needs the game lane:

@@ -7,6 +7,50 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 116: the checkpoint before the owner flies — AWAITING FEEDBACK (three small calls)
+
+**What it delivered.** The owner's 2026-12-01 order, "116 the checkpoint before the owner flies (the NN/g new-player
+review and a summary of everything built)", under the standing rule of 2026-11-28 (point 2):
+- **The new player's whole journey walked** as Wren (just signed up), light at 1440 px and on a phone, Home in dark:
+  Home and each tile's "?", the one filled button, every page behind the menu, a first pack (pick, tear, reveal,
+  summary, Done), and the way to the Store. A script does the walk and writes what a new player reads at each step
+  (`render/season1/ci/new-player-walk.mjs`).
+- **15 findings against NN/g's ten heuristics**, each with a severity, priority and fix
+  (`progress/render/evidence/season1-checkpoint-s116/review.md`). Two fixed in the session:
+  1. **Start, Stop and Claim free pack changed nothing on screen** (severity 3): Home's one filled button gave a new
+     player no sign it was pressed. Now a status line names the request the site sends and the state that follows,
+     inside the tile's box on Home and in the flow on the Agent page (`src/homePage.ts`).
+  2. **The opening's summary stamped NEW on both copies of a card and counted copies** ("5 new" for four new cards).
+     Now NEW once per binder place, as the economy counts it and Season 0 folds it (`newOnce`, `src/packReveal.ts`,
+     3 unit tests).
+- **A summary of everything built** on Season 1 (the arena, the Home and its eight tiles, the pack opening, the four
+  pages behind the menu, the music spec, the reviews and checks), what's left in the owner's order, and what waits on
+  the game lane: the second half of `review.md`.
+
+**Evidence.** `season1-checkpoint-s116/`: `walk.txt` (27 PASS, 0 FAIL), `review.md`, stills of every step at both sizes.
+Regressions: Home grid 182 PASS, 0 FAIL, 1 OPEN; pack reveal 37 PASS; pack tear 75 PASS; Agent page 125 PASS (run, not
+kept); render suite 1,409 of 1,409; typecheck clean.
+
+**Where it's strong:** the journey holds together: one filled button that follows the loop, empty states that teach,
+five ways to the Store from Home, costly actions confirmed and disabled ones saying why. **Where it's thin:** no
+failure, loading or offline state exists anywhere (finding 13, for the site build); the pick page has no way out but
+the browser's Back (finding 6, queued for the opening's next session with its other two items); the new status lines
+name a request rather than draw the next state.
+
+**Calls (recommendation in brackets):**
+1. "Placement" and "pack points" are game words on Home; the "?" gives the tile's question, not the word's meaning
+   [a plain sub-line under Placement at M and L, "its first 5 matches set its rating"; "pack points (for crafting)"
+   where the top bar names them].
+2. The empty Match history's "Start your agent" opens the Agent page, while My agent's "Start" beside it starts the
+   agent [rename it "Open Agent"; or cut it, since My agent's Start is on the same board].
+3. Cards & Store's Packs says "Claim on Home" for the free pack [a Claim button there, the same request, so claiming and
+   opening happen on one page].
+
+**Next:** render 117, the hardening pass (Part A; Results' "Form and stats" evened with "The ladder" at 1440 px; render
+114's and 115's open items).
+
+---
+
 ## 2026-12-02 — Render session 115: the Watch page — AWAITING FEEDBACK (five small calls)
 
 **What it delivered.** The page behind the menu's Watch (owner 2026-12-01 order: "115 the Watch page"), at

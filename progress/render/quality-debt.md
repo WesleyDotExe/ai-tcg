@@ -7,6 +7,20 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The new player's journey (session 116, the NN/g review)
+
+Session 116 walked it (`progress/render/evidence/season1-checkpoint-s116/review.md`, `walk.txt` 27 PASS). Fixed: Start /
+Stop / Claim free pack now say what happened; the opening's NEW once per card. Open, most important first:
+- **No failure, loading or offline state anywhere in the prototype** (finding 13, P1): a claim with none waiting, Start
+  once today's rewards are maxed or the season has ended (409s), a tile that couldn't load. The site build needs each
+  in plain words. Not assessed by any check.
+- **The pick page has no way out but the browser's Back, and Done stays put** (finding 6): for the opening's next
+  session, with its queued Prototype takeover and "Open another" routing.
+- **The status lines after Start / Stop / Claim are the prototype's stand-in** for the tile redrawing from the server's
+  answer; they name the request rather than showing the next state (the agent-states sheet draws that state).
+- Minor: the pick page's four-line gesture paragraph (finding 10); My agent M's line cut mid-sentence at 1440 px
+  (finding 12); "Set name" / "S1-01" placeholders on the packs (finding 5).
+
 ## The Watch page (session 115)
 
 Session 115 built the page (`render/season1/src/watchPage.ts`, `progress/render/evidence/season1-watch-page-s115/`).

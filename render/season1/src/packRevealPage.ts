@@ -391,7 +391,7 @@ function summary() {
   // the fan's width: its spread (in card widths) plus a card and its turn's overhang, inside the stage
   const spread = Math.abs(fanPose(0, n, narrow).x) * 2;
   const fw = Math.round(Math.min(narrow ? 130 : 170, (pick.clientWidth - 24) / (spread + 1.3)));
-  const news = R.cards.filter((k) => k.c.isNew).length;
+  const isNew = newOnce(R.cards.map((k) => k.c)), news = isNew.filter(Boolean).length;
   const sum = document.createElement('div'); sum.className = 'summary'; sum.setAttribute('role', 'region'); sum.setAttribute('aria-label', 'The pack: ' + n + ' cards');
   sum.innerHTML = '<div class="fan" style="--fw:' + fw + 'px"></div><div class="sumbar"><div class="pts">+' + R.answer.packPoints + ' pack points<small>' + (news ? news + ' new to your collection' : 'No new cards this time') + '</small></div>' +
     '<div class="acts"><button type="button" class="primary" data-act="again">Open another</button><button type="button" data-act="done">Done</button></div></div>';
@@ -404,8 +404,8 @@ function summary() {
   R.cards.forEach((k, i) => {
     const p = fanPose(i, n, narrow), F = FACE(), c = k.c, label = F.packFinishLabel(c.finish);
     const el = document.createElement('div'); el.className = 'fc'; el.dataset.i = String(i);
-    el.innerHTML = faceMarkup(c) + (label ? '<span class="chip">' + label + '</span>' : '') + (c.isNew ? '<span class="new">NEW</span>' : '');
-    el.setAttribute('aria-label', c.face.name + (label ? ', ' + label : '') + (c.isNew ? ', new' : ''));
+    el.innerHTML = faceMarkup(c) + (label ? '<span class="chip">' + label + '</span>' : '') + (isNew[i] ? '<span class="new">NEW</span>' : '');
+    el.setAttribute('aria-label', c.face.name + (label ? ', ' + label : '') + (isNew[i] ? ', new' : ''));
     el.style.transform = 'translate(' + (p.x * 100) + '%,' + (p.y * 100) + '%) rotate(' + p.rot + 'deg)';
     el.style.zIndex = String(i + 1);
     fan.appendChild(el);
@@ -414,7 +414,7 @@ function summary() {
     if (!REDUCED) el.animate([{ transform: 'translate(0,8%) rotate(0deg) scale(.9)' }, { transform: el.style.transform }], { duration: REVEAL.fanMs, delay: i * REVEAL.fanStepMs, easing: 'cubic-bezier(.2,.8,.3,1)', fill: 'backwards' });
   });
   let s = 0;
-  R.cards.forEach((k, i) => { if (!k.c.isNew) return; const at = (REDUCED ? REVEAL.fanFadeMs : REVEAL.fanMs + n * REVEAL.fanStepMs + 200) + s * REVEAL.stampStepMs; const q = s++; later(() => { const b = fan.children[i].querySelector('.new'); b.classList.add('in'); if (!REDUCED) b.animate([{ transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-in' }); chordSound(q); }, at); });
+  R.cards.forEach((k, i) => { if (!isNew[i]) return; const at = (REDUCED ? REVEAL.fanFadeMs : REVEAL.fanMs + n * REVEAL.fanStepMs + 200) + s * REVEAL.stampStepMs; const q = s++; later(() => { const b = fan.children[i].querySelector('.new'); b.classList.add('in'); if (!REDUCED) b.animate([{ transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-in' }); chordSound(q); }, at); });
   pick.parentElement.classList.add('summed'); // the summary's bar says it; the status line stays for screen readers only
   setNote(n + ' cards' + (news ? ', ' + news + ' new' : '') + '. Pack points: +' + R.answer.packPoints + '.');
   sum.querySelector('[data-act="again"]').onclick = () => { R.events.push({ again: true }); location.reload(); };
