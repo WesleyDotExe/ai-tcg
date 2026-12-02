@@ -65,11 +65,11 @@ describe("the Match history tile (render 104, from the approved tile sheet)", ()
       for (const b of l.match(/<button type="button" class="btn"[^>]*>(All matches|Replay)</g) ?? []) expect(b).toContain('data-go="results"');
     }
   });
-  it("a new player: a dashed banner, no made-up result, Start your agent; L says what a match pays (the economy rule)", () => {
+  it("a new player: a dashed banner, no made-up result, Open Agent (owner 2026-12-02, decision 2 on render 116); L says what a match pays (the economy rule)", () => {
     for (const s of SIZES) {
       const h = gridTileHtml("history", s, wren);
       expect(h, s).toContain('class="banner none"');
-      expect(h, s).toMatch(/data-go="agent">Start your agent</);
+      expect(h, s).toMatch(/data-go="agent">Open Agent</);
       expect(h, s).not.toContain("btn pri");
     }
     const pays = text(gridTileHtml("history", "L", wren));

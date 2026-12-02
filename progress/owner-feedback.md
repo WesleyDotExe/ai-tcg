@@ -5677,7 +5677,7 @@ Render 113:
 
 ---
 
-## 2026-12-02 — Owner: render session 114's five calls (the Cards & Store page; the odds table): all as recommended (READ 2026-12-02, render session 115: 1-3 and 5 kept as built, nothing to change; 4, the card viewer, is queued for the final hardening and summary pass after renders 118–119 in `progress/current.md`)
+## 2026-12-02 — Owner: render session 114's five calls (the Cards & Store page; the odds table): all as recommended (READ 2026-12-02, render session 115: 1-3 and 5 kept as built, nothing to change; 4, the card viewer, is queued for the final hardening and summary pass after renders 118–119 in `progress/current.md`. 4 HANDLED 2026-12-02, render session 121: every place in the binder, held or empty, opens the card viewer (`render/season1/src/cardViewer.ts`): the card large, its versions, every copy held, the saved decks using it, Craft (price, or why not) and Salvage (stepper, pay, why the rest can't), both confirmed in Season 0's words; the holdings are the store's own rule over the snapshot's copies and decks, tested equal to a real store's `cardHoldings`; `ci/card-viewer-check.mjs`, `progress/render/evidence/season1-hardening-s121/`)
 
 Evidence: `progress/render/evidence/season1-cards-page-s114/` (stills, `check.txt`, `review.md`, `odds-*.jpg`); the calls in `progress/render/checkpoints.md` (render session 114).
 1. **Keep: the odds table's chances are "at least one in a pack" with the guarantees running as in play, and the guarantees are not named.** (This answers the 2026-12-01 entry's open question, point 5: the guarantees stay out of the table.)
@@ -5718,7 +5718,7 @@ Evidence: the "LM-01 Loop Machine" mockup on the owner's design canvas (outside 
 
 ---
 
-## 2026-12-02 — Owner: render sessions 116 and 117's six calls (the checkpoint; the hardening pass): all as recommended
+## 2026-12-02 — Owner: render sessions 116 and 117's six calls (the checkpoint; the hardening pass): all as recommended (4-6 kept as built, nothing to change. 1-3 HANDLED 2026-12-02, render session 121: 1: Ladder M and L in placement read "Its first 5 matches set its rating" (right under Placement at M; at L in its older line's place under the emblem, which keeps L's empty space within the owner's 2026-12-01 bound), and the top bar reads "65 pack points (for crafting)" (its accessible name too), still one line at 1280 and 1440 px; 2: the empty Match history's button reads "Open Agent" (the Results page's placement hero had the same "Start your agent" link to Agent: renamed too); 3: Claim free pack on Cards & Store's Packs, the same request as Home's, the page's one filled button while a pack waits; it says what happened and stays on the page. `render/season1/src/tileSheet.ts`, `homeFacts.ts`, `homePage.ts`, `resultsPage.ts`, `cardsPage.ts`; checked by `ci/card-viewer-check.mjs`, `progress/render/evidence/season1-hardening-s121/`)
 
 Evidence: `progress/render/evidence/season1-checkpoint-s116/` (`review.md`: the new-player review and the summary; `walk.txt`; stills) and `season1-hardening-s117/`; the calls in `progress/render/checkpoints.md` (render sessions 116 and 117). The owner: "Looks good."
 Render 116:
@@ -5733,7 +5733,7 @@ Items 1–3 go in the final hardening and summary pass after renders 118–119 (
 
 ---
 
-## 2026-12-02 — Owner: render session 118's three calls (the loop player and the listening page): all as recommended
+## 2026-12-02 — Owner: render session 118's three calls (the loop player and the listening page): all as recommended (READ 2026-12-02, render session 121: 1-3 kept as built, nothing to change; no sound has been marked by ear yet)
 
 Evidence: `progress/render/evidence/season1-music-listen-s118/` (`check.txt`, `loudness.txt`, stills) and `render/season1/output/music-listen.html`; the calls in `progress/render/checkpoints.md` (render session 118).
 1. **Keep: a loop's brightness follows its layers** with the arena's own thresholds (no new knob).
@@ -5754,7 +5754,7 @@ Evidence: `progress/render/evidence/season1-loop-maker-s119/` (`check.txt`, `rev
 
 ---
 
-## 2026-12-02 — Owner: render session 120's five calls (the optional Music tile; the LM-01 case frosted more): all as recommended
+## 2026-12-02 — Owner: render session 120's five calls (the optional Music tile; the LM-01 case frosted more): all as recommended (READ 2026-12-02, render session 121: 1-5 kept as built, nothing to change. The next step done as written: render 121 was the final hardening and summary pass (the card viewer, render 116's three decisions, the Alerts panel's glass, Part A, the summary), `progress/render/evidence/season1-hardening-s121/review.md`)
 
 Evidence: `progress/render/evidence/season1-music-tile-s120/` (`check.txt`, `fit.txt`, `review.md`, stills); the calls in `progress/render/checkpoints.md` (render session 120).
 1. **Keep: Add puts Music at M at the end of the column with the least on it;** the owner moves it with Edit board.

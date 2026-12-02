@@ -61,7 +61,8 @@ describe("a player in placement", () => {
     expect(html).not.toContain("chartbox");
     expect(html).not.toContain("rs-tot");
     expect(html).not.toContain("<tbody><tr data-b");
-    expect(html).toContain("Start your agent");
+    expect(html).toContain(">Open Agent</a>"); // owner 2026-12-02, decision 2 on render 116
+    expect(html).not.toContain("Start your agent");
   });
 });
 

@@ -7972,3 +7972,45 @@ What didn't work first time:
 
 Blocked: nothing. Next: the final hardening and summary pass (the card viewer; render 116's three calls).
 
+
+
+## 2026-12-02 — Render session 121: the final hardening and summary pass (the card viewer)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #230, was render 120 and main holds it).
+No open PR in either lane. owner-feedback.md: render 120's five calls kept as built (marked READ); render 118's three
+kept; render 116's three decisions and render 114's call 4 (the card viewer) done here and marked HANDLED.
+
+Built (`render/season1/`):
+- `src/cardViewer.ts` (new): `holdingsFrom` (the store's `cardHoldings` rule over the collection's copies and the saved
+  decks, with the economy's exported `salvageBlockReason`), `viewerEntries` (one entry per binder place: caption,
+  origin, versions, copies, decks, Craft from Season 0's `craftView`, Salvage from `salvageView`), the dialog's frame,
+  CSS and script (`CARD_VIEWER_JS`: open from a place, Previous / Next over the filtered places, version chips, the
+  stepper, the craft and salvage confirms with Season 0's `salvageConfirmText` as plain JS, focus kept inside, Escape,
+  the backdrop, focus back on the place).
+- `src/cardsPage.ts`: every place a button (`.bopen[data-view]`); `cardsViewer(d)`; Claim free pack in Packs (the
+  page's filled button while a pack waits). `src/homePage.ts`: the viewer's data per owner, CSS and script; the top
+  bar's "(for crafting)"; the Alerts panel solid, its links darker, 2 px so its first glyphs aren't clipped.
+  `src/tileSheet.ts`: Placement's plain line on Ladder M and L; "Open Agent" on the empty Match history (and
+  `homeFacts.ts`, `resultsPage.ts`).
+- `test/cardViewer.test.ts` (10: against a real store's `cardHoldings` on every card, the snapshot's `salvageable`, the
+  confirm text word for word, the entries, Claim), `test/plainWords.test.ts` (2); three tests updated for the new
+  words; `ci/card-viewer-check.mjs` (new).
+
+Ran it: `progress/render/evidence/season1-hardening-s121/check.txt` 54 PASS (with main's page for the Alerts panel);
+regressions in the same folder: Home grid 182, Cards page 161, CSS leak 24, new-player walk 27, Results 153, Agent 132,
+Music tile 97, loop maker 114, Ladder states 190, Match history states 59, Watch 175, all 0 FAIL; render suite 1,477 of
+1,477; typecheck clean. `review.md`: Part A and the summary of everything built.
+
+What didn't work first time:
+- the viewer's glass let the binder show through its text (an 84% fill, its blur swallowed): a solid fill, and the
+  frame moved onto `<body>` (a glass section with a backdrop blur contains a fixed element);
+- the frame inserted at load was wiped by the Home's shell drawing the body: made on first open;
+- a regex written through two layers of escaping came out as `/^#/cards/` (a syntax error that killed the whole
+  script): a plain `indexOf`;
+- the check's own contrast parser read `color(srgb …)` (0–1) as 0–255, and measured lines scrolled off screen: fixed
+  (the whole dialog on screen in a tall viewport; disabled controls excluded, as WCAG does);
+- the Alerts panel's "19 more new" link was 3.93:1 once the panel was solid: the tiles' darker link colour;
+- Placement's line directly under the word on Ladder L left a 69 px empty run (the Ladder states check, 2 FAIL): it
+  took L's older line's place under the emblem (190 PASS).
+
+Blocked: nothing. The owner's list is done; next sessions only harden and polish (owner 2026-12-01, point 8).

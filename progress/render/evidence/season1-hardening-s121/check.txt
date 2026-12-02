@@ -1,0 +1,67 @@
+Card viewer and the final hardening pass check (render session 121): 54 PASS, 0 FAIL
+
+## The card viewer (Nova, light, 1440 px)
+PASS  every place in the binder is a button that opens the viewer (202 of 202; 202 entries)
+PASS  a click opens a modal dialog named by the card (dialog true cvw-t)
+PASS  it shows the card and focus starts on Close (title "Acid Drone", focus cvw-x)
+PASS  the card is drawn large by the site's face bundle
+PASS  You hold 3: three Standard copies, each "From a pack"
+PASS  Craft: 80 pack points, off at the playable limit, with the reason
+PASS  Salvage: the stepper at 1, +10 pack points, 3 of 3 can be salvaged
+PASS  + raises it to 2 (+20), focus stays in the dialog (cvw-plus)
+PASS  Salvage asks first, in Season 0's words ("Salvage? 2 copies of Acid Drone for 20 pack points. You'll hold 1."), focus on its button
+PASS  Cancel: "Nothing changed."
+PASS  the Versions row offers Acid Drone's Glitch version
+PASS  the chip opens the Glitch place: its caption, no craft (packs only), no salvage
+PASS  a card that a saved deck uses can be salvaged below the deck's count (base:CX-104)
+PASS  the confirm says which saved deck would be short
+PASS  confirmed, it names the request with confirmDeckImpact: true; nothing is salvaged here
+PASS  an empty place (base:SW-017): the card greyed, "Not held yet"
+PASS  Craft shows its price and how many pack points short, and the balance
+PASS  → and ← move to the next place and back (Brood Skitterer → Broodcaller → Brood Skitterer)
+PASS  Tab and Shift+Tab stay inside the dialog (35 presses, 0 outside)
+PASS  Escape closes it and focus returns to the place (base:SW-017)
+PASS  with Owned picked, Next walks only the places held
+PASS  a click on the backdrop closes it
+PASS  Enter on a place opens it
+
+## The card viewer (Wren, a new owner: starter copies)
+PASS  a starter copy (Brood Skitterer): Account-bound, nothing to salvage, and why
+PASS  Craft says how many pack points short (Wren has 0)
+
+## The viewer's fit and contrast
+PASS  light 1440: inside the viewport (230-1210 of 1440 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  light 1440: every text line in the viewer 4.5:1 or more from the pixels (lowest 5.53:1, "106/124 · held"; 27 lines)
+PASS  light 1280: inside the viewport (150-1130 of 1280 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  light 1024: inside the viewport (24-1000 of 1024 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  light phone: inside the viewport (8-382 of 390 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  light phone: every text line in the viewer 4.5:1 or more from the pixels (lowest 5.53:1, "106/124 · held"; 27 lines)
+PASS  dark 1440: inside the viewport (230-1210 of 1440 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  dark 1440: every text line in the viewer 4.5:1 or more from the pixels (lowest 6.30:1, "106/124 · held"; 27 lines)
+PASS  dark 1280: inside the viewport (150-1130 of 1280 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  dark 1024: inside the viewport (24-1000 of 1024 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  dark phone: inside the viewport (8-382 of 390 px), nothing sideways, no text under 11 px, no button under 24 px
+PASS  dark phone: every text line in the viewer 4.5:1 or more from the pixels (lowest 6.30:1, "106/124 · held"; 27 lines)
+
+## Render 116's decisions (owner 2026-12-02)
+PASS  Cards & Store: Claim free pack is the page's one filled button while a pack waits (Claim free pack)
+PASS  Claim says what happened and stays on Cards & Store (#/cards)
+PASS  the empty Match history's button reads "Open Agent"
+PASS  and it opens the Agent page
+PASS  Ladder M (Wren, placing): "Its first 5 matches set its rating" under Placement, inside the tile (13 px)
+PASS  Ladder L (Wren, placing): "Its first 5 matches set its rating" under Placement, inside the tile (13 px)
+PASS  1440 px: the top bar reads "449 credits · 65 pack points (for crafting)" on one line (34 px tall), nothing past the bar
+PASS  its name says it too ("449 credits and 65 pack points (for crafting): open Cards & Store")
+PASS  1280 px: the top bar reads "449 credits · 65 pack points (for crafting)" on one line (34 px tall), nothing past the bar
+
+## The Alerts panel (render 119's debt: see-through glass)
+PASS  light: the panel's fill is opaque (rgb(243, 244, 252))
+      light: luminance spread (sd) of the bare panel with its text and art blanked: top band 0.0016, whole panel 0.0000
+PASS  light: calmer than main's page: whole panel 0.1235 -> 0.0000, top band 0.0528 -> 0.0016 (main rgba(255, 255, 255, 0.46))
+PASS  light: every text line in the panel 4.5:1 or more from the pixels (lowest 6.25:1, "new"; 19 lines)
+PASS  dark: the panel's fill is opaque (rgb(23, 28, 68))
+      dark: luminance spread (sd) of the bare panel with its text and art blanked: top band 0.0007, whole panel 0.0000
+PASS  dark: calmer than main's page: whole panel 0.0195 -> 0.0000, top band 0.0024 -> 0.0007 (main color(srgb 0.0694964 0.0851827 0.202005 / 0.621176))
+PASS  dark: every text line in the panel 4.5:1 or more from the pixels (lowest 7.29:1, "new"; 19 lines)
+PASS  no page errors (0)
+PASS  no outside requests (0)

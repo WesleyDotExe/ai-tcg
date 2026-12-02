@@ -78,12 +78,12 @@ describe("the binder on the page", () => {
 });
 
 describe("Packs and Store", () => {
-  it("Packs: the count, where they came from, Open a pack to the pick row, Open 10 only with ten waiting; the claim stays on Home", () => {
+  it("Packs: the count, where they came from, Open a pack to the pick row, Open 10 only with ten waiting; Claim here too (render 121)", () => {
     const t = text(cardsPageHtml(nova));
     expect(t).toContain("11 packs waiting 10 weekly challenge 1 bought");
     expect(cardsPageHtml(nova)).toContain('href="pack-pick.html" data-step="open">Open a pack');
     expect(cardsPageHtml(nova)).toContain('data-cs-api="POST /api/packs/open { count: 10 }"');
-    expect(t).toContain("A free daily pack is waiting to be claimed. Claim on Home");
+    expect(t).toContain("A free daily pack is waiting to be claimed. It joins the packs here. Claim free pack Open a pack");
     const w = cardsPageHtml(wren);
     expect(w).not.toContain("data-cs-api=\"POST /api/packs/open");
     expect(text(w)).toContain("Open 10 needs 10 waiting.");

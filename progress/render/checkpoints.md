@@ -7,6 +7,54 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 121: the final hardening and summary pass (the card viewer) — AWAITING FEEDBACK (five small calls)
+
+**What it delivered.** The last item of the owner's 2026-12-01 order ("then a final hardening and summary"):
+- **The card viewer on Cards & Store** (owner 2026-12-02, call 4 on render 114; Season 0's viewer as the model): every
+  place in the binder, held or empty, opens a dialog with the card large, where it comes from, its versions, every copy
+  held (finish, origin, account-bound), the saved decks that use it, **Craft** (price in pack points, or why not) and,
+  on a set place, **Salvage** (how many, the pay, why the rest can't go). Both ask first; a salvage that would leave a
+  saved deck short names it (Season 0's words) and sends `confirmDeckImpact`. Previous / Next and the arrow keys walk
+  the places the filters show. The numbers are the store's own rule over the snapshot's copies and decks, tested equal
+  to a real store's `cardHoldings` on every card (`render/season1/src/cardViewer.ts`).
+- **Render 116's three decisions:** "Its first 5 matches set its rating" under Placement on Ladder M and L; "pack
+  points (for crafting)" in the top bar; the empty Match history's "Open Agent"; Claim free pack on Cards & Store's
+  Packs.
+- **The Alerts panel is solid** (render 119's debt): the tiles no longer read through it; its "N more new" link raised
+  to 6.25:1; its first glyphs no longer clipped.
+- **Part A** on all of it, and **the summary of everything built on Season 1**, in `review.md`.
+
+**Evidence.** `season1-hardening-s121/`: `check.txt` (`ci/card-viewer-check.mjs`, the viewer's behaviour, fit at
+1440 / 1280 / 1024 / a phone in both themes, contrast from the pixels; the three decisions; the Alerts panel against
+main's page), stills `viewer-*.jpg` with squint and grey, `cards-packs-claim-light-1440.jpg`,
+`ladder-{M,L}-placement-wren.jpg`, `topbar-1280.jpg`, `alerts-panel-{light,dark}-1440.jpg` beside main's `-main.jpg`;
+`review.md`; the regressions in their folders (`home-grid/`, `cards-page/`, `css-leak/`, `new-player-walk/`,
+`results/`, `agent-page/`, `music-tile/`, `loop-maker/`, `ladder-states/`, `history-states/`, `watch-page/`).
+`test/cardViewer.test.ts` (10) and `test/plainWords.test.ts` (2).
+
+**Where it's strong:** the viewer's every number comes from the store's own rule, tested against a real store; it's a
+proper modal (focus, Tab, Escape, return), measured at four widths in both themes.
+**Where it's thin:** Craft and Salvage say what the site would send and change nothing on screen (the prototype's
+stand-in, as Buy); the page carries every viewer entry (the live site would ask per card), so home.html grew from 1.4
+to 1.9 MB; nobody has used it by hand.
+
+**Calls (each with a recommendation; none blocks):**
+1. **The Results page's placement hero had the same mislabel** ("Start your agent" on a link to the Agent page): it
+   now reads "Open Agent" too. Recommended: keep (one name for one thing).
+2. **While a free pack waits, Claim is Cards & Store's filled button and Open a pack is outlined** (the loop's order,
+   as on Home: claim, then open). Recommended: keep; the other way round would put two filled buttons side by side.
+3. **The viewer opens from an empty place too** (where crafting a missing card starts), the card greyed with "Not held
+   yet". Recommended: keep (Season 0's binder does the same).
+4. **Salvage asks once and says "This can't be undone."**, no Undo after (Season 0's own salvage has none).
+   Recommended: keep for the prototype; the site build could offer a few seconds' Undo like the loop maker's Clear.
+5. **The card in the binder opens the viewer; Pin stays its own small button under the card.** Recommended: keep (one
+   tap target each; the viewer doesn't repeat Pin).
+
+**Next:** the owner's list is done. From here sessions only harden and polish (owner 2026-12-01, point 8): the debt
+list, the design review, fixes and tests, nothing new without the owner's word.
+
+---
+
 ## 2026-12-02 — Render session 120: the optional Music tile; the LM-01 case frosted more — AWAITING FEEDBACK (five small calls)
 
 **What it delivered.** The last piece of the approved music spec (MUSIC.md, "The sizes"), built into the Season 1 Home

@@ -8,8 +8,9 @@
 // my agent have, and how do I get more?" One job per section:
 //
 //   1. Packs: the packs waiting (the stack with its count, where they came from), Open a pack (the pick row, where the
-//      odds table is: owner 2026-12-01 point 5) and Open 10; a free daily pack is claimed on Home (owner 2026-12-02,
-//      call 6: the claim has one home); the last openings, card by card (the tile's old last pulls, PAGE_FACTS).
+//      odds table is: owner 2026-12-01 point 5) and Open 10; a free daily pack waiting has its own Claim here, the same
+//      request as Home's (owner 2026-12-02, decision 3 on render 116: claiming and opening on one page; it is the
+//      page's filled button while it waits, the loop's order); the last openings, card by card.
 //   2. Store: the balance and what it buys; every pack offer as 1 and 10 (the Store tile's own panels, larger); every
 //      cosmetic on sale with its own preview (the coin painted by the game's coin code, a boast's emblem), what it is,
 //      its price and Buy, or Owned, or how many more credits.
@@ -24,9 +25,8 @@
 // would send and sends nothing. Saving the pins needs a Season 1 request the owner API doesn't have yet (noted for the
 // game lane): `collection.pinned` is the Season 1 field the showcase already reads.
 //
-// Not built here (said on the page where it matters, and in the quality debt): the card viewer, with salvage and
-// crafting (Season 0's viewer is the model), comes with a later session; a slot is a picture, not a button, so nothing
-// on the page looks clickable and does nothing.
+// Render session 121 added the card viewer (cardViewer.ts; owner 2026-12-02, call 4 on render 114): every place in the
+// binder, held or empty, is a button that opens it (each card's copies, the decks that use it, crafting and salvage).
 //
 // Pure: data in, HTML out. The faces are drawn in the browser by the site's own face bundle (card-face.js), from the
 // lists cardsPageFaces makes.
@@ -42,6 +42,7 @@ import { cardFaceOf, revealKindOf } from "../../src/packOpening.js";
 import { CARDS_PER_PACK, featuredOffer, packBuy, sealedPack, type OwnerData } from "./homeFacts.js";
 import { binderOf, binderSets, copiesOf } from "./binderData.js";
 import { PICK_ROW, PIN_MAX } from "./tileSheet.js";
+import { viewerEntries, type ViewerDeck, type ViewerEntry } from "./cardViewer.js";
 
 const n0 = (x: number) => Math.round(x).toLocaleString("en-AU");
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
@@ -91,6 +92,17 @@ export function cardsPageFaces(d: OwnerData): { binder: FaceInput[]; pulls: Face
   return { binder, pulls };
 }
 
+/** The card viewer's data for the page (render 121): one entry per place in the first set's binder (every tab), its
+ * faces, and the pack points it spends. The decks are `GET /api/play`'s saved decks. */
+export function cardsViewer(d: OwnerData): { entries: ViewerEntry[]; faces: FaceInput[]; pp: number } {
+  const set = setTabs(d)[0]!;
+  const slots = binderTabs(d, set.code).flatMap((t) => t.blocks.flatMap((b) => b.slots));
+  const binder = binderOf(set.code, copiesOf(d.collection.cards)) as unknown as SiteBinder;
+  const decks = ((d.play as unknown as { decks?: ViewerDeck[] }).decks ?? []);
+  const v = viewerEntries(slots, binder, d.collection as unknown as SiteCollection, decks, d.wallet.packPoints);
+  return { ...v, pp: d.wallet.packPoints };
+}
+
 /** The last openings the collection served (`recentPulls`, newest first). */
 function recentPacks(d: OwnerData) {
   return (d.collection.recentPulls as unknown as SiteCollection["recentPulls"]).slice(0, 3);
@@ -112,14 +124,15 @@ function packsHtml(d: OwnerData): string {
     ? `<p class="cs-big">${plural(n, "pack")} waiting</p><ul class="cs-from">${groups.map((g) => `<li><b>${n0(g.count)}</b> ${esc(g.name.toLowerCase())}</li>`).join("")}</ul><p class="sub">Each holds ${CARDS_PER_PACK} cards. New cards go straight to your agent.</p>`
     : `<p class="cs-big">No packs waiting</p><p class="sub">Wins pay credits, and credits buy packs in the Store below.</p>`;
   const buttons = n
-    ? `<div class="cs-btns"><a class="btn pri" href="${PICK_ROW}" data-step="open">Open a pack</a>` +
+    ? `<div class="cs-btns"><a class="btn${daily ? "" : " pri"}" href="${PICK_ROW}" data-step="open">Open a pack</a>` +
       (n >= bulk
         ? `<button type="button" class="btn" data-cs-api="POST /api/packs/open { count: ${bulk} }" data-cs-say="opens your ${bulk} oldest packs, then shows the ${bulk}-pack summary">Open ${bulk}</button>`
         : `<span class="sub cs-why">Open ${bulk} needs ${bulk} waiting.</span>`) +
       `</div>`
     : `<div class="cs-btns"><a class="btn" href="#store" data-cs-jump="store">Go to the Store</a></div>`;
+  // Owner 2026-12-02 (decision 3 on render 116): Claim here too, the same request as Daily rewards' on Home.
   const free = daily
-    ? `<p class="cs-free"><b>${daily === 1 ? "A free daily pack is" : `${daily} free daily packs are`} waiting to be claimed.</b> <a class="lnk" href="#/home" data-go="home">Claim on Home</a></p>`
+    ? `<div class="cs-free"><p><b>${daily === 1 ? "A free daily pack is" : `${daily} free daily packs are`} waiting to be claimed.</b> ${daily === 1 ? "It joins" : "One joins"} the packs here.</p><button type="button" class="btn pri" data-step="claim" data-cs-claim="POST /api/packs/daily/claim">Claim free pack</button></div>`
     : "";
   const opened = recentPacks(d);
   let k = 0;
@@ -130,7 +143,7 @@ function packsHtml(d: OwnerData): string {
       }).join("")}</ol>`
     : `<p class="sub cs-none">Your openings show here, card by card, once you open a pack.</p>`;
   return `<section class="pg cs-sec" id="packs" aria-labelledby="cp-h" tabindex="-1"><h2 id="cp-h">Packs</h2>` +
-    `<div class="cs-packs" data-fact="unopened"><div class="cs-stackbox">${stack}</div><div class="cs-pw">${words}${buttons}${free}</div></div>${pulls}</section>`;
+    `<div class="cs-packs" data-fact="unopened"><div class="cs-stackbox">${stack}</div><div class="cs-pw">${words}${free}${buttons}</div></div>${pulls}</section>`;
 }
 
 /* ------------------------------------------------------------------ 2. Store */
@@ -180,12 +193,12 @@ function slotHtml(s: BinderSlot, tab: string, face: number | null, pinnable: boo
   const attrs = `data-tab="${tab}" data-owned="${s.owned > 0 ? 1 : 0}" data-faction="${esc(s.faction)}" data-card="${esc(s.cardId)}"`;
   if (!s.owned) {
     const sub = s.run ? `Run of ${s.run.size}` : s.name;
-    return `<li class="bs miss" ${attrs} style="--c:${hex}"><span class="bmiss" role="img" aria-label="${esc(`${s.name}, ${s.number}, ${s.rarity}: missing`)}"><b>${esc(s.number)}</b><small>${esc(sub)}</small><i class="r-${esc(s.rarity)}" aria-hidden="true"></i></span></li>`;
+    return `<li class="bs miss" ${attrs} style="--c:${hex}"><button type="button" class="bopen" data-view="${esc(s.key)}" aria-label="${esc(`${s.name}, ${s.number}, ${s.rarity}: missing. Open the card`)}"><span class="bmiss" aria-hidden="true"><b>${esc(s.number)}</b><small>${esc(sub)}</small><i class="r-${esc(s.rarity)}"></i></span></button></li>`;
   }
   const label = `${s.name}, ${s.number}, ${s.rarity}${fin ? `, ${fin}` : ""}: you hold ${s.owned}`;
   const pin = pinnable ? `<button type="button" class="pin" data-pin="${esc(s.cardId)}" aria-pressed="false" aria-label="Pin ${esc(s.name)} to the Card showcase"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 3h6l-1 6 3 3v2h-4v6l-1 1-1-1v-6H7v-2l3-3z" fill="currentColor"/></svg><span class="pw" aria-hidden="true">Pin</span><span class="pn" aria-hidden="true"></span></button>` : "";
   const meta = [`×${s.owned}`, fin].filter(Boolean).join(" · ");
-  return `<li class="bs held" ${attrs}><span class="cface" data-list="binder" data-i="${face}" role="img" aria-label="${esc(label)}"></span><span class="bfoot"><span class="bmeta" aria-hidden="true">${esc(meta)}</span>${pin}</span></li>`;
+  return `<li class="bs held" ${attrs}><button type="button" class="bopen" data-view="${esc(s.key)}" aria-label="${esc(label)}. Open the card"><span class="cface" data-list="binder" data-i="${face}" aria-hidden="true"></span></button><span class="bfoot"><span class="bmeta" aria-hidden="true">${esc(meta)}</span>${pin}</span></li>`;
 }
 
 function binderHtml(d: OwnerData): string {
@@ -206,7 +219,7 @@ function binderHtml(d: OwnerData): string {
   const filters = `<div class="bfil">${seg("tab", COLLECTION_TABS, "set", "Part of the set")}${seg("show", SHOW_FILTERS, "all", "Show")}${seg("fac", FACTION_FILTERS.map((f) => ({ id: f, label: f })), "All", "Faction")}</div>`;
   const pins = `<div class="bpins" id="bpins"><p><b id="bpin-n">0 of ${PIN_MAX}</b> pinned to the Card showcase. <span class="mut" id="bpin-say">Pin a card you hold: the pinned cards lead the showcase on Home, in the order you pin them.</span></p><button type="button" class="lnk" id="bpin-clear" hidden>Unpin all</button><p class="sr" id="bpin-st" role="status"></p></div>`;
   return `<section class="pg cs-sec" id="binder" aria-labelledby="bd-h" tabindex="-1"><div class="bd-hd"><h2 id="bd-h">The binder</h2><p class="bd-count" data-fact="completion">${esc(set.label)}</p></div>` +
-    `<p class="sub">Every card of the set in its numbered place; an empty place is a card you don't hold yet. The card viewer (each card's copies, salvage and crafting) comes in a later session.</p>` +
+    `<p class="sub">Every card of the set in its numbered place; an empty place is a card you don't hold yet. Open any card to see your copies, craft it or salvage extras.</p>` +
     setBar + filters + pins + `<div class="bblocks">${blocks}${promoBlock}</div></section>`;
 }
 
@@ -240,7 +253,8 @@ export const CARDS_PAGE_CSS = `
 .cs-from { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 16px; }
 .cs-btns { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
 .cs-why { font-size: 15px; }
-.cs-free { margin: 4px 0 0; font-size: 16px; }
+.cs-free { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 6px 0 0; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--accent) 7%, transparent); }
+.cs-free p { margin: 0; font-size: 16px; flex: 1 1 260px; }
 .cs-none { margin-top: 16px !important; }
 .cs-pulls { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px 24px; }
 .cs-when { margin: 0 0 6px; font-size: 15px; color: var(--muted); } .cs-when b { color: var(--ink); }
@@ -339,7 +353,7 @@ export const CARDS_PAGE_JS = `(() => {
     else if (t.dataset.bfac) C.f.fac = t.dataset.bfac;
     else if (t.classList.contains('bset')) { /* one set in Season 0: its tab is already open */ }
     else if (t.classList.contains('pin')) {
-      const id = t.dataset.pin, i = pins.indexOf(id), name = t.closest('.bs').querySelector('.cface').getAttribute('aria-label').split(',')[0];
+      const id = t.dataset.pin, i = pins.indexOf(id), name = t.closest('.bs').querySelector('.bopen').getAttribute('aria-label').split(',')[0];
       if (i >= 0) { pins.splice(i, 1); say(name + ' unpinned. ' + pins.length + ' of ' + C.max + ' pinned.'); }
       else if (pins.length >= C.max) { say('The showcase is full (' + C.max + '): unpin one to pin ' + name + '.'); C.apply(document, owner, []); return; }
       else { pins.push(id); say(name + ' pinned, ' + pins.length + ' of ' + C.max + '. Prototype: the site would save the pins (a Season 1 request).'); }

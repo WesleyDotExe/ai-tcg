@@ -41,7 +41,8 @@ import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type
 import { GRID, GRID_JS } from "./homeGrid.js";
 import { AGENT_PAGE_CSS, AGENT_PAGE_JS, agentPageHtml } from "./agentPage.js";
 import { RESULTS_PAGE_CSS, RESULTS_PAGE_JS, RESULTS_SECTION, resultsPageHtml } from "./resultsPage.js";
-import { CARDS_PAGE_CSS, CARDS_PAGE_JS, CARDS_SECTION, cardsPageFaces, cardsPageHtml, startPins } from "./cardsPage.js";
+import { CARDS_PAGE_CSS, CARDS_PAGE_JS, CARDS_SECTION, cardsPageFaces, cardsPageHtml, cardsViewer, startPins } from "./cardsPage.js";
+import { CARD_VIEWER_CSS, CARD_VIEWER_JS } from "./cardViewer.js";
 import { WATCH_PAGE_CSS, WATCH_PAGE_JS, watchPageHtml } from "./watchPage.js";
 import { COIN_SCRIPT } from "../../src/site/siteCoins.js";
 import { boastGlyphSymbols } from "../../src/site/siteFaces.js";
@@ -245,6 +246,7 @@ ${HISTORY_CSS}
 ${DAILY_CSS}
 ${RESULTS_PAGE_CSS}
 ${CARDS_PAGE_CSS}
+${CARD_VIEWER_CSS}
 ${WATCH_PAGE_CSS}
 ${PACKS_CSS}
 /* The tiles built from the tile sheet (render session 103, step c): the
@@ -497,12 +499,18 @@ ${PACKS_CSS}
 .tbb[aria-expanded="true"] { background: color-mix(in srgb, var(--accent) 16%, var(--soft)); box-shadow: inset 0 0 0 1.5px var(--accent); }
 .tbb b { background: color-mix(in srgb, var(--live) 78%, #000); color: #fff; border-radius: 999px; padding: 0 6px; font-size: 11px; line-height: 17px; }
 /* The balance and the two buttons carry the secondary buttons' outline (render 99: 3:1 or more against the bar). */
-.topnav .wallet { box-shadow: inset 0 0 0 1.5px var(--edge); }
-.pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 340px; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: var(--glass); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); box-shadow: 0 14px 40px rgba(30,30,90,.24), inset 0 0 0 1px var(--glass-edge); text-align: left; }
-:root[data-theme="dark"] .pop { background: color-mix(in srgb, var(--glass) 70%, #0b0f24); }
+.topnav .wallet { box-shadow: inset 0 0 0 1.5px var(--edge); } .topnav .wallet .ppw { color: var(--muted); font-weight: 400; }
+/* The top bar's panels (Alerts, Music). Render 121: a solid fill, as the Music panel got in render 119. The top bar has a
+   backdrop blur of its own, so a panel's blur inside it never took, and the tiles under Alerts read through its text. */
+.pop { position: absolute; right: 0; top: calc(100% + 8px); z-index: 30; width: 340px; display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 18px; background: #f3f4fc; box-shadow: 0 14px 40px rgba(30,30,90,.24), inset 0 0 0 1px var(--glass-edge); text-align: left; }
+:root[data-theme="dark"] .pop { background: #171c44; }
 .pop[hidden] { display: none; }
 .pop .pop-tile { display: flex; flex-direction: column; gap: 8px; padding: 0; margin: 0; background: none; box-shadow: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; min-height: 0; height: auto; }
 .pop .pop-tile .bellart { width: 38px; height: 38px; }
+/* Render 121: the panel's text left edge sat on the tile's clip (overflow hidden), cutting the first glyph ("19", "24");
+   two px of room inside, the same place on screen. Its links read 4.5:1 on the solid fill, as the tiles' do. */
+.pop .pop-tile { padding-inline: 2px; margin-inline: -2px; }
+.pop .to { color: color-mix(in srgb, var(--accent) 62%, var(--ink)); }
 .pop p { margin: 0; } .pop .sub { line-height: 1.45; }
 .pop > .btn { align-self: flex-start; }
 .tile :is(footer, .foot) .btn[hidden] { display: none; }
@@ -553,7 +561,7 @@ export function homePage(data: HomeData): string {
   // board): the new count and the five newest alerts, each a link to the
   // tile or page that owns it, drawn by the same facts as the old tile.
   const alertsHtml = (d: OwnerData) => tileFacts(tileById("notif"), "L", d).filter((f) => !f.includes('data-fact="alertKinds"')).join("");
-  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), cardsPage: cardsPageHtml(d), watchPage: watchPageHtml(d), cardsFaces: cardsPageFaces(d), pins: startPins(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
+  const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), cardsPage: cardsPageHtml(d), watchPage: watchPageHtml(d), cardsFaces: cardsPageFaces(d), cardsViewer: cardsViewer(d), pins: startPins(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
   for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id) && !ADDABLE.some((a) => a.tile === id)) delete o.tiles[id];
@@ -589,6 +597,7 @@ ${boastGlyphSymbols()}
 <script>${AGENT_PAGE_JS}</script>
 <script>${RESULTS_PAGE_JS}</script>
 <script>${CARDS_PAGE_JS}</script>
+<script>${CARD_VIEWER_JS}</script>
 <script>${WATCH_PAGE_JS}</script>
 <script>${COIN_SCRIPT}</script>
 <script>window.__LM = ${JSON.stringify(loopMakerData()).replace(/</g, "\\u003c")};</script>
@@ -789,7 +798,7 @@ ${MUSIC_TILE_SOURCE}</script>
     const gear = '<a href="#/settings" data-go="settings" class="nav set" aria-label="Settings">${icon("gear", 18).replace(/'/g, "\\'")}<span>Settings</span></a>';
     const acct = '<span class="acct" title="' + o.name + '">' + o.shell.initial + '</span>';
     const n = o.shell.unread;
-    const wallet = '<a class="wallet" href="#/cards" data-go="cards" aria-label="' + n0(o.shell.credits) + ' credits and ' + n0(o.shell.packPoints) + ' pack points: open Cards & Store"><i class="coin" aria-hidden="true"></i><span>' + n0(o.shell.credits) + '<span class="cw-p"> credits</span></span><span class="pp"> · ' + n0(o.shell.packPoints) + ' pack points</span></a>';
+    const wallet = '<a class="wallet" href="#/cards" data-go="cards" aria-label="' + n0(o.shell.credits) + ' credits and ' + n0(o.shell.packPoints) + ' pack points (for crafting): open Cards & Store"><i class="coin" aria-hidden="true"></i><span>' + n0(o.shell.credits) + '<span class="cw-p"> credits</span></span><span class="pp"> · ' + n0(o.shell.packPoints) + ' pack points <span class="ppw">(for crafting)</span></span></a>';
     const alerts = pop('alerts', 'Alerts, ' + n + ' new', '${svg(ICONS.bell, 18).replace(/'/g, "\\'")}' + (n ? '<b>' + n + '</b>' : ''), '<div class="tile pop-tile" data-tile="notif">' + ex().alerts + '</div><a class="btn" href="#/alerts" data-go="alerts">All alerts</a>');
     // Music (render session 119): the button and the panel are drawn by the music runtime (loopMaker.ts,
     // window.S1_MUSIC): what plays, Play / Pause, the volume, "Plays on the site", Open the loop maker.
@@ -896,6 +905,9 @@ ${MUSIC_TILE_SOURCE}</script>
       page.dataset.owner = st.owner; page.dataset.credits = ex().credits;
       window.S1_CARDS.changed = () => {};
       window.S1_CARDS.apply(main, st.owner, ex().pins);
+      // The card viewer (render 121): its data for this owner. Its frame is on <body>, so a redraw (the phone
+      // breakpoint) leaves an open viewer open.
+      window.S1_CARDS.viewer = ex().cardsViewer;
       const F = ex().cardsFaces;
       S1_PAGER.faces(main, (el) => F[el.dataset.list] || []);
       const sec = st.csection && document.getElementById(st.csection);

@@ -386,7 +386,9 @@ export function ladderBody(size: Size, d: OwnerData): string {
   const ab = absent ? ` data-absent="${absent}"` : "";
   if (size === "S") return `<div class="ld-s"${ab}><div class="ld-n">${head}${rk}<small class="nx" data-fact="climb">${esc(nextS)}</small></div></div>`;
   const lad = (w: number, h: number, dir: "v" | "h", detail: "min" | "names") => `<div class="ld-svg ${dir}" data-fact="tierLadder">${ladderSvg(d, w, h, dir, detail)}</div>`;
-  if (size === "M") return `<div class="ld-m"${ab}><div class="ld-top"><div>${head}</div><div class="ld-r">${rank ? `<span data-fact="rank"><b>#${rank}</b><small>of ${ranked} ranked</small></span>` : ""}<small data-fact="climb">${esc(next)}</small></div></div>${lad(420, 84, "h", "min")}</div>`;
+  // Owner 2026-12-02 (decision 1 on render 116): "Placement" is a game word, so M and L say what it means under it.
+  const plWhy = placed ? "" : `<small class="plw">Its first ${p.of} matches set its rating</small>`;
+  if (size === "M") return `<div class="ld-m"${ab}><div class="ld-top"><div>${head}${plWhy}</div><div class="ld-r">${rank ? `<span data-fact="rank"><b>#${rank}</b><small>of ${ranked} ranked</small></span>` : ""}<small data-fact="climb">${esc(next)}</small></div></div>${lad(420, 84, "h", "min")}</div>`;
   const week = d.stats.rating.weekChange;
   // Render 109 (owner 2026-11-30, the tier emblem): L's tier is the emblem, not a label; its ring is the way to the
   // next step and absorbs the "Next" line, whose number stays as small text under it.
@@ -397,7 +399,7 @@ export function ladderBody(size: Size, d: OwnerData): string {
   // own line already says "Placement", so the caption isn't repeated.
   const cap = step.kind === "placement" ? "" : `<b class="tcap" aria-hidden="true">${esc(step.kind === "step" ? step.name : step.tier)}</b>`;
   const badge = `<div class="ld-emb">${emblemBadge(step)}${cap}<small class="nx" data-fact="climb">${esc(stepWords(step))}</small></div>`;
-  return `<div class="ld-l"${ab}>${lad(252, 372, "v", "names")}<div class="ld-n">${rating}${badge}<div class="ld-k">${rk}${placed ? `<p class="kv" data-fact="weekChange"><span>This week</span><b>${signed(week)}</b></p>` : `<p class="why">The first ${p.of} matches place it.</p>`}</div><div class="foot">${btn(placed ? "Open Results" : "How placement works", false, "", "results")}</div></div></div>`;
+  return `<div class="ld-l"${ab}>${lad(252, 372, "v", "names")}<div class="ld-n">${rating}${badge}<div class="ld-k">${rk}${placed ? `<p class="kv" data-fact="weekChange"><span>This week</span><b>${signed(week)}</b></p>` : plWhy}</div><div class="foot">${btn(placed ? "Open Results" : "How placement works", false, "", "results")}</div></div></div>`;
 }
 function ladderTile(size: Size, d: OwnerData): string {
   return frame("ladder", size, ladderBody(size, d));
@@ -435,7 +437,9 @@ export function historyBody(size: Size, d: OwnerData): string {
     const ghost = size !== "S" ? `<div class="chips ghost${size === "L" ? " l" : ""}" data-fact="matchStrip" aria-label="No matches before it yet">${"<i></i>".repeat(size === "L" ? 10 : 5)}</div>` : "";
     const first = d.daily.schedule[0]?.credits ?? 0;
     const pays = size === "L" ? `<p class="why" data-pays>A win pays most (the first today ${first} credits), a loss a little (${d.daily.nextLossPays}, up to ${d.daily.maxPaidLosses} losses a day), a cancelled or abandoned match nothing.</p>` : "";
-    const start = `<div class="foot">${btn("Start your agent", false, "", "agent")}</div>`;
+    // Owner 2026-12-02 (decision 2 on render 116): "Open Agent", since it opens the Agent page; My agent's Start is the
+    // one that starts the agent.
+    const start = `<div class="foot">${btn("Open Agent", false, "", "agent")}</div>`;
     // M as the played tile: the banner on the left, the (empty) strip and the button beside it.
     if (size === "M") return `<div class="hi-m new">${empty}<div class="hi-side">${ghost}${start}</div></div>`;
     return `<div class="hi-${size.toLowerCase()} new"${size === "L" ? ' data-absent="replays"' : ""}>${empty}${ghost}${pays}${start}</div>`;
@@ -758,6 +762,7 @@ export const LADDER_CSS = `
 ${EMBLEM_CSS}
 .ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
 .ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
+.tile[data-tile="ladder"] .plw { font-size: 13px; line-height: 1.3; color: var(--muted); }
 /* Scoped to the Ladder: the Home's Match history has its own .rt (render 103: the sheet's rule had grown it 4 px). */
 .tile[data-tile="ladder"] .rt { font: 700 30px/1 var(--sans); letter-spacing: -.02em; } .tile[data-tile="ladder"] .rt.sm { font-size: 22px; }
 .tile[data-tile="ladder"] .tier { width: max-content; font: 700 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); background: color-mix(in srgb, var(--tc) 22%, transparent); }

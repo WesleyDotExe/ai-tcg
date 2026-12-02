@@ -876,7 +876,8 @@ export function nextAction(t: TileSpec, size: Size, d: OwnerData): Action {
       // Owner 2026-11-22: the free daily pack is claimed here.
       return d.dailyPack.waiting ? { label: "Claim free pack", to: "daily", primary: true } : { label: "Earnings in Stats", to: "ladder", primary: false };
     case "history":
-      if (!d.matches.total) return { label: "Start your agent", to: "agent", primary: true };
+      // Owner 2026-12-02 (decision 2 on render 116): it opens the Agent page, so it says so; My agent's Start starts.
+      if (!d.matches.total) return { label: "Open Agent", to: "agent", primary: false };
       return { label: size === "S" ? "Open the last match" : "All matches", to: "agent", primary: false };
     case "notif":
       return d.notifications.unread ? { label: size === "S" ? "Open the latest" : "Mark all read", to: size === "S" ? "alerts" : "home", primary: false } : { label: "Settings", to: "settings", primary: false };
