@@ -7,6 +7,20 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The hardening pass (session 117)
+
+Session 117 ran Part A on the Home, the opening, Results, Agent and Watch (`progress/render/evidence/season1-hardening-s117/review.md`)
+and fixed three blockers / majors and two debt items. What still falls short:
+- **The CSS leak check covers page blocks only.** It fails a page's own CSS landing on another page or on Home; a
+  tile's shared block landing on a page (render 115's `.wt` was one) is not flagged, since the pages reuse the tiles'
+  drawings on purpose. Short, unprefixed class names remain the risk (`.wl`, `.wr`, `.pg`, `.why` are shared or scoped
+  now, but nothing stops a new one).
+- **The live transport is driven by a clock over a captured replay**, not a feed: its release pace is the replay's
+  beat timing at 1x, and the 2× vote doesn't change it. "move N" counts the replay's frames, so a step can jump
+  several (a beat holds several frames).
+- **Results stacked at 1180-1360 px** draws the faction bars across the whole page width (long bars, short words).
+- **A new player's Form and stats** is a level panel with one line in its middle (call 1 at the render checkpoint).
+
 ## The new player's journey (session 116, the NN/g review)
 
 Session 116 walked it (`progress/render/evidence/season1-checkpoint-s116/review.md`, `walk.txt` 27 PASS). Fixed: Start /
@@ -28,8 +42,6 @@ What falls short:
 - **The arena is a stand-in:** one of two captured replays plays under the live scoreboard, so its turn, board and
   health differ from the scoreboard's; the words say so. Season 1's live feed (`GET /api/live/:id?from=N`) isn't wired
   in (it needs Season 1's server; the arena would play the feed's steps as they are released).
-- **The arena's transport is a replay's** (back, scrub, 1x/2x) even under a live match; a live view can't scrub past
-  the last released move, and its speed is the 2× vote, not a local button.
 - **Chat** is the arena panel's "coming soon" tab.
 - **The quiet state** (nothing live) is checked by showing its head on the page, not on a quiet snapshot; the viewer
   count is the snapshot's 0 everywhere; no featured group (Tournament, Top rated) is in the snapshot, so the groups'
@@ -64,6 +76,7 @@ What falls short:
 - **Show more and the filter work on what the snapshot served only** (6 of Nova's 23 matches): a long list, a filter
   over many pages, and a full ladder (dozens of agents) are untested; the standings have no paging or "jump to me".
 - **The ladder drawing keeps its tile size** (252 x 400), leaving ~40 px of glass beside the table at 1440 px.
+  (Render 117: the pair now ends level and stacks below 1360 px.)
 - **The rating chart reuses the tile's 30 days**; no longer range or per-match view.
 - **Part B (the NN/g walk)** not run on the page (render 116's checkpoint).
 - The states sheets now carry the Results CSS too (they share the Home's stylesheet): ~150 lines of unused CSS each.
@@ -76,7 +89,6 @@ Session 112 ran Part A on the Home, the opening and the Agent page and built the
   emblem side held at 168 px the ladder is shorter than its column there (`close-L-new-191-light.png`).
 - **The ladder's levels are capped at 372 px tall** (the drawing's own height), so at a 231 px unit a band of glass sits
   under Bronze, beside the button (`close-L-placed-231-light.png`). The cap keeps the levels from stretching; a taller drawing at larger units would close it.
-- **The Agent page's faction lock lays out 4 + 1 at 1440 px** now the page is wider (Null alone on a second row).
 - **The emblem's size now follows the column's height** (container query units): any browser without them falls back
   to half the unit, as before (no break, just the old empty band).
 - **Part B (the NN/g walk)** was not run in this pass, as the checklist says (it is for render 116's checkpoint).
@@ -88,9 +100,6 @@ What falls short:
 - **Connect sends nothing anywhere:** no connect request exists in the owner API (notes for the owner, session 111).
 - **Start / Stop on the hero don't change the prototype's state**, as on the Home tile; the flows that do change
   (deck, lock, connect, style) are confirmed in words only.
-- **A full-page screenshot redraws the page** (the capture resizes the window and the shell's breakpoint listener
-  redraws), dropping any open confirm. Checks take viewport shots; a person resizing past 720 px would lose an open
-  confirm the same way. The shell should only redraw when the phone breakpoint actually flips.
 - **The cosmetics loadout has no Season 1 home yet** (call 4).
 - **Rebuild now's job is not read back:** the prototype says "Building..." and stays there; the site would poll
   `GET /api/play/rebuild` and show done or failed (the failed text is drawn from `rebuild.job.error`, untested in a

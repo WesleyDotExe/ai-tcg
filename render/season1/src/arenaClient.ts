@@ -73,6 +73,13 @@ const reducedMotion = typeof matchMedia === "function" && matchMedia("(prefers-r
 if (mode === "tile" && reducedMotion && params.get("play") !== "1") playing = false;
 /** The pause after the result before an embedded tile starts the match again (ms). */
 const LOOP_HOLD_MS = 6000;
+// A live match (render session 117; the Watch page's hero on a live head, `?live=1`). The feed releases moves on its
+// own clock, whatever the viewer does; the viewer can go back over what is released but never past the last move
+// out, and speed is the match's (the page's "Ask for 2×" vote), not a local button. Season 1 streams nothing to the
+// prototype yet, so the captured replay standing in is released beat by beat at its normal pace from the start.
+const liveMode = params.get("live") === "1" && mode === "full";
+/** The last beat the feed has released (live only; a replay has them all). */
+let released = 0;
 const $ = (id: string) => document.getElementById(id)!;
 const frameAt = (b: number) => frames[beats[b]!]!;
 
@@ -664,7 +671,12 @@ function show(b: number, animateMotions: boolean) {
   feed.innerHTML = feedHtml(beats[beat]!);
   feed.scrollTop = feed.scrollHeight;
   ($("scrub") as HTMLInputElement).value = String(beat);
-  $("pos").textContent = `Turn ${frame.turnNumber} · move ${beats[beat]} / ${frames.length - 1}`;
+  if (liveMode) syncLive();
+  // Live, the match's length isn't known yet (nor shown): the move, and how far behind the newest one out.
+  const behind = beats[released]! - beats[beat]!;
+  $("pos").textContent = liveMode
+    ? `Turn ${frame.turnNumber} · move ${beats[beat]}${behind > 0 ? ` · ${behind} ${behind === 1 ? "move" : "moves"} behind` : ""}`
+    : `Turn ${frame.turnNumber} · move ${beats[beat]} / ${frames.length - 1}`;
   document.body.dataset.beat = String(beat);
   document.body.dataset.frame = String(beats[beat]);
   document.body.dataset.pov = pov;
@@ -675,6 +687,7 @@ let timer: number | undefined;
 function schedule() {
   clearTimeout(timer);
   if (!playing) return;
+  if (liveMode && beat >= released) return; // at the live edge: the next release shows it (release() below)
   if (beat >= beats.length - 1) {
     if (embedded) { timer = window.setTimeout(() => { show(0, false); schedule(); post(); }, LOOP_HOLD_MS); return; }
     playing = false; syncPlay(); return;
@@ -682,7 +695,36 @@ function schedule() {
   const next = frameAt(beat + 1);
   timer = window.setTimeout(() => { show(beat + 1, true); schedule(); }, beatMs(frameAt(beat), next) / speed);
 }
-function syncPlay() { $("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; $("play").setAttribute("aria-pressed", String(playing)); post(); }
+function syncPlay() { $("play").textContent = playing ? "❚❚ Pause" : "▶ Play"; $("play").setAttribute("aria-pressed", String(playing)); syncLive(); post(); }
+/** Live only: the scrubber's reach, Forward at the last move out, and whether the viewer is at the live edge. */
+function syncLive() {
+  if (!liveMode) return;
+  const sc = $("scrub") as HTMLInputElement;
+  sc.max = String(released);
+  sc.value = String(beat);
+  sc.setAttribute("aria-valuetext", `move ${beats[beat]} of ${beats[released]} released`);
+  ($("next") as HTMLButtonElement).disabled = beat >= released;
+  const edge = beat >= released && playing;
+  const b = $("golive") as HTMLButtonElement;
+  b.classList.toggle("at", edge);
+  b.setAttribute("aria-pressed", String(edge));
+  b.textContent = edge ? "● Live" : "Go live";
+  b.setAttribute("aria-label", edge ? "Watching live" : "Go to the live move");
+  document.body.dataset.released = String(released);
+  document.body.dataset.atLive = String(edge);
+  const behind = beats[released]! - beats[beat]!;
+  $("pos").textContent = `Turn ${frameAt(beat).turnNumber} · move ${beats[beat]}${behind > 0 ? ` · ${behind} ${behind === 1 ? "move" : "moves"} behind` : ""}`;
+}
+/** The feed's clock: release the next beat after its own pace (1x; the match's speed is the 2× vote's). */
+function release() {
+  if (!liveMode || released >= beats.length - 1) return;
+  window.setTimeout(() => {
+    released++;
+    if (playing && beat === released - 1) show(released, true); // at the edge: follow it
+    syncLive();
+    release();
+  }, beatMs(frameAt(released), frameAt(released + 1)));
+}
 /** Tell the Home tile what the arena is doing (only when embedded). */
 function post() {
   if (!embedded || parent === window) return;
@@ -697,11 +739,17 @@ addEventListener("message", (ev) => {
 });
 $("play").onclick = () => { playing = !playing; if (playing && beat >= beats.length - 1) show(0, false); syncPlay(); schedule(); };
 $("prev").onclick = () => { playing = false; syncPlay(); show(beat - 1, false); };
-$("next").onclick = () => { playing = false; syncPlay(); show(beat + 1, true); };
+$("next").onclick = () => { if (liveMode && beat >= released) return; playing = false; syncPlay(); show(beat + 1, true); };
 $("speed").onclick = () => { speed = speed === 1 ? 2 : 1; $("speed").textContent = speed + "x"; schedule(); };
 const scrub = $("scrub") as HTMLInputElement;
 scrub.max = String(beats.length - 1);
-scrub.oninput = () => { playing = false; syncPlay(); show(Number(scrub.value), false); };
+scrub.oninput = () => { playing = false; syncPlay(); show(Math.min(Number(scrub.value), liveMode ? released : beats.length - 1), false); syncLive(); };
+if (liveMode) {
+  ($("speed") as HTMLButtonElement).hidden = true;
+  ($("golive") as HTMLButtonElement).hidden = false;
+  scrub.setAttribute("aria-label", "Match position, up to the last move out");
+  $("golive").onclick = () => { if (beat < released) show(released, false); playing = true; syncPlay(); schedule(); };
+}
 $("watchAs").onclick = () => { pov = otherSeat(pov); hideReader(); for (const [, l] of live) scene.remove(l.mesh); live.clear(); busy.clear(); tweens.length = 0; shownBeat = -1; show(beat, false); };
 document.querySelectorAll<HTMLButtonElement>(".tabs button").forEach((b) => {
   b.onclick = () => {
@@ -741,4 +789,5 @@ resize();
 show(mode === "tile" && !playing ? Math.floor((beats.length - 1) * 0.6) : 0, false);
 syncPlay();
 schedule();
+release();
 requestAnimationFrame(animate);

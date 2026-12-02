@@ -7829,3 +7829,39 @@ What didn't work first time:
 
 Blocked: nothing. Next: render 117, the hardening pass.
 
+
+## 2026-12-02 — Render session 117: the hardening pass
+
+Lane: render (the owner's 2026-11-22 point 7 still holds: every scheduled session is render until the owner says
+otherwise; the last merged PR, #226, was render 116 and main holds it). No open PR in either lane. owner-feedback.md:
+the 2026-12-02 point 7 (Results' pair evened) was queued for this pass: built and marked HANDLED.
+
+Built (`render/season1/`):
+- `src/resultsPage.ts`: the ladder and Form and stats stretch to one height, the spare height to the faction rows (a new
+  player's one line centred); the pair stacks below 1360 px; names break only between words.
+- `src/watchPage.ts`: Watch's `.wl` / `.wr` rules scoped under `.wpg` (they were drawn on Results' W–L cells); a live
+  head gives the arena `&live=1`.
+- `src/arenaClient.ts`, `src/arenaPage.ts`: the live transport (a release clock, Back / scrubber over released moves,
+  Forward stops at the newest, Go live / "● Live", no local speed, no match length on the position line).
+- `src/agentPage.ts`: the faction lock as "Any faction" then the factions in one row (flex; two by two on a phone).
+- `src/homeShell.ts`: the phone breakpoint redraws Home only (pages keep an open confirm).
+- `ci/css-leak-check.mjs` (new); new assertions in `ci/results-page-check.mjs`, `ci/agent-page-check.mjs`,
+  `ci/watch-page-check.mjs`.
+
+Ran it: `progress/render/evidence/season1-hardening-s117/` (`review.md`: Part A on the Home, the opening, Results, Agent
+and Watch): Results 153 PASS (main: 12 FAIL), Agent 132, Watch 175, CSS leak 24 (main: 4 FAIL), Home grid 182 PASS, 0
+FAIL, 1 OPEN. Regressions run, not kept: arena 33, watch arena 24, Cards & Store 161, new-player walk 27, pack reveal
+37, tear 75, wrappers 70, play style 21, play time 17, agent states 156, tile states (agent 156, ladder 190, store 116,
+packs 94, collection 146, daily 64, notif 58, history 59), tile sheet 37, music sheet 66; render suite 1,409 of
+1,409; typecheck clean.
+
+What didn't work first time:
+- the faction lock's first fix targeted `.opt:first-child`, but each option sits in an `li`; then spanning the first
+  `li` across an auto-fit grid kept the empty tracks open (four factions in six columns): now a wrapping flex row;
+- the live check raced the feed (a move released between two reads): it reads the beat right after Pause;
+- the first live position line still showed "move 7 / 94", the match's length: a live view now shows only the move
+  and how far behind;
+- a git stash to measure main took the new check with it (main "passed"); re-run with only `src/` stashed;
+- the tile-sheet check rewrites render 101's stills when run without a folder: restored.
+
+Blocked: nothing. Next: render 118, the music tool build, part one (the listening page).

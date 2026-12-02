@@ -367,7 +367,11 @@ export const AGENT_PAGE_CSS = `
 .rebuild .err { color: color-mix(in srgb, var(--live) 50%, var(--ink)); }
 .rebuild .why:empty { display: none; }
 .lock { margin-top: 14px; } .lock > p { margin: 0 0 2px; font-size: 15px; } .lock small { color: var(--muted); font-size: 14px; }
-.ap .opts.lk { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* Render 117: "Any faction" (the default) takes the whole first row and the factions share the row under it, so no
+   faction sits alone on a row (at 1440 px the five had laid out 4 + 1, Null alone). */
+.ap .opts.lk { display: flex; flex-wrap: wrap; }
+.ap .opts.lk > li { flex: 1 1 104px; min-width: 0; display: flex; } .ap .opts.lk > li > .opt { flex: 1; }
+.ap .opts.lk > li:first-child { flex-basis: 100%; }
 .ap .opt.short span { color: color-mix(in srgb, var(--warn) 48%, var(--ink)); }
 .ap .warnmark { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-right: 5px; border-radius: 50%; font: 700 11px/1 var(--sans); font-style: normal; color: #fff; background: color-mix(in srgb, var(--warn) 80%, #000); vertical-align: 1px; }
 .picks > p { margin: 10px 0 0; font-size: 15px; }
@@ -392,5 +396,6 @@ export const AGENT_PAGE_CSS = `
   .curve ol { height: 96px; gap: 4px; }
   .dlist td.t { white-space: normal; }
   .ap .ps .sub, .ap .why, .ap .confirm p, .rebuild p, .rebuild .reasons, .deckcard.empty p { font-size: 15px; }
+  .ap .opts.lk > li { flex-basis: calc(50% - 4px); } .ap .opts.lk > li:first-child { flex-basis: 100%; }
 }
 `;

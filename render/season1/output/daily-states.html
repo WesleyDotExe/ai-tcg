@@ -535,7 +535,11 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .rebuild .err { color: color-mix(in srgb, var(--live) 50%, var(--ink)); }
 .rebuild .why:empty { display: none; }
 .lock { margin-top: 14px; } .lock > p { margin: 0 0 2px; font-size: 15px; } .lock small { color: var(--muted); font-size: 14px; }
-.ap .opts.lk { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+/* Render 117: "Any faction" (the default) takes the whole first row and the factions share the row under it, so no
+   faction sits alone on a row (at 1440 px the five had laid out 4 + 1, Null alone). */
+.ap .opts.lk { display: flex; flex-wrap: wrap; }
+.ap .opts.lk > li { flex: 1 1 104px; min-width: 0; display: flex; } .ap .opts.lk > li > .opt { flex: 1; }
+.ap .opts.lk > li:first-child { flex-basis: 100%; }
 .ap .opt.short span { color: color-mix(in srgb, var(--warn) 48%, var(--ink)); }
 .ap .warnmark { display: inline-grid; place-items: center; width: 15px; height: 15px; margin-right: 5px; border-radius: 50%; font: 700 11px/1 var(--sans); font-style: normal; color: #fff; background: color-mix(in srgb, var(--warn) 80%, #000); vertical-align: 1px; }
 .picks > p { margin: 10px 0 0; font-size: 15px; }
@@ -560,6 +564,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
   .curve ol { height: 96px; gap: 4px; }
   .dlist td.t { white-space: normal; }
   .ap .ps .sub, .ap .why, .ap .confirm p, .rebuild p, .rebuild .reasons, .deckcard.empty p { font-size: 15px; }
+  .ap .opts.lk > li { flex-basis: calc(50% - 4px); } .ap .opts.lk > li:first-child { flex-basis: 100%; }
 }
 
 
@@ -747,7 +752,14 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .pips li { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 16px var(--sans); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--edge); border: 0; }
 .pips li.done { background: var(--accent); color: #fff; box-shadow: none; } .pips li.now { box-shadow: inset 0 0 0 2.5px var(--accent); color: var(--ink); }
 /* Two columns: the ladder, form and stats. */
-.rs-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+.rs-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
+/* The pair ends level (owner 2026-12-02, point 7: nothing added): both panels take the row's height, and Form and
+   stats gives its spare height to the faction rows, which spread over it, so no band of empty glass sits under it. */
+.rs-cols > #stats { display: flex; flex-direction: column; }
+.rs-cols > #stats > [data-fact="factionWinRate"] { flex: 1; display: flex; flex-direction: column; }
+.rs-cols > #stats .rs-fac { flex: 1; justify-content: space-evenly; }
+/* A player with no match yet: the one line that says what will show here sits in the middle of the level panel. */
+.rs-cols > #stats > p.why[data-fact="form"] { margin-block: auto; max-width: 34em; }
 .rs-sec h2 { margin: 0 0 4px; }
 .rs-lad { display: flex; gap: 20px; align-items: flex-start; margin-top: 8px; }
 .rs-lad .ld-svg { flex: none; } .rs-lad .ld-svg svg { width: 252px; height: auto; max-width: 100%; max-height: none; }
@@ -761,7 +773,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .rs-tab .ag { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .rs-tab .av { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a2f6e, #0b0e26); }
 .rs-tab .av svg { width: 74%; height: 74%; }
-.rs-tab .an { display: flex; flex-direction: column; min-width: 0; } .rs-tab .an b { font-weight: 700; overflow-wrap: anywhere; } .rs-tab .an small { color: var(--muted); font-size: 13.5px; }
+.rs-tab .an { display: flex; flex-direction: column; min-width: 0; } .rs-tab .an b { font-weight: 700; overflow-wrap: break-word; } .rs-tab .an small { color: var(--muted); font-size: 13.5px; }
 .rs-tab .tr { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 700; }
 .rs-tab .tr .emblem, .rs-tab .tr svg { width: 22px; height: 22px; flex: none; }
 .rs-tab .tr.placing { font-weight: 400; color: var(--muted); }
@@ -813,9 +825,13 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .rs-paid li b { font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
 .rs-paid li.mut b { color: var(--muted); }
 .rs-paid li.tot { border-bottom: 0; font-weight: 700; } .rs-paid li.tot b { color: var(--ink); }
+/* Below 1360 px the ladder's column can't hold the levels and the standings side by side without squeezing the
+   agents' names onto two or three lines (and at 1200-1260 px the table ran past its panel): the pair stacks. */
+@media (max-width: 1360px) {
+  .rs-cols { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1180px) {
   .rs-hero { grid-template-columns: auto minmax(0, 1fr); } .rs-hero .rs-chart, .rs-hero .rs-place { grid-column: 1 / -1; }
-  .rs-cols { grid-template-columns: minmax(0, 1fr); }
   .rs-earn { grid-template-columns: auto minmax(0, 1fr); } .rs-earn > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {
@@ -978,9 +994,9 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .wt-sec h2 { margin: 0 0 4px; }
 .wt-live, .wt-rep { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .wt-live { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.wl { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
-.wl.on, .wr.on { box-shadow: inset 0 0 0 2px var(--accent); }
-.wl > .wt-chip { align-self: flex-start; }
+.wpg .wl { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+.wpg .wl.on, .wpg .wr.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.wpg .wl > .wt-chip { align-self: flex-start; }
 .wl-s { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .wl-s li { display: grid; grid-template-columns: minmax(0, 1fr) 30px; gap: 4px 10px; align-items: center; }
 .wl-n { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; font-size: 16px; } .wl-n .fdot { align-self: center; }
@@ -989,7 +1005,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .wl-hn { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .wl-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wl-t { font-size: 15px; color: var(--muted); }
-.wr { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.wpg .wr { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
 .wr-n { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 16px; } .wr-n small { font-size: 14px; color: var(--muted); }
 @media (max-width: 1100px) { .wt-cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {

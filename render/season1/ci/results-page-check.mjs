@@ -104,6 +104,43 @@ for (const w of [1280, 1440, 1920]) {
   await page.close();
 }
 
+// The ladder and Form and stats (render 117, the owner's 2026-12-02 point 7): side by side they end level, and the
+// spare height goes to the faction rows, not a band of glass under the last line; below 1360 px they stack. In
+// either layout no agent's name is broken inside a word and the standings stay inside their panel.
+for (const owner of ['nova', 'wren']) {
+  for (const w of [1280, 1360, 1380, 1440, 1920]) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+    await page.goto(`${PAGE}?owner=${owner}&theme=light#/results`);
+    await page.waitForTimeout(300);
+    const m = await page.evaluate(() => {
+      const box = (s) => document.querySelector(s).getBoundingClientRect();
+      const lad = box('#ladder'), st = box('#stats');
+      const kids = [...document.querySelector('#stats').children].filter((e) => e.getClientRects().length);
+      const lastBottom = Math.max(...kids.map((e) => e.getBoundingClientRect().bottom));
+      const pad = parseFloat(getComputedStyle(document.querySelector('#stats')).paddingBottom);
+      // A word broken across lines: any word of the name whose own range spans more than one line box.
+      const split = [];
+      for (const b of document.querySelectorAll('#ladder .an b')) {
+        const t = b.firstChild; if (!t) continue; let i = 0;
+        for (const word of t.textContent.split(' ')) {
+          const r = document.createRange(); r.setStart(t, i); r.setEnd(t, i + word.length); i += word.length + 1;
+          const tops = new Set([...r.getClientRects()].map((q) => Math.round(q.top))); if (tops.size > 1) split.push(word);
+        }
+      }
+      const tab = document.querySelector('#ladder .rs-tab').getBoundingClientRect();
+      return { side: Math.abs(lad.top - st.top) < 1, lad: [lad.top, lad.bottom].map(Math.round), st: [st.top, st.bottom].map(Math.round), slack: Math.round(st.bottom - pad - lastBottom), split, spill: Math.round(tab.right - (lad.right - 1)) };
+    });
+    const tag = `${owner} ${w} px`;
+    if (w > 1360) {
+      ok(m.side && Math.abs(m.lad[1] - m.st[1]) <= 1, `${tag}: the ladder and Form and stats side by side end level (ladder ${m.lad.join('-')}, stats ${m.st.join('-')})`);
+      ok(m.slack <= 4 || owner === 'wren', `${tag}: no band of empty glass under Form and stats' last line (${m.slack} px)`);
+    } else ok(!m.side && m.st[0] > m.lad[1], `${tag}: the pair stacks below 1360 px (ladder ${m.lad.join('-')}, stats ${m.st.join('-')})`);
+    ok(m.split.length === 0, `${tag}: no agent's name broken inside a word${m.split.length ? ` (${m.split.join(', ')})` : ''}`);
+    ok(m.spill <= 0, `${tag}: the standings stay inside their panel (${m.spill} px past it)`);
+    await page.close();
+  }
+}
+
 const API = JSON.parse(readFileSync(join(season1, 'mockup', 'data', 'home-data.json'), 'utf8')).owners;
 
 for (const owner of ['nova', 'wren']) {

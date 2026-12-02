@@ -1,0 +1,13 @@
+FAIL nova 1280 px: the pair stacks below 1360 px (ladder 483-1184, stats 483-962)
+FAIL nova 1280 px: no agent's name broken inside a word (Vector, Halcyon, Rook's, Courier, Widow)
+FAIL nova 1360 px: the pair stacks below 1360 px (ladder 483-1022, stats 483-914)
+FAIL nova 1380 px: the ladder and Form and stats side by side end level (ladder 483-963, stats 483-914)
+FAIL nova 1440 px: the ladder and Form and stats side by side end level (ladder 460-940, stats 460-892)
+FAIL nova 1920 px: the ladder and Form and stats side by side end level (ladder 460-940, stats 460-892)
+FAIL wren 1280 px: the pair stacks below 1360 px (ladder 465-1264, stats 465-589)
+FAIL wren 1280 px: no agent's name broken inside a word (Vector, Halcyon, Rook's, Courier, Widow, Lantern)
+FAIL wren 1360 px: the pair stacks below 1360 px (ladder 441-1058, stats 441-565)
+FAIL wren 1380 px: the ladder and Form and stats side by side end level (ladder 441-955, stats 441-565)
+FAIL wren 1440 px: the ladder and Form and stats side by side end level (ladder 418-898, stats 418-542)
+FAIL wren 1920 px: the ladder and Form and stats side by side end level (ladder 418-898, stats 418-542)
+141 PASS, 12 FAIL
