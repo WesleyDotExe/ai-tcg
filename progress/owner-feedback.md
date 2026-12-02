@@ -5793,3 +5793,12 @@ Evidence: the owner's conversation of 2026-12-02 and 2026-12-03 (the Season Zero
 8. **Real results don't become canon** (no player's agent enters the lore).
 9. **The expansion engine:** for the first seasons, sets light up **dark sectors** of the network or **repair corrupted bad sectors**; the factions race for the network's core (working name, the Root). **About a year in, an external drive is attached and brings a fifth faction.** Plan for it now: keep some mechanical space unused, and foreshadow it before it arrives.
 10. **The lore reaches players through what exists** (card names and flavour, faction pages in the binder, a "transmission" when a set arrives, the commentators, the public landing page), **not a new tile.** Not built now.
+
+---
+
+## 2026-12-03 — Owner: render session 122's three calls (the opening's ways out and on): all as recommended
+
+Evidence: `progress/render/evidence/season1-opening-exits-s122/` (`check.txt`, stills); the calls in `progress/render/checkpoints.md` (render session 122).
+1. **Keep: Done lands at the top of Cards & Store** (Packs first, where the last openings are).
+2. **Keep: the summary's one plain line, "N more packs waiting" / "No more packs waiting".**
+3. **Keep: the back link shares a row with "Season 1 · the opening"** (so a phone's pack stays above the fold).
