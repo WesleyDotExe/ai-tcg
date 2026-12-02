@@ -5866,3 +5866,13 @@ the hero), the owner's replays (Replay shows the result and names its request), 
 now opens Watch with that match (owner 2026-12-02 call 5). Ran it: the new browser check 165 PASS, 9 unit tests,
 Results 117 PASS, render suite 1406 of 1406, typecheck clean; regressions in `progress/render/log.md`. Season 0
 untouched; nothing blocked.
+
+**2026-12-02 — Render session 119 (the music tool build, part two: the LM-01 loop maker).** Render lane by the
+owner's 2026-11-22 point 7 (the last merged PR, #228, was render 118; no open PR). Built the loop maker on the
+owner-approved LM-01 layout as one glass instrument in the Season 1 Home (`render/season1/src/loopMaker.ts`: the
+screen, the Tempo and Groove knobs as sliders, the layer switches, 96 drum keys on the case, Play, Presets, five slots
+with save / replace once / clear with Undo / rename / play on the site, kept behind the store seam and checked by
+`checkLoop` run in the page from the spec's own source) and the top bar's Music panel ("Plays on the site", Play /
+Pause as the one music setting; Watch keeps the match music). Ran it: the new browser check
+(`progress/render/evidence/season1-loop-maker-s119/`), 21 unit tests, the render suite and the Home's other browser
+checks; regressions in `progress/render/log.md`. Season 0 untouched; nothing blocked.

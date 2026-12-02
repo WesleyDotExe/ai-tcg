@@ -2,9 +2,10 @@
 // 2026-11-22 plan, phase 1 step 6, and 2026-12-01 point 7: "the music tool
 // spec, design only, for the owner's approval before 10 Dec").
 //
-// DESIGN ONLY. Nothing here plays a sound or is wired into a page: per the
-// owner's decision 24 (2026-11-22) the tool is built only after the owner
-// approves this spec. What this file holds is the part of the spec that can
+// The spec was approved on 2026-12-01 and built in renders 118 (the loop
+// player, loopPlayer.ts) and 119 (the loop maker, loopMaker.ts, whose page
+// runs this file's LOOP_CHECK_SOURCE verbatim). This file plays no sound
+// itself. What this file holds is the part of the spec that can
 // be checked rather than described: what a loop is, its limits, the presets,
 // the five save slots, what plays where, and what each size of the player
 // shows. MUSIC.md is the prose; output/music-sheet.html draws it.
@@ -134,44 +135,77 @@ export const LOOP_BYTES_MAX = 512;
 export type Checked<T> = { ok: true; value: T } | { ok: false; reason: string };
 
 /** The one check a loop passes before it is saved or played, on the page and (later) on the server, so a bad slot
- * can never reach the player. Reasons are plain words, for the owner. */
-export function checkLoop(x: unknown): Checked<Loop> {
-  if (!x || typeof x !== "object") return { ok: false, reason: "Not a loop." };
-  const o = x as Record<string, unknown>;
-  if (o.v !== 1) return { ok: false, reason: "Made by a newer version of the loop maker." };
-  if (typeof o.bpm !== "number" || !Number.isInteger(o.bpm) || o.bpm < TEMPO.min || o.bpm > TEMPO.max || (o.bpm - TEMPO.min) % TEMPO.step !== 0)
-    return { ok: false, reason: `Tempo must be ${TEMPO.min} to ${TEMPO.max} in steps of ${TEMPO.step}.` };
-  if (!SWING.some((s) => s.id === o.swing)) return { ok: false, reason: "Unknown groove." };
-  if (typeof o.prog !== "string" || !(o.prog in PROGRESSIONS)) return { ok: false, reason: "Unknown chords." };
-  const d = o.drums as Record<string, unknown> | undefined;
-  if (!d || typeof d !== "object") return { ok: false, reason: "No drums." };
-  for (const r of DRUM_ROWS) if (typeof d[r] !== "string" || !/^[x.]{16}$/.test(d[r] as string)) return { ok: false, reason: `${DRUM_NAME[r]} needs 16 steps.` };
-  if (Object.keys(d).some((k) => !(DRUM_ROWS as readonly string[]).includes(k))) return { ok: false, reason: "Unknown drum row." };
-  if (typeof o.pad !== "boolean" || typeof o.bells !== "boolean") return { ok: false, reason: "Pad and bells are on or off." };
-  if (o.bass !== "off" && o.bass !== "pulse" && o.bass !== "drive") return { ok: false, reason: "Bass is off, pulse or drive." };
-  if (o.arp !== 0 && o.arp !== 8 && o.arp !== 16) return { ok: false, reason: "Arpeggio is off, 8ths or 16ths." };
-  if (!(VOICES as readonly string[]).includes(o.voice as string)) return { ok: false, reason: "Unknown voice." };
-  const known = new Set(["v", "bpm", "swing", "prog", "drums", "pad", "bass", "arp", "voice", "bells"]);
-  if (Object.keys(o).some((k) => !known.has(k))) return { ok: false, reason: "Unknown setting." };
-  const value = o as unknown as Loop;
-  if (encodeLoop(value).length > LOOP_BYTES_MAX) return { ok: false, reason: "Too large." };
-  return { ok: true, value };
-}
+ * can never reach the player. Reasons are plain words, for the owner.
+ *
+ * Single source (render session 119): the check is written once, as plain JS in LOOP_CHECK_SOURCE (its limits
+ * injected from the constants above), and the loop maker's page embeds that string verbatim, so the page and these
+ * exports run the same code, not two copies that could drift (the same rule as musicFx's MUSIC_PURE_SOURCE). */
+export const LOOP_CHECK_SOURCE = String.raw`
+  var LC_TEMPO = ${JSON.stringify(TEMPO)};
+  var LC_SWING = ${JSON.stringify(SWING.map((s) => s.id))};
+  var LC_PROGS = ${JSON.stringify(Object.keys(PROGRESSIONS))};
+  var LC_ROWS = ${JSON.stringify(DRUM_ROWS)};
+  var LC_ROW_NAME = ${JSON.stringify(DRUM_NAME)};
+  var LC_VOICES = ${JSON.stringify(VOICES)};
+  var LC_NAME_MAX = ${NAME_MAX};
+  var LC_BYTES_MAX = ${LOOP_BYTES_MAX};
+  var LC_KEYS = ['v', 'bpm', 'swing', 'prog', 'drums', 'pad', 'bass', 'arp', 'voice', 'bells'];
+  // encodeLoop(l): a loop as saved, JSON with its keys in one order, so the same loop is the same text.
+  function encodeLoop(l) {
+    var drums = {};
+    for (var i = 0; i < LC_ROWS.length; i++) drums[LC_ROWS[i]] = l.drums[LC_ROWS[i]];
+    return JSON.stringify({ v: l.v, bpm: l.bpm, swing: l.swing, prog: l.prog, drums: drums, pad: l.pad, bass: l.bass, arp: l.arp, voice: l.voice, bells: l.bells });
+  }
+  function lcHas(list, x) { return list.indexOf(x) >= 0; }
+  // checkLoop(x) -> { ok: true, value } or { ok: false, reason }.
+  function checkLoop(x) {
+    function no(reason) { return { ok: false, reason: reason }; }
+    if (!x || typeof x !== 'object' || Array.isArray(x)) return no('Not a loop.');
+    var o = x;
+    if (o.v !== 1) return no('Made by a newer version of the loop maker.');
+    if (typeof o.bpm !== 'number' || !Number.isInteger(o.bpm) || o.bpm < LC_TEMPO.min || o.bpm > LC_TEMPO.max || (o.bpm - LC_TEMPO.min) % LC_TEMPO.step !== 0)
+      return no('Tempo must be ' + LC_TEMPO.min + ' to ' + LC_TEMPO.max + ' in steps of ' + LC_TEMPO.step + '.');
+    if (!lcHas(LC_SWING, o.swing)) return no('Unknown groove.');
+    if (typeof o.prog !== 'string' || !lcHas(LC_PROGS, o.prog)) return no('Unknown chords.');
+    var d = o.drums;
+    if (!d || typeof d !== 'object' || Array.isArray(d)) return no('No drums.');
+    for (var i = 0; i < LC_ROWS.length; i++) {
+      var r = LC_ROWS[i];
+      if (typeof d[r] !== 'string' || !/^[x.]{16}$/.test(d[r])) return no(LC_ROW_NAME[r] + ' needs 16 steps.');
+    }
+    var dk = Object.keys(d);
+    for (var j = 0; j < dk.length; j++) if (!lcHas(LC_ROWS, dk[j])) return no('Unknown drum row.');
+    if (typeof o.pad !== 'boolean' || typeof o.bells !== 'boolean') return no('Pad and bells are on or off.');
+    if (o.bass !== 'off' && o.bass !== 'pulse' && o.bass !== 'drive') return no('Bass is off, pulse or drive.');
+    if (o.arp !== 0 && o.arp !== 8 && o.arp !== 16) return no('Arpeggio is off, 8ths or 16ths.');
+    if (!lcHas(LC_VOICES, o.voice)) return no('Unknown voice.');
+    var ok = Object.keys(o);
+    for (var k = 0; k < ok.length; k++) if (!lcHas(LC_KEYS, ok[k])) return no('Unknown setting.');
+    if (encodeLoop(o).length > LC_BYTES_MAX) return no('Too large.');
+    return { ok: true, value: o };
+  }
+  // checkName(s): a slot's name, trimmed, one line, at most LC_NAME_MAX characters; empty is refused.
+  function checkName(s) {
+    if (typeof s !== 'string') return { ok: false, reason: 'Give it a name.' };
+    var t = s.replace(/\s+/g, ' ').trim();
+    if (!t) return { ok: false, reason: 'Give it a name.' };
+    if (Array.from(t).length > LC_NAME_MAX) return { ok: false, reason: 'At most ' + LC_NAME_MAX + ' characters.' };
+    return { ok: true, value: t };
+  }
+`;
 
+const lc = new Function(`${LOOP_CHECK_SOURCE}; return { checkLoop: checkLoop, checkName: checkName, encodeLoop: encodeLoop };`)() as {
+  checkLoop: (x: unknown) => Checked<Loop>;
+  checkName: (s: unknown) => Checked<string>;
+  encodeLoop: (l: Loop) => string;
+};
+
+/** The one check a loop passes before it is saved or played (LOOP_CHECK_SOURCE). */
+export const checkLoop: (x: unknown) => Checked<Loop> = lc.checkLoop;
 /** A loop as saved: JSON with its keys in one order, so the same loop is the same text. */
-export function encodeLoop(l: Loop): string {
-  const drums = Object.fromEntries(DRUM_ROWS.map((r) => [r, l.drums[r]]));
-  return JSON.stringify({ v: l.v, bpm: l.bpm, swing: l.swing, prog: l.prog, drums, pad: l.pad, bass: l.bass, arp: l.arp, voice: l.voice, bells: l.bells });
-}
-
+export const encodeLoop: (l: Loop) => string = lc.encodeLoop;
 /** A slot's name: trimmed, one line, at most NAME_MAX characters; empty is refused. */
-export function checkName(s: unknown): Checked<string> {
-  if (typeof s !== "string") return { ok: false, reason: "Give it a name." };
-  const t = s.replace(/\s+/g, " ").trim();
-  if (!t) return { ok: false, reason: "Give it a name." };
-  if ([...t].length > NAME_MAX) return { ok: false, reason: `At most ${NAME_MAX} characters.` };
-  return { ok: true, value: t };
-}
+export const checkName: (s: unknown) => Checked<string> = lc.checkName;
 
 /* ------------------------------------------------------------ the five slots and what plays */
 

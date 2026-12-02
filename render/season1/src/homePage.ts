@@ -48,6 +48,7 @@ import { boastGlyphSymbols } from "../../src/site/siteFaces.js";
 import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CSS, PAGER_CSS, PAGER_JS, WATCH_CSS, agentBody, STYLE_ICON, styleIconSvg, packsBody, collectionBody, collectionHead, dailyBody, faceCards, historyBody, ladderBody, showcaseCards, watchBody, type ArenaMedia, type WatchShape } from "./tileSheet.js";
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
 import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
+import { LOOP_MAKER_CSS, LOOP_MAKER_JS, LOOP_MAKER_SOURCES, loopMakerData, loopMakerHtml } from "./loopMaker.js";
 
 /** Step (c) (owner 2026-11-29, "every tile gets serious thought"): the tiles
  * built from the approved tile sheet (tileSheet.ts), two or three a session.
@@ -154,7 +155,7 @@ export const PLACES_C = [
 ] as const;
 /** Where each tile's arrow goes on the new menu. */
 export const OPENS_C: Record<string, string> = { agent: "agent", collection: "cards", ladder: "results", history: "results", watch: "watch", daily: "results", store: "cards", packs: "cards", notif: "alerts", music: "home" };
-export const OPEN_LABEL_C: Record<string, string> = { agent: "Open Agent", ladder: "Open Results", history: "Open match history in Results", watch: "Open Watch", packs: "Open Packs in Cards & Store", store: "Open Store in Cards & Store", collection: "Open your agent's cards in Cards & Store", daily: "Open earnings in Results", notif: "Open all alerts", music: "Music (waiting on owner)" };
+export const OPEN_LABEL_C: Record<string, string> = { agent: "Open Agent", ladder: "Open Results", history: "Open match history in Results", watch: "Open Watch", packs: "Open Packs in Cards & Store", store: "Open Store in Cards & Store", collection: "Open your agent's cards in Cards & Store", daily: "Open earnings in Results", notif: "Open all alerts", music: "Open the loop maker" };
 /** An alert's link to a tile not on Home goes to its page (the shell's map). */
 export const ALERT_TO_C: Record<string, string> = { packs: "cards", history: "results", collection: "cards", agent: "agent" };
 /** The older pages a tile's action named, on the new menu (homeFacts is
@@ -553,7 +554,8 @@ export function homePage(data: HomeData): string {
 <title>Season 1 Home</title>
 <style>
 ${bCss(art)}
-${GRID_CSS}</style></head><body>
+${GRID_CSS}
+${LOOP_MAKER_CSS}</style></head><body>
 ${mockStrip("Season 1 Home · layout C prototype (prototype controls, not part of the design)", owners, data.takenAt, "light")}
 <header class="topnav" aria-label="Main">
   <a class="brand" href="#/home" data-go="home"><b>AI·TCG</b><small>SEASON 1</small></a>
@@ -561,6 +563,7 @@ ${mockStrip("Season 1 Home · layout C prototype (prototype controls, not part o
   <div class="right" id="right"></div>
 </header>
 <main id="main"></main>
+${loopMakerHtml()}
 ${art.defs}
 ${boastGlyphSymbols()}
 <script id="data" type="application/json">${payload}</script>
@@ -575,6 +578,9 @@ ${boastGlyphSymbols()}
 <script>${CARDS_PAGE_JS}</script>
 <script>${WATCH_PAGE_JS}</script>
 <script>${COIN_SCRIPT}</script>
+<script>window.__LM = ${JSON.stringify(loopMakerData()).replace(/</g, "\\u003c")};</script>
+<script>${LOOP_MAKER_SOURCES}</script>
+<script>${LOOP_MAKER_JS}</script>
 <script>
 (() => {
   const S = window.SHELL, D = S.D, st = S.st;
@@ -771,14 +777,18 @@ ${boastGlyphSymbols()}
     const n = o.shell.unread;
     const wallet = '<a class="wallet" href="#/cards" data-go="cards" aria-label="' + n0(o.shell.credits) + ' credits and ' + n0(o.shell.packPoints) + ' pack points: open Cards & Store"><i class="coin" aria-hidden="true"></i><span>' + n0(o.shell.credits) + '<span class="cw-p"> credits</span></span><span class="pp"> · ' + n0(o.shell.packPoints) + ' pack points</span></a>';
     const alerts = pop('alerts', 'Alerts, ' + n + ' new', '${svg(ICONS.bell, 18).replace(/'/g, "\\'")}' + (n ? '<b>' + n + '</b>' : ''), '<div class="tile pop-tile" data-tile="notif">' + ex().alerts + '</div><a class="btn" href="#/alerts" data-go="alerts">All alerts</a>');
-    const music = pop('music', 'Music', '${svg(MUSIC_ICON, 18).replace(/'/g, "\\'")}', '<p class="pop-t"><b>Music</b></p><p class="sub">The music player and the loop maker are waiting on the owner&#39;s music spec. They come here when it is approved.</p>');
+    // Music (render session 119): the button and the panel are drawn by the music runtime (loopMaker.ts,
+    // window.S1_MUSIC): what plays, Play / Pause, the volume, "Plays on the site", Open the loop maker.
+    const music = pop('music', 'Music', '${svg(MUSIC_ICON, 18).replace(/'/g, "\\'")}', '');
     return wallet + alerts + music + gear + acct;
   }
   const closePops = (except) => document.querySelectorAll('.tbp').forEach((w) => { if (w === except) return; const b = w.querySelector('.tbb'), q = w.querySelector('.pop'); if (!q.hidden) { q.hidden = true; b.setAttribute('aria-expanded', 'false'); } });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('.tbb');
     if (b) { const w = b.closest('.tbp'), q = w.querySelector('.pop'), on = q.hidden; closePops(w); q.hidden = !on; b.setAttribute('aria-expanded', String(on)); if (on) { const f = q.querySelector('a, button'); if (f) f.focus({ preventScroll: true }); } return; }
-    if (!e.target.closest('.pop') || e.target.closest('a, button')) closePops(null);
+    // A control the music panel redraws under the click (render 119) is no longer in the page: not a click outside.
+    if (!e.target.isConnected) return;
+    if (!e.target.closest('.pop') || e.target.closest('a, button:not([data-keep])')) closePops(null);
   });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
@@ -816,6 +826,7 @@ ${boastGlyphSymbols()}
     const p = S.page();
     document.querySelectorAll('.nav').forEach((a) => { if (a.dataset.go === p) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('right').innerHTML = right(p);
+    window.S1_MUSIC.setOwner(st.owner); window.S1_MUSIC.drawPanel();
     if (p === 'home') {
       const hour = Number(new Date(D.takenAt).toLocaleString('en-AU', { hour: 'numeric', hourCycle: 'h23', timeZone: D.tz }));
       const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
@@ -919,7 +930,10 @@ ${boastGlyphSymbols()}
     if (f && f.contentWindow) f.contentWindow.postMessage({ s1: 'control', play: b.getAttribute('aria-pressed') === 'true' }, '*');
   });
   window.addEventListener('resize', layout);
+  window.S1_MUSIC.mount();
   S.start(draw);
+  // ?maker opens the loop maker on load (the checks' and the stills' way in; a press opens it on the site).
+  if (new URLSearchParams(location.search).has('maker')) window.S1_MUSIC.open(document.getElementById('music-b'));
 })();
 </script></body></html>`;
 }

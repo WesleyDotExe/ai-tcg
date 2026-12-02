@@ -292,7 +292,8 @@ try {
   check(ac.hidden && ac.focus === 'alerts-b', `Escape closes it and focus returns to the button (${JSON.stringify(ac)})`);
   await page.click('#music-b');
   const mp = await page.evaluate(() => ({ text: document.getElementById('music-p').textContent, alerts: document.getElementById('alerts-p').hidden }));
-  check(/waiting on the owner/.test(mp.text) && mp.alerts, `Music opens its panel: waiting on the music spec ("${mp.text.slice(0, 60)}...")`);
+  // Render session 119: the built panel (loopMaker.ts): Plays on the site and Open the loop maker, Alerts closed.
+  check(/Plays on the site/.test(mp.text) && /Open the loop maker/.test(mp.text) && mp.alerts, `Music opens its panel: what plays, Plays on the site, Open the loop maker ("${mp.text.slice(0, 60)}...")`);
   await page.mouse.click(700, 500);
   check(await page.evaluate(() => document.getElementById('music-p').hidden), 'a click elsewhere closes it');
   // The one filled button follows the loop (point 6): Nova's agent plays and a free pack waits -> Claim free pack.
