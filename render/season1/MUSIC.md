@@ -102,6 +102,51 @@ switches. Targets are 24 px apart or more everywhere (WCAG 2.5.8), the phone's 3
 more on its glass and an on step 3:1 or more against an off one (WCAG 1.4.11), measured from the pixels in both
 themes.
 
+## The loop maker's look: a glass instrument (owner, 2026-12-02)
+
+The owner's direction for the build (renders 118–119): the loop maker looks like **one hardware instrument**,
+inspired by hardware synths and drum machines and by Teenage Engineering's designs, in **our Liquid Glass style**.
+**Inspired by, never copied:** the shared language (a screen, a few chunky controls, a grille, a model name, one
+accent) is ours to use; no real product's layout, shapes, proportions, logo or name is recreated. This changes the
+look of the controls the spec already has; it adds no control, and the spec above is unchanged.
+
+**The object**
+- **The case is frosted glass:** the tiles' blur, edge and shadow, a little thicker so it reads as one object on the
+  page, with rounded corners and a slightly deeper inner highlight. Light and dark themes both.
+- **A backlit screen inside it** holds the step grid and the readouts (tempo, groove, the loop's name, its slot). It
+  is a pale tinted panel, one colour, lit from behind (a soft inner glow, no animation), so the glass has something
+  to glow through. Dark theme: the same screen, dimmer, never pure black.
+- **A model name, printed small in a corner** like a badge on a device: working name **"LM-01 Loop Machine"** (the
+  owner can rename it). Readable size (below).
+- **A speaker-grille strip** (evenly spaced lines) along one edge, as the case's one decoration. Static.
+
+**The controls**
+- **The six drum rows are chunky square keys**, not thin checkboxes: an off key is a raised glass square with a clear
+  outline; an on key is lit with the accent. The playhead's column is marked on the screen, not by moving the keys.
+- **Tempo and groove look like knobs but work like sliders:** a round knob face with a pointer; dragging up or right
+  raises it, the arrow keys step it, Page Up / Down jump it, and the value shows on the screen beside it. Each is a
+  real `role="slider"` with its name and value spoken. On a phone a tap opens a plain slider under it.
+- **The music layers' on / off are small switches** styled as hardware toggles (a lit dot when on), still real switches.
+- **Play is the one lit button** (the spec's one filled button), in the accent.
+
+**Colour**
+- **One accent for the instrument: a warm orange,** used only for Play, an on key, the playhead and a knob's pointer.
+  Everything else on the case is neutral glass and the screen's one tint. Text on the orange is the dark ink, so it
+  stays 4.5:1 or more; measured from the pixels in both themes.
+- The orange belongs to the instrument only. The site's own accent (blue) stays for everything outside the loop maker;
+  the top-bar music panel and the Home tile keep the normal glass look (at most a small screen detail echoing the
+  instrument).
+
+**Rules it keeps**
+- **No tiny labels:** hardware's 7–8 px print becomes our 11 px minimum, short sentence-case labels, 4.5:1 text contrast
+  (3:1 for 24 px and up), 3:1 for every key's and knob's outline (WCAG 1.4.11). Nothing is told by colour alone: an on
+  key is lit and filled, not only orange.
+- **The spec's access rules hold as written** (toggle buttons named "Kick, step 5", arrow keys across the grid, 24 px
+  spacing, the phone's 34 px keys, the half-bar view on a phone).
+- **Still unless asked:** nothing pulses or glows over time; only the playhead moves, and only after Play.
+- The design review (`progress/render/design-review.md`) runs on it; the build attaches the instrument's stills (both
+  themes, desktop and phone) for the owner.
+
 ## Server (for the build; not built, the game lane is off)
 
 The Season 1 server (not decided yet: the owner decides its server, domain and sign-in) would need:

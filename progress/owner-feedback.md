@@ -5697,3 +5697,13 @@ Evidence: `progress/render/evidence/season1-watch-page-s115/` (stills, `check.tx
 4. **Keep: "0 viewers" as the API counts it.**
 5. **Keep: Your replays lists only matches that kept a replay** and says how many didn't; every match is in Results.
 6. **Note for when Season 1 streams to the site (not now):** the page's scoreboard and the arena's own HUD will then show the same health and turn twice. Trim the page's scoreboard to the match title, speed and Full screen, and let the arena's HUD carry health and the turn. Until then the scoreboard stays, since the arena plays a stand-in replay.
+
+---
+
+## 2026-12-02 — Owner: the music tool's loop maker looks like a glass hardware instrument
+
+Evidence: the owner shared a picture of hardware-style synth and drum machine designs and pointed to Teenage Engineering's designs: "should we take inspiration from these … but still use our 'Liquid Glass' style?"; then "Yes, inspired by, please generate the spec and record it."
+1. **Decision: the loop maker's look is a glass hardware instrument,** inspired by hardware synths and drum machines and by Teenage Engineering's designs, in our Liquid Glass style. **Inspired by, never copied.** The look is written into `render/season1/MUSIC.md`, the section "The loop maker's look: a glass instrument": a frosted-glass case; a backlit screen holding the step grid and readouts; a small model name (working name "LM-01 Loop Machine"); a speaker-grille strip; chunky square keys for the drum rows; knobs that work as sliders; hardware-style switches; one warm orange accent for the instrument only.
+2. **Scope:** it changes the look of the approved spec's controls and adds none; the spec is otherwise unchanged (approved 2026-12-01). Only the loop maker gets the instrument look; the top-bar music panel and the Home tile keep the normal glass look.
+3. **Rules it keeps:** 11 px minimum labels, measured contrast, nothing by colour alone, knobs usable by keyboard and on a phone, nothing moving but the playhead after Play.
+4. Built in renders 118–119 (the 2026-12-01 order), starting with the listening page (2026-12-01 entry, point 9).
