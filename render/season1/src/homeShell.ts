@@ -42,7 +42,7 @@ export const opensOf = (tileId: string): Place => {
   return OPENS[t.opens] ?? (t.opens as Place);
 };
 /** The arrow's accessible name, per tile. */
-export const OPEN_LABEL: Record<string, string> = { agent: "Open My agent", ladder: "Open Ladder", watch: "Open Watch", packs: "Open Packs in Cards", store: "Open Store in Cards", collection: "Open Collection in Cards", daily: "Open earnings in Ladder", history: "Open match history in My agent", notif: "Open all alerts", music: "Music (waiting on owner)" };
+export const OPEN_LABEL: Record<string, string> = { agent: "Open My agent", ladder: "Open Ladder", watch: "Open Watch", packs: "Open Packs in Cards", store: "Open Store in Cards", collection: "Open Collection in Cards", daily: "Open earnings in Ladder", history: "Open match history in My agent", notif: "Open all alerts", music: "Open the loop maker" };
 
 /** The "all S / all M / all L" boards, for the mockup strip. */
 export function boardsWith(recommended: Board): Record<string, Board> {
@@ -81,8 +81,9 @@ export function payloadJson(x: unknown): string {
 }
 
 /** The Edit board controls on a tile (hidden until Edit board). */
-export function editControls(name: string, size: Size): string {
-  return `<span class="edit" hidden><button type="button" data-mv="-1" aria-label="Move ${esc(name)} earlier">↑</button><button type="button" data-mv="1" aria-label="Move ${esc(name)} later">↓</button>${(["S", "M", "L"] as Size[]).map((s) => `<button type="button" data-sz="${s}" aria-pressed="${s === size}">${s}</button>`).join("")}</span>`;
+export function editControls(name: string, size: Size, removable = false): string {
+  // An optional tile (render 120: Music) can also leave the board; the default board's tiles can't.
+  return `<span class="edit" hidden><button type="button" data-mv="-1" aria-label="Move ${esc(name)} earlier">↑</button><button type="button" data-mv="1" aria-label="Move ${esc(name)} later">↓</button>${(["S", "M", "L"] as Size[]).map((s) => `<button type="button" data-sz="${s}" aria-pressed="${s === size}">${s}</button>`).join("")}${removable ? `<button type="button" class="rm" data-rm aria-label="Remove ${esc(name)} from Home">Remove</button>` : ""}</span>`;
 }
 
 /** The mockup's own control strip (not part of the design). */

@@ -67,8 +67,8 @@ describe("mockup B draws the spec", () => {
     expect(heroArt("daily", wren)).toContain("--p:0.0");
   });
 
-  it("recommends nine tiles, every decided tile once, Music left out until its spec", () => {
-    const decided = TILES.filter((t) => t.status === "decided").map((t) => t.id).sort();
+  it("recommends nine tiles, every decided tile once, the optional Music tile left out (added with Edit board)", () => {
+    const decided = TILES.filter((t) => t.status === "decided" && !t.optional).map((t) => t.id).sort();
     expect(B_RECOMMENDED.map((x) => x.tile).sort()).toEqual(decided);
     for (const s of SIZES) expect(B_BOARDS[s]!.every((b) => b.size === s)).toBe(true);
   });

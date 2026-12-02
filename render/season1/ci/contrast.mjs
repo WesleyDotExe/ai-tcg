@@ -11,6 +11,7 @@
 // chip's rounded corners into its background (3.8:1 for white on #125c33,
 // which is 7.6:1), and moved with where the tile sat on the page.
 
+// Render session 120: the optional Music tile's insides (.mt-body) are measured too.
 // SVG text paints with fill, not color (render session 103: the Ladder's tier ladder labels stayed in the "no text"
 // shot, so their own ink was read into their background).
 export const NOTEXT_CSS = '.__notext, .__notext * { color: transparent !important; } .__notext .btn:not(.pri) { color: transparent !important; } .__notext svg text { fill: transparent !important; stroke: transparent !important; }';
@@ -25,7 +26,7 @@ export async function contrast(page, selector) {
     const leaves = await t.evaluate((el) => {
       const r = el.getBoundingClientRect();
       const out = [];
-      for (const e of el.querySelectorAll(':scope > header h3, :scope > .headline *, :scope > .body *, :scope > footer .btn:not(.pri)')) {
+      for (const e of el.querySelectorAll(':scope > header h3, :scope > .headline *, :scope > .body *, :scope > .mt-body *, :scope > footer .btn:not(.pri)')) {
         // Artwork hidden from assistive tech (the sealed pack's printed logo
         // and set name, render session 91) is a picture, not text to read.
         if (e.closest('.q, .ava, .pill.pri, .btn.pri, [aria-hidden="true"]')) continue;

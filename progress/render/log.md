@@ -7926,3 +7926,49 @@ What didn't work first time:
 - the disabled "Play this loop on the site" looked live (seen in Wren's still): outlined at half strength.
 
 Blocked: nothing. Next: render 120, the optional Music tile (S / M / L), then the final hardening and summary pass.
+
+
+## 2026-12-02 — Render session 120: the optional Music tile; the LM-01 case frosted more
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #229, was render 119 and main holds it).
+No open PR in either lane. owner-feedback.md: render 119's four calls kept as built; its point 5 (frost the case more)
+done here and marked HANDLED.
+
+Built (`render/season1/`):
+- `src/musicTile.ts` (new): `MUSIC_TILE_SOURCE`, the tile's insides as one plain-JS source (`mtBody`, `mtNow`,
+  `mtChoices`, `mtMaker`, `mtFits`) the page's music runtime draws from its own state and this module runs at build
+  time (made on first use: loopMaker.ts reaches it back through musicSheet.ts and homeFacts.ts); `musicTileHtml`, the
+  tile's article with its header and Edit board's Remove; `MUSIC_TILE_CSS`.
+- `src/loopMaker.ts`: the site plays the page's own copy of its loop (`S.cur`), so L's tries (steps, tempo, groove)
+  change what plays at once without a restart and never a slot; a new source, the next shuffled loop or a saved-over
+  slot drops them (`S.curSig`); `drawTiles`, the tile's clicks and keys (the grid one tab stop with the arrows, the
+  choices and the groove radio groups); "Keep it in the loop maker" loads the tries into the maker, unsaved (with
+  Undo over unsaved edits, as a load). The case frosted (owner 2026-12-02, call 5). The panel's picked chip deepened
+  so white holds 4.5:1 (it was 4.4:1 light, 3.2:1 dark).
+- `src/homePage.ts`, `src/homeShell.ts`: Edit board's "Add a tile" row (the optional tiles not on the board), Add
+  (at M, the end of the lane with the least on it, focus on its M size), Remove on an optional tile's edit bar (focus
+  back on its Add); `ADDABLE`. `src/homeSpec.ts`: Music `decided`, `optional`, its new-player lines and facts.
+  `src/homeFacts.ts`: the three music facts drawn by the tile's source. `ci/contrast.mjs` reads `.mt-body` too.
+- `test/musicTile.test.ts` (15); three tests updated for Music decided and optional; `ci/music-tile-check.mjs`.
+
+Ran it: `progress/render/evidence/season1-music-tile-s120/check.txt` 99 PASS (fit at 1440 / 1280 / 1024 for both owners
+and themes in `fit.txt`; behaviour; contrast; the case against main's page); the render suite 1,466 of 1,466;
+typecheck clean; `ci/loop-maker-check.mjs` 114 PASS (`loop-maker/`), `ci/home-grid-check.mjs` 182 PASS
+(`home-grid/`), `ci/css-leak-check.mjs` 24 PASS, `ci/new-player-walk.mjs` 27 PASS.
+
+What didn't work first time:
+- a module cycle (homeFacts -> musicTile -> loopMaker -> musicSheet -> homeFacts) left the music sources undefined
+  when the tile's source was built at import: it is built on first use;
+- M drew in half its width: the Home's M grid (headline | body) took the tile; it opts out as the sheet tiles do;
+- L at 1440 showed half a bar (420 px for a 428 px bar): L's side padding 12 px, as the design sheet drew it, and the
+  bar's width counted right (424 px); at 1280 L ran 23-65 px past its box: the half-bar switch moved beside the grid,
+  the choices kept to one row (names shortened, in full in their titles and names), "Tempo" left to the BPM readout;
+- the step numbers fell outside the grid (its column count is set on the grid): back inside it;
+- the picked chip's white text was 4.3:1 (light) and 3.2:1 (dark) on the site blue: the blue deepened (and the
+  panel's too);
+- the header's arrow drew as a grey button: drawn as the other tiles' links;
+- the check's own: Play "failed" because the first press (Edit board) had already started the music that is on, as
+  Season 0's does: the check now asserts that; a selector picked the header's arrow for the foot button.
+
+Blocked: nothing. Next: the final hardening and summary pass (the card viewer; render 116's three calls).
+

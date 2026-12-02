@@ -5876,3 +5876,13 @@ with save / replace once / clear with Undo / rename / play on the site, kept beh
 Pause as the one music setting; Watch keeps the match music). Ran it: the new browser check
 (`progress/render/evidence/season1-loop-maker-s119/`), 21 unit tests, the render suite and the Home's other browser
 checks; regressions in `progress/render/log.md`. Season 0 untouched; nothing blocked.
+
+**2026-12-02 — Render session 120 (the optional Music tile; the LM-01 case frosted).** Render lane by the owner's
+2026-11-22 point 7 (the last merged PR, #229, was render 119; no open PR). Built the optional Music tile on the Season 1
+Home (`render/season1/src/musicTile.ts`): off the default board, added and removed with Edit board; S what plays and
+Play / Pause, M the choices, L the drum grid of what plays, the tempo nudge and the groove, tried and not saved (they
+change what plays at once, never a slot), and "Keep it in the loop maker". Frosted the LM-01 case as the owner asked
+(render 119, call 5). Ran it: `progress/render/evidence/season1-music-tile-s120/` 99 PASS, 15 unit tests, the render
+suite 1,466 of 1,466, and the loop maker, Home grid, CSS leak and new-player checks re-run (all pass). Season 0
+untouched; nothing blocked.
+

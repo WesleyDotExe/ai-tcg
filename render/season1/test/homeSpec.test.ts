@@ -67,9 +67,12 @@ describe("the Season 1 Home tile spec", () => {
     expect(CARRIED_BY).toEqual({ liveMatch: "liveArena" });
   });
 
-  it("keeps the owner's calls as waiting, not guessed: music and Open 10", () => {
-    expect(TILES.find((t) => t.id === "music")!.status).toBe("waiting on owner");
-    expect(TILES.filter((t) => t.status === "waiting on owner").map((t) => t.id)).toEqual(["music"]);
+  it("keeps the owner's calls as waiting, not guessed (Open 10); Music decided since the spec's approval (render 120)", () => {
+    // The music spec was approved 2026-12-01 (call 1: the tile is optional, added with Edit board).
+    const music = TILES.find((t) => t.id === "music")!;
+    expect([music.status, music.place, music.optional]).toEqual(["decided", "top bar", true]);
+    expect(TILES.filter((t) => t.status === "waiting on owner").map((t) => t.id)).toEqual([]);
+    expect(TILES.filter((t) => t.optional).map((t) => t.id)).toEqual(["music"]);
     expect(LABELS.find((l) => l.was.startsWith("Open 10"))!.becomes).toMatch(/^waiting on owner/);
   });
 

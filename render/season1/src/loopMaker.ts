@@ -264,7 +264,7 @@ export const LOOP_MAKER_CSS = `
 .mpop .mlab { margin: 2px 0 -2px; font: 700 12.5px var(--sans); }
 .mchips { display: flex; flex-wrap: wrap; gap: 6px; }
 .mchips button { min-height: 30px; display: inline-flex; align-items: center; gap: 5px; border: 0; border-radius: 999px; padding: 4px 11px; font: 700 12.5px var(--sans); cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
-.mchips button[aria-checked="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+.mchips button[aria-checked="true"] { background: color-mix(in srgb, var(--accent) 74%, #000); color: #fff; box-shadow: none; } /* render 120: deepened, as the tile's, so white holds 4.5:1 (was 4.4:1 light, 3.2:1 dark) */
 .mchips button:disabled { color: var(--muted); cursor: default; box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--edge) 50%, transparent); }
 .mchips .sn { font: 700 11px var(--sans); min-width: 16px; height: 16px; border-radius: 999px; display: inline-grid; place-items: center; background: color-mix(in srgb, var(--ink) 12%, transparent); }
 .mchips button[aria-checked="true"] .sn { background: rgba(255,255,255,.25); }
@@ -279,11 +279,13 @@ export const LOOP_MAKER_CSS = `
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lm-back { position: fixed; inset: 0; z-index: 80; display: flex; align-items: flex-start; justify-content: center; overflow: auto; padding: 36px 24px; background: rgba(16,20,52,.34); }
 .lm-back[hidden] { display: none; }
-.lm { --lm: #d9600a; --lm-ink: #1c1206; --lm-scr: #dfe9d4; --lm-scr-ink: #17240f; --lm-scr-dim: #3f5236; --lm-key: rgba(255,255,255,.72); --lm-beat: rgba(255,255,255,.96); --lm-case: color-mix(in srgb, var(--glass) 70%, #f4f6ff);
+.lm { --lm: #d9600a; --lm-ink: #1c1206; --lm-scr: #dfe9d4; --lm-scr-ink: #17240f; --lm-scr-dim: #3f5236; --lm-key: rgba(255,255,255,.72); --lm-beat: rgba(255,255,255,.96); --lm-case: color-mix(in srgb, var(--glass) 34%, #f4f6ff);
   position: relative; width: min(1240px, 100%); border-radius: 32px; padding: 60px 24px 0; color: var(--ink);
-  background: var(--lm-case); backdrop-filter: blur(34px) saturate(180%); -webkit-backdrop-filter: blur(34px) saturate(180%);
+  /* Owner 2026-12-02 (render 119 call 5): more frosted, so the Home's tiles don't show through and the case reads as
+     one solid glass object, still glass: the case 34% glass (was 70%) over its tint, the blur 64 px (was 34). */
+  background: var(--lm-case); backdrop-filter: blur(64px) saturate(160%); -webkit-backdrop-filter: blur(64px) saturate(160%);
   box-shadow: 0 30px 80px rgba(20,20,80,.36), inset 0 0 0 1px var(--glass-edge), inset 0 2px 0 rgba(255,255,255,.9), inset 0 -14px 30px rgba(80,90,160,.10); }
-:root[data-theme="dark"] .lm { --lm: #ff8a2a; --lm-scr: #26321f; --lm-scr-ink: #def3cc; --lm-scr-dim: #a8c296; --lm-key: rgba(255,255,255,.08); --lm-beat: rgba(255,255,255,.16); --lm-case: color-mix(in srgb, var(--glass) 64%, #0c1030);
+:root[data-theme="dark"] .lm { --lm: #ff8a2a; --lm-scr: #26321f; --lm-scr-ink: #def3cc; --lm-scr-dim: #a8c296; --lm-key: rgba(255,255,255,.08); --lm-beat: rgba(255,255,255,.16); --lm-case: color-mix(in srgb, var(--glass) 30%, #0c1030);
   box-shadow: 0 30px 80px rgba(0,0,0,.55), inset 0 0 0 1px var(--glass-edge), inset 0 2px 0 rgba(255,255,255,.16), inset 0 -14px 30px rgba(0,0,0,.22); }
 .lm button { font-family: var(--sans); color: inherit; }
 .lm :focus-visible { outline: 2.5px solid var(--accent); outline-offset: 2px; }
@@ -480,13 +482,27 @@ window.S1_MUSIC = (function () {
   }
   function persist() { store.write(msSerialize(M)); }
   /* ---------------------------------------------------- the site music */
-  var S = { playing: false, held: false, name: '', n: 0, src: 'lobby' };
+  // S.cur is the loop the site plays (or would): this page's own copy, so the Music tile's tries (render 120: steps,
+  // tempo, groove at L) change what plays at once and never a slot. It follows what the source plays: a new source,
+  // the next shuffled loop or a slot saved over drops the tries (S.curSig); pausing keeps them.
+  var S = { playing: false, held: false, name: '', n: 0, src: 'lobby', cur: null, curBase: null, curSig: '', tried: false, half: 0, focus: { row: 'kick', step: 0 } };
+  function curFor(src, it) {
+    var sig = src + '|' + it.n + '|' + encodeLoop(it.loop);
+    if (S.curSig !== sig) { S.cur = msCopy(it.loop); S.curBase = msCopy(it.loop); S.curSig = sig; S.tried = false; }
+    return S.cur;
+  }
+  // What the tile shows: what plays now, else what would play on Play.
+  function tileIt() {
+    if (S.playing && S.cur) return { loop: S.cur, name: S.name };
+    var src = msPlayable(M.source, M.slots), it = msSiteLoop(src, M.slots, src === 'shuffle' ? S.n : 0);
+    return { loop: curFor(src, it), name: it.name };
+  }
   function siteStart() {
     var src = msPlayable(M.source, M.slots), n = src === 'shuffle' ? msShuffleNext(M.slots, S.n, Math.random) : 0;
-    var it = msSiteLoop(src, M.slots, n), c = checkLoop(it.loop);
+    var it = msSiteLoop(src, M.slots, n), l = curFor(src, it), c = checkLoop(l);
     if (!c.ok) { S.playing = false; return false; }
     LOOPS.setVolume(pref.volume);
-    var ok = LOOPS.play(c.value, { id: 'site', steps: src === 'shuffle' ? 16 * 8 : 0, onEnd: function () { if (S.playing && msPlayable(M.source, M.slots) === 'shuffle') siteStart(); } });
+    var ok = LOOPS.play(l, { id: 'site', steps: src === 'shuffle' ? 16 * 8 : 0, onEnd: function () { if (S.playing && msPlayable(M.source, M.slots) === 'shuffle') siteStart(); } });
     if (!ok) return false;
     S.playing = true; S.name = it.name; S.n = it.n; S.src = src;
     return true;
@@ -550,7 +566,72 @@ window.S1_MUSIC = (function () {
     var f = document.activeElement && p.contains(document.activeElement) ? (document.activeElement.dataset.src ? '[data-src="' + document.activeElement.dataset.src + '"]' : document.activeElement.dataset.mus ? '[data-mus="' + document.activeElement.dataset.mus + '"]' : null) : null;
     p.innerHTML = panelHtml();
     if (f && p.querySelector(f)) p.querySelector(f).focus({ preventScroll: true });
+    drawTiles();
   }
+  /* ---------------------------------------------------- the optional Music tile (render 120, musicTile.ts) */
+  function tileView(t) {
+    var it = tileIt(), src = msPlayable(M.source, M.slots), body = t.querySelector('[data-mt-body]');
+    return { name: nowName(), gridName: it.name, from: msSourceFrom(S.playing ? S.src : src), playing: S.playing, muted: pref.muted, held: S.held,
+      source: M.source, slots: M.slots.map(function (s) { return s && { n: s.n, name: s.name }; }), loop: it.loop, tried: S.tried,
+      full: mtFits(body ? body.clientWidth : 0), half: S.half, focus: S.focus };
+  }
+  // A control's selector from its data-mt* attributes, so focus survives a redraw.
+  function mtSel(el) {
+    var a = [].slice.call(el.attributes).filter(function (x) { return /^data-mt/.test(x.name); });
+    return a.length ? a.map(function (x) { return '[' + x.name + '="' + x.value + '"]'; }).join('') : null;
+  }
+  function drawTiles() {
+    document.querySelectorAll('.tile[data-tile="music"]').forEach(function (t) {
+      var body = t.querySelector('[data-mt-body]');
+      if (!body) return;
+      var a = document.activeElement, keep = a && body.contains(a) ? mtSel(a) : null;
+      body.innerHTML = mtBody(t.dataset.size, tileView(t));
+      if (keep) { var k = body.querySelector(keep) || body.querySelector('[data-mt-row][tabindex="0"]'); if (k) k.focus({ preventScroll: true }); }
+    });
+  }
+  function tried() { S.tried = true; drawPanel(); }
+  document.addEventListener('click', function (e) {
+    var tile = e.target.closest('.tile[data-tile="music"]'), b = e.target.closest('button');
+    if (!tile || !b || !tile.contains(b) || b.disabled || (!b.closest('[data-mt-body]') && b.dataset.mt == null)) return;
+    var d = b.dataset, l;
+    if (d.mt === 'play') { sitePlay(!S.playing); return; }
+    if (d.mt === 'maker') {
+      // With tries, the loop maker opens on them, unsaved (over unsaved edits it offers Undo, as a load does).
+      var it = tileIt(), m = /^slot:(\d)$/.exec(msPlayable(M.source, M.slots)), had = S.tried ? msCopy(it.loop) : null;
+      openMaker(b);
+      if (had) { loadInto(had, m ? Number(m[1]) : 0, m ? '' : it.name, 'Your tries on ' + it.name + ', not saved yet. Save to keep them.'); E.dirty = true; drawAll(); }
+      return;
+    }
+    if (d.mt === 'reset') { var base = msCopy(S.curBase); for (var k in base) S.cur[k] = base[k]; S.tried = false; drawPanel(); return; }
+    if (d.mtSrc) { if (d.mtSrc !== M.source) { M.source = d.mtSrc; persist(); sourceChanged(); } return; }
+    if (d.mtHalf) { S.half = Number(d.mtHalf); S.focus = { row: S.focus.row, step: S.half * 8 }; drawTiles(); return; }
+    l = tileIt().loop;
+    if (d.mtRow) { msToggle(l, d.mtRow, Number(d.mtStep)); S.focus = { row: d.mtRow, step: Number(d.mtStep) }; tried(); return; }
+    if (d.mtTempo) { l.bpm = msTempo(l.bpm, Number(d.mtTempo)); tried(); return; }
+    if (d.mtSwing) { if (l.swing !== d.mtSwing) { l.swing = d.mtSwing; tried(); } return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    var t = e.target;
+    if (!t.closest || !t.closest('.tile[data-tile="music"]')) return;
+    var dir = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] }[e.key];
+    if (!dir) return;
+    // The grid: one tab stop, the arrow keys move across the steps shown and down the rows.
+    if (t.dataset.mtRow) {
+      var keys = [].slice.call(t.closest('.mt-grid').querySelectorAll('[data-mt-row]'));
+      var steps = keys.filter(function (k) { return k.dataset.mtRow === LC_ROWS[0]; }).map(function (k) { return Number(k.dataset.mtStep); });
+      var r = LC_ROWS.indexOf(t.dataset.mtRow) + dir[0], c = steps.indexOf(Number(t.dataset.mtStep)) + dir[1];
+      if (r < 0 || r >= LC_ROWS.length || c < 0 || c >= steps.length) { e.preventDefault(); return; }
+      var n = t.closest('.mt-grid').querySelector('[data-mt-row="' + LC_ROWS[r] + '"][data-mt-step="' + steps[c] + '"]');
+      e.preventDefault(); t.tabIndex = -1; n.tabIndex = 0; n.focus(); S.focus = { row: LC_ROWS[r], step: steps[c] };
+      return;
+    }
+    // The choices and the groove: radio groups (the arrows move and choose, as the panel's).
+    var g = t.closest('[role="radiogroup"]');
+    if (!g || t.getAttribute('role') !== 'radio') return;
+    var all = [].slice.call(g.querySelectorAll('[role="radio"]:not(:disabled)')), i = all.indexOf(t);
+    var nx = all[(i + (dir[0] + dir[1] < 0 ? all.length - 1 : 1)) % all.length];
+    e.preventDefault(); nx.focus(); nx.click();
+  });
   document.addEventListener('click', function (e) {
     var t = e.target.closest('[data-src], [data-mus="play"], [data-lm-open]');
     if (!t || !t.closest('#music-p')) return;
@@ -911,10 +992,11 @@ window.S1_MUSIC = (function () {
     if (o === owner && M) return;
     if (E.open) closeMaker();
     siteStop(); E.loop = null;
+    S.cur = null; S.curBase = null; S.curSig = ''; S.tried = false; S.half = 0; S.n = 0;
     load(o); drawPanel();
   }
   load(owner);
-  return { mount: mount, setOwner: setOwner, drawPanel: drawPanel, open: openMaker, close: closeMaker,
-    state: function () { return { owner: owner, source: M.source, slots: M.slots.map(function (s) { return s && { n: s.n, name: s.name, bpm: s.loop.bpm }; }), site: { playing: S.playing, held: S.held, name: S.name, src: S.src }, maker: { open: E.open, slot: E.slot, from: E.from, dirty: E.dirty, playing: E.playing, head: E.head, half: E.half, loop: E.loop && JSON.parse(encodeLoop(E.loop)) }, pref: { muted: pref.muted, volume: pref.volume } }; } };
+  return { mount: mount, setOwner: setOwner, drawPanel: drawPanel, drawTiles: drawTiles, open: openMaker, close: closeMaker,
+    state: function () { return { owner: owner, source: M.source, slots: M.slots.map(function (s) { return s && { n: s.n, name: s.name, bpm: s.loop.bpm }; }), site: { playing: S.playing, held: S.held, name: S.name, src: S.src, tried: S.tried, loop: S.cur && JSON.parse(encodeLoop(S.cur)), base: S.curBase && JSON.parse(encodeLoop(S.curBase)) }, maker: { open: E.open, slot: E.slot, from: E.from, dirty: E.dirty, playing: E.playing, head: E.head, half: E.half, loop: E.loop && JSON.parse(encodeLoop(E.loop)) }, pref: { muted: pref.muted, volume: pref.volume } }; } };
 })();
 `;

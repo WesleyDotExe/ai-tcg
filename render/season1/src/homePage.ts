@@ -49,6 +49,7 @@ import { AGENT_CSS, COLLECTION_CSS, DAILY_CSS, HISTORY_CSS, LADDER_CSS, PACKS_CS
 import { FACE_CSS, FACE_SCRIPT } from "../../src/site/siteFaces.js";
 import { ADD_MINUTES, playTimeNow, startChoices } from "./playTime.js";
 import { LOOP_MAKER_CSS, LOOP_MAKER_JS, LOOP_MAKER_SOURCES, loopMakerData, loopMakerHtml } from "./loopMaker.js";
+import { MUSIC_TILE_CSS, MUSIC_TILE_SOURCE, musicTileHtml } from "./musicTile.js";
 
 /** Step (c) (owner 2026-11-29, "every tile gets serious thought"): the tiles
  * built from the approved tile sheet (tileSheet.ts), two or three a session.
@@ -129,6 +130,8 @@ export const LANES = ["Your agent", "Results", "Earn and spend"] as const;
 export const LANE_OF: Record<string, number> = { agent: 0, collection: 0, ladder: 1, history: 1, watch: 1, daily: 2, store: 2, packs: 2 };
 /** The tiles on the board (the rest live in the top bar). */
 export const BOARD_TILES = TILES.filter((t) => t.place === "board").map((t) => t.id);
+/** Tiles an owner can add with Edit board, off the default board (render 120: Music, MUSIC.md call 1). */
+export const ADDABLE = TILES.filter((t) => t.optional).map((t) => ({ tile: t.id, name: t.name, line: t.id === "music" ? "What plays on the site, your loops, and a quick try at the drums." : t.question }));
 /** The owner's placement at 1440 px. */
 export const GRID_RECOMMENDED: Board = [
   { tile: "agent", size: "L", lane: 0 },
@@ -167,6 +170,7 @@ const RELABEL: Record<string, string> = { "Open Stats": "Open Results", "Earning
  * live's Live badge at S). */
 export function gridTileHtml(tileId: string, size: Size, d: OwnerData): string {
   if (FROM_SHEET.has(tileId)) return sheetTileHtml(tileId, size, d);
+  if (tileId === "music") return musicTileHtml(size, d.me.username, editControls("Music", size, true));
   const t = TILES.find((x) => x.id === tileId)!;
   const act0 = nextAction(t, size, d);
   const act = { ...act0, label: RELABEL[act0.label] ?? act0.label, to: t.id === "history" && act0.to === "agent" && d.matches.total ? "results" : RETARGET[act0.to] ?? act0.to };
@@ -535,6 +539,13 @@ ${PACKS_CSS}
 }
 `;
 
+/* Edit board's Add a tile (render 120): a row under the heading while editing. */
+const ADD_CSS = `
+.addt { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 14px; padding: 10px 14px; border-radius: 16px; background: var(--glass); box-shadow: var(--shadow), inset 0 0 0 1px var(--glass-edge); }
+.addt h2 { margin: 0; font-size: 14px; } .addt .sub { flex: 1 1 220px; }
+.ugrid.editing .tile .edit button.rm { margin-left: 4px; }
+`;
+
 export function homePage(data: HomeData): string {
   // Each owner's play styles and the agent's own (the My agent page's
   // Play style step reads them; the tiles are drawn on the server side).
@@ -545,17 +556,19 @@ export function homePage(data: HomeData): string {
   const owners = ownersPayload(data, gridTileHtml, (d) => ({ styles: d.play.playStyles, style: d.play.connectedAgent?.playStyle ?? null, live: !!d.play.liveMatch, agent: d.play.connectedAgent ? { id: d.play.connectedAgent.agentId, name: d.play.connectedAgent.name } : null, offer: d.packs.offer, credits: d.wallet.credits, perPack: CARDS_PER_PACK, alerts: alertsHtml(d), cards: faceCards(showcaseCards(d)), agentPage: agentPageHtml(d), resultsPage: resultsPageHtml(d), cardsPage: cardsPageHtml(d), watchPage: watchPageHtml(d), cardsFaces: cardsPageFaces(d), pins: startPins(d), playTime: { ...playTimeNow(d), choices: startChoices(playTimeNow(d)), add: ADD_MINUTES } }));
   // Only the board's tiles are drawn on Home (ownersPayload draws every
   // tile; Alerts and Music are the top bar's).
-  for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id)) delete o.tiles[id];
+  for (const o of Object.values(owners)) for (const id of Object.keys(o.tiles)) if (!BOARD_TILES.includes(id) && !ADDABLE.some((a) => a.tile === id)) delete o.tiles[id];
   const pages = PLACES_C.map((p) => ({ ...p, from: [...p.from].map((id) => TILES.find((t) => t.id === id)!.name) }));
   const art = homeArt();
-  const payload = payloadJson({ owners, boards: GRID_BOARDS, pages, takenAt: data.takenAt, theme: "light", tz: Object.values(data.owners)[0]!.daily.timeZone, grid: GRID, lanes: GRID.lanes, to: ALERT_TO_C });
+  const payload = payloadJson({ owners, boards: GRID_BOARDS, pages, takenAt: data.takenAt, theme: "light", tz: Object.values(data.owners)[0]!.daily.timeZone, grid: GRID, lanes: GRID.lanes, to: ALERT_TO_C, addable: ADDABLE });
   const places = PLACES_C.map((p) => `<a href="#/${p.id}" data-go="${p.id}" class="nav">${icon(p.icon as keyof typeof ICONS, 18)}<span>${esc(p.name)}</span></a>`).join("");
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Season 1 Home</title>
 <style>
 ${bCss(art)}
 ${GRID_CSS}
-${LOOP_MAKER_CSS}</style></head><body>
+${LOOP_MAKER_CSS}
+${MUSIC_TILE_CSS}
+${ADD_CSS}</style></head><body>
 ${mockStrip("Season 1 Home · layout C prototype (prototype controls, not part of the design)", owners, data.takenAt, "light")}
 <header class="topnav" aria-label="Main">
   <a class="brand" href="#/home" data-go="home"><b>AI·TCG</b><small>SEASON 1</small></a>
@@ -579,7 +592,8 @@ ${boastGlyphSymbols()}
 <script>${WATCH_PAGE_JS}</script>
 <script>${COIN_SCRIPT}</script>
 <script>window.__LM = ${JSON.stringify(loopMakerData()).replace(/</g, "\\u003c")};</script>
-<script>${LOOP_MAKER_SOURCES}</script>
+<script>${LOOP_MAKER_SOURCES}
+${MUSIC_TILE_SOURCE}</script>
 <script>${LOOP_MAKER_JS}</script>
 <script>
 (() => {
@@ -831,7 +845,7 @@ ${boastGlyphSymbols()}
       const hour = Number(new Date(D.takenAt).toLocaleString('en-AU', { hour: 'numeric', hourCycle: 'h23', timeZone: D.tz }));
       const greet = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
       main.innerHTML = '<div class="top"><div><h1>' + greet + ', ' + o.name + '</h1></div><span class="sp"></span><button type="button" class="btn" id="edit" aria-pressed="' + st.editing + '">' + (st.editing ? 'Done' : 'Edit board') + '</button></div>' +
-        '<section class="ugrid' + (st.editing ? ' editing' : '') + '" id="grid" aria-label="Your tiles">' + st.board.map((b) => o.tiles[b.tile][S.sizeOn(b)]).join('') + '</section>' +
+        addTray() + '<section class="ugrid' + (st.editing ? ' editing' : '') + '" id="grid" aria-label="Your tiles">' + st.board.map((b) => o.tiles[b.tile][S.sizeOn(b)]).join('') + '</section>' +
         (S.phone() && st.editing ? '<p class="sub">Sizes apply on a wider screen; here every tile shows its small face.</p>' : '');
       document.querySelectorAll('.tile .edit').forEach((e) => (e.hidden = !st.editing));
       applyStyle(main);
@@ -839,6 +853,8 @@ ${boastGlyphSymbols()}
       main.querySelectorAll('.tile').forEach((t, i) => { if (st.board[i]) t.dataset.lane = st.board[i].lane; });
       onePrimary(document.getElementById('grid'), ${JSON.stringify(PRIMARY_ORDER)});
       layout();
+      // The optional Music tile (render 120): its insides are the music runtime's, drawn once the grid has its widths.
+      window.S1_MUSIC.drawTiles();
       // The Card showcase (render 106; renamed render 107): the showcase's faces from the owner's card list, then its pager.
       S1_PAGER.faces(main, () => showcase());
       S1_PAGER.init(main);
@@ -929,9 +945,39 @@ ${boastGlyphSymbols()}
     const f = b.closest('.tile').querySelector('iframe.arena3d');
     if (f && f.contentWindow) f.contentWindow.postMessage({ s1: 'control', play: b.getAttribute('aria-pressed') === 'true' }, '*');
   });
-  window.addEventListener('resize', layout);
+  window.addEventListener('resize', () => { layout(); window.S1_MUSIC.drawTiles(); });
+  // Edit board's Add a tile and Remove (render 120): only the optional tiles (Music) come and go; the default board's
+  // tiles move and resize. An added tile goes, at M, to the end of the lane with the least on it.
+  function addTray() {
+    if (!st.editing) return '';
+    const off = (D.addable || []).filter((a) => !st.board.some((b) => b.tile === a.tile));
+    return '<section class="addt" aria-labelledby="addt-h"><h2 id="addt-h">Add a tile</h2>' + (off.length
+      ? off.map((a) => '<button type="button" class="btn" data-add="' + a.tile + '">+ ' + escH(a.name) + '</button><span class="sub">' + escH(a.line) + '</span>').join('')
+      : '<span class="sub">Every tile is on your board. Remove one with its Remove button to take it off Home.</span>') + '</section>';
+  }
+  const AREA = { S: 1, M: 2, L: 4 };
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-add], [data-rm]');
+    if (!t || S.page() !== 'home' || !st.editing) return;
+    if (t.dataset.add != null) {
+      const lanes = D.lanes || 3, load = Array.from({ length: lanes }, () => 0);
+      st.board.forEach((b) => { if (b.lane != null) load[b.lane] += AREA[b.size] || 1; });
+      let lane = 0; load.forEach((n, k) => { if (n < load[lane]) lane = k; });
+      const at = st.board.reduce((j, b, k) => (b.lane != null && b.lane <= lane ? k + 1 : j), 0);
+      st.board.splice(at, 0, { tile: t.dataset.add, size: 'M', lane });
+      shell.redraw();
+      const sz = document.querySelector('.tile[data-tile="' + t.dataset.add + '"] [data-sz="M"]');
+      if (sz) { sz.focus({ preventScroll: true }); sz.closest('.tile').scrollIntoView({ block: 'nearest' }); }
+      return;
+    }
+    const tile = t.closest('.tile'), id = tile && tile.dataset.tile;
+    st.board = st.board.filter((b) => b.tile !== id);
+    shell.redraw();
+    const add = document.querySelector('[data-add="' + id + '"]');
+    if (add) add.focus({ preventScroll: true });
+  });
   window.S1_MUSIC.mount();
-  S.start(draw);
+  const shell = S.start(draw);
   // ?maker opens the loop maker on load (the checks' and the stills' way in; a press opens it on the site).
   if (new URLSearchParams(location.search).has('maker')) window.S1_MUSIC.open(document.getElementById('music-b'));
 })();

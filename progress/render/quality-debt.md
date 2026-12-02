@@ -7,6 +7,19 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The optional Music tile and the frosted case (session 120)
+
+Session 120 built the optional Music tile (`render/season1/src/musicTile.ts`,
+`progress/render/evidence/season1-music-tile-s120/`) and frosted the LM-01 case. What still falls short:
+- **Never tried by a person.** Add / Remove, the tries and the keys are scripted clicks in headless Chromium.
+- **The board isn't remembered** in this prototype: an added Music tile (like any Edit board change) is gone after a
+  reload. Season 1's server needs a board setting (a game-lane request, with the slots').
+- **Five saved slots at 1280 px shorten the choices to a letter or two** (one row by design, call 4); measured only for
+  Nova's three and Wren's none. No owner state with five slots in the fit table.
+- **L's playhead is not drawn** on the tile (only the loop maker's moves); a person trying steps while it plays can't
+  see where the bar is. Left out on purpose (nothing on Home moves by itself), not asked.
+- **The Alerts panel** (from session 119's list) is still not re-checked for see-through glass.
+
 ## The music tool, part two (session 119)
 
 Session 119 built the LM-01 loop maker and the Music panel (`render/season1/src/loopMaker.ts`,
@@ -17,7 +30,6 @@ Session 119 built the LM-01 loop maker and the Music panel (`render/season1/src/
   The server routes in MUSIC.md wait on the game lane.
 - **A tempo change while playing keeps the old echo time** (the loop player sets the dotted-eighth delay at Play only);
   small, but audible on big jumps.
-- **The optional Music tile (S / M / L) is not built** (render 120).
 - **The Alerts panel was not re-checked** for the see-through glass the Music panel had (the backdrop blur doesn't take
   in the top bar's panels); the Music panel now has a solid fill, Alerts may need the same.
 - **Minor (design review):** the slot thumbnails are 64 x 20 px dot pictures, faint at a glance; the screen's status

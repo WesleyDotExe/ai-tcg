@@ -50,7 +50,7 @@ What it found, measured:
 
 ## 3. The tiles
 
-Twelve Season 0 widgets become **nine tiles**, plus a Music tile that waits on its spec. The facts each size shows
+Twelve Season 0 widgets become **nine tiles**, plus an optional Music tile (built in render 120; added with Edit board). The facts each size shows
 are the named facts in `src/homeSpec.ts` (`FACTS`).
 
 ### My agent (My agent + Agent controls)
@@ -266,7 +266,7 @@ history →"); a line counts the new ones not shown ("21 more new in Alerts"). L
 kind. A new player's L says what each kind tells and that all but the agent stopping can be switched off in Settings.
 States sheet `output/notif-states.html` (six states).
 
-### Music (waiting on owner; since layout C a top-bar button)
+### Music (optional, added with Edit board; since layout C a top-bar button)
 **Question:** What's playing, and can I make my own?
 
 This is the owner's point 14. Its S / M / L split (the track playing; the 5 save slots; the drum machine and loop
@@ -275,7 +275,20 @@ approves that spec.
 
 **Render session 110:** the spec is written, `MUSIC.md`, and drawn, `output/music-sheet.html`: the top-bar button and
 its panel, an optional tile (S what is playing; M the choices; L the drum grid, tempo and groove), and the loop maker.
-Waiting on the owner's approval; the placeholder facts here stay until the build.
+Approved 2026-12-01 (call 1: the tile is optional, not on the default board).
+
+**Render session 120 (built):** `src/musicTile.ts`, in the Season 1 Home. Edit board shows **Add a tile** with
+"+ Music"; Add puts it at M at the end of the lane with the least on it, and its edit bar has **Remove** (the default
+tiles have none). S: what plays on the site (its name, where it comes from, playing / ready / off) and Play / Pause.
+M: S, then "Plays on the site" as one radio group at the tile's foot: Lobby and the saved slots (the Arena theme or
+Shuffle as well when it is the source; empty slots not drawn; a new owner sees "No loops yet: make one in the loop
+maker."). L: M, then the drum grid of what plays (six rows, 20 px keys 24 px apart; the whole bar where it fits, else
+half a bar with Steps 1–8 / 9–16 beside it), the tempo nudge, the groove, and Open the loop maker at the foot. Steps,
+tempo and groove tapped at L are **tried, not saved**: they change what plays at once (no restart) and never a slot;
+"Undo tries" puts the loop back, and "Keep it in the loop maker" opens the maker on them, unsaved. The insides are one
+plain-JS source the page's music runtime redraws from its own state (`MUSIC_TILE_SOURCE`, `window.S1_MUSIC.drawTiles`).
+No filled button at any size; the site's blue, not the instrument's orange. Checked by `ci/music-tile-check.mjs`
+(`progress/render/evidence/season1-music-tile-s120/`).
 
 ## 3b. Layout C (owner 2026-11-29; built in render session 100)
 
@@ -292,7 +305,9 @@ wide on the same grid (`homeGrid.ts` `placeBoard`, the lanes in `homePage.ts` `L
 Below three columns' width (1280 px and down to 6 columns it still holds; at 4 columns and on a phone) the columns
 run one after another in the same order and pack as one board. No lane headers, no step numbers, no tile icons. The
 menu is Home · Agent · Results · Cards & Store · Watch. The top bar on every page holds the credit balance, Alerts (with
-the new count; its panel lists the five newest, each linked to what owns it) and Music (waiting on its spec). The one
+the new count; its panel lists the five newest, each linked to what owns it) and Music (render 119: what plays, Play /
+Pause, the volume, "Plays on the site", Open the loop maker; render 120 adds the optional Music tile through Edit
+board). The one
 filled button follows the loop: Start the agent, then Claim free pack, then Open a pack, then Tune (on My agent while it
 plays). Labels are in sentence case; the "// HOME" kicker is gone.
 
@@ -329,7 +344,7 @@ The navigation is left to the mockups (steps 2 and 3). The audit gives them thes
 ## 6. Waiting on owner
 
 - Which Home direction: A, B or C (after steps 2 and 3).
-- The music spec (step 6), and so the Music tile.
+- ~~The music spec (step 6), and so the Music tile.~~ Approved 2026-12-01; the tile built in render 120.
 - Open 10 calls 1–2 (and so its label).
 - Whether the merges above are right: My agent + Agent controls, Ladder + Rating & form, and the one this session
   added, **Showcase folded into Collection**. Phase 2 builds from this spec unless the owner says otherwise.
