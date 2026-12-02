@@ -113,16 +113,25 @@ look of the controls the spec already has; it adds no control, and the spec abov
 **The object**
 - **The case is frosted glass:** the tiles' blur, edge and shadow, a little thicker so it reads as one object on the
   page, with rounded corners and a slightly deeper inner highlight. Light and dark themes both.
-- **A backlit screen inside it** holds the step grid and the readouts (tempo, groove, the loop's name, its slot). It
-  is a pale tinted panel, one colour, lit from behind (a soft inner glow, no animation), so the glass has something
-  to glow through. Dark theme: the same screen, dimmer, never pure black.
+- **A backlit screen in the top of the case** holds the readouts (the slot and the loop's name, tempo, groove, the
+  chords), a 16-step position bar with the playhead lit, and a line naming the layers that are on. It is a pale tinted
+  panel, one colour, lit from behind (a soft inner glow, no animation), so the glass has something to glow through.
+  Dark theme: the same screen, dimmer, never pure black. **The step grid is not on the screen:** the drum keys sit on
+  the case under it (owner, 2026-12-02, after the mockup).
 - **A model name, printed small in a corner** like a badge on a device: working name **"LM-01 Loop Machine"** (the
   owner can rename it). Readable size (below).
 - **A speaker-grille strip** (evenly spaced lines) along one edge, as the case's one decoration. Static.
 
 **The controls**
-- **The six drum rows are chunky square keys**, not thin checkboxes: an off key is a raised glass square with a clear
-  outline; an on key is lit with the accent. The playhead's column is marked on the screen, not by moving the keys.
+- **The six drum rows are chunky square keys on the case**, under the screen, each row named on its left, not thin
+  checkboxes: an off key is a raised glass square with a clear outline (the beat keys 1, 5, 9, 13 a little brighter);
+  an on key is lit with the accent and sits pressed in. The playhead's column is outlined on the keys and lit on the
+  screen's position bar; the keys themselves don't move.
+- **The layout** (the owner-approved mockup, "LM-01 Loop Machine" on the design canvas): the model name and the two
+  knobs in a narrow column on the left; the screen across the top; the layer switches on the right of the screen;
+  the key rows under the screen; Play, the five slots, "Play this loop on the site" and Presets in a column on the
+  right of the keys; the grille strip along the bottom edge. On a phone the same pieces stack in that order, with the
+  keys in the half-bar view.
 - **Tempo and groove look like knobs but work like sliders:** a round knob face with a pointer; dragging up or right
   raises it, the arrow keys step it, Page Up / Down jump it, and the value shows on the screen beside it. Each is a
   real `role="slider"` with its name and value spoken. On a phone a tap opens a plain slider under it.

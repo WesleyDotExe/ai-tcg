@@ -5707,3 +5707,11 @@ Evidence: the owner shared a picture of hardware-style synth and drum machine de
 2. **Scope:** it changes the look of the approved spec's controls and adds none; the spec is otherwise unchanged (approved 2026-12-01). Only the loop maker gets the instrument look; the top-bar music panel and the Home tile keep the normal glass look.
 3. **Rules it keeps:** 11 px minimum labels, measured contrast, nothing by colour alone, knobs usable by keyboard and on a phone, nothing moving but the playhead after Play.
 4. Built in renders 118–119 (the 2026-12-01 order), starting with the listening page (2026-12-01 entry, point 9).
+
+---
+
+## 2026-12-02 — Owner: the LM-01 instrument mockup approved; the drum keys sit on the case, not on the screen
+
+Evidence: the "LM-01 Loop Machine" mockup on the owner's design canvas (outside the repo), drawn from the entry above. The owner: "let's go with your suggestions."
+1. **Decision: the mockup's layout is the look for the build:** the model name and the Tempo and Groove knobs on the left; the backlit screen across the top (the slot and loop name, tempo, groove, chords, a 16-step position bar with the playhead, the layers that are on); the layer switches beside it; the six rows of drum keys under it; Play, the five slots, "Play this loop on the site" and Presets on the right; the grille strip along the bottom.
+2. **Decision: the drum keys sit on the glass case under the screen, not on the screen** (they read as hardware keys). `render/season1/MUSIC.md` is updated to match ("The loop maker's look").
