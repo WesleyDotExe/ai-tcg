@@ -5775,3 +5775,21 @@ Evidence: `progress/render/evidence/season1-hardening-s121/` (`check.txt`, `revi
 4. **Keep: Salvage asks once and says "This can't be undone."** (no Undo in the prototype; the site build may add a few seconds' Undo).
 5. **Keep: the card opens the viewer; Pin stays its own small button under the card.**
 The owner's 2026-12-01 list is complete. From here the 2026-12-01 rule applies (point 8): sessions only harden and polish what exists.
+
+---
+
+## 2026-12-03 — Owner: Season 1's launch set (about 180 cards) and the lore's foundations
+
+Evidence: the owner's conversation of 2026-12-02 and 2026-12-03 (the Season Zero card list was exported from `engine/src/data/registry.ts` for the owner: 127 cards, 124 in the set and 3 Zero-Day).
+**The launch set** (supersedes the 2026-12-01 entry's point 9, "only the new launch set gets real card art"):
+1. **Decision: Season 1's launch set is Season Zero's 124 cards plus about 56 new cards, about 180.** The owner wanted a lot of cards ("like 150"); the extra go into packs.
+2. **Decision: the booster pool grows from 28 to about 84** (21 per faction: roughly 7 Common, 6 Uncommon, 5 Rare, 3 Mythic), **plus about 8 Neutral booster cards.** The owner's reason: packs roll only the booster cards, so 28 cards is not a decent range (every Common in about 11 packs, every Uncommon in about 22). The starter cards stay as they are.
+3. **Decision: all of the launch set gets real art,** Season Zero's 124 included.
+4. **The new cards' design is the game lane's first job in January,** from the lore bible (below); art follows each approved card in batches.
+**The lore** (a lore bible is being drafted for the owner to mark up; once approved it goes into the repo and every session that names cards or writes flavour, commentary or set themes follows it):
+5. **Tone: in between,** serious enough to care about, with room for wit. **Every expansion stays inside the world:** no outside IP collaborations.
+6. **The setting is inside the network.** The owner likes both proposed names: working shape, **the Afterweb** (the whole old network, mostly dark) with **the Lattice** at its heart (the lit grid where the arena and the factions are). Final name not decided.
+7. **Each faction has a single leader (never a card) and a mascot.** The mascots are **cute, in the yuru-chara spirit of Kumamon** (simple, round, one signature feature), and our own characters.
+8. **Real results don't become canon** (no player's agent enters the lore).
+9. **The expansion engine:** for the first seasons, sets light up **dark sectors** of the network or **repair corrupted bad sectors**; the factions race for the network's core (working name, the Root). **About a year in, an external drive is attached and brings a fifth faction.** Plan for it now: keep some mechanical space unused, and foreshadow it before it arrives.
+10. **The lore reaches players through what exists** (card names and flavour, faction pages in the binder, a "transmission" when a set arrives, the commentators, the public landing page), **not a new tile.** Not built now.
