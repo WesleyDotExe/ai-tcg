@@ -1,0 +1,1500 @@
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music listening page</title>
+<style>
+:root { color-scheme: light; --sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", system-ui, sans-serif; --ink: #141a33; --muted: #4f5a78; --line: rgba(60,70,120,.14); --accent: #4f6bff; --accent2: #8b5cff;
+  --glass: rgba(255,255,255,.46); --glass-edge: rgba(255,255,255,.66); --shadow: 0 10px 34px rgba(50,40,140,.16), inset 0 1px 0 rgba(255,255,255,.75);
+  --soft: rgba(255,255,255,.55); --soft-edge: inset 0 1px 0 rgba(255,255,255,.8); --edge: color-mix(in srgb, var(--ink) 62%, transparent); --ok: #1f9a56; --live: #e8355a; --warn: #b8690f; --gap: 16px;
+  --grid-line: rgba(79,107,255,.09); --horizon: rgba(139,92,255,.22);
+  --bg: radial-gradient(1200px 800px at 12% 8%, rgb(196,212,245), transparent 60%), radial-gradient(900px 700px at 88% 24%, rgb(212,207,242), transparent 62%), radial-gradient(1000px 900px at 50% 100%, rgb(191,219,247), transparent 60%), rgb(222,230,247); }
+:root[data-theme="dark"] { color-scheme: dark; --ink: #eef1ff; --muted: #a3acd0; --line: rgba(255,255,255,.1); --accent: #6f86ff;
+  --glass: rgba(24,28,66,.46); --glass-edge: rgba(255,255,255,.12); --shadow: 0 10px 34px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.14);
+  --soft: rgba(255,255,255,.09); --soft-edge: inset 0 1px 0 rgba(255,255,255,.12); --ok: #4fd98a; --live: #ff5d7a; --warn: #f0a54a;
+  --grid-line: rgba(120,140,255,.07); --horizon: rgba(139,92,255,.3);
+  --bg: radial-gradient(1200px 800px at 12% 8%, rgb(23,33,69), transparent 60%), radial-gradient(900px 700px at 88% 24%, rgb(38,36,77), transparent 62%), radial-gradient(1000px 900px at 50% 100%, rgb(18,43,87), transparent 60%), rgb(13,18,36); }
+* { box-sizing: border-box; }
+html { background: var(--bg); background-attachment: fixed; min-height: 100%; }
+html, body { margin: 0; }
+body { font: 14px/1.4 var(--sans); color: var(--ink); min-height: 100vh; position: relative; }
+/* The world behind the glass: a faint circuit grid and a synth horizon (the retro-future accent; static). */
+body::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 44px 44px;
+  mask: linear-gradient(180deg, transparent, #000 30%, #000 70%, transparent); }
+body::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60vh; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 50% 60% at 50% 100%, var(--horizon), transparent 70%); }
+body { overflow-x: hidden; }
+button { font: inherit; color: inherit; }
+/* Two weights on a screen, 400 and 700 (render session 99): a <b> inside bold text stays 700, never "bolder" (900). */
+b, strong { font-weight: 700; }
+
+.mock { position: relative; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 16px; font: 12px/1.4 system-ui, sans-serif; color: var(--muted); border-bottom: 1px dashed var(--line); background: rgba(0,0,0,.28); }
+:root[data-theme="light"] .mock { background: rgba(255,255,255,.45); }
+.mock b { color: var(--ink); } .mock .seg { display: inline-flex; gap: 2px; } .mock button { font: inherit; color: inherit; border: 1px solid var(--line); background: transparent; border-radius: 6px; padding: 2px 8px; cursor: pointer; }
+.mock button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: transparent; }
+
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+/* The top bar. */
+.topnav { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 26px; background: var(--glass); border-bottom: 1px solid var(--glass-edge); box-shadow: 0 6px 24px rgba(40,40,120,.08); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); }
+.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
+.brand b { font: 900 21px/1 system-ui, sans-serif; letter-spacing: .02em; background: linear-gradient(180deg, #2b3a8f, #6a4cff 55%, #2fa8f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-theme="dark"] .brand b { background-image: linear-gradient(180deg, #fff 0%, #bfe3ff 45%, #6a8cff 58%, #e6d2ff 100%); filter: drop-shadow(0 0 8px rgba(110,140,255,.45)); }
+.brand small { font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .24em; color: #c58a12; }
+.places { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--soft); box-shadow: var(--soft-edge); }
+.nav { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 12px; color: var(--muted); text-decoration: none; font: 700 14px var(--sans); white-space: nowrap; }
+.nav:hover { color: var(--ink); }
+.nav[aria-current="page"] { color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 6px 16px rgba(79,107,255,.35); }
+.right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.right .nav.set { padding: 8px; } .right .nav.set span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.wallet, .bell { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; background: var(--soft); box-shadow: var(--soft-edge); font-weight: 700; text-decoration: none; color: inherit; white-space: nowrap; }
+.bell b { background: var(--live); color: #fff; border-radius: 999px; padding: 0 6px; font-size: 11px; }
+.acct { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
+main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0; }
+.top { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 16px; }
+.top h1 { font: 700 26px/1.1 var(--sans); margin: 0; letter-spacing: -.01em; }
+.top .kick { display: block; font: 700 11px var(--sans); letter-spacing: .18em; color: var(--muted); text-transform: uppercase; margin-bottom: 4px; }
+.top .sp { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 0; background: var(--soft); box-shadow: var(--soft-edge); border-radius: 12px; padding: 9px 16px; font: 700 14px var(--sans); cursor: pointer; white-space: nowrap; color: var(--ink); }
+/* A secondary button's edge (render session 99, the design review): the soft fill alone sat at about 1:1 against the
+   glass, so its outline carries the 3:1 a control needs (WCAG 1.4.11); measured in design-review.mjs. */
+.btn:not(.pri):not(:disabled) { box-shadow: inset 0 0 0 1.5px var(--edge); }
+.btn.pri { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; box-shadow: 0 6px 16px rgba(79,107,255,.3); }
+.btn.sm { padding: 4px 10px; font-size: 12.5px; border-radius: 9px; }
+.btn:disabled { opacity: .5; cursor: not-allowed; box-shadow: none; }
+/* The board. */
+
+.mgrid { display: grid; grid-auto-rows: 2px; row-gap: 0; grid-auto-flow: row dense; align-items: start; }
+.mgrid > .tile { margin-bottom: var(--gap); }
+
+.grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+.tile { position: relative; display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: 14px 16px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); overflow: hidden; }
+.s-S { grid-column: span 1; } .s-M { grid-column: span 2; } .s-L { grid-column: span 4; }
+.tile[data-tile="watch"].s-M { grid-column: span 1; } .tile[data-tile="watch"].s-L { grid-column: span 2; }
+.tile.hero { color: #fff; --ink: #fff; --muted: #c6cbe8; --soft: rgba(255,255,255,.12); --soft-edge: inset 0 1px 0 rgba(255,255,255,.14); border-color: rgba(255,255,255,.2);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--c) 34%, rgba(20,24,58,.84)), rgba(16,20,50,.82) 68%); }
+.tile.hero .btn:not(.pri) { color: #fff; }
+/* A scan sheen on the hero glass (static: no flashing). */
+.tile.hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(255,255,255,.035) 0 1px, transparent 1px 4px); mask: linear-gradient(160deg, #000, transparent 60%); }
+.tile header { display: flex; align-items: center; gap: 9px; position: relative; }
+.tile .ic { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 10px; color: #fff; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 60%, #3b1d8f)); box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
+.tile h3 { margin: 0; font: 700 14.5px var(--sans); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.qb { width: 24px; height: 24px; flex: none; border-radius: 50%; border: 0; background: var(--soft); box-shadow: var(--soft-edge); font: 700 12px var(--sans); color: var(--muted); cursor: pointer; }
+.qb[aria-expanded="true"] { background: var(--c); color: #fff; }
+.open { width: 28px; height: 28px; flex: none; display: grid; place-items: center; border-radius: 9px; color: var(--muted); }
+.open:hover { background: var(--soft); color: var(--ink); }
+.wo { font-size: 11px; font-weight: 700; color: var(--warn); border: 1px solid currentColor; border-radius: 999px; padding: 1px 8px; white-space: nowrap; }
+.edit { display: inline-flex; gap: 2px; } .edit[hidden] { display: none; } .edit button { border: 1px solid var(--line); background: var(--soft); border-radius: 6px; padding: 1px 6px; font-size: 11px; cursor: pointer; }
+.edit button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.editing .tile { outline: 2px dashed var(--accent); outline-offset: -5px; }
+/* The question, behind the "?". */
+.q { display: none; margin: 0; padding: 8px 11px; border-radius: 12px; font-size: 13px; line-height: 1.35; background: color-mix(in srgb, var(--c) 14%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 35%, transparent); }
+.tile.qopen .q { display: block; }
+/* The headline: the tile's answer, big, with its picture. */
+.headline { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.headline > .fx { flex: 1; min-width: 0; }
+.headline .big { font: 700 32px/1.05 var(--sans); letter-spacing: -.02em; }
+.s-S .headline .big { font-size: 28px; }
+.headline .row > span:not(.ava):not(.bar) { color: var(--muted); font-weight: 700; }
+.body { display: flex; flex-direction: column; gap: 9px; min-width: 0; }
+.s-M .body, .s-L .body { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 9px 18px; align-content: start; }
+.body:empty { display: none; }
+.tile footer { display: flex; justify-content: flex-end; margin-top: auto; padding-top: 2px; }
+.fx { min-width: 0; }
+.fx.row { display: flex; align-items: center; gap: 8px; flex-wrap: nowrap; } .fx.row.wrap { flex-wrap: wrap; }
+.fx.kv { display: flex; flex-direction: column; gap: 2px; } .fx.blk { display: flex; flex-direction: column; gap: 5px; }
+.fx.act { display: flex; }
+.s-M :is([data-fact="recentMatches"], [data-fact="alerts"], [data-fact="winSchedule"], [data-fact="lastPulls"], [data-fact="bestCards"], [data-fact="buyPacks"], [data-fact="liveArena"]) { grid-column: 1 / -1; }
+.s-L :is([data-fact="recentMatches"], [data-fact="alerts"], [data-fact="personality"], [data-fact="lastPulls"], [data-fact="winSchedule"]) { grid-column: span 2; }
+.s-L :is(.al, .styles) { display: grid; grid-template-columns: 1fr 1fr; gap: 3px 16px; }
+.al li { flex-wrap: nowrap; } .al li > span { min-width: 0; }
+[data-fact="agentStatus"] { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; }
+.lab { font: 700 11px var(--sans); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.big { font-size: 24px; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; }
+.sub { color: var(--muted); font-size: 12.5px; }
+.ava { width: 52px; height: 52px; flex: none; color: #dfe6ff; filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 70%, transparent)); } .ava svg { width: 100%; height: 100%; display: block; }
+.s-S .ava { width: 40px; height: 40px; } .headline [data-fact="agentName"] .big { font-size: 24px; } .s-S .headline [data-fact="agentName"] .big { font-size: 19px; }
+.pill { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; font-size: 12.5px; background: var(--soft); }
+/* A status is a tinted label, not an outlined shape (render session 99): with secondary buttons outlined, an outlined
+   pill read as a button. The word carries the meaning; the tint only groups it. */
+.pill.live { color: var(--live); background: color-mix(in srgb, var(--live) 13%, transparent); } .pill.ok { color: var(--ok); background: color-mix(in srgb, var(--ok) 13%, transparent); } .pill.warn { color: var(--warn); background: color-mix(in srgb, var(--warn) 13%, transparent); }
+.tile.hero .pill.live { color: #ffa3b5; box-shadow: inset 0 0 0 1.5px #ffa3b5; } .tile.hero .pill.ok { color: #7ff0ae; box-shadow: inset 0 0 0 1.5px #7ff0ae; }
+.tier { display: inline-block; padding: 2px 10px; border-radius: 999px; font-weight: 700; color: color-mix(in srgb, var(--tc) 70%, var(--ink)); background: color-mix(in srgb, var(--tc) 18%, transparent); }
+.tier.sm { font-size: 11px; padding: 0 7px; margin-left: auto; }
+.bar { display: block; height: 7px; border-radius: 999px; background: var(--soft); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; flex: 1 1 100%; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--c, var(--accent)), var(--accent2)); border-radius: inherit; }
+.up { color: var(--ok); font-weight: 700; } .down { color: var(--warn); font-weight: 700; }
+.dots { display: flex; gap: 3px; flex-wrap: wrap; }
+.dot { width: 19px; height: 19px; border-radius: 6px; display: grid; place-items: center; font-style: normal; font-size: 11px; font-weight: 700; color: #fff; background: #9aa0b8; }
+.dot.win { background: #2fae66; } .dot.loss { background: #ff5d73; }
+.lad, .list, .steps, .bars, .styles { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.lad li { display: flex; gap: 8px; align-items: center; padding: 4px 9px; border-radius: 10px; background: var(--soft); box-shadow: var(--soft-edge); }
+.lad li span { margin-left: auto; color: var(--muted); } .lad li.me { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.list li { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.mh li { flex-wrap: nowrap; } .mh li > span:nth-child(2) { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.res { font-weight: 700; } .res.win { color: var(--ok); } .res.loss { color: var(--live); }
+.mh .res { width: 20px; }
+.al li.new::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--c); flex: none; align-self: center; }
+.to { color: var(--accent); font-weight: 700; text-decoration: none; cursor: pointer; font-size: 12.5px; } .to::after { content: " →"; }
+.steps { flex-direction: row; flex-wrap: wrap; gap: 4px; } .steps li { padding: 4px 9px; border-radius: 10px; background: var(--soft); box-shadow: var(--soft-edge); display: flex; flex-direction: column; font-size: 12px; }
+.steps li.done { opacity: .55; } .steps li.now { box-shadow: inset 0 0 0 1.5px var(--c); }
+.bars li { display: grid; grid-template-columns: 62px 1fr auto; gap: 8px; align-items: center; font-size: 12.5px; }
+.styles li { font-size: 12px; color: var(--muted); } .styles li b { color: var(--ink); } .styles li.on b::after { content: " ✓"; color: var(--ok); }
+/* Render session 90: the play styles became links (choices) on the grid's
+   Home; the record page draws them as its plain list. */
+.styles .choice { display: block; color: inherit; text-decoration: none; } .styles .choice .tick, .styles .choice:not(.on) .cur { display: none; } .styles .choice .cur { margin-left: 6px; font-size: 10px; color: var(--ok); } .styles .choice .ct { display: block; } .subt { margin-left: 6px; font-size: 11px; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: 4px; } .chip { padding: 2px 9px; border-radius: 999px; background: var(--soft); box-shadow: var(--soft-edge); font-size: 12px; }
+.why { display: inline; } .why summary { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: var(--soft); font-size: 11px; cursor: pointer; list-style: none; }
+.why summary::-webkit-details-marker { display: none; } .why[open] > span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.chart { width: 100%; height: 90px; display: block; } .chart text { font: 9px var(--sans); }
+/* The pictures beside a headline. */
+.art { flex: none; display: grid; place-items: center; }
+.ring { --p: 0; flex: none; width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--c) calc(var(--p) * 1%), color-mix(in srgb, var(--c) 14%, transparent) 0); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 35%, transparent)); }
+.ring > span { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; color: var(--c); background: var(--glass); box-shadow: inset 0 0 0 1px var(--glass-edge); }
+/* The fan stays inside its own box (render session 91: the tilted packs
+   ran past the tile's padding): a 40 x 64 pack turned 11deg is 51.5 x 70.5. */
+.pk-fan { position: relative; flex: none; width: 84px; height: 72px; } .pk-fan .spk { position: absolute; top: 4px; } .pk-fan .spk:nth-child(1) { left: 22px; z-index: 3; }
+.pk-fan.n2 .spk:nth-child(2), .pk-fan.n3 .spk:nth-child(2) { left: 8px; transform: rotate(-11deg); z-index: 2; } .pk-fan.n3 .spk:nth-child(3) { left: 36px; transform: rotate(11deg); z-index: 1; }
+.pk-none { width: 44px; height: 60px; border-radius: 9px; border: 2px dashed var(--line); }
+.badge { width: 52px; height: 52px; color: var(--c); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--c) 55%, transparent)); } .badge svg { width: 100%; height: 100%; }
+.badge path { fill: color-mix(in srgb, var(--c) 24%, transparent); stroke: currentColor; stroke-width: 1.4; } .badge path.in { fill: color-mix(in srgb, var(--c) 55%, transparent); stroke-width: 1; }
+.bellart { width: 50px; height: 50px; border-radius: 16px; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); } .bellart.on { box-shadow: 0 0 16px color-mix(in srgb, var(--c) 45%, transparent); }
+.res-art { width: 48px; height: 48px; border-radius: 14px; font: 700 22px var(--sans); color: #fff; background: #9aa0b8; } .res-art.win { background: linear-gradient(135deg, #2fae66, #1c8a73); } .res-art.loss { background: linear-gradient(135deg, #ff5d73, #c13d7a); } .res-art.empty { background: var(--soft); color: var(--muted); }
+/* Cards and the arena (shared fact markup). */
+.cards { display: flex; gap: 6px; flex-wrap: wrap; }
+.mcard { --fc: #999; position: relative; display: inline-flex; flex-direction: column; justify-content: flex-end; flex: none; width: 46px; aspect-ratio: 5 / 7; border-radius: 6px; overflow: hidden; color: #fff; font-style: normal;
+  background: radial-gradient(circle at 30% 25%, color-mix(in srgb, var(--fc) 75%, #fff 10%), transparent 55%), linear-gradient(160deg, color-mix(in srgb, var(--fc) 55%, #0b0f22), #0b0f22 80%); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.18), 0 4px 10px rgba(20,20,60,.25); }
+.mcard.mc-m { width: 76px; border-radius: 8px; }
+.mcard.r-uncommon { box-shadow: inset 0 0 0 1.5px #b8c3d6; } .mcard.r-rare { box-shadow: inset 0 0 0 2px #59a8ff; } .mcard.r-mythic { box-shadow: inset 0 0 0 2px #ffcf5c, 0 0 12px rgba(255,207,92,.5); }
+.mcard.shine::after { content: ""; position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgba(255,255,255,.35) 45%, transparent 60%); }
+.mcard i { font-style: normal; }
+.mcc { position: absolute; top: 3px; left: 3px; width: 15px; height: 15px; border-radius: 50%; background: rgba(0,0,0,.55); font-size: 9.5px; font-weight: 800; display: grid; place-items: center; }
+.mca { position: absolute; inset: 22% 12% 38%; border-radius: 4px; background: repeating-linear-gradient(135deg, rgba(255,255,255,.12) 0 3px, transparent 3px 7px); }
+.mcn { padding: 0 4px 2px; font-size: 7.5px; font-weight: 700; line-height: 1.1; text-shadow: 0 1px 2px #000; } .mc-m .mcn { font-size: 10px; }
+.mcs { padding: 0 4px 3px; font-size: 7.5px; opacity: .8; } .mc-m .mcs { font-size: 9.5px; }
+.mcf { position: absolute; top: 3px; right: 3px; font-size: 7px; font-weight: 800; background: rgba(0,0,0,.6); padding: 0 3px; border-radius: 3px; }
+.vs { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: center; }
+.vs .side { display: flex; flex-direction: column; gap: 2px; min-width: 0; } .vs .side b { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: color-mix(in srgb, var(--fc) 70%, #fff); }
+.vs .side:last-child { text-align: right; } .vsx { text-align: center; font: 700 12px var(--sans); color: var(--muted); line-height: 1.1; } .vsx small { font-size: 11px; }
+.hp { display: block; height: 6px; border-radius: 999px; background: rgba(255,255,255,.14); overflow: hidden; } .hp i { display: block; height: 100%; background: var(--fc); box-shadow: 0 0 8px var(--fc); }
+.vs .side:last-child .hp { transform: scaleX(-1); }
+.s-S .vs .sub:nth-of-type(1) { display: none; }
+[data-fact="liveArena"] { display: flex; flex-direction: column; gap: 6px; }
+.arena916 { position: relative; aspect-ratio: 9 / 16; width: 100%; max-width: 360px; margin: 0 auto; border-radius: 16px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 10px;
+  background: linear-gradient(rgba(120,140,255,.08) 1px, transparent 1px) 0 0 / 100% 22px, radial-gradient(ellipse 70% 30% at 50% 50%, rgba(111,134,255,.35), transparent 70%), linear-gradient(180deg, #070a24, #141a44 50%, #070a24); box-shadow: inset 0 0 0 1px rgba(255,255,255,.14), 0 0 24px rgba(111,134,255,.25); color: #eef1ff; }
+.arena916.empty { display: grid; place-items: center; text-align: center; color: #c6cbe8; }
+.ahud { display: flex; flex-direction: column; min-width: 0; font-size: 10.5px; } .ahud b { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .ahud span { opacity: .75; }
+.arow { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.unit { width: 48px; aspect-ratio: 5 / 7; border-radius: 6px; padding: 3px; display: flex; flex-direction: column; justify-content: space-between; font-style: normal; font-size: 8px;
+  background: linear-gradient(160deg, color-mix(in srgb, var(--fc) 60%, #0b0f22), #0b0f22); box-shadow: inset 0 0 0 1px var(--fc), 0 0 10px color-mix(in srgb, var(--fc) 40%, transparent); }
+.unit i { font-style: normal; font-weight: 700; line-height: 1.1; } .unit b { align-self: flex-end; font-size: 10px; } .unit.pend { opacity: .55; }
+.none { font-size: 10px; opacity: .5; }
+.disc { text-align: center; font: 600 10.5px ui-monospace, Menlo, monospace; padding: 6px; border-radius: 999px; background: rgba(255,255,255,.08); }
+.proto { position: absolute; left: 50%; top: 50%; transform: translate(-50%, 18px); white-space: nowrap; font-size: 9.5px; opacity: .55; }
+.spk { position: relative; flex: none; width: var(--pw); height: calc(var(--pw) * 1.6); border-radius: 10px; color: #e6eeff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.2; box-shadow: 0 12px 28px rgba(8,10,40,.45); }
+.spk .wrap { position: absolute; left: 0; right: 0; height: calc(var(--pw) * 1.6); border-radius: 10px;
+  background: linear-gradient(135deg, #1b2a6b 0%, #3a1f7a 32%, #11163a 55%, #2a1150 78%, #0f2a5e 100%);
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.08), inset 0 0 40px rgba(0,0,0,0.5); }
+.spk .crimp { position: absolute; left: 0; right: 0; height: 12px; background: repeating-linear-gradient(90deg, rgba(255,255,255,0.22) 0 4px, rgba(0,0,0,0.25) 4px 8px); }
+.spk .crimp.t { top: 0; }
+.spk .crimp.b { bottom: 0; }
+.spk .logo { position: absolute; top: 24%; left: 0; right: 0; text-align: center; font-weight: 900; letter-spacing: 0.12em; font-size: calc(var(--pw) * 0.15);
+  background: linear-gradient(180deg, #fff 0%, #bfe3ff 45%, #6a8cff 55%, #e6d2ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 2px 6px rgba(80,120,255,0.6)); }
+.spk .emb { position: absolute; top: 42%; left: 50%; width: 42%; aspect-ratio: 1; transform: translateX(-50%); color: #bfe3ff; filter: drop-shadow(0 0 10px rgba(120,170,255,0.7)); }
+.spk .emb svg { width: 100%; height: 100%; }
+.spk .set { position: absolute; top: 72%; left: 0; right: 0; text-align: center; font-weight: 800; letter-spacing: 0.3em; font-size: calc(var(--pw) * 0.06); color: #dfe8ff; }
+.spk .meta { position: absolute; top: 79%; left: 0; right: 0; text-align: center; font-size: calc(var(--pw) * 0.05); color: #9fb1dd; letter-spacing: 0.08em; }
+.spk .pa { position: absolute; inset: 0; pointer-events: none; opacity: 0.9; }
+.spk .pa svg { width: 100%; height: 100%; display: block; }
+.spk .crimp { height: max(4px, calc(var(--pw) * 0.05)); }
+.spk .wrap { top: 0; overflow: hidden; }
+.coin { display: inline-block; flex: none; width: 1em; height: 1em; border-radius: 50%; vertical-align: -.12em; background: radial-gradient(circle at 35% 30%, #fff4c4, #ffcf5c 45%, #b9801c); box-shadow: inset 0 0 0 1.5px rgba(120,70,0,.45); }
+.big + span .coin { margin-right: 4px; }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* A way to buy packs (render session 91): the pack on its night, the price
+   on the art, the name, and Buy (or how many more credits). */
+.pb { --c: #8b5cff; --pkw: calc((var(--unit, 218px) - 86px) / 1.6); margin: 0; min-width: 0; display: grid; gap: 4px 10px; padding: 6px; border-radius: 14px; background: color-mix(in srgb, var(--c) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--c) 30%, transparent); }
+.pb-art { position: relative; min-height: 0; display: grid; place-items: center; border-radius: 10px; overflow: hidden;
+  background: radial-gradient(ellipse 80% 70% at 50% 60%, color-mix(in srgb, var(--c) 42%, transparent), transparent 70%), linear-gradient(180deg, #0b0f2a, #161a44); }
+.pb-art::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--c) 30%, transparent) 0 1px, transparent 1px 12px), linear-gradient(transparent, color-mix(in srgb, var(--c) 18%, transparent)); mask: linear-gradient(transparent, #000); pointer-events: none; }
+.pb-art .spk { z-index: 1; box-shadow: 0 8px 18px rgba(0,0,0,.5), 0 0 18px color-mix(in srgb, var(--c) 55%, transparent); }
+.pk { position: relative; z-index: 1; display: grid; place-items: center; }
+/* The 10 (render 108, owner 2026-11-30): three of the same packs fanned, each the single pack's size (--pkw). */
+/* Render 114 (owner 2026-12-01 point 1): a tighter fan (1.65 packs wide, was 1.9), so L's packs can be larger in the
+   same half of the shelf. */
+.pk.pile { width: calc(var(--pkw) * 1.65); height: calc(var(--pkw) * 1.72); } .pk.pile .spk { position: absolute; top: calc(var(--pkw) * .06); left: calc(var(--pkw) * .325); } .pk.pile .spk:nth-child(1) { transform: translateX(-22%) rotate(-7deg); } .pk.pile .spk:nth-child(2) { transform: translateX(22%) rotate(7deg); }
+.pk.pile b { position: absolute; right: 0; top: 38%; z-index: 2; font-size: 12px; padding: 1px 6px; border-radius: 7px; background: #0b0f2a; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,.3); }
+.pb-p { position: absolute; right: 5px; bottom: 5px; z-index: 2; display: inline-flex; align-items: center; gap: 4px; padding: 1px 7px 1px 4px; border-radius: 999px; font-weight: 700; font-size: 12px; color: #fff; background: rgba(6,8,26,.82); box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+.pb figcaption { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
+.pb figcaption b { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .pb figcaption small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pb-buy { justify-self: stretch; padding: 4px 10px; font-size: 12.5px; }
+.pb-need { align-self: center; font-size: 12px; font-weight: 400; color: var(--muted); }
+/* What one pack holds (a new player's Packs L): five slots as card shapes. */
+.pslots { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin: 4px 0 0; padding: 0; list-style: none; }
+.pslots li { --r: #8a93b5; aspect-ratio: 5 / 7; display: flex; flex-direction: column; justify-content: flex-end; gap: 1px; padding: 5px 4px; border-radius: 8px; min-width: 0; color: #fff; font-size: 11px; line-height: 1.15;
+  background: radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 55%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--r) 80%, transparent); }
+.pslots li b { font-size: 11.5px; letter-spacing: -.01em; overflow-wrap: anywhere; } .pslots li small { font-size: 11px; color: #dfe3ff; }
+.pslots .ps-uncommon { --r: #3fb6a8; } .pslots .ps-rare { --r: #e2b33c; } .pslots .ps-shine { --r: #c86bff; background: linear-gradient(135deg, rgba(255,255,255,.18), transparent 40%, rgba(255,255,255,.12) 60%, transparent), radial-gradient(ellipse 90% 60% at 50% 30%, color-mix(in srgb, var(--r) 60%, transparent), transparent 75%), linear-gradient(180deg, #151a40, #0b0f2a); }
+/* M: the featured pack, art on the left, the words and Buy on the right. */
+.pb.hero { grid-template-columns: calc(var(--pkw) + 18px) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); align-items: start; }
+.pb.hero .pb-art { grid-row: 1 / -1; align-self: stretch; min-height: calc(var(--pkw) * 1.6 + 8px); }
+.pb.hero .pb-buy, .pb.hero .pb-need { grid-column: 2; grid-row: 3; align-self: end; }
+.pb.hero .pb-buy { justify-self: start; padding: 5px 16px; }
+/* L: the shelf, 1 pack and 10 of one offer side by side; more offers page (the shared pager, render 108), so every
+   pack keeps its size. The pager's control sits in a gutter on the right only when there is more than one page. */
+.pshelf { min-height: 0; align-self: stretch; width: 100%; }
+.pager.pshelf .pgp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; height: 100%; box-sizing: border-box; }
+.pager.pshelf:not([data-pages="1"]) .pgp { padding-right: 30px; }
+/* The picture is as tall as the 10's fan and a margin, not the shelf's leftover height, so the packs fill it (render
+   108: stretched, the single pack filled under 60%); the panels sit at the top of the shelf. */
+.pb.shelf { grid-template-rows: calc(var(--pkw) * 1.78 + 14px) auto auto; align-self: start; }
+.pb.shelf .pb-need { text-align: center; padding: 4px 0; }
+
+.tile[data-tile="store"]:not(.s-S) .body { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: flex-start; }
+.tile[data-tile="store"]:not(.s-S) [data-fact="affordable"] { flex-basis: 100%; }
+.tile.hero .pb figcaption small { color: #c6cbe8; }
+.flash { animation: flash 1.6s ease-out 1; } @keyframes flash { 0% { box-shadow: 0 0 0 3px var(--c), var(--shadow); } 100% { box-shadow: var(--shadow); } }
+.pg { padding: 20px 22px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); backdrop-filter: blur(28px); max-width: 760px; }
+.pg h2 { margin: 0 0 6px; } .pg ul { margin: 6px 0 12px; } .pg .sub { display: block; }
+@media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-L, .tile[data-tile="watch"].s-L { grid-column: span 2; } .topnav { grid-template-columns: auto 1fr auto; } .places { justify-self: center; } .nav { padding: 8px 10px; } }
+@media (max-width: 720px) {
+  .topnav { grid-template-columns: 1fr auto; padding: 8px 14px 6px; row-gap: 6px; }
+  .places { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: space-between; padding: 3px; }
+  .places .nav { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; }
+  .right .wallet { display: none; }
+  main { padding: 14px 14px 40px; }
+  .top h1 { font-size: 22px; }
+  .grid { grid-template-columns: minmax(0, 1fr); --gap: 12px; }
+  .s-S, .s-M, .s-L, .tile[data-tile="watch"].s-M, .tile[data-tile="watch"].s-L { grid-column: span 1; }
+  .tile { padding: 12px 13px; border-radius: 20px; }
+  .s-M .body, .s-L .body { grid-template-columns: minmax(0, 1fr); }
+  .arena916 { width: min(100%, 300px); }
+  .edit button[data-sz] { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .flash { animation: none; } }
+
+
+main { max-width: 1240px; }
+.intro { max-width: 860px; font-size: 15px; line-height: 1.5; }
+.intro p { margin: 0 0 8px; }
+.ctl { position: sticky; top: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 8px 26px; font: 700 13px var(--sans); background: var(--glass); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-edge); }
+.ctl .grp { display: inline-flex; align-items: center; gap: 6px; }
+.ctl button { min-height: 32px; border: 0; border-radius: 9px; padding: 5px 12px; font: 700 13px var(--sans); cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
+.ctl button[aria-pressed="true"], .ctl button[aria-checked="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+.ctl button:disabled { color: var(--muted); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--edge) 55%, transparent); cursor: default; }
+.ctl input[type=range] { width: 120px; height: 24px; margin: 0; accent-color: var(--accent); }
+.now { font-weight: 400; color: var(--muted); min-width: 0; }
+.now b { color: var(--ink); }
+section.lsec { margin: 30px 0 6px; }
+section.lsec > h2 { font: 700 20px/1.2 var(--sans); margin: 0 0 4px; }
+section.lsec > p.note { max-width: 860px; margin: 0 0 12px; font-size: 14px; line-height: 1.45; color: var(--muted); }
+ul.items { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.it { display: flex; flex-direction: column; gap: 6px; padding: 12px 14px; border-radius: 16px; background: var(--glass); backdrop-filter: blur(20px) saturate(170%); -webkit-backdrop-filter: blur(20px) saturate(170%); box-shadow: var(--shadow), inset 0 0 0 1px var(--glass-edge); }
+.it.on { box-shadow: var(--shadow), inset 0 0 0 2px var(--accent); }
+.ih { display: flex; align-items: center; gap: 8px; }
+.nm { font: 700 15px/1.25 var(--sans); }
+.tag { margin-left: auto; font: 700 11px var(--sans); padding: 2px 8px; border-radius: 999px; color: var(--muted); background: var(--soft); white-space: nowrap; }
+.tag.new { color: color-mix(in srgb, var(--ok) 55%, var(--ink)); background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.ln { margin: 0; font-size: 13px; line-height: 1.4; flex: 1; }
+.if { display: flex; align-items: center; gap: 10px; }
+.btn.play { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; min-width: 84px; padding: 0 14px; border: 0; border-radius: 999px; font: 700 13px var(--sans); cursor: pointer; background: var(--soft); box-shadow: inset 0 0 0 1.5px var(--edge); color: var(--ink); }
+.btn.play .is { display: none; }
+.btn.play[aria-pressed="true"] { background: var(--accent); color: #fff; box-shadow: none; }
+.btn.play[aria-pressed="true"] .ip { display: none; } .btn.play[aria-pressed="true"] .is { display: inline; }
+.btn.play:focus-visible, .ctl button:focus-visible, .ctl input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.nosound { display: none; margin: 10px 0; padding: 10px 14px; border-radius: 12px; background: color-mix(in srgb, var(--warn) 16%, transparent); font-size: 14px; }
+.nosound.show { display: block; }
+@media (max-width: 700px) { .ctl { padding: 8px 14px; } main { padding-left: 16px; padding-right: 16px; } }
+
+</style></head><body>
+<div class="ctl" role="toolbar" aria-label="Listening controls">
+<span class="grp"><span>Theme</span><button type="button" data-theme-btn="light" aria-pressed="true">Light</button><button type="button" data-theme-btn="dark" aria-pressed="false">Dark</button></span>
+<label class="grp" for="vol">Volume <input id="vol" type="range" min="0" max="100" value="60"></label>
+<span class="grp"><button type="button" id="repeat" role="switch" aria-checked="false">Repeat</button><button type="button" id="stop" disabled>Stop</button></span>
+<span class="now" id="now" role="status" aria-live="polite"></span></div>
+<main id="main">
+<div class="top"><div><h1>Season 1 music: every sound</h1></div></div>
+<div class="intro"><p>Every sound the loop maker can make, one at a time, for checking by ear (the owner's 2026-12-01 point 9). Each one is a real loop played by the loop maker's own player, so this is exactly what it will sound like. Nothing plays until you press Play; one sound plays at a time; Repeat keeps it going until Stop.</p>
+<p>All the sound is made in code, like the match music: no audio files. 40 sounds in 8 groups.</p>
+<p class="nosound" role="alert">This browser can't play sound here (no Web Audio).</p></div>
+<section class="lsec" id="drums" aria-labelledby="h-drums"><h2 id="h-drums">1. The six drum rows</h2><p class="note">Each row&#39;s sound alone, four hits a bar. Kick, Snare, Hat and Shaker are the arena&#39;s own drums; Clap and Perc are new.</p><ul class="items"><li class="it" data-item="drum-kick"><div class="ih"><b class="nm">Kick</b><span class="tag">The arena’s</span></div><p class="ln">Sine 150 Hz gliding to 44 Hz over 0.11 s, 0.32 s long (the arena&#39;s kick)</p><div class="if"><button type="button" class="btn play" data-play="drum-kick" aria-pressed="false" aria-label="Play Kick"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="drum-kick">1 bar · 104 BPM · 3.0 s</span></div></li><li class="it" data-item="drum-snare"><div class="ih"><b class="nm">Snare</b><span class="tag">The arena’s</span></div><p class="ln">Band-passed noise at 1.9 kHz, 0.17 s, with a 190 Hz triangle knock (the arena&#39;s snare)</p><div class="if"><button type="button" class="btn play" data-play="drum-snare" aria-pressed="false" aria-label="Play Snare"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="drum-snare">1 bar · 104 BPM · 3.0 s</span></div></li><li class="it" data-item="drum-clap"><div class="ih"><b class="nm">Clap</b><span class="tag new">New</span></div><p class="ln">Three band-passed noise bursts at 1.2 kHz, 10 ms apart, then a 0.12 s tail (new)</p><div class="if"><button type="button" class="btn play" data-play="drum-clap" aria-pressed="false" aria-label="Play Clap"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="drum-clap">1 bar · 104 BPM · 3.0 s</span></div></li><li class="it" data-item="drum-hat"><div class="ih"><b class="nm">Hat</b><span class="tag">The arena’s</span></div><p class="ln">High-passed noise above 7.5 kHz, 50 ms, a little right (the arena&#39;s hat)</p><div class="if"><button type="button" class="btn play" data-play="drum-hat" aria-pressed="false" aria-label="Play Hat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="drum-hat">1 bar · 104 BPM · 3.0 s</span></div></li><li class="it" data-item="drum-shaker"><div class="ih"><b class="nm">Shaker</b><span class="tag">The arena’s</span></div><p class="ln">High-passed noise above 9 kHz, 30 ms, a little left (the arena&#39;s off-beat hat)</p><div class="if"><button type="button" class="btn play" data-play="drum-shaker" aria-pressed="false" aria-label="Play Shaker"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="drum-shaker">1 bar · 104 BPM · 3.0 s</span></div></li><li class="it" data-item="drum-perc"><div class="ih"><b class="nm">Perc</b><span class="tag new">New</span></div><p class="ln">A 60 ms blip in the loop&#39;s faction voice on the chord&#39;s root, two octaves up (new)</p><div class="if"><button type="button" class="btn play" data-play="drum-perc" aria-pressed="false" aria-label="Play Perc"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="drum-perc">1 bar · 104 BPM · 3.0 s</span></div></li></ul></section><section class="lsec" id="perc" aria-labelledby="h-perc"><h2 id="h-perc">2. Perc in each faction voice</h2><p class="note">Perc plays the chord&#39;s root in the loop&#39;s voice, so it changes with the Voice setting. Two bars (Am, then F) so the pitch moves.</p><ul class="items"><li class="it" data-item="perc-cortex"><div class="ih"><b class="nm">Perc · Cortex</b><span class="tag new">New</span></div><p class="ln">A filtered square blip</p><div class="if"><button type="button" class="btn play" data-play="perc-cortex" aria-pressed="false" aria-label="Play Perc · Cortex"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="perc-cortex">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="perc-aegis"><div class="ih"><b class="nm">Perc · Aegis</b><span class="tag new">New</span></div><p class="ln">A low filtered saw blip</p><div class="if"><button type="button" class="btn play" data-play="perc-aegis" aria-pressed="false" aria-label="Play Perc · Aegis"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="perc-aegis">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="perc-swarm"><div class="ih"><b class="nm">Perc · Swarm</b><span class="tag new">New</span></div><p class="ln">A detuned triangle blip</p><div class="if"><button type="button" class="btn play" data-play="perc-swarm" aria-pressed="false" aria-label="Play Perc · Swarm"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="perc-swarm">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="perc-null"><div class="ih"><b class="nm">Perc · Null</b><span class="tag new">New</span></div><p class="ln">A square blip that bends down an octave</p><div class="if"><button type="button" class="btn play" data-play="perc-null" aria-pressed="false" aria-label="Play Perc · Null"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="perc-null">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="perc-neutral"><div class="ih"><b class="nm">Perc · Neutral</b><span class="tag new">New</span></div><p class="ln">A sine blip with a bell partial</p><div class="if"><button type="button" class="btn play" data-play="perc-neutral" aria-pressed="false" aria-label="Play Perc · Neutral"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="perc-neutral">2 bars · 104 BPM · 5.3 s</span></div></li></ul></section><section class="lsec" id="chords" aria-labelledby="h-chords"><h2 id="h-chords">3. The four chord loops</h2><p class="note">The pad and the pulsing bass over each chord loop, all four bars once. All in A minor, one chord a bar.</p><ul class="items"><li class="it" data-item="chords-arena"><div class="ih"><b class="nm">Arena</b><span class="tag">The arena’s</span></div><p class="ln">Am – F – C – G (i–VI–III–VII)</p><div class="if"><button type="button" class="btn play" data-play="chords-arena" aria-pressed="false" aria-label="Play Arena"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="chords-arena">4 bars · 104 BPM · 10.1 s</span></div></li><li class="it" data-item="chords-orbit"><div class="ih"><b class="nm">Low orbit</b><span class="tag new">New</span></div><p class="ln">Am – Dm – F – Em (i–iv–VI–v)</p><div class="if"><button type="button" class="btn play" data-play="chords-orbit" aria-pressed="false" aria-label="Play Low orbit"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="chords-orbit">4 bars · 104 BPM · 10.1 s</span></div></li><li class="it" data-item="chords-uplink"><div class="ih"><b class="nm">Uplink</b><span class="tag new">New</span></div><p class="ln">F – G – Am – Am (VI–VII–i–i)</p><div class="if"><button type="button" class="btn play" data-play="chords-uplink" aria-pressed="false" aria-label="Play Uplink"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="chords-uplink">4 bars · 104 BPM · 10.1 s</span></div></li><li class="it" data-item="chords-static"><div class="ih"><b class="nm">Static</b><span class="tag new">New</span></div><p class="ln">Am – Am – F – G (i–i–VI–VII)</p><div class="if"><button type="button" class="btn play" data-play="chords-static" aria-pressed="false" aria-label="Play Static"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="chords-static">4 bars · 104 BPM · 10.1 s</span></div></li></ul></section><section class="lsec" id="layers" aria-labelledby="h-layers"><h2 id="h-layers">4. The music layers</h2><p class="note">Each layer alone, two bars, over the arena&#39;s chords.</p><ul class="items"><li class="it" data-item="layer-pad"><div class="ih"><b class="nm">Pad</b><span class="tag">The arena’s</span></div><p class="ln">The chord an octave down, two detuned saws a note, held for the bar</p><div class="if"><button type="button" class="btn play" data-play="layer-pad" aria-pressed="false" aria-label="Play Pad"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="layer-pad">2 bars · 104 BPM · 5.5 s</span></div></li><li class="it" data-item="layer-pulse"><div class="ih"><b class="nm">Bass · pulse</b><span class="tag">The arena’s</span></div><p class="ln">Two long notes a bar on the chord&#39;s root</p><div class="if"><button type="button" class="btn play" data-play="layer-pulse" aria-pressed="false" aria-label="Play Bass · pulse"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="layer-pulse">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="layer-drive"><div class="ih"><b class="nm">Bass · drive</b><span class="tag">The arena’s</span></div><p class="ln">Eighths on the root, the octave on the “and” of two and four</p><div class="if"><button type="button" class="btn play" data-play="layer-drive" aria-pressed="false" aria-label="Play Bass · drive"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="layer-drive">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="layer-bells"><div class="ih"><b class="nm">Bells</b><span class="tag">The arena’s</span></div><p class="ln">The Mythic bell motif, every other bar (the arena rings it only for a Mythic)</p><div class="if"><button type="button" class="btn play" data-play="layer-bells" aria-pressed="false" aria-label="Play Bells"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="layer-bells">2 bars · 104 BPM · 7.4 s</span></div></li></ul></section><section class="lsec" id="arp" aria-labelledby="h-arp"><h2 id="h-arp">5. The arpeggio in each voice</h2><p class="note">The five faction voices the arena already plays, in eighths and sixteenths, two bars each. Swarm drops notes and Null breaks octaves on purpose (a little different each time).</p><ul class="items"><li class="it" data-item="arp8-cortex"><div class="ih"><b class="nm">Cortex · 8ths</b><span class="tag">The arena’s</span></div><p class="ln">Square blips, bright and exact</p><div class="if"><button type="button" class="btn play" data-play="arp8-cortex" aria-pressed="false" aria-label="Play Cortex · 8ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp8-cortex">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp8-aegis"><div class="ih"><b class="nm">Aegis · 8ths</b><span class="tag">The arena’s</span></div><p class="ln">Low filtered saws, an octave down</p><div class="if"><button type="button" class="btn play" data-play="arp8-aegis" aria-pressed="false" aria-label="Play Aegis · 8ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp8-aegis">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp8-swarm"><div class="ih"><b class="nm">Swarm · 8ths</b><span class="tag">The arena’s</span></div><p class="ln">Detuned triangles that drop about one note in five</p><div class="if"><button type="button" class="btn play" data-play="arp8-swarm" aria-pressed="false" aria-label="Play Swarm · 8ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp8-swarm">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp8-null"><div class="ih"><b class="nm">Null · 8ths</b><span class="tag">The arena’s</span></div><p class="ln">Square notes that skip, break an octave or bend down</p><div class="if"><button type="button" class="btn play" data-play="arp8-null" aria-pressed="false" aria-label="Play Null · 8ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp8-null">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp8-neutral"><div class="ih"><b class="nm">Neutral · 8ths</b><span class="tag">The arena’s</span></div><p class="ln">Soft sine bells with a high partial</p><div class="if"><button type="button" class="btn play" data-play="arp8-neutral" aria-pressed="false" aria-label="Play Neutral · 8ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp8-neutral">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp16-cortex"><div class="ih"><b class="nm">Cortex · 16ths</b><span class="tag">The arena’s</span></div><p class="ln">Square blips, bright and exact</p><div class="if"><button type="button" class="btn play" data-play="arp16-cortex" aria-pressed="false" aria-label="Play Cortex · 16ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp16-cortex">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp16-aegis"><div class="ih"><b class="nm">Aegis · 16ths</b><span class="tag">The arena’s</span></div><p class="ln">Low filtered saws, an octave down</p><div class="if"><button type="button" class="btn play" data-play="arp16-aegis" aria-pressed="false" aria-label="Play Aegis · 16ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp16-aegis">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp16-swarm"><div class="ih"><b class="nm">Swarm · 16ths</b><span class="tag">The arena’s</span></div><p class="ln">Detuned triangles that drop about one note in five</p><div class="if"><button type="button" class="btn play" data-play="arp16-swarm" aria-pressed="false" aria-label="Play Swarm · 16ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp16-swarm">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp16-null"><div class="ih"><b class="nm">Null · 16ths</b><span class="tag">The arena’s</span></div><p class="ln">Square notes that skip, break an octave or bend down</p><div class="if"><button type="button" class="btn play" data-play="arp16-null" aria-pressed="false" aria-label="Play Null · 16ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp16-null">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="arp16-neutral"><div class="ih"><b class="nm">Neutral · 16ths</b><span class="tag">The arena’s</span></div><p class="ln">Soft sine bells with a high partial</p><div class="if"><button type="button" class="btn play" data-play="arp16-neutral" aria-pressed="false" aria-label="Play Neutral · 16ths"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="arp16-neutral">2 bars · 104 BPM · 5.3 s</span></div></li></ul></section><section class="lsec" id="groove" aria-labelledby="h-groove"><h2 id="h-groove">6. The three grooves</h2><p class="note">Hats on every sixteenth with a kick on the beat, so the swing is easy to hear: the off sixteenths land late.</p><ul class="items"><li class="it" data-item="groove-straight"><div class="ih"><b class="nm">Straight</b></div><p class="ln">Every sixteenth on the grid</p><div class="if"><button type="button" class="btn play" data-play="groove-straight" aria-pressed="false" aria-label="Play Straight"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="groove-straight">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="groove-light"><div class="ih"><b class="nm">Light swing</b></div><p class="ln">The off sixteenths 15% of a sixteenth late</p><div class="if"><button type="button" class="btn play" data-play="groove-light" aria-pressed="false" aria-label="Play Light swing"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="groove-light">2 bars · 104 BPM · 5.3 s</span></div></li><li class="it" data-item="groove-heavy"><div class="ih"><b class="nm">Heavy swing</b></div><p class="ln">The off sixteenths 30% of a sixteenth late</p><div class="if"><button type="button" class="btn play" data-play="groove-heavy" aria-pressed="false" aria-label="Play Heavy swing"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="groove-heavy">2 bars · 104 BPM · 5.3 s</span></div></li></ul></section><section class="lsec" id="tempo" aria-labelledby="h-tempo"><h2 id="h-tempo">7. The tempo range</h2><p class="note">Arena, building at the slowest and fastest tempos the loop maker allows (the default is 104).</p><ul class="items"><li class="it" data-item="tempo-84"><div class="ih"><b class="nm">84 BPM</b></div><p class="ln">Arena, building at the slowest tempo</p><div class="if"><button type="button" class="btn play" data-play="tempo-84" aria-pressed="false" aria-label="Play 84 BPM"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="tempo-84">2 bars · 84 BPM · 6.6 s</span></div></li><li class="it" data-item="tempo-132"><div class="ih"><b class="nm">132 BPM</b></div><p class="ln">Arena, building at the fastest tempo</p><div class="if"><button type="button" class="btn play" data-play="tempo-132" aria-pressed="false" aria-label="Play 132 BPM"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="tempo-132">2 bars · 132 BPM · 4.5 s</span></div></li></ul></section><section class="lsec" id="presets" aria-labelledby="h-presets"><h2 id="h-presets">8. The presets</h2><p class="note">Every starting point the loop maker offers (Blank is silent, so it isn&#39;t here), all four bars once.</p><ul class="items"><li class="it" data-item="preset-lobby"><div class="ih"><b class="nm">Lobby</b></div><p class="ln">The site&#39;s own music: pad, a slow bass, a soft hat</p><div class="if"><button type="button" class="btn play" data-play="preset-lobby" aria-pressed="false" aria-label="Play Lobby"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="preset-lobby">4 bars · 96 BPM · 10.9 s</span></div></li><li class="it" data-item="preset-arena-calm"><div class="ih"><b class="nm">Arena, calm</b></div><p class="ln">The match music at rest: pad, pulsing bass, a kick a bar</p><div class="if"><button type="button" class="btn play" data-play="preset-arena-calm" aria-pressed="false" aria-label="Play Arena, calm"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="preset-arena-calm">4 bars · 104 BPM · 10.1 s</span></div></li><li class="it" data-item="preset-arena-build"><div class="ih"><b class="nm">Arena, building</b></div><p class="ln">After the first hits: kick twice a bar, the arpeggio, hats</p><div class="if"><button type="button" class="btn play" data-play="preset-arena-build" aria-pressed="false" aria-label="Play Arena, building"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="preset-arena-build">4 bars · 104 BPM · 10.1 s</span></div></li><li class="it" data-item="preset-arena-peak"><div class="ih"><b class="nm">Arena, peak</b></div><p class="ln">A kill or a Mythic: four on the floor, snare, sixteenths</p><div class="if"><button type="button" class="btn play" data-play="preset-arena-peak" aria-pressed="false" aria-label="Play Arena, peak"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="preset-arena-peak">4 bars · 104 BPM · 10.1 s</span></div></li><li class="it" data-item="preset-half-time"><div class="ih"><b class="nm">Half-time</b></div><p class="ln">Kick on one, snare on three, open space</p><div class="if"><button type="button" class="btn play" data-play="preset-half-time" aria-pressed="false" aria-label="Play Half-time"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="preset-half-time">4 bars · 88 BPM · 11.8 s</span></div></li><li class="it" data-item="preset-broken"><div class="ih"><b class="nm">Broken beat</b></div><p class="ln">Kicks off the grid, claps late: Swarm&#39;s dropped notes</p><div class="if"><button type="button" class="btn play" data-play="preset-broken" aria-pressed="false" aria-label="Play Broken beat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path class="ip" d="M7 5v14l12-7z" fill="currentColor"/><path class="is" d="M6 6h12v12H6z" fill="currentColor"/></svg><span class="pl">Play</span></button><span class="meta" data-meta="preset-broken">4 bars · 112 BPM · 9.5 s</span></div></li></ul></section>
+</main>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="setsym" viewBox="0 0 16 16"><path d="M8 1 14 4.5v7L8 15 2 11.5v-7z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="8" cy="8" r="2.3" fill="currentColor"/></symbol></svg>
+<script>window.__LISTEN = {"drum-kick":{"name":"Kick","steps":16,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"x...x...x...x...","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"drum-snare":{"name":"Snare","steps":16,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"x...x...x...x...","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"drum-clap":{"name":"Clap","steps":16,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"x...x...x...x...","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"drum-hat":{"name":"Hat","steps":16,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"x...x...x...x...","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"drum-shaker":{"name":"Shaker","steps":16,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"x...x...x...x...","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"drum-perc":{"name":"Perc","steps":16,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"x...x...x...x..."},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"perc-cortex":{"name":"Perc · Cortex","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"x...x...x.x.x..."},"pad":false,"bass":"off","arp":0,"voice":"Cortex","bells":false}},"perc-aegis":{"name":"Perc · Aegis","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"x...x...x.x.x..."},"pad":false,"bass":"off","arp":0,"voice":"Aegis","bells":false}},"perc-swarm":{"name":"Perc · Swarm","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"x...x...x.x.x..."},"pad":false,"bass":"off","arp":0,"voice":"Swarm","bells":false}},"perc-null":{"name":"Perc · Null","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"x...x...x.x.x..."},"pad":false,"bass":"off","arp":0,"voice":"Null","bells":false}},"perc-neutral":{"name":"Perc · Neutral","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"x...x...x.x.x..."},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"chords-arena":{"name":"Arena","steps":64,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":true,"bass":"pulse","arp":0,"voice":"Neutral","bells":false}},"chords-orbit":{"name":"Low orbit","steps":64,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"orbit","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":true,"bass":"pulse","arp":0,"voice":"Neutral","bells":false}},"chords-uplink":{"name":"Uplink","steps":64,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"uplink","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":true,"bass":"pulse","arp":0,"voice":"Neutral","bells":false}},"chords-static":{"name":"Static","steps":64,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"static","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":true,"bass":"pulse","arp":0,"voice":"Neutral","bells":false}},"layer-pad":{"name":"Pad","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":true,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"layer-pulse":{"name":"Bass · pulse","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"pulse","arp":0,"voice":"Neutral","bells":false}},"layer-drive":{"name":"Bass · drive","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"drive","arp":0,"voice":"Neutral","bells":false}},"layer-bells":{"name":"Bells","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":true}},"arp8-cortex":{"name":"Cortex · 8ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":8,"voice":"Cortex","bells":false}},"arp8-aegis":{"name":"Aegis · 8ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":8,"voice":"Aegis","bells":false}},"arp8-swarm":{"name":"Swarm · 8ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":8,"voice":"Swarm","bells":false}},"arp8-null":{"name":"Null · 8ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":8,"voice":"Null","bells":false}},"arp8-neutral":{"name":"Neutral · 8ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":8,"voice":"Neutral","bells":false}},"arp16-cortex":{"name":"Cortex · 16ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":16,"voice":"Cortex","bells":false}},"arp16-aegis":{"name":"Aegis · 16ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":16,"voice":"Aegis","bells":false}},"arp16-swarm":{"name":"Swarm · 16ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":16,"voice":"Swarm","bells":false}},"arp16-null":{"name":"Null · 16ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":16,"voice":"Null","bells":false}},"arp16-neutral":{"name":"Neutral · 16ths","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"................","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":16,"voice":"Neutral","bells":false}},"groove-straight":{"name":"Straight","steps":32,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"x...x...x...x...","snare":"................","clap":"................","hat":"xxxxxxxxxxxxxxxx","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"groove-light":{"name":"Light swing","steps":32,"loop":{"v":1,"bpm":104,"swing":"light","prog":"arena","drums":{"kick":"x...x...x...x...","snare":"................","clap":"................","hat":"xxxxxxxxxxxxxxxx","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"groove-heavy":{"name":"Heavy swing","steps":32,"loop":{"v":1,"bpm":104,"swing":"heavy","prog":"arena","drums":{"kick":"x...x...x...x...","snare":"................","clap":"................","hat":"xxxxxxxxxxxxxxxx","shaker":"................","perc":"................"},"pad":false,"bass":"off","arp":0,"voice":"Neutral","bells":false}},"tempo-84":{"name":"84 BPM","steps":32,"loop":{"v":1,"bpm":84,"swing":"straight","prog":"arena","drums":{"kick":"x.......x.......","snare":"................","clap":"................","hat":"..x...x...x...x.","shaker":"................","perc":"................"},"pad":true,"bass":"drive","arp":8,"voice":"Neutral","bells":false}},"tempo-132":{"name":"132 BPM","steps":32,"loop":{"v":1,"bpm":132,"swing":"straight","prog":"arena","drums":{"kick":"x.......x.......","snare":"................","clap":"................","hat":"..x...x...x...x.","shaker":"................","perc":"................"},"pad":true,"bass":"drive","arp":8,"voice":"Neutral","bells":false}},"preset-lobby":{"name":"Lobby","steps":64,"loop":{"v":1,"bpm":96,"swing":"straight","prog":"orbit","drums":{"kick":"................","snare":"................","clap":"................","hat":"....x.......x...","shaker":"................","perc":"................"},"pad":true,"bass":"pulse","arp":8,"voice":"Neutral","bells":false}},"preset-arena-calm":{"name":"Arena, calm","steps":64,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"x...............","snare":"................","clap":"................","hat":"................","shaker":"................","perc":"................"},"pad":true,"bass":"pulse","arp":0,"voice":"Neutral","bells":false}},"preset-arena-build":{"name":"Arena, building","steps":64,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"x.......x.......","snare":"................","clap":"................","hat":"..x...x...x...x.","shaker":"................","perc":"................"},"pad":true,"bass":"drive","arp":8,"voice":"Neutral","bells":false}},"preset-arena-peak":{"name":"Arena, peak","steps":64,"loop":{"v":1,"bpm":104,"swing":"straight","prog":"arena","drums":{"kick":"x...x...x...x...","snare":"....x.......x...","clap":"................","hat":"..x...x...x...x.","shaker":".x.x.x.x.x.x.x.x","perc":"................"},"pad":true,"bass":"drive","arp":16,"voice":"Neutral","bells":false}},"preset-half-time":{"name":"Half-time","steps":64,"loop":{"v":1,"bpm":88,"swing":"straight","prog":"arena","drums":{"kick":"x.........x.....","snare":"........x.......","clap":"................","hat":"x.x.x.x.x.x.x.x.","shaker":"................","perc":"..............x."},"pad":true,"bass":"pulse","arp":8,"voice":"Aegis","bells":false}},"preset-broken":{"name":"Broken beat","steps":64,"loop":{"v":1,"bpm":112,"swing":"light","prog":"arena","drums":{"kick":"x..x...x..x.....","snare":"................","clap":"....x........x..","hat":"..x...x...x...x.","shaker":".x...x...x.....x","perc":"...........x...."},"pad":true,"bass":"drive","arp":16,"voice":"Swarm","bells":false}}};</script>
+<script>
+  // Axis 3: magnitude scales volume (and so weight: a spectacle impact's
+  // thump is the loudest thing in the mix). The limiter keeps the sum sane.
+  var SFX_TIER_GAIN = { subtle: 0.55, normal: 1, spectacle: 1.4 };
+  // At most this many oscillators/noise sources alive at once (the lab's
+  // cap); a voice past it is dropped, never queued.
+  var SFX_VOICE_CAP = 30;
+  // The same sound for the same faction this soon after the last one is
+  // dropped: a Swarm volley is many shots but should read as one chitter
+  // cloud, not a wall of identical clicks.
+  var SFX_REPEAT_GAP_MS = 28;
+  // The pack opening's sounds (render session 24, owner 2026-10-18: "a tear
+  // sound, flip ticks and a rising tone on hits"). Same player, same
+  // settings; the voice is the card's faction where there is one.
+  var SFX_PACK_KINDS = ['tear', 'flip', 'rise', 'sparkle', 'type', 'breach', 'glitch', 'stamp', 'burst', 'riser', 'bass', 'tick', 'fanfare'];
+  // The rip scrubbed to the drag (render session 58, the pack ceremony part
+  // 1): how loud and how bright the tearing foil sounds at a drag speed (px
+  // per ms along the strip). Still is silent; a slow pull is a low, quiet
+  // rasp; a fast one a loud bright rip with crackle on top. The level
+  // saturates at SFX_SCRUB_FULL px/ms.
+  var SFX_SCRUB_FULL = 1.4;
+  function sfxScrubLevel(speed) {
+    var v = Math.max(0, Math.min(1, (speed || 0) / SFX_SCRUB_FULL));
+    var lvl = Math.pow(v, 0.8);
+    return { gain: Math.round(lvl * 0.3 * 1000) / 1000, freq: Math.round(1400 + 4600 * v), crackle: Math.round(lvl * lvl * 0.14 * 1000) / 1000 };
+  }
+  var SFX_KINDS = ['launch', 'impact', 'bolt', 'heal', 'buff', 'debuff', 'lock', 'beam', 'kill', 'block', 'cast', 'ward', 'wardPulse', 'wardBreak'];
+  // Ward moments (slice 6, the lab's wardIn / wardPulse / wardBreak): each
+  // faction's chord, low to high. Neutral has no ward; it gets Cortex's.
+  var SFX_WARD_CHORD = { cortex: [440, 660, 880], aegis: [110, 165, 220], swarm: [262, 277, 392], null: [233, 330, 466], neutral: [440, 660, 880] };
+  var SFX_VOICES = { Cortex: 'cortex', Aegis: 'aegis', Swarm: 'swarm', Null: 'null', Neutral: 'neutral' };
+  function sfxVoiceOf(faction) { return SFX_VOICES[faction] || 'neutral'; }
+  function sfxTierGain(tier) { return SFX_TIER_GAIN[tier] || SFX_TIER_GAIN.normal; }
+  // Left of the screen pans left; never fully hard (the lab's 0.75).
+  function sfxPan(x, width) {
+    if (!(width > 0) || typeof x !== 'number' || x !== x) return 0;
+    var p = (x / width * 2 - 1) * 0.75;
+    return p < -0.75 ? -0.75 : p > 0.75 ? 0.75 : p;
+  }
+  // Aegis's metal and Neutral's bells: the inharmonic partials of a struck
+  // bar (1, 2.76, 5.4), quieter the higher they go.
+  var SFX_BELL = [1, 2.76, 5.4];
+  // The viewer's remembered sound setting: muted or not, and the effects
+  // volume (0-1). Anything unreadable falls back to the default: sound on
+  // at SFX_DEFAULT_VOLUME. Only an explicit mute is ever remembered as off.
+  var SFX_PREF_KEY = 'ai-tcg.sound';
+  var SFX_DEFAULT_VOLUME = 0.8;
+  function sfxClampVolume(v) {
+    v = Number(v);
+    if (v !== v) return SFX_DEFAULT_VOLUME;
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+  function sfxPrefParse(raw) {
+    var p = null;
+    if (typeof raw === 'string') { try { p = JSON.parse(raw); } catch (e) { p = null; } }
+    else if (raw && typeof raw === 'object') p = raw;
+    if (!p || typeof p !== 'object') return { muted: false, volume: SFX_DEFAULT_VOLUME };
+    return { muted: p.muted === true, volume: p.volume === undefined ? SFX_DEFAULT_VOLUME : sfxClampVolume(p.volume) };
+  }
+  function sfxPrefSerialize(pref) {
+    return JSON.stringify({ muted: !!(pref && pref.muted), volume: sfxClampVolume(pref ? pref.volume : SFX_DEFAULT_VOLUME) });
+  }
+
+  // sfxRecipe(kind, faction, tier, rand, o) -> a list of voices, each
+  //   { k: 'tone', type, f0, f1?, dur, g, att?, delay?, steps?, detune?, filt?, ff?, q? }
+  //   { k: 'noise', type, f0, f1?, q?, dur, g, att?, delay? }
+  // in seconds and linear gain, ready for the runtime to play. rand() is
+  // injected (Math.random on the page, a seeded one in the tests). o:
+  //   targetKind 'player' (impact): a hit that lands on a player's side of
+  //     the board carries a heavier low end;
+  //   victim (kill): the victim's faction adds its own breaking sound.
+  // The lab's recipes, with every gain scaled by the tier.
+  function sfxRecipe(kind, faction, tier, rand, o) {
+    o = o || {};
+    var v = sfxVoiceOf(faction), m = sfxTierGain(tier), out = [];
+    function r(a, b) { return a + (b - a) * rand(); }
+    function T(x) { x.k = 'tone'; x.g = x.g * m; out.push(x); }
+    function N(x) { x.k = 'noise'; x.g = x.g * m; out.push(x); }
+    if (kind === 'launch') {
+      if (v === 'cortex') { T({ type: 'square', f0: 1400, f1: 420, dur: 0.14, g: 0.07 }); T({ type: 'square', f0: 2100, dur: 0.04, g: 0.04, delay: 0.03 }); }
+      else if (v === 'aegis') { N({ type: 'lowpass', f0: 900, f1: 180, dur: 0.3, g: 0.32 }); T({ type: 'sawtooth', f0: 95, f1: 48, dur: 0.22, g: 0.12, filt: 'lowpass', ff: 500 }); }
+      else if (v === 'swarm') { for (var i = 0; i < 6; i++) N({ type: 'bandpass', f0: r(2600, 4200), q: 9, dur: 0.035, g: 0.22, delay: i * 0.035 }); N({ type: 'bandpass', f0: 1300, f1: 350, q: 4, dur: 0.22, g: 0.18 }); }
+      else if (v === 'null') { T({ type: 'sawtooth', f0: 420, dur: 0.22, g: 0.06, steps: 7, filt: 'bandpass', ff: 1400, q: 2 }); N({ type: 'highpass', f0: 3000, dur: 0.16, g: 0.09, att: 0.12 }); }
+      else { T({ type: 'sine', f0: 660, f1: 990, dur: 0.22, g: 0.09 }); T({ type: 'triangle', f0: 1320, dur: 0.18, g: 0.04, delay: 0.04 }); }
+    } else if (kind === 'impact') {
+      // The constant part (meaning): a low thump and a noise crack. A hit on
+      // a player's side of the board lands lower and longer.
+      var face = o.targetKind === 'player';
+      T({ type: 'sine', f0: face ? 120 : 150, f1: face ? 34 : 42, dur: face ? 0.4 : 0.28, g: 0.45 });
+      N({ type: 'lowpass', f0: 3600, f1: 280, dur: face ? 0.3 : 0.22, g: 0.32 });
+      if (v === 'cortex') { T({ type: 'square', f0: 1800, f1: 220, dur: 0.09, g: 0.06 }); T({ type: 'square', f0: 900, dur: 0.05, g: 0.04, delay: 0.05 }); }
+      else if (v === 'aegis') { SFX_BELL.forEach(function (p) { T({ type: 'sine', f0: 330 * p, dur: 0.7, g: 0.05 / p }); }); N({ type: 'bandpass', f0: 2400, q: 3, dur: 0.12, g: 0.15 }); }
+      else if (v === 'swarm') { N({ type: 'bandpass', f0: 950, f1: 180, q: 5, dur: 0.24, g: 0.3 }); for (var j = 0; j < 4; j++) N({ type: 'bandpass', f0: r(3000, 5000), q: 10, dur: 0.03, g: 0.12, delay: 0.05 + j * 0.03 }); }
+      else if (v === 'null') { for (var k = 0; k < 3; k++) T({ type: 'square', f0: r(200, 2400), dur: 0.03, g: 0.06, delay: k * 0.035 }); T({ type: 'sawtooth', f0: 70, f1: 35, dur: 0.35, g: 0.12, filt: 'lowpass', ff: 400 }); }
+      else { [880, 1320, 1760].forEach(function (n) { T({ type: 'triangle', f0: n, dur: 0.5, g: 0.035 }); }); }
+    } else if (kind === 'bolt') {
+      // One shot of a spell volley leaving its source.
+      if (v === 'cortex') T({ type: 'square', f0: 2400, f1: 600, dur: 0.08, g: 0.05 });
+      else if (v === 'aegis') N({ type: 'lowpass', f0: 1400, f1: 200, dur: 0.18, g: 0.22 });
+      else if (v === 'swarm') N({ type: 'bandpass', f0: r(2500, 4500), q: 9, dur: 0.04, g: 0.12 });
+      else if (v === 'null') T({ type: 'square', f0: r(300, 2600), dur: 0.05, g: 0.05 });
+      else T({ type: 'triangle', f0: 1760, f1: 2640, dur: 0.1, g: 0.05 });
+    } else if (kind === 'heal') {
+      // Always rises (meaning); the voice picks the notes and the wave.
+      var notes = v === 'null' ? [784, 659, 523, 1047] : v === 'aegis' ? [392, 523, 659, 784] : [523, 659, 784, 1047];
+      var ht = v === 'cortex' || v === 'null' ? 'square' : v === 'aegis' ? 'triangle' : 'sine';
+      notes.forEach(function (n, i) { T({ type: ht, f0: n, dur: 0.4, g: ht === 'square' ? 0.03 : 0.07, delay: i * 0.08 }); });
+      if (v === 'swarm') for (var h = 0; h < 5; h++) T({ type: 'sine', f0: r(500, 900), f1: r(1200, 1800), dur: 0.07, g: 0.04, delay: h * 0.06 });
+      if (v === 'neutral') T({ type: 'sine', f0: 1047 * SFX_BELL[1], dur: 0.6, g: 0.012, delay: 0.24 });
+    } else if (kind === 'buff') {
+      // Always a rising sweep and a high note on top.
+      T({ type: v === 'cortex' ? 'square' : 'triangle', f0: 220, f1: 880, dur: 0.42, g: v === 'cortex' ? 0.04 : 0.06 });
+      T({ type: 'sine', f0: 1047, dur: 0.4, g: 0.05, delay: 0.3 });
+      if (v === 'aegis') N({ type: 'bandpass', f0: 2000, q: 4, dur: 0.08, g: 0.2, delay: 0.25 });
+      else if (v === 'swarm') N({ type: 'bandpass', f0: 700, f1: 1800, q: 6, dur: 0.3, g: 0.08 });
+      else if (v === 'null') T({ type: 'square', f0: 880, dur: 0.2, g: 0.025, steps: 4, delay: 0.1 });
+      else if (v === 'neutral') T({ type: 'sine', f0: 1047 * SFX_BELL[1], dur: 0.5, g: 0.012, delay: 0.3 });
+    } else if (kind === 'debuff') {
+      // Always a falling, detuned pair (meaning: it sinks).
+      T({ type: 'sawtooth', f0: 620, f1: 140, dur: 0.55, g: 0.06, filt: 'lowpass', ff: 1600 });
+      T({ type: 'sawtooth', f0: 640, f1: 150, dur: 0.55, g: 0.05, filt: 'lowpass', ff: 1600, detune: 30 });
+      if (v === 'swarm' || v === 'neutral') N({ type: 'highpass', f0: 5000, dur: 0.6, g: 0.06, att: 0.1 });
+      else if (v === 'null') for (var d = 0; d < 3; d++) T({ type: 'square', f0: r(200, 1800), dur: 0.03, g: 0.04, delay: 0.1 + d * 0.05 });
+      else if (v === 'aegis') N({ type: 'bandpass', f0: 1800, f1: 600, q: 3, dur: 0.18, g: 0.12, delay: 0.05 });
+    } else if (kind === 'lock') {
+      // A removal locking on: three beeps.
+      for (var b = 0; b < 3; b++) T({ type: v === 'neutral' ? 'triangle' : 'square', f0: v === 'null' ? r(900, 2200) : 1500, dur: 0.05, g: 0.05, delay: b * 0.14 });
+    } else if (kind === 'beam') {
+      // The removal's strike.
+      T({ type: 'sawtooth', f0: 2200, f1: 70, dur: 0.4, g: 0.14 });
+      N({ type: 'highpass', f0: 1500, dur: 0.3, g: 0.18 });
+      if (v === 'neutral') SFX_BELL.forEach(function (p) { T({ type: 'sine', f0: 440 * p, dur: 0.8, g: 0.04 / p, delay: 0.05 }); });
+    } else if (kind === 'kill') {
+      // The killer's impact at full weight, then the card breaking: a deep
+      // drop, a long noise fall, a spray of tiny glass pings.
+      // (the impact is already scaled by the tier; the lab plays it at 1.5x)
+      sfxRecipe('impact', faction, tier, rand, {}).forEach(function (x) { x.g *= 1.5; out.push(x); });
+      T({ type: 'sine', f0: 62, f1: 28, dur: 0.8, g: 0.6 });
+      N({ type: 'lowpass', f0: 1800, f1: 120, dur: 0.9, g: 0.3, delay: 0.05 });
+      for (var s = 0; s < 9; s++) T({ type: 'sine', f0: r(2200, 5200), dur: 0.06, g: 0.03, delay: 0.06 + s * 0.03 });
+      if (sfxVoiceOf(o.victim) === 'aegis') SFX_BELL.slice(0, 2).forEach(function (p) { T({ type: 'sine', f0: 220 * p, dur: 1, g: 0.05, delay: 0.05 }); });
+    } else if (kind === 'block') {
+      // A Barrier takes the hit: a bright ring, in every voice.
+      T({ type: 'triangle', f0: 1760, dur: 0.45, g: 0.1 });
+      T({ type: 'sine', f0: 2640, dur: 0.35, g: 0.06 });
+      N({ type: 'bandpass', f0: 4200, q: 2, dur: 0.12, g: 0.14 });
+      if (v === 'aegis') T({ type: 'sine', f0: 440 * SFX_BELL[1], dur: 0.6, g: 0.05 });
+    } else if (kind === 'ward') {
+      // A Mythic arrives: a run of ticks, the ward's rising chord, then the
+      // landing thump; under it all, the lab's mythicIn swell.
+      var wc = SFX_WARD_CHORD[v], wt = { cortex: 'square', aegis: 'sawtooth', swarm: 'triangle', null: 'sawtooth' }[v] || 'triangle';
+      for (var wi = 0; wi < 12; wi++) T({ type: 'square', f0: v === 'null' ? r(1500, 4000) : 2800 + wi * 60, dur: 0.025, g: 0.025, delay: wi * 0.045 });
+      wc.forEach(function (n, i) { T({ type: wt, f0: n, dur: 1.3, g: wt === 'square' ? 0.03 : 0.06, att: 0.45, delay: 0.05 + i * 0.06, filt: 'lowpass', ff: 2400 }); });
+      T({ type: 'sine', f0: 90, f1: 40, dur: 0.7, g: 0.45, delay: 0.55 });
+      N({ type: 'lowpass', f0: 2000, f1: 200, dur: 0.5, g: 0.18, delay: 0.55 });
+      T({ type: 'sine', f0: 55, f1: 110, dur: 1.4, g: 0.3, att: 0.7 });
+      T({ type: 'triangle', f0: 220, f1: 330, dur: 1.4, g: 0.05, att: 0.8 });
+    } else if (kind === 'wardPulse') {
+      SFX_WARD_CHORD[v].slice(1).forEach(function (n) { T({ type: 'triangle', f0: n * 2, dur: 0.6, g: 0.07 }); });
+      N({ type: 'bandpass', f0: 3000, q: 2, dur: 0.25, g: 0.08, att: 0.08 });
+    } else if (kind === 'wardBreak') {
+      // Glass pings, then the chord falling apart, high to low.
+      for (var wb = 0; wb < 14; wb++) T({ type: 'sine', f0: r(1800, 5200), dur: 0.09, g: 0.035, delay: wb * 0.022 });
+      SFX_WARD_CHORD[v].slice().reverse().forEach(function (n, i) { T({ type: 'triangle', f0: n * 2, f1: n * 1.4, dur: 0.7, g: 0.06, delay: 0.08 + i * 0.09 }); });
+    } else if (kind === 'boast') {
+      // A victory boast's sting (render slice: victory boasts). Meaning,
+      // in every voice: it rises. The faction's chord climbs as a fanfare
+      // and lands an octave up on a held chord, over a low swell; the voice
+      // adds its own colour on the landing. Not one of SFX_KINDS: it plays
+      // once, at the end of a match.
+      var bc = SFX_WARD_CHORD[v], bt = { cortex: 'square', aegis: 'sawtooth', swarm: 'triangle', null: 'sawtooth' }[v] || 'triangle';
+      var bg = bt === 'square' ? 0.03 : 0.055;
+      bc.concat([bc[1] * 2]).forEach(function (n, i) { T({ type: bt, f0: n, dur: 0.24, g: bg, delay: i * 0.11, filt: 'lowpass', ff: 3200 }); });
+      bc.forEach(function (n) { T({ type: bt, f0: n * 4, dur: 1.2, g: bg * 0.8, att: 0.04, delay: 0.44, filt: 'lowpass', ff: 3600 }); });
+      T({ type: 'sine', f0: 55, f1: 110, dur: 1.3, g: 0.3, att: 0.35 });
+      T({ type: 'sine', f0: 110, f1: 45, dur: 0.6, g: 0.4, delay: 0.44 });
+      if (v === 'aegis') SFX_BELL.forEach(function (p) { T({ type: 'sine', f0: 220 * p, dur: 1.1, g: 0.07 / p, delay: 0.44 }); });
+      else if (v === 'cortex') for (var bi = 0; bi < 6; bi++) T({ type: 'square', f0: 1760 + bi * 220, dur: 0.04, g: 0.025, delay: 0.44 + bi * 0.05 });
+      else if (v === 'swarm') for (var bs = 0; bs < 8; bs++) N({ type: 'bandpass', f0: r(2600, 4800), q: 9, dur: 0.035, g: 0.12, delay: 0.44 + bs * 0.04 });
+      else if (v === 'null') T({ type: 'square', f0: 880, dur: 0.5, g: 0.03, steps: 6, delay: 0.44 });
+      else SFX_BELL.forEach(function (p) { T({ type: 'sine', f0: 880 * p, dur: 1.2, g: 0.04 / p, delay: 0.44 }); });
+    } else if (kind === 'crt') {
+      // The Season 0 boasts' sounds (render session 33), like 'boast' not
+      // match-event sounds. An old tube powering on: a low thump, a crackle
+      // of static and the faint flyback whine.
+      T({ type: 'sine', f0: 90, f1: 40, dur: 0.3, g: 0.35 });
+      N({ type: 'highpass', f0: 2500, dur: 0.35, g: 0.12 });
+      for (var ci = 0; ci < 5; ci++) N({ type: 'bandpass', f0: r(3000, 6000), q: 6, dur: 0.02, g: 0.12, delay: 0.05 + ci * 0.05 });
+      T({ type: 'sine', f0: 7800, dur: 0.9, g: 0.012, att: 0.2, delay: 0.1 });
+    } else if (kind === 'post') {
+      // The power-on self test passed: one short beep.
+      T({ type: 'square', f0: 1000, dur: 0.14, g: 0.05, att: 0.004 });
+    } else if (kind === 'modem') {
+      // A dial-up handshake in under a second: four dial tones, the answer
+      // tone, then the screech (jumping tones over a sweeping hiss).
+      [[697, 1209], [770, 1336], [852, 1477], [941, 1336]].forEach(function (p2, i) { p2.forEach(function (f) { T({ type: 'sine', f0: f, dur: 0.06, g: 0.05, att: 0.004, delay: i * 0.075 }); }); });
+      T({ type: 'sine', f0: 2100, dur: 0.18, g: 0.05, att: 0.01, delay: 0.32 });
+      T({ type: 'square', f0: 980, dur: 0.12, g: 0.025, steps: 4, delay: 0.5, filt: 'bandpass', ff: 1800, q: 1 });
+      T({ type: 'sawtooth', f0: 1650, dur: 0.35, g: 0.03, steps: 10, delay: 0.55, filt: 'bandpass', ff: 2200, q: 2 });
+      N({ type: 'bandpass', f0: 1800, f1: 3200, q: 3, dur: 0.38, g: 0.14, delay: 0.52 });
+      N({ type: 'bandpass', f0: 600, q: 4, dur: 0.12, g: 0.1, delay: 0.75 });
+    } else if (kind === 'handshake') {
+      // Match Boot (render session 35), like 'crt' not a match-event sound:
+      // HANDSHAKE OK, a two-tone modem chirp, far shorter than Dial-Up
+      // Fireworks' screech.
+      T({ type: 'sine', f0: 1180, dur: 0.07, g: 0.05, att: 0.004 });
+      T({ type: 'sine', f0: 2100, dur: 0.1, g: 0.05, att: 0.004, delay: 0.08 });
+    } else if (kind === 'bootOn') {
+      // Match Boot (render session 38): its own power-on, not Boot
+      // Sequence's 'crt', so the 300-credit boast keeps its sound. Two tubes
+      // at once: a deeper thump, the degauss hum of a 90s monitor (mains
+      // buzz, low and fading) under a crackle of static, and the flyback
+      // whine. One voice whatever the factions.
+      T({ type: 'sine', f0: 72, f1: 30, dur: 0.42, g: 0.42 });
+      T({ type: 'sawtooth', f0: 50, dur: 0.95, g: 0.07, att: 0.03, filt: 'lowpass', ff: 240 });
+      T({ type: 'sawtooth', f0: 100, dur: 0.7, g: 0.035, att: 0.03, filt: 'lowpass', ff: 420 });
+      N({ type: 'highpass', f0: 3000, dur: 0.28, g: 0.09 });
+      for (var oi = 0; oi < 6; oi++) N({ type: 'bandpass', f0: 2800 + oi * 520, q: 6, dur: 0.02, g: 0.1, delay: 0.04 + oi * 0.045 });
+      T({ type: 'sine', f0: 7800, dur: 0.8, g: 0.01, att: 0.2, delay: 0.12 });
+    } else if (kind === 'bootRoot') {
+      // Match Boot, the rare saying (> SUDO FIGHT, 1 match in 100): root
+      // access granted. A glitch, then three square blips climbing an
+      // octave, under the saying's own hit.
+      for (var ri = 0; ri < 4; ri++) T({ type: 'square', f0: [1450, 380, 2600, 720][ri], dur: 0.025, g: 0.05, delay: ri * 0.03 });
+      [523.3, 784, 1046.5].forEach(function (n, i) { T({ type: 'square', f0: n, dur: 0.1, g: 0.08, att: 0.004, delay: 0.16 + i * 0.08, filt: 'lowpass', ff: 4200 }); });
+    } else if (kind === 'bootHit') {
+      // Match Boot: the saying slams in. A hit, then a short chord rising
+      // a note at a time. One voice whatever the factions: the intro
+      // favours neither side.
+      T({ type: 'sine', f0: 150, f1: 42, dur: 0.38, g: 0.42 });
+      N({ type: 'lowpass', f0: 2600, f1: 300, dur: 0.16, g: 0.24 });
+      [261.6, 329.6, 392, 523.3].forEach(function (n, i) { T({ type: 'triangle', f0: n, dur: 0.62 - i * 0.07, g: 0.05, att: 0.01, delay: 0.06 + i * 0.07, filt: 'lowpass', ff: 3000 }); });
+      T({ type: 'sine', f0: 1046.5, dur: 0.5, g: 0.02, att: 0.05, delay: 0.3 });
+    } else if (kind === 'coinFlick') {
+      // Match Boot's coin flip (render session 53), like 'bootHit' not a
+      // match-event sound, one voice whatever the factions: the thumb's
+      // flick, a dry click, and the coin's first ring as it leaves.
+      N({ type: 'bandpass', f0: 3800, q: 5, dur: 0.03, g: 0.22 });
+      T({ type: 'triangle', f0: 2650, dur: 0.18, g: 0.05, att: 0.003 });
+      T({ type: 'sine', f0: 2650 * SFX_BELL[1], dur: 0.14, g: 0.02, att: 0.003 });
+    } else if (kind === 'coinWhir') {
+      // The coin spinning: a run of faint metal ticks, each turn a little
+      // slower (the spin eases out), over a soft airy whir.
+      var wt0 = 0;
+      for (var wi2 = 0; wi2 < 9; wi2++) { T({ type: 'triangle', f0: 3100 - wi2 * 60, dur: 0.035, g: 0.022, att: 0.002, delay: wt0 }); wt0 += 0.03 + wi2 * 0.009; }
+      N({ type: 'bandpass', f0: 1800, f1: 900, q: 2, dur: 0.5, g: 0.05, att: 0.05 });
+    } else if (kind === 'coinWhirModem') {
+      // Dial-Up Dime's spin (render session 55): the same slowing ticks,
+      // under a modem's warble (two square tones trading places, then a
+      // short burst of hiss), softly, so the clink still lands on top.
+      var mt0 = 0;
+      for (var mi2 = 0; mi2 < 9; mi2++) { T({ type: 'triangle', f0: 3100 - mi2 * 60, dur: 0.035, g: 0.018, att: 0.002, delay: mt0 }); mt0 += 0.03 + mi2 * 0.009; }
+      [1200, 2100, 1200, 2100, 980].forEach(function (f, i) { T({ type: 'square', f0: f, dur: 0.06, g: 0.012, att: 0.004, delay: i * 0.065, filt: 'lowpass', ff: 3200 }); });
+      N({ type: 'bandpass', f0: 2400, f1: 1500, q: 3, dur: 0.18, g: 0.03, att: 0.02, delay: 0.34 });
+    } else if (kind === 'coinWhirNeon') {
+      // Neon Nickel's spin: the ticks over a neon tube's mains buzz, a low
+      // sawtooth that swells and fades as it turns.
+      var nt0 = 0;
+      for (var ni2 = 0; ni2 < 9; ni2++) { T({ type: 'triangle', f0: 3100 - ni2 * 60, dur: 0.035, g: 0.018, att: 0.002, delay: nt0 }); nt0 += 0.03 + ni2 * 0.009; }
+      T({ type: 'sawtooth', f0: 120, dur: 0.5, g: 0.02, att: 0.12, filt: 'lowpass', ff: 900 });
+      T({ type: 'sawtooth', f0: 240, dur: 0.42, g: 0.01, att: 0.1, filt: 'lowpass', ff: 1400 });
+    } else if (kind === 'coinWhirShimmer') {
+      // The Diamond and Mythic coins' spin: the ticks over a high shimmer,
+      // bell partials climbing as it turns.
+      var st0 = 0;
+      for (var si2 = 0; si2 < 9; si2++) { T({ type: 'triangle', f0: 3100 - si2 * 60, dur: 0.035, g: 0.018, att: 0.002, delay: st0 }); st0 += 0.03 + si2 * 0.009; }
+      [1568, 2093, 2637, 3136].forEach(function (f, i) { T({ type: 'sine', f0: f, dur: 0.22, g: 0.012, att: 0.01, delay: 0.05 + i * 0.09 }); T({ type: 'sine', f0: f * SFX_BELL[1], dur: 0.16, g: 0.006, att: 0.01, delay: 0.05 + i * 0.09 }); });
+    } else if (kind === 'coinClink') {
+      // The coin lands: a bright clink (two inharmonic partials, a second
+      // smaller bounce), over a small low tap.
+      T({ type: 'sine', f0: 140, f1: 70, dur: 0.12, g: 0.18 });
+      T({ type: 'triangle', f0: 2350, dur: 0.4, g: 0.07, att: 0.002 });
+      T({ type: 'sine', f0: 2350 * SFX_BELL[1], dur: 0.3, g: 0.035, att: 0.002 });
+      T({ type: 'sine', f0: 2350 * SFX_BELL[2], dur: 0.22, g: 0.02, att: 0.002 });
+      T({ type: 'triangle', f0: 2350, dur: 0.2, g: 0.03, att: 0.002, delay: 0.09 });
+      N({ type: 'highpass', f0: 4500, dur: 0.04, g: 0.08 });
+    } else if (kind === 'whistle') {
+      // A rocket going up: a rising whistle over a hiss.
+      T({ type: 'sine', f0: 900, f1: 2600, dur: 0.32, g: 0.04, att: 0.05 });
+      N({ type: 'highpass', f0: 3000, dur: 0.3, g: 0.06, att: 0.05 });
+    } else if (kind === 'pop') {
+      // A firework bursting: a soft thump, a pop, then a crackle.
+      T({ type: 'sine', f0: 140, f1: 50, dur: 0.25, g: 0.3 });
+      N({ type: 'lowpass', f0: 3000, f1: 400, dur: 0.15, g: 0.25 });
+      for (var pi = 0; pi < 6; pi++) N({ type: 'highpass', f0: r(3000, 7000), q: 2, dur: 0.02, g: 0.08, delay: 0.12 + pi * r(0.03, 0.06) });
+    } else if (kind === 'cast') {
+      // A power's cast flourish: a rising whoosh, the voice on top.
+      N({ type: 'bandpass', f0: 500, f1: 2400, q: 3, dur: 0.3, g: 0.12, att: 0.15 });
+      if (v === 'cortex') T({ type: 'square', f0: 880, f1: 1760, dur: 0.16, g: 0.025, delay: 0.12 });
+      else if (v === 'aegis') T({ type: 'sawtooth', f0: 110, f1: 165, dur: 0.3, g: 0.06, filt: 'lowpass', ff: 700 });
+      else if (v === 'swarm') for (var c = 0; c < 3; c++) N({ type: 'bandpass', f0: r(2600, 4200), q: 9, dur: 0.03, g: 0.1, delay: 0.1 + c * 0.04 });
+      else if (v === 'null') T({ type: 'sawtooth', f0: 330, dur: 0.25, g: 0.04, steps: 5, filt: 'bandpass', ff: 1200, q: 2 });
+      else T({ type: 'sine', f0: 1320, dur: 0.45, g: 0.04, delay: 0.1 });
+    } else if (kind === 'tear') {
+      // Foil ripping: a bright noise sweep with a crackle on top, and a
+      // low pop as the strip comes free.
+      N({ type: 'bandpass', f0: 5200, f1: 1400, q: 1.4, dur: 0.32, g: 0.28 });
+      for (var ti = 0; ti < 7; ti++) N({ type: 'highpass', f0: r(3500, 7000), q: 2, dur: 0.02, g: 0.12, delay: ti * 0.04 });
+      T({ type: 'sine', f0: 220, f1: 90, dur: 0.18, g: 0.18, delay: 0.3 });
+    } else if (kind === 'burst') {
+      // The tear finishing (render session 58): a soft whoomp of light, a
+      // noise swell under it; the tier is the best card's (a plain pack's is
+      // small, a Prototype's a deep boom with a bright tail). The voice tints
+      // the tail.
+      var bt = tier === 'spectacle' ? 2 : tier === 'subtle' ? 0 : 1;
+      T({ type: 'sine', f0: [140, 120, 96][bt], f1: [70, 52, 38][bt], dur: [0.28, 0.45, 0.8][bt], g: [0.12, 0.2, 0.28][bt], att: 0.01 });
+      N({ type: 'lowpass', f0: 600, f1: [1800, 3200, 5200][bt], q: 0.8, dur: [0.3, 0.5, 0.9][bt], g: [0.08, 0.14, 0.2][bt], att: [0.04, 0.06, 0.1][bt] });
+      var tailF = v === 'cortex' ? 1760 : v === 'aegis' ? 880 : v === 'swarm' ? 2093 : v === 'null' ? 1245 : 1568;
+      if (bt > 0) T({ type: 'triangle', f0: tailF, f1: tailF * (bt === 2 ? 1.5 : 1.25), dur: bt === 2 ? 0.9 : 0.4, g: 0.035, delay: 0.06, att: 0.05 });
+      if (bt === 2) T({ type: 'sine', f0: tailF * 2, dur: 0.7, g: 0.025, delay: 0.18, att: 0.08 });
+    } else if (kind === 'flip') {
+      // One card moving: a short dry tick; the voice tints it. o.pitch
+      // (render session 60) raises the whole tick: each plain card of a pack
+      // snaps a little higher than the last.
+      var fp = o.pitch > 0 ? o.pitch : 1;
+      N({ type: 'bandpass', f0: (v === 'aegis' ? 1700 : v === 'swarm' ? 2600 : 3200) * fp, q: 6, dur: 0.035, g: 0.2 });
+      T({ type: v === 'cortex' || v === 'null' ? 'square' : 'triangle', f0: (v === 'null' ? r(700, 1400) : 1100) * fp, dur: 0.03, g: 0.025 });
+    } else if (kind === 'riser') {
+      // One glow stage of a held card climbing in (render session 60): a
+      // short swell that always rises, each stage (o.stage, 1-4) starting a
+      // fourth above the last, so the climb is heard as well as seen. The
+      // voice picks the wave; a breathy noise swell under it.
+      var st = Math.max(1, Math.min(4, o.stage || 1)), rb = 220 * Math.pow(4 / 3, st - 1), rd = o.dur > 0 ? o.dur : 0.4;
+      T({ type: v === 'cortex' || v === 'null' ? 'square' : v === 'aegis' ? 'sawtooth' : 'triangle', f0: rb, f1: rb * 1.5, dur: rd, g: 0.035 + st * 0.008, att: rd * 0.7, filt: 'lowpass', ff: 1800 + st * 600 });
+      T({ type: 'sine', f0: rb * 2, f1: rb * 3, dur: rd, g: 0.03, att: rd * 0.8 });
+      N({ type: 'bandpass', f0: 600 + st * 300, f1: 2400 + st * 900, q: 2, dur: rd, g: 0.05 + st * 0.012, att: rd * 0.8 });
+    } else if (kind === 'bass') {
+      // The hit as a held card lands (render session 60): a sub drop and a
+      // thump; o.weight (0-1, the card's step on the reveal ladder) makes it
+      // deeper and longer. Same in every voice (meaning): only a short
+      // bright tail takes the faction's colour.
+      var bw = Math.max(0, Math.min(1, o.weight || 0));
+      T({ type: 'sine', f0: 92 - 40 * bw, f1: 30, dur: 0.45 + 0.9 * bw, g: 0.42, att: 0.006 });
+      T({ type: 'triangle', f0: 184 - 80 * bw, f1: 60, dur: 0.25 + 0.4 * bw, g: 0.12, att: 0.004 });
+      N({ type: 'lowpass', f0: 2200 + 2600 * bw, f1: 160, dur: 0.22 + 0.4 * bw, g: 0.26 });
+      var tf = v === 'cortex' ? 1760 : v === 'aegis' ? 880 : v === 'swarm' ? 2093 : v === 'null' ? 1245 : 1568;
+      T({ type: 'triangle', f0: tf, f1: tf * (1 + 0.5 * bw), dur: 0.3 + 0.6 * bw, g: 0.02 + 0.03 * bw, delay: 0.04, att: 0.03 });
+    } else if (kind === 'rise') {
+      // A hit: a rising tone. Always rises (meaning); the tier sets how far
+      // and how long (a Foil is a small lift, a Gold or a secret a long climb).
+      var big = tier === 'spectacle';
+      T({ type: 'sine', f0: 330, f1: big ? 1320 : 880, dur: big ? 1.1 : 0.55, g: 0.12, att: 0.08 });
+      T({ type: 'triangle', f0: 495, f1: big ? 1980 : 1320, dur: big ? 1.1 : 0.55, g: 0.05, att: 0.08 });
+      if (big) [1, 1.25, 1.5, 2].forEach(function (p, i) { T({ type: 'sine', f0: 1320 * p, dur: 0.7, g: 0.035, delay: 1.0 + i * 0.07 }); });
+    } else if (kind === 'sparkle') {
+      // Sparks off the tear, or a Gold card's stars: high bell pings.
+      for (var si = 0; si < 9; si++) T({ type: 'sine', f0: r(2400, 5200), dur: 0.12, g: 0.03, delay: si * 0.045 + r(0, 0.02) });
+    } else if (kind === 'type') {
+      // A terminal key: a click with a little body.
+      N({ type: 'bandpass', f0: r(1800, 2600), q: 8, dur: 0.025, g: 0.16 });
+      T({ type: 'square', f0: r(160, 220), dur: 0.02, g: 0.03 });
+    } else if (kind === 'breach') {
+      // The Zero-Day breach: a falling alarm over a low drone.
+      for (var bi = 0; bi < 3; bi++) T({ type: 'sawtooth', f0: 880, f1: 440, dur: 0.22, g: 0.05, delay: bi * 0.26, filt: 'lowpass', ff: 2400 });
+      T({ type: 'sawtooth', f0: 55, f1: 41, dur: 1.4, g: 0.12, filt: 'lowpass', ff: 300, att: 0.1 });
+    } else if (kind === 'glitch') {
+      // Corruption: broken pitch blips and a crunch.
+      for (var gi = 0; gi < 6; gi++) T({ type: 'square', f0: r(150, 3200), dur: 0.03, g: 0.05, delay: gi * 0.05 });
+      N({ type: 'bandpass', f0: 900, f1: 3000, q: 3, dur: 0.25, g: 0.18 });
+    } else if (kind === 'tick') {
+      // One step of a count (render session 61): the set bar's place filled,
+      // a Prototype serial's number. A bright, short wooden tick; o.pitch
+      // raises it, so a run of ticks climbs.
+      var kp = o.pitch > 0 ? o.pitch : 1;
+      T({ type: 'triangle', f0: 1568 * kp, dur: 0.05, g: 0.08, att: 0.002 });
+      N({ type: 'bandpass', f0: 4200 * kp, q: 9, dur: 0.02, g: 0.09 });
+    } else if (kind === 'fanfare') {
+      // A Prototype's hit (render session 61; the brief's "a fanfare per
+      // tier"): a rising major arpeggio landing on a held chord, brass-ish
+      // (filtered saws) over a bell. The tier sets how far it climbs; the
+      // voice only tints the bell on top.
+      var ft = tier === 'spectacle' ? 2 : tier === 'subtle' ? 0 : 1;
+      var root = 262, notes = [1, 1.26, 1.5, 2, 2.52].slice(0, 3 + ft);
+      notes.forEach(function (p, i) { T({ type: 'sawtooth', f0: root * p, dur: 0.22, g: 0.05, delay: i * 0.09, att: 0.01, filt: 'lowpass', ff: 2600 }); });
+      var land = notes.length * 0.09;
+      [1, 1.26, 1.5, 2].forEach(function (p) { T({ type: 'sawtooth', f0: root * p, dur: 0.9 + 0.3 * ft, g: 0.035, delay: land, att: 0.04, filt: 'lowpass', ff: 2200 }); });
+      var bf = v === 'cortex' ? 2093 : v === 'aegis' ? 1047 : v === 'swarm' ? 2349 : v === 'null' ? 1661 : 1568;
+      T({ type: 'sine', f0: bf, dur: 1.2, g: 0.03, delay: land, att: 0.02 });
+    } else if (kind === 'stamp') {
+      // A Prototype's serial plate pressing in: a heavy thunk and a ring.
+      T({ type: 'sine', f0: 140, f1: 45, dur: 0.35, g: 0.4 });
+      N({ type: 'lowpass', f0: 2600, f1: 300, dur: 0.18, g: 0.25 });
+      SFX_BELL.forEach(function (p) { T({ type: 'sine', f0: 523 * p, dur: 0.9, g: 0.04 / p, delay: 0.05 }); });
+    }
+    return out;
+  }
+
+
+  var SND = (function () {
+    // want: the viewer wants sound (armed, or playing). on: the context is
+    // running and play() makes sound. vol: the effects volume, 0-1.
+    var AU = { ctx: null, on: false, want: false, vol: SFX_DEFAULT_VOLUME, hidden: false, master: null, comp: null, noise: null, active: 0, lift: null, duckTo: 1 };
+    // The master bus level at full volume (the lab's 0.6); the effects
+    // volume scales it.
+    var MASTER = 0.6;
+    var counts = { played: 0, voices: 0, capped: 0, repeats: 0, scheduled: 0, cuts: 0 }, byKind = {}, last = {};
+    // Who needs the context running besides the effects (the music, slice
+    // 4), and who hears about every event (the music's intensity and duck).
+    var holds = {}, listeners = [];
+    function init() {
+      if (AU.ctx) return true;
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return false;
+      var C = new AC();
+      AU.ctx = C;
+      // The limiter: the lab's hard compressor on the master bus.
+      var comp = C.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 10; comp.ratio.value = 10; comp.attack.value = 0.002; comp.release.value = 0.18;
+      var m = C.createGain(); m.gain.value = MASTER * AU.vol * AU.duckTo;
+      m.connect(comp); comp.connect(C.destination);
+      AU.master = m; AU.comp = comp;
+      // The lift bus (render session 60): the master's level without its
+      // duck. duck() drops the master (every other sound) to near silence
+      // while a held pack card builds; the build's own risers and hit ask to
+      // be lifted (o.lift) and come through here, on top.
+      var lift = C.createGain(); lift.gain.value = MASTER * AU.vol;
+      lift.connect(comp);
+      AU.lift = lift;
+      // One second of white noise, shared by every noise voice.
+      var len = C.sampleRate, buf = C.createBuffer(1, len, C.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+      AU.noise = buf;
+      return true;
+    }
+    function bus(pan, dest) {
+      var C = AU.ctx, g = C.createGain(), out = dest || AU.master;
+      if (C.createStereoPanner) { var p = C.createStereoPanner(); p.pan.value = pan; g.connect(p); p.connect(out); }
+      else g.connect(out);
+      return g;
+    }
+    function env(g, t, peak, att, dur) {
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), t + att);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    }
+    function done() { AU.active--; }
+    // at: when the sound starts on the context's clock (now if not given);
+    // dest: the bus it goes to (the master, or a group's).
+    function tone(o, pan, at, dest) {
+      var C = AU.ctx, t = (at != null ? at : C.currentTime) + (o.delay || 0), dur = o.dur || 0.2;
+      var osc = C.createOscillator();
+      osc.type = o.type || 'sine';
+      osc.frequency.setValueAtTime(o.f0 || 440, t);
+      if (o.f1) osc.frequency.exponentialRampToValueAtTime(Math.max(20, o.f1), t + dur);
+      if (o.steps) for (var i = 1; i < o.steps; i++) osc.frequency.setValueAtTime((o.f0 || 440) * Math.pow(2, Math.random() * 2 - 1), t + dur * i / o.steps);
+      if (o.detune) osc.detune.value = o.detune;
+      var e = C.createGain();
+      env(e, t, o.g || 0.2, o.att || 0.005, dur);
+      var n = osc;
+      if (o.filt) { var f = C.createBiquadFilter(); f.type = o.filt; f.frequency.value = o.ff || 2000; f.Q.value = o.q || 1; osc.connect(f); n = f; }
+      n.connect(e); e.connect(bus(pan, dest));
+      osc.start(t); osc.stop(t + dur + 0.05);
+      AU.active++; osc.onended = done;
+    }
+    function noise(o, pan, at, dest) {
+      var C = AU.ctx, t = (at != null ? at : C.currentTime) + (o.delay || 0), dur = o.dur || 0.2;
+      var s = C.createBufferSource();
+      s.buffer = AU.noise; s.loop = true;
+      var f = C.createBiquadFilter();
+      f.type = o.type || 'bandpass'; f.Q.value = o.q || 1;
+      f.frequency.setValueAtTime(o.f0 || 1200, t);
+      if (o.f1) f.frequency.exponentialRampToValueAtTime(Math.max(30, o.f1), t + dur);
+      var e = C.createGain();
+      env(e, t, o.g || 0.2, o.att || 0.003, dur);
+      s.connect(f); f.connect(e); e.connect(bus(pan, dest));
+      s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+      AU.active++; s.onended = done;
+    }
+    // play(kind, faction, tier, rect, o): one event's sound, panned by the
+    // centre of rect (where it happens). Silent while sound is off. Every
+    // call reaches the listeners, played or not (the music follows the
+    // match even with effects muted). Besides the recipe's own options, o
+    // may carry (render session 38, for Match Boot's scheduled sounds):
+    //   at: the start time on the context's clock (a sound scheduled
+    //     ahead; the repeat gap doesn't apply, the caller placed it);
+    //   pan: a fixed pan instead of one from rect;
+    //   group: a group from group(), so it can be cut with the others.
+    // The listeners hear o.at too (null for a sound played now), so what
+    // follows a sound queued ahead (the music's dip) lands with it.
+    function play(kind, faction, tier, rect, o) {
+      var played = sound(kind, faction, tier, rect, o);
+      var at = o && typeof o.at === 'number' ? o.at : null;
+      for (var i = 0; i < listeners.length; i++) listeners[i](kind, faction, tier, played, at);
+      return played;
+    }
+    function sound(kind, faction, tier, rect, o) {
+      if (!AU.on || !AU.ctx) return false;
+      var now = typeof performance !== 'undefined' ? performance.now() : Date.now();
+      var key = kind + ':' + sfxVoiceOf(faction), at = o && typeof o.at === 'number' ? o.at : null;
+      if (at === null) {
+        if (last[key] !== undefined && now - last[key] < SFX_REPEAT_GAP_MS) { counts.repeats++; return false; }
+        last[key] = now;
+      }
+      var x = rect ? rect.left + rect.width / 2 : (window.innerWidth || 1) / 2;
+      var pan = o && typeof o.pan === 'number' ? o.pan : sfxPan(x, window.innerWidth || 1);
+      var dest = o && o.group && o.group.node ? o.group.node : o && o.lift && AU.lift ? AU.lift : null;
+      var voices = sfxRecipe(kind, faction, tier, Math.random, o);
+      counts.played++; byKind[kind] = (byKind[kind] || 0) + 1;
+      if (at !== null) counts.scheduled++;
+      for (var i = 0; i < voices.length; i++) {
+        if (AU.active >= SFX_VOICE_CAP) { counts.capped += voices.length - i; break; }
+        if (voices[i].k === 'tone') tone(voices[i], pan, at, dest); else noise(voices[i], pan, at, dest);
+        counts.voices++;
+      }
+      return true;
+    }
+    // The context runs while the effects or anything holding it (the
+    // music) is on and the tab is visible; otherwise it is suspended.
+    function refresh() {
+      if (!AU.ctx) return;
+      var need = AU.on;
+      for (var k in holds) if (holds[k]) need = true;
+      if (need && !AU.hidden) { if (AU.ctx.resume) AU.ctx.resume(); }
+      else if (AU.ctx.suspend) AU.ctx.suspend();
+    }
+    function setOn(on) {
+      AU.want = !!on;
+      if (on && !init()) { AU.want = false; return false; }
+      AU.on = !!on;
+      refresh();
+      return AU.on;
+    }
+    // core(): the shared context, limiter and noise buffer, made on first
+    // use (only ever from a gesture), or null without WebAudio.
+    function core() { return init() ? { ctx: AU.ctx, comp: AU.comp, noise: AU.noise } : null; }
+    function hold(name, on) { holds[name] = !!on; refresh(); }
+    // scrub() -> { set(speed), stop() }, or null while sound is off: a
+    // continuous voice that follows a drag (the pack's rip, render session
+    // 58). Two looped noises, a band (the rasp) and a high pass (the
+    // crackle), their levels and the band's pitch following set(speed)
+    // (sfxScrubLevel), smoothed so a jittery pointer doesn't zipper. stop()
+    // fades it out in 60 ms and frees it.
+    function scrub(faction) {
+      if (!AU.on || !AU.ctx) return null;
+      var C = AU.ctx, t = C.currentTime, out = bus(0, null);
+      var band = C.createBiquadFilter(); band.type = 'bandpass'; band.Q.value = 1.3; band.frequency.value = 1400;
+      var hi = C.createBiquadFilter(); hi.type = 'highpass'; hi.Q.value = 2; hi.frequency.value = sfxVoiceOf(faction) === 'aegis' ? 3600 : 5200;
+      var g1 = C.createGain(), g2 = C.createGain(); g1.gain.value = 0; g2.gain.value = 0;
+      var s1 = C.createBufferSource(), s2 = C.createBufferSource();
+      s1.buffer = AU.noise; s2.buffer = AU.noise; s1.loop = true; s2.loop = true;
+      s1.connect(band); band.connect(g1); g1.connect(out);
+      s2.connect(hi); hi.connect(g2); g2.connect(out);
+      s1.start(t, Math.random() * 0.5); s2.start(t, Math.random() * 0.5);
+      AU.active += 2; counts.played++; byKind.scrub = (byKind.scrub || 0) + 1;
+      var done2 = false, peak = 0;
+      return {
+        set: function (speed) {
+          if (done2) return;
+          var L = sfxScrubLevel(speed), n = C.currentTime;
+          peak = Math.max(peak, L.gain);
+          g1.gain.setTargetAtTime(L.gain, n, 0.025);
+          g2.gain.setTargetAtTime(L.crackle, n, 0.015);
+          band.frequency.setTargetAtTime(L.freq, n, 0.04);
+        },
+        stop: function () {
+          if (done2) return;
+          done2 = true;
+          var n = C.currentTime;
+          g1.gain.setTargetAtTime(0, n, 0.02); g2.gain.setTargetAtTime(0, n, 0.02);
+          s1.stop(n + 0.08); s2.stop(n + 0.08);
+          s1.onended = done; s2.onended = done;
+        },
+        peak: function () { return peak; },
+      };
+    }
+    // group() -> { node, ctx, cut() }, or null while sound is off: a bus on
+    // the master that a run of scheduled sounds goes through (Match Boot's),
+    // so a skip can cut every one of them at once, the ones already ringing
+    // and the ones scheduled ahead, in a 30 ms fade (no click).
+    function group() {
+      if (!AU.on || !AU.ctx) return null;
+      var C = AU.ctx, g = C.createGain(), cut = false;
+      g.gain.value = 1; g.connect(AU.master);
+      return { node: g, ctx: C, cut: function () {
+        if (cut) return false;
+        cut = true; counts.cuts++;
+        var t = C.currentTime;
+        g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + 0.03);
+        return true;
+      }, isCut: function () { return cut; } };
+    }
+    // sequence(list, o) -> a run of planned sounds on the audio clock
+    // (render session 38 wrote this for Match Boot; session 39 shares it
+    // with the victory boasts). A lookahead scheduler queues each sound a
+    // little ahead at its exact time, so a dropped or late frame can't make
+    // one late or merge two. list: [{ t (ms after o.t0), kind, tier, x (the
+    // page x it pans by, unless o.pan is given) }], in time order. An item
+    // with run(at) instead of a kind is called with its audio time when its
+    // turn comes (the boasts' music holds, queued with their stings).
+    //   o: { t0 (the run's start on performance.now(); now if not given),
+    //     faction (the voice), pan (a fixed pan), onQueue(item, at) }.
+    // The audio clock is tied to the run's clock once the context is
+    // running; a sound whose time passed more than SEQ_LATE_S before it
+    // could be queued (the context still waking, sound switched on late, a
+    // hidden tab) is dropped, never played late. All go through one group,
+    // so cut() silences them all, ringing or queued; stop() only stops
+    // queueing (what is queued plays out). The run ticks itself every
+    // SEQ_TICK_MS; tick() lets a frame loop tick it too.
+    var SEQ_AHEAD_S = 0.15, SEQ_TICK_MS = 25, SEQ_LATE_S = 0.12;
+    function sequence(list, o) {
+      o = o || {};
+      var q = { next: 0, aud: null, base: null, t0: typeof o.t0 === 'number' ? o.t0 : performance.now(), timer: 0, stopped: false, sched: [], late: 0 };
+      function tick() {
+        if (q.stopped || q.next >= list.length) return;
+        if (!q.aud) {
+          if (!AU.on || !AU.ctx) return;
+          q.aud = group();
+          if (!q.aud) return;
+        }
+        var C = q.aud.ctx;
+        if (C.state && C.state !== 'running') return;
+        if (q.base == null) q.base = C.currentTime - (performance.now() - q.t0) / 1000;
+        var now = C.currentTime;
+        while (q.next < list.length) {
+          var m = list[q.next], at = q.base + m.t / 1000;
+          if (at > now + SEQ_AHEAD_S) break;
+          q.next++;
+          if (now - at > SEQ_LATE_S) { q.late++; continue; }
+          var go = Math.max(at, now), x = typeof m.x === 'number' ? m.x - (window.scrollX || 0) : null;
+          if (m.run) { m.run(go); continue; }
+          var po = { at: go, group: q.aud };
+          if (typeof o.pan === 'number') po.pan = o.pan;
+          play(m.kind, m.faction || o.faction || 'Neutral', m.tier, x == null ? null : { left: x, width: 0 }, po);
+          q.sched.push({ kind: m.kind, t: m.t, at: Math.round((go - q.base) * 1000), lead: Math.round((at - now) * 1000) });
+          if (o.onQueue) o.onQueue(m, go);
+        }
+      }
+      function stop() { if (q.stopped) return; q.stopped = true; clearInterval(q.timer); }
+      q.timer = setInterval(tick, SEQ_TICK_MS);
+      tick();
+      return { tick: tick, stop: stop,
+        cut: function () { stop(); return q.aud ? q.aud.cut() : false; },
+        stats: function () { return { planned: list.length, queued: q.next, sched: q.sched.slice(), late: q.late, base: q.base, stopped: q.stopped }; } };
+    }
+    function listen(fn) { listeners.push(fn); }
+    // duck(level, ms): every sound not lifted eases to level (0-1) of its
+    // volume over ms; duck(1, ms) brings it back. Remembered while sound is
+    // off, so a context made later starts at the right level.
+    function duck(level, ms) {
+      AU.duckTo = Math.max(0, Math.min(1, Number(level)));
+      if (AU.master && AU.ctx) {
+        var t = AU.ctx.currentTime, g = AU.master.gain, to = MASTER * AU.vol * AU.duckTo;
+        if (g.cancelScheduledValues) g.cancelScheduledValues(t);
+        if (g.setTargetAtTime) g.setTargetAtTime(to, t, Math.max(0.005, (ms || 0) / 3000));
+        else g.value = to;
+      }
+      counts.ducks = (counts.ducks || 0) + 1;
+      return AU.duckTo;
+    }
+    // arm(pref): at page load, before any gesture. Remembers what the viewer
+    // wants without making a context (browsers refuse audio until a gesture).
+    function arm(pref) {
+      pref = sfxPrefParse(pref);
+      AU.want = !pref.muted;
+      setVolume(pref.volume);
+      return state();
+    }
+    // unlock(): called from a viewer gesture. Starts the armed sound; does
+    // nothing while muted or already playing.
+    function unlock() {
+      if (!AU.want || AU.on) return AU.on;
+      return setOn(true);
+    }
+    function setVolume(v) {
+      AU.vol = sfxClampVolume(v);
+      if (AU.master) AU.master.gain.value = MASTER * AU.vol * AU.duckTo;
+      if (AU.lift) AU.lift.gain.value = MASTER * AU.vol;
+      return AU.vol;
+    }
+    // A hidden tab goes quiet (the context is suspended) and picks up again
+    // when the viewer comes back, if sound or music was on.
+    function setHidden(hidden) {
+      AU.hidden = !!hidden;
+      refresh();
+    }
+    // 'muted' (the viewer switched it off), 'armed' (on, waiting for the
+    // first gesture) or 'on'.
+    function state() { return AU.on ? 'on' : AU.want ? 'armed' : 'muted'; }
+    // A store the page reads and writes the setting through: { read() ->
+    // anything sfxPrefParse takes, write(serialized) }. The standalone
+    // replay uses browser storage; storage can be missing or throw (a
+    // private window, blocked site data), and then the setting just isn't
+    // remembered.
+    function localStore() {
+      return {
+        read: function () { try { return window.localStorage.getItem(SFX_PREF_KEY); } catch (e) { return null; } },
+        write: function (v) { try { window.localStorage.setItem(SFX_PREF_KEY, v); } catch (e) { /* not remembered */ } },
+      };
+    }
+    // mount(btn, slider, store): wires the page's sound control. The first
+    // pointer press or key press anywhere starts armed sound (a press on the
+    // mute button itself just mutes); the button toggles and remembers;
+    // the slider sets and remembers the volume.
+    function mount(btn, slider, store) {
+      store = store || localStore();
+      arm(store.read());
+      function save() { store.write(sfxPrefSerialize({ muted: !AU.want, volume: AU.vol })); }
+      function show() {
+        var st = state();
+        btn.textContent = st === 'muted' ? '\u{1F507} Sound off' : '\u{1F50A} Sound on';
+        btn.title = st === 'muted' ? 'Sound is off. Click to switch it on.'
+          : st === 'armed' ? 'Sound is on and starts on your first click or key press. Click to mute.'
+          : 'Sound is on. Click to mute.';
+        btn.setAttribute('aria-pressed', String(st !== 'muted'));
+        btn.setAttribute('data-state', st);
+        if (btn.classList) { btn.classList.toggle('on', st !== 'muted'); btn.classList.toggle('armed', st === 'armed'); }
+        if (slider) slider.disabled = st === 'muted';
+      }
+      function gesture(ev) {
+        if (ev && ev.target && btn.contains && btn.contains(ev.target)) return;
+        // A press on any audio control (marked data-audio-ctl: the effects'
+        // or the music's) only does what that control does; muting one
+        // never starts the other.
+        if (ev && ev.target && ev.target.closest && ev.target.closest('[data-audio-ctl]')) return;
+        if (state() === 'armed') { unlock(); show(); }
+      }
+      if (typeof document !== 'undefined' && document.addEventListener) {
+        document.addEventListener('pointerdown', gesture, true);
+        document.addEventListener('keydown', gesture, true);
+        document.addEventListener('visibilitychange', function () { setHidden(document.visibilityState === 'hidden'); });
+      }
+      btn.addEventListener('click', function () { setOn(state() === 'muted'); save(); show(); });
+      if (slider) {
+        slider.value = String(Math.round(AU.vol * 100));
+        slider.addEventListener('input', function () { setVolume(Number(slider.value) / 100); save(); });
+      }
+      show();
+      return { gesture: gesture, show: show };
+    }
+    var api = { play: play, setOn: setOn, isOn: function () { return AU.on; }, arm: arm, unlock: unlock, setVolume: setVolume,
+      volume: function () { return AU.vol; }, setHidden: setHidden, state: state, localStore: localStore, mount: mount,
+      core: core, hold: hold, listen: listen, group: group, sequence: sequence, scrub: scrub, duck: duck, ducked: function () { return AU.duckTo; },
+      stats: function () { var k = {}; for (var n in byKind) k[n] = byKind[n]; return { on: AU.on, state: state(), volume: AU.vol, ctx: !!AU.ctx, ctxState: AU.ctx ? AU.ctx.state : null, active: AU.active, played: counts.played, voices: counts.voices, capped: counts.capped, repeats: counts.repeats, scheduled: counts.scheduled, cuts: counts.cuts, byKind: k }; } };
+    window.__sfx = api;
+    return api;
+  })();
+
+
+  var MUS_BPM = 104;
+  // One sixteenth note, in seconds.
+  var MUS_S16 = 60 / MUS_BPM / 4;
+  // i–VI–III–VII in A minor as MIDI triads: Am, F, C, G.
+  var MUS_PROG = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]];
+  // The arpeggio's pattern over the chord (3 = the root an octave up).
+  var MUS_ARP = [0, 1, 2, 3, 2, 1, 0, 2];
+  // Intensity: rests at 1 (calm), at 1 + MUS_MYTHIC_LIFT with a Mythic on
+  // the acting side, never above MUS_I_MAX, and relaxes back to rest with
+  // a time constant of MUS_REST_S seconds.
+  var MUS_I_MAX = 3.2;
+  var MUS_REST_S = 6;
+  var MUS_MYTHIC_LIFT = 0.35;
+  // What pushes intensity up (the lab's muBump values). An impact is
+  // scaled by its magnitude tier, the same weights the effects use.
+  var MUS_BUMP = { launch: 0.04, bolt: 0.04, impact: 0.2, kill: 1.1, mythic: 1.3 };
+  // The thresholds where each layer enters (the lab's playStep).
+  var MUS_AT = { kick1: 0.6, kick3: 1.2, arp: 1.3, drive: 1.45, hats: 1.6, arp16: 2.2, kick4: 2.3, offHats: 2.4, snare: 2.5 };
+  // An effect dips the music to this share of its level, then it recovers.
+  var MUS_DUCK_TO = 0.8;
+  // A victory boast's sting dips it further, for the sting only (duckHold).
+  var MUS_BOAST_DUCK_TO = 0.55;
+  // Scheduling: steps are queued this far ahead of the audio clock, by a
+  // timer firing this often.
+  var MUS_LOOKAHEAD_S = 0.12;
+  var MUS_TICK_MS = 25;
+  function musFreq(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+  function musClampI(I) { I = Number(I); if (I !== I) return 1; return I < 0 ? 0 : I > MUS_I_MAX ? MUS_I_MAX : I; }
+  function musBase(mythic) { return 1 + (mythic ? MUS_MYTHIC_LIFT : 0); }
+  // musRest(I, base, dt): intensity dt seconds later, relaxing toward base.
+  function musRest(I, base, dt) {
+    if (!(dt > 0)) return I;
+    return I + (base - I) * (1 - Math.exp(-dt / MUS_REST_S));
+  }
+  // musBump(I, kind, tier): intensity after one event. Unknown kinds (a
+  // heal, a buff, a block) leave it alone: the music follows violence.
+  function musBump(I, kind, tier) {
+    var v = MUS_BUMP[kind];
+    if (!v) return I;
+    if (kind === 'impact') v *= sfxTierGain(tier);
+    return musClampI(I + v);
+  }
+  // musLayers(I): which parts are playing at this intensity (for the meter,
+  // the tests and anyone reading the arrangement).
+  function musLayers(I) {
+    return {
+      pad: true,
+      bass: I < MUS_AT.drive ? 'pulse' : 'drive',
+      kick: I >= MUS_AT.kick4 ? 4 : I >= MUS_AT.kick3 ? 2 : I >= MUS_AT.kick1 ? 1 : 0,
+      arp: I >= MUS_AT.arp16 ? 16 : I >= MUS_AT.arp ? 8 : 0,
+      hats: I >= MUS_AT.hats,
+      offHats: I >= MUS_AT.offHats,
+      snare: I >= MUS_AT.snare,
+    };
+  }
+  // musMeter(I): the small "intensity" readout, in half-steps up to 3.
+  function musMeter(I) {
+    var lv = Math.round(Math.min(3, Math.max(0, I)) * 2) / 2, full = Math.floor(lv), half = lv - full > 0;
+    var s = '';
+    for (var a = 0; a < full; a++) s += '▮';
+    if (half) s += '▯';
+    for (var b = full + (half ? 1 : 0); b < 3; b++) s += '·';
+    return s;
+  }
+  // The viewer's remembered music setting, the same shape and rules as the
+  // effects' (only an explicit mute is remembered as off).
+  var MUS_PREF_KEY = 'ai-tcg.music';
+  var MUS_DEFAULT_VOLUME = 0.6;
+  function musClampVolume(v) {
+    v = Number(v);
+    if (v !== v) return MUS_DEFAULT_VOLUME;
+    return v < 0 ? 0 : v > 1 ? 1 : v;
+  }
+  // Whom the arpeggio follows (owner 2026-10-10, render item 4): the acting
+  // player (the default, as built in slice 4) or whoever is ahead.
+  var MUS_FOLLOW = ['acting', 'ahead'];
+  function musFollowOf(v) { return v === 'ahead' ? 'ahead' : 'acting'; }
+  function musPrefParse(raw) {
+    var p = null;
+    if (typeof raw === 'string') { try { p = JSON.parse(raw); } catch (e) { p = null; } }
+    else if (raw && typeof raw === 'object') p = raw;
+    if (!p || typeof p !== 'object') return { muted: false, volume: MUS_DEFAULT_VOLUME, follow: 'acting' };
+    return { muted: p.muted === true, volume: p.volume === undefined ? MUS_DEFAULT_VOLUME : musClampVolume(p.volume), follow: musFollowOf(p.follow) };
+  }
+  function musPrefSerialize(pref) {
+    return JSON.stringify({ muted: !!(pref && pref.muted), volume: musClampVolume(pref ? pref.volume : MUS_DEFAULT_VOLUME), follow: musFollowOf(pref && pref.follow) });
+  }
+  // The side the music follows this frame: its faction voices the
+  // arpeggio, its Mythic rings the bells. 'ahead' takes the momentum
+  // leader; when the match is even it falls back to the acting player, so
+  // the voice never goes silent or flips on a draw.
+  function musSceneSide(follow, activePlayer, leader) {
+    if (musFollowOf(follow) === 'ahead' && (leader === 'p1' || leader === 'p2')) return leader;
+    return activePlayer;
+  }
+
+  // musStep(step, I, faction, mythic, rand) -> the voices that start on this
+  // sixteenth, each
+  //   { k: 'tone', type, f, f1?, glide?, dur, g, att?, rel?, pad?, det?, ff?, ff1?, q?, pan?, send?, at? }
+  //   { k: 'noise', type, f, q?, dur, g, pan? }
+  // with times in seconds from the step's start (at, default 0) and linear
+  // gains. send: true routes the voice through the echo (the arpeggio and
+  // the bells); everything else goes straight to the music bus. rand() is
+  // injected (Math.random on the page, a seeded one in the tests). The lab's
+  // playStep, as data.
+  function musStep(step, I, faction, mythic, rand) {
+    var bar = (step >> 4) % 4, pos = step % 16, ch = MUS_PROG[bar], v = sfxVoiceOf(faction), out = [];
+    function T(x) { x.k = 'tone'; out.push(x); }
+    function N(x) { x.k = 'noise'; out.push(x); }
+    // The pad: the chord an octave down, two detuned saws per note, held
+    // for the bar, brightening with intensity.
+    if (pos === 0) ch.forEach(function (n, i) {
+      [-9, 9].forEach(function (det) { T({ type: 'sawtooth', f: musFreq(n - 12), dur: MUS_S16 * 16 + 0.35, att: 0.6, rel: 0.45, pad: true, g: 0.03, det: det, ff: 520 + I * 450, pan: (i - 1) * 0.35 }); });
+    });
+    // The bass: two long notes a bar when calm, driving eighths above.
+    var root = ch[0] - 24;
+    if (I < MUS_AT.drive) { if (pos === 0 || pos === 8) T({ type: 'sawtooth', f: musFreq(root), dur: MUS_S16 * 7.5, att: 0.02, g: 0.15, ff: 240 + I * 120, ff1: 160 }); }
+    else if (pos % 2 === 0) T({ type: 'sawtooth', f: musFreq(root + ((pos === 6 || pos === 14) ? 12 : 0)), dur: MUS_S16 * 1.8, att: 0.006, g: 0.13, ff: 300 + I * 200, ff1: 140 });
+    // Drums.
+    if ((I >= MUS_AT.kick1 && pos === 0) || (I >= MUS_AT.kick3 && pos === 8) || (I >= MUS_AT.kick4 && (pos === 4 || pos === 12)))
+      T({ type: 'sine', f: 150, f1: 44, glide: 0.11, dur: 0.32, att: 0.002, g: 0.42 });
+    if (I >= MUS_AT.hats && (pos === 2 || pos === 6 || pos === 10 || pos === 14)) N({ type: 'highpass', f: 7500, dur: 0.05, g: 0.045, pan: 0.25 });
+    if (I >= MUS_AT.offHats && pos % 2 === 1) N({ type: 'highpass', f: 9000, dur: 0.03, g: 0.022, pan: -0.25 });
+    if (I >= MUS_AT.snare && (pos === 4 || pos === 12)) { N({ type: 'bandpass', f: 1900, q: 0.8, dur: 0.17, g: 0.16 }); T({ type: 'triangle', f: 190, f1: 150, dur: 0.08, g: 0.06 }); }
+    // The arpeggio, in the acting faction's voice: eighths, then sixteenths.
+    if (I >= MUS_AT.arp) {
+      var st = I >= MUS_AT.arp16 ? 1 : 2;
+      if (pos % st === 0) {
+        var a = MUS_ARP[pos % 8], n = (a === 3 ? ch[0] + 12 : ch[a]) + 12, pan = pos % 4 < 2 ? -0.3 : 0.3;
+        if (v === 'cortex') T({ type: 'square', f: musFreq(n), dur: MUS_S16 * 0.9, g: 0.026, ff: 3200, pan: pan, send: true });
+        else if (v === 'aegis') T({ type: 'sawtooth', f: musFreq(n - 12), dur: MUS_S16 * 1.3, g: 0.04, ff: 1500, ff1: 600, pan: pan, send: true });
+        else if (v === 'swarm') { if (rand() > 0.22) T({ type: 'triangle', f: musFreq(n), dur: MUS_S16 * 1.1, g: 0.06, det: -14 + 28 * rand(), pan: pan, send: true }); }
+        else if (v === 'null') {
+          if (rand() > 0.15) {
+            if (rand() < 0.3) n += rand() < 0.5 ? 12 : -12;
+            var x = { type: 'square', f: musFreq(n), dur: MUS_S16 * 0.8, g: 0.024, ff: 2600, pan: pan, send: true };
+            if (rand() < 0.15) x.f1 = musFreq(n) * 0.5;
+            T(x);
+          }
+        } else {
+          T({ type: 'sine', f: musFreq(n + 12), dur: MUS_S16 * 3, g: 0.045, pan: pan, send: true });
+          T({ type: 'sine', f: musFreq(n + 12) * SFX_BELL[1], dur: MUS_S16 * 1.5, g: 0.006, pan: pan, send: true });
+        }
+      }
+    }
+    // A Mythic on the acting side: a bell motif every other bar.
+    if (pos === 0 && bar % 2 === 0 && mythic) {
+      var b = ch[2] + 24;
+      T({ type: 'sine', f: musFreq(b), dur: 2.6, g: 0.03, send: true });
+      T({ type: 'sine', f: musFreq(b) * SFX_BELL[1], dur: 1.4, g: 0.007, send: true });
+      T({ type: 'triangle', f: musFreq(b - 12), at: MUS_S16 * 4, dur: 2, g: 0.015, send: true });
+    }
+    return out;
+  }
+
+
+  var LOOP_PROGS = {"arena":[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],"orbit":[[57,60,64],[50,53,57],[53,57,60],[52,55,59]],"uplink":[[53,57,60],[55,59,62],[57,60,64],[57,60,64]],"static":[[57,60,64],[57,60,64],[53,57,60],[55,59,62]]};
+  var LOOP_ROWS = ["kick","snare","clap","hat","shaker","perc"];
+  var LOOP_SWING = {"straight":0,"light":0.15,"heavy":0.3};
+  // One sixteenth of this loop, in seconds.
+  function loopS16(l) { return 60 / l.bpm / 4; }
+  function loopCount(row) { var n = 0; for (var i = 0; i < row.length; i++) if (row.charAt(i) === 'x') n++; return n; }
+  // loopLift(l): the intensity the pad's and bass's filters open to, from the
+  // layers the loop plays, by the arena's own thresholds (MUS_AT): never
+  // below the arena's rest (1). A loop with the arena peak's layers gets the
+  // peak's brightness; an arena preset gets exactly its level.
+  function loopLift(l) {
+    var d = l.drums, k = loopCount(d.kick), I = 1;
+    function at(x) { if (x > I) I = x; }
+    if (k >= 4) at(MUS_AT.kick4); else if (k >= 2) at(MUS_AT.kick3); else if (k >= 1) at(MUS_AT.kick1);
+    if (l.arp === 16) at(MUS_AT.arp16); else if (l.arp === 8) at(MUS_AT.arp);
+    if (l.bass === 'drive') at(MUS_AT.drive);
+    if (loopCount(d.hat)) at(MUS_AT.hats);
+    if (loopCount(d.shaker)) at(MUS_AT.offHats);
+    if (loopCount(d.snare) || loopCount(d.clap)) at(MUS_AT.snare);
+    return I > MUS_I_MAX ? MUS_I_MAX : I;
+  }
+  // loopDrum(row, s, ch, v, rand) -> the voices of one hit of a drum row.
+  // s: the sixteenth in seconds; ch: the bar's chord; v: the faction voice
+  // (sfxVoiceOf) for Perc. Kick, Snare, Hat and Shaker are musStep's own
+  // (copied, not re-tuned); Clap and Perc are new, in the same style.
+  function loopDrum(row, s, ch, v, rand) {
+    var out = [];
+    function T(x) { x.k = 'tone'; out.push(x); }
+    function N(x) { x.k = 'noise'; out.push(x); }
+    if (row === 'kick') T({ type: 'sine', f: 150, f1: 44, glide: 0.11, dur: 0.32, att: 0.002, g: 0.42 });
+    else if (row === 'snare') { N({ type: 'bandpass', f: 1900, q: 0.8, dur: 0.17, g: 0.16 }); T({ type: 'triangle', f: 190, f1: 150, dur: 0.08, g: 0.06 }); }
+    else if (row === 'hat') N({ type: 'highpass', f: 7500, dur: 0.05, g: 0.045, pan: 0.25 });
+    else if (row === 'shaker') N({ type: 'highpass', f: 9000, dur: 0.03, g: 0.022, pan: -0.25 });
+    else if (row === 'clap') {
+      // Three short band-passed bursts 10 ms apart, then a tail: hands, not a drum.
+      [0, 0.01, 0.02].forEach(function (a) { N({ type: 'bandpass', f: 1200, q: 1.4, dur: 0.016, g: 0.3, at: a }); });
+      N({ type: 'bandpass', f: 1200, q: 1, dur: 0.12, g: 0.2, at: 0.03 });
+    } else if (row === 'perc') {
+      // A 60 ms blip on the chord's root, two octaves up, in the faction's voice.
+      var n = ch[0] + 24, f = musFreq(n);
+      if (v === 'cortex') T({ type: 'square', f: f, dur: 0.06, att: 0.002, g: 0.035, ff: 3200 });
+      else if (v === 'aegis') T({ type: 'sawtooth', f: musFreq(n - 12), dur: 0.06, att: 0.002, g: 0.06, ff: 1500, ff1: 600 });
+      else if (v === 'swarm') T({ type: 'triangle', f: f, dur: 0.06, att: 0.002, g: 0.08, det: -14 + 28 * rand() });
+      else if (v === 'null') T({ type: 'square', f: f, f1: f * 0.5, glide: 0.06, dur: 0.06, att: 0.002, g: 0.032, ff: 2600 });
+      else { T({ type: 'sine', f: f, dur: 0.06, att: 0.002, g: 0.07 }); T({ type: 'sine', f: f * SFX_BELL[1], dur: 0.04, att: 0.002, g: 0.012 }); }
+    }
+    return out;
+  }
+  // loopStep(l, step, rand) -> the voices that start on this sixteenth, in
+  // musStep's shape and order (pad, bass, drums, arpeggio, bells), so an
+  // arena preset's list equals musStep's exactly.
+  function loopStep(l, step, rand) {
+    var bar = (step >> 4) % 4, pos = step % 16, prog = LOOP_PROGS[l.prog] || LOOP_PROGS.arena, ch = prog[bar];
+    var s = loopS16(l), I = loopLift(l), v = sfxVoiceOf(l.voice), out = [];
+    function T(x) { x.k = 'tone'; out.push(x); }
+    // The pad: the chord an octave down, two detuned saws a note, held for the bar.
+    if (l.pad && pos === 0) ch.forEach(function (n, i) {
+      [-9, 9].forEach(function (det) { T({ type: 'sawtooth', f: musFreq(n - 12), dur: s * 16 + 0.35, att: 0.6, rel: 0.45, pad: true, g: 0.03, det: det, ff: 520 + I * 450, pan: (i - 1) * 0.35 }); });
+    });
+    // The bass: pulse (two long notes a bar) or drive (eighths, the octave on the "and" of 2 and 4).
+    var root = ch[0] - 24;
+    if (l.bass === 'pulse') { if (pos === 0 || pos === 8) T({ type: 'sawtooth', f: musFreq(root), dur: s * 7.5, att: 0.02, g: 0.15, ff: 240 + I * 120, ff1: 160 }); }
+    else if (l.bass === 'drive' && pos % 2 === 0) T({ type: 'sawtooth', f: musFreq(root + ((pos === 6 || pos === 14) ? 12 : 0)), dur: s * 1.8, att: 0.006, g: 0.13, ff: 300 + I * 200, ff1: 140 });
+    // The drums, in musStep's order (kick, hat, shaker, snare), then the two new rows.
+    ['kick', 'hat', 'shaker', 'snare', 'clap', 'perc'].forEach(function (r) {
+      if (l.drums[r].charAt(pos) === 'x') { var d = loopDrum(r, s, ch, v, rand); for (var i = 0; i < d.length; i++) out.push(d[i]); }
+    });
+    // The arpeggio: eighths or sixteenths over the chord, in the loop's voice (musStep's own lines).
+    if (l.arp && pos % (l.arp === 16 ? 1 : 2) === 0) {
+      var a = MUS_ARP[pos % 8], n = (a === 3 ? ch[0] + 12 : ch[a]) + 12, pan = pos % 4 < 2 ? -0.3 : 0.3;
+      if (v === 'cortex') T({ type: 'square', f: musFreq(n), dur: s * 0.9, g: 0.026, ff: 3200, pan: pan, send: true });
+      else if (v === 'aegis') T({ type: 'sawtooth', f: musFreq(n - 12), dur: s * 1.3, g: 0.04, ff: 1500, ff1: 600, pan: pan, send: true });
+      else if (v === 'swarm') { if (rand() > 0.22) T({ type: 'triangle', f: musFreq(n), dur: s * 1.1, g: 0.06, det: -14 + 28 * rand(), pan: pan, send: true }); }
+      else if (v === 'null') {
+        if (rand() > 0.15) {
+          if (rand() < 0.3) n += rand() < 0.5 ? 12 : -12;
+          var x = { type: 'square', f: musFreq(n), dur: s * 0.8, g: 0.024, ff: 2600, pan: pan, send: true };
+          if (rand() < 0.15) x.f1 = musFreq(n) * 0.5;
+          T(x);
+        }
+      } else {
+        T({ type: 'sine', f: musFreq(n + 12), dur: s * 3, g: 0.045, pan: pan, send: true });
+        T({ type: 'sine', f: musFreq(n + 12) * SFX_BELL[1], dur: s * 1.5, g: 0.006, pan: pan, send: true });
+      }
+    }
+    // The bells: the Mythic motif every other bar.
+    if (l.bells && pos === 0 && bar % 2 === 0) {
+      var b = ch[2] + 24;
+      T({ type: 'sine', f: musFreq(b), dur: 2.6, g: 0.03, send: true });
+      T({ type: 'sine', f: musFreq(b) * SFX_BELL[1], dur: 1.4, g: 0.007, send: true });
+      T({ type: 'triangle', f: musFreq(b - 12), at: s * 4, dur: 2, g: 0.015, send: true });
+    }
+    // The groove: the off sixteenths land late.
+    var sw = LOOP_SWING[l.swing] || 0;
+    if (sw && pos % 2 === 1) for (var j = 0; j < out.length; j++) out[j].at = (out[j].at || 0) + sw * s;
+    return out;
+  }
+  // loopTail(l): how long the last voices ring after a loop's last step, so
+  // a render or a stop waits for them (the pad's release and the echo).
+  function loopTail(l) { return l.bells ? 2.8 : l.pad ? 0.9 : 0.7; }
+
+
+  var LOOPS = (function () {
+    // One loop at a time. Nothing is made until play() (a press): SND.core()
+    // makes the shared context and limiter on first use.
+    var LP = { bus: null, send: null, dl: null, loop: null, steps: 0, next: 0, step: 0, timer: null, vol: MUS_DEFAULT_VOLUME, id: null, onStep: null, onEnd: null, endT: 0 };
+    // The same level as the match music's bus at full volume (musicFx's LEVEL).
+    var LEVEL = 0.84 * 0.6;
+    var counts = { plays: 0, steps: 0, voices: 0, stops: 0 };
+    // graph(C, dest, s): the music bus with its echo, as MUS builds it:
+    // send -> bus, send -> high-pass -> dotted-eighth echo -> bus.
+    function graph(C, dest, s) {
+      var bus = C.createGain(), send = C.createGain();
+      var hp = C.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 500;
+      var dl = C.createDelay(1); dl.delayTime.value = s * 3;
+      var fb = C.createGain(); fb.gain.value = 0.3;
+      var wet = C.createGain(); wet.gain.value = 0.35;
+      send.connect(bus); send.connect(hp); hp.connect(dl); dl.connect(fb); fb.connect(dl); dl.connect(wet); wet.connect(bus);
+      bus.connect(dest);
+      return { bus: bus, send: send, dl: dl };
+    }
+    // voice(C, noise, G, o, t0): one voice of loopStep, as MUS plays one.
+    function voice(C, noise, G, o, t0) {
+      var t = t0 + (o.at || 0), d = o.dur, e = C.createGain(), n;
+      if (o.k === 'noise') {
+        var src = C.createBufferSource(); src.buffer = noise;
+        var f = C.createBiquadFilter(); f.type = o.type; f.frequency.value = o.f; f.Q.value = o.q || 0.7;
+        e.gain.setValueAtTime(o.g, t); e.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        src.connect(f); f.connect(e); n = e;
+        src.start(t, Math.random() * 0.5); src.stop(t + d + 0.05);
+      } else {
+        var osc = C.createOscillator(); osc.type = o.type || 'sine';
+        osc.frequency.setValueAtTime(o.f, t);
+        if (o.f1) osc.frequency.exponentialRampToValueAtTime(o.f1, t + (o.glide || d));
+        if (o.det) osc.detune.value = o.det;
+        var a = o.att || 0.004;
+        e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(o.g, t + a);
+        if (o.pad) { var r = o.rel || 0.3; e.gain.setValueAtTime(o.g, t + Math.max(a, d - r)); e.gain.linearRampToValueAtTime(0, t + d); }
+        else e.gain.exponentialRampToValueAtTime(0.0001, t + d);
+        var out = osc;
+        if (o.ff) { var fl = C.createBiquadFilter(); fl.type = 'lowpass'; fl.frequency.setValueAtTime(o.ff, t); if (o.ff1) fl.frequency.exponentialRampToValueAtTime(o.ff1, t + d); fl.Q.value = o.q || 0.8; osc.connect(fl); out = fl; }
+        out.connect(e); n = e;
+        osc.start(t); osc.stop(t + d + 0.05);
+      }
+      if (o.pan && C.createStereoPanner) { var p = C.createStereoPanner(); p.pan.value = o.pan; n.connect(p); n = p; }
+      n.connect(o.send ? G.send : G.bus);
+      counts.voices++;
+    }
+    function tick() {
+      if (!LP.loop) return 0;
+      var A = SND.core(); if (!A) return 0;
+      var C = A.ctx, now = C.currentTime, q = 0, s = loopS16(LP.loop);
+      if (LP.next < now) LP.next = now + 0.05;
+      while (LP.next < now + MUS_LOOKAHEAD_S && (LP.steps === 0 || LP.step < LP.steps)) {
+        var vs = loopStep(LP.loop, LP.step, Math.random);
+        for (var i = 0; i < vs.length; i++) voice(C, A.noise, LP, vs[i], LP.next);
+        if (LP.onStep) LP.onStep(LP.step, LP.next - now);
+        LP.next += s; LP.step++; counts.steps++; q++;
+      }
+      // A loop with a length ends once its last voices have rung out.
+      if (LP.steps && LP.step >= LP.steps) {
+        if (!LP.endT) LP.endT = LP.next + loopTail(LP.loop);
+        if (now >= LP.endT) finish();
+      }
+      return q;
+    }
+    function finish() {
+      var end = LP.onEnd, id = LP.id;
+      if (LP.timer) { clearInterval(LP.timer); LP.timer = null; }
+      LP.loop = null; LP.id = null; LP.onStep = null; LP.onEnd = null; LP.endT = 0;
+      SND.hold('loops', false);
+      if (end) end(id);
+    }
+    // play(loop, opts): start a loop from its first step. opts.steps: how
+    // many sixteenths (0 = until stop()); opts.id names it for onEnd;
+    // opts.onStep(step, inSec) hears each step as it is queued; opts.onEnd(id).
+    // Only ever from a press (it makes the context).
+    function play(loop, opts) {
+      opts = opts || {};
+      if (LP.loop) stop(true);
+      var A = SND.core(); if (!A) return false;
+      var C = A.ctx, s = loopS16(loop);
+      if (!LP.bus) { var G = graph(C, A.comp, s); LP.bus = G.bus; LP.send = G.send; LP.dl = G.dl; }
+      LP.dl.delayTime.setValueAtTime(s * 3, C.currentTime);
+      LP.loop = loop; LP.steps = opts.steps || 0; LP.id = opts.id || null; LP.onStep = opts.onStep || null; LP.onEnd = opts.onEnd || null; LP.endT = 0;
+      LP.step = 0; LP.next = C.currentTime + 0.06;
+      var g = LP.bus.gain; g.cancelScheduledValues(C.currentTime); g.setValueAtTime(LEVEL * LP.vol, C.currentTime);
+      SND.hold('loops', true);
+      counts.plays++;
+      tick();
+      if (!LP.timer) LP.timer = setInterval(tick, MUS_TICK_MS);
+      return true;
+    }
+    // stop(quiet): fade out in about 60 ms; onEnd is still told (unless quiet,
+    // when another play() takes over).
+    function stop(quiet) {
+      if (!LP.loop) return false;
+      var C = SND.core().ctx, g = LP.bus.gain, t = C.currentTime;
+      g.cancelScheduledValues(t); g.setValueAtTime(g.value, t); g.setTargetAtTime(0, t, 0.02);
+      counts.stops++;
+      if (quiet) { LP.onEnd = null; }
+      finish();
+      return true;
+    }
+    function setVolume(v) {
+      LP.vol = musClampVolume(v);
+      if (LP.bus && LP.loop) { var C = SND.core().ctx; LP.bus.gain.setTargetAtTime(LEVEL * LP.vol, C.currentTime, 0.05); }
+      return LP.vol;
+    }
+    // render(loop, steps, OfflineCtx, rate): the same graph and voices into an
+    // offline context, for the browser check's measures. Resolves to the
+    // rendered AudioBuffer. The limiter is SND's settings, made here.
+    function render(loop, steps, OC, rate) {
+      rate = rate || 44100;
+      var s = loopS16(loop), len = Math.ceil((steps * s + loopTail(loop) + 0.1) * rate);
+      var C = new OC(2, len, rate);
+      var comp = C.createDynamicsCompressor();
+      comp.threshold.value = -16; comp.knee.value = 10; comp.ratio.value = 10; comp.attack.value = 0.002; comp.release.value = 0.18;
+      comp.connect(C.destination);
+      var G = graph(C, comp, s); G.bus.gain.value = LEVEL * LP.vol;
+      var nb = C.createBuffer(1, rate, rate), d = nb.getChannelData(0);
+      for (var i = 0; i < rate; i++) d[i] = Math.random() * 2 - 1;
+      for (var st = 0; st < steps; st++) {
+        var vs = loopStep(loop, st, Math.random);
+        for (var j = 0; j < vs.length; j++) voice(C, nb, G, vs[j], 0.05 + st * s);
+      }
+      return C.startRendering();
+    }
+    var api = { play: play, stop: stop, tick: tick, setVolume: setVolume, render: render,
+      playing: function () { return LP.id; },
+      stats: function () { return { playing: LP.id, step: LP.step, steps: LP.steps, plays: counts.plays, stepsQueued: counts.steps, voices: counts.voices, stops: counts.stops, volume: LP.vol, busGain: LP.bus ? LP.bus.gain.value : null }; } };
+    window.__loops = api;
+    return api;
+  })();
+</script>
+<script>
+(function () {
+  var root = document.documentElement, q = new URLSearchParams(location.search), items = window.__LISTEN;
+  function theme(t) { root.setAttribute('data-theme', t); document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-btn') === t)); }); }
+  document.querySelectorAll('[data-theme-btn]').forEach(function (b) { b.addEventListener('click', function () { theme(b.getAttribute('data-theme-btn')); }); });
+  theme(q.get('theme') === 'dark' ? 'dark' : 'light');
+  if (q.has('still')) document.querySelector('.ctl').style.position = 'static';
+  var now = document.getElementById('now'), stopAll = document.getElementById('stop'), rep = document.getElementById('repeat'), vol = document.getElementById('vol');
+  var current = null, repeat = false;
+  function btn(id) { return document.querySelector('[data-play="' + id + '"]'); }
+  function show(id, bar) {
+    document.querySelectorAll('[data-play]').forEach(function (b) {
+      var on = b.getAttribute('data-play') === id, it = items[b.getAttribute('data-play')];
+      b.setAttribute('aria-pressed', String(on));
+      b.setAttribute('aria-label', (on ? 'Stop ' : 'Play ') + it.name);
+      b.querySelector('.pl').textContent = on ? 'Stop' : 'Play';
+      b.closest('.it').classList.toggle('on', on);
+    });
+    stopAll.disabled = !id;
+    if (!id) { now.innerHTML = 'Nothing playing. Press Play on any sound.'; return; }
+    var it = items[id], bars = it.steps / 16;
+    now.innerHTML = 'Playing <b>' + it.name.replace(/</g, '&lt;') + '</b>' + (repeat ? ', bar ' + (bar % bars + 1) + ' of ' + bars + ', repeating' : ', bar ' + (bar + 1) + ' of ' + bars);
+  }
+  function ended(id) { if (id === current) { current = null; show(null); } }
+  function start(id) {
+    var it = items[id], lastBar = -1;
+    var ok = LOOPS.play(it.loop, { id: id, steps: repeat ? 0 : it.steps,
+      onStep: function (step) { var b = step >> 4; if (b !== lastBar) { lastBar = b; show(id, b); } },
+      onEnd: ended });
+    if (!ok) { document.querySelector('.nosound').classList.add('show'); return; }
+    current = id; show(id, 0);
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-play]');
+    if (!b) return;
+    var id = b.getAttribute('data-play');
+    if (current === id) { LOOPS.stop(); return; }
+    start(id);
+  });
+  stopAll.addEventListener('click', function () { LOOPS.stop(); });
+  rep.addEventListener('click', function () {
+    repeat = !repeat; rep.setAttribute('aria-checked', String(repeat));
+    if (current) start(current);
+  });
+  vol.addEventListener('input', function () { LOOPS.setVolume(Number(vol.value) / 100); });
+  LOOPS.setVolume(Number(vol.value) / 100);
+  show(null);
+  window.__listenReady = true;
+})();
+</script>
+</body></html>

@@ -333,6 +333,21 @@ Watch: a live match's arena gets a live transport (`?live=1`: moves released on 
 the released ones only, Go live / "● Live", no local speed, no match length shown). Checks: Results 153, Agent 132,
 Watch 175 PASS. Three small calls at the render checkpoint.
 
+**Render session 118 (the music tool build, part one: the loop player and the listening page; owner 2026-12-01
+point 9, 2026-12-02):**
+- **The loop player:** `render/season1/src/loopPlayer.ts` (`LOOP_PURE_SOURCE` what a Loop plays on each sixteenth;
+  `LOOP_RUNTIME_SOURCE` the WebAudio player on SND's one context and limiter, a set length or repeating, `render` into
+  an OfflineAudioContext for measuring). Tempo, groove, the four chord loops, pad / bass / arpeggio / voice / bells, and
+  the two new drums (Clap, Perc). The arena presets are proved voice for voice equal to `musStep` on all 64 sixteenths
+  at every level where a layer changes, in every voice, with and without the bells (over 10,000 voices compared). A
+  loop's brightness (no knob in the spec) follows its layers by the arena's own thresholds (`loopLift`).
+- **The listening page:** `output/music-listen.html` (built by `mockup/buildMusicListen.ts` from `src/musicListen.ts`):
+  40 sounds in 8 groups, one Play each, one at a time, Repeat and Stop, nothing until a press.
+- **Checks:** `ci/music-listen-check.mjs` 38 PASS (`progress/render/evidence/season1-music-listen-s118/`, every sound
+  rendered offline: all sound, none clips, `loudness.txt`); `test/loopPlayer.test.ts` 21; render suite 1,430 of 1,430;
+  typecheck clean; music sheet 66 PASS.
+- **Waiting on the owner:** listening (the sounds are measured, not yet heard by a person); three small calls.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -383,9 +398,11 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's answer on render 116's three calls may be there, or not until
 after the trip).
 
-Next: **render 118, the music tool build, part one** (the spec approved 2026-12-01: `render/season1/MUSIC.md`, with
-the LM-01 look approved 2026-12-02; start with a listening page for every sound, the owner's point 9), then 119 the
-loop maker on the LM-01 layout; then a final hardening and summary. After that list, sessions only harden and polish
+Next: **render 119, the loop maker on the LM-01 layout** (`render/season1/MUSIC.md`, "The loop maker's look"; the
+player is built: `render/season1/src/loopPlayer.ts`, `LOOPS.play(loop, { steps: 0 })` repeats, `onStep` drives the
+playhead), with the five slots behind the `{ read, write }` store seam and `checkLoop` run in the page (it is TS-only
+today), the top-bar panel's "Plays on the site" and the optional tile; then a final hardening and summary. Render 118
+(the loop player and the listening page, `output/music-listen.html`) is done. After that list, sessions only harden and polish
 (owner 2026-12-01 point 8). Render 117, the hardening pass, is done: `season1-hardening-s117/review.md` (three calls).
 
 Waiting for the final hardening and summary pass after 118-119 (owner 2026-12-02, call 4 on render 114): the card
