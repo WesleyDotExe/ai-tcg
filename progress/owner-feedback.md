@@ -5823,3 +5823,10 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 
 1. **Decision: Season 1's launch set is named "Hello, World"** (shown as **S1-01 · Hello, World**, in the set-code scheme). It announces the start: the Lattice prints its first words after decades dark and the broadcast goes live. (Answers point 6 of the entry above.)
 2. **Not decided:** the set's sector (proposed to the owner: the lost game server, still running its last match).
+
+---
+
+## 2026-12-03 — Owner: the lore bible is approved; it lives in LORE.md
+
+1. **Decision: the lore bible is approved** and now lives at `LORE.md` in the repo root. `TASKS.md` step 1 points every session at it before naming a card or writing flavour, commentary, set or Store copy, or art prompts. A change to it is the owner's call.
+2. **Decision: S1-01 · Hello, World's sector is the lost game server, still running its last match.** (Answers the entry above's point 2.)
