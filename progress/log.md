@@ -5886,3 +5886,14 @@ change what plays at once, never a slot), and "Keep it in the loop maker". Frost
 suite 1,466 of 1,466, and the loop maker, Home grid, CSS leak and new-player checks re-run (all pass). Season 0
 untouched; nothing blocked.
 
+
+**2026-12-02 — Render session 121 (the final hardening and summary pass; the card viewer).** Render lane by the owner's
+2026-11-22 point 7 (the last merged PR, #230, was render 120; main holds it; no open PR). Built the card viewer on the
+Season 1 Cards & Store page (`render/season1/src/cardViewer.ts`): every place in the binder, held or empty, opens a
+dialog with the card, its versions, the copies held, the saved decks using it, Craft and Salvage (both confirmed, a
+deck left short named); its numbers are the store's own rule over the snapshot's copies and decks, tested equal to a
+real store's `cardHoldings` on every card. Made render 116's three decisions (Placement's plain sub-line, "pack points
+(for crafting)", "Open Agent", Claim on Cards & Store), the Alerts panel solid, and wrote the summary of everything
+built on Season 1 (`progress/render/evidence/season1-hardening-s121/review.md`). Ran it: the new browser check
+(54 PASS), 12 new unit tests, the render suite 1,477 of 1,477, typecheck, and the Season 1 regressions (in the render
+log). The owner's render list is done; sessions now only harden and polish. Season 0 untouched; nothing blocked.

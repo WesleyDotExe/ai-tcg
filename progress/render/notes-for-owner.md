@@ -5,6 +5,18 @@ separate from the shared `progress/notes-for-owner.md`).
 
 ---
 
+## 2026-12-02 — Render session 121: waiting on owner (none blocks; safe to read after the trip)
+
+1. **The owner's list is done** (the 2026-12-01 order ended with "a final hardening and summary"): the summary of
+   everything built on Season 1 is the second half of `progress/render/evidence/season1-hardening-s121/review.md`. From
+   here the render sessions only harden and polish (point 8) until you add something.
+2. **Five small calls on the card viewer and render 116's decisions** (render checkpoint, session 121), each with a
+   recommendation.
+3. **For the site build (the game lane):** the card viewer reads per card from `GET /api/collection/cards/:cardId`
+   (Season 0's server has it); the prototype carries every card's answer in the page instead.
+
+---
+
 ## 2026-12-02 — Render session 116: waiting on owner (none blocks; safe to read after the trip)
 
 1. **Three small calls from the new-player review** (render checkpoint, session 116; `season1-checkpoint-s116/review.md`):

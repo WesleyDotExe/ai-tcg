@@ -224,7 +224,7 @@ function heroHtml(v: ResultsView, d: OwnerData): string {
     const pips = Array.from({ length: p.of }, (_, i) => `<li class="${i < p.done ? "done" : i === p.done ? "now" : ""}"><b>${i + 1}</b></li>`).join("");
     right = `<div class="rs-place" data-fact="trend"><p class="rs-k">How placement works</p><ol class="pips" aria-label="${p.done} of ${p.of} placement matches played">${pips}</ol>` +
       `<p class="why">${esc(v.agent)}'s first ${p.of} matches place it. Its rating starts at 1,500 and moves with every result; after the ${p.of === 5 ? "fifth" : `${p.of}th`} it gets a tier and a place on the ladder, and its rating chart starts here.</p>` +
-      (p.done === 0 ? `<a class="btn pri" href="#/agent" data-go="agent" data-step="start">Start your agent</a>` : "") + `</div>`;
+      (p.done === 0 ? `<a class="btn pri" href="#/agent" data-go="agent" data-step="start">Open Agent</a>` : "") + `</div>`;
   }
   return `<section class="rs-hero" aria-labelledby="rs-h" id="standing"><h2 id="rs-h" class="vh">Where ${esc(v.agent)} stands</h2>${emb}<div class="rs-nums">${nums}</div>${right}</section>`;
 }

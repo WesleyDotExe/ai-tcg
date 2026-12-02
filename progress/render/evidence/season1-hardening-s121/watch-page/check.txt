@@ -1,0 +1,197 @@
+PASS 1280 px: the Watch page spans the Home's width (page 26-1254, Home's grid 26-1254)
+PASS 1440 px: the Watch page spans the Home's width (page 26-1414, Home's grid 26-1414)
+PASS 1920 px: the Watch page spans the Home's width (page 266-1654, Home's grid 266-1654)
+
+== nova light desktop
+PASS nova light desktop: no script errors, the page's or the arena's 
+PASS nova light desktop: no sideways scroll (1440 px in 1440)
+PASS nova light desktop: the hero opens on the owner's own live match (live:demo-live-009), one head shown
+PASS nova light desktop: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS nova light desktop: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS nova light desktop: the turn (5) and viewers ("0 viewers") are the feed's
+PASS nova light desktop: no rating or tier on the scoreboard (Ladder owns them)
+PASS nova light desktop: Ask for 2× is offered: the owner's agent plays ("Speed 1×")
+PASS nova light desktop: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS nova light desktop: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS nova light desktop: the arena is large: 1338 x 680 px
+PASS nova light desktop: Live now has one card per live match (2), the owner's first, each with the feed's names and health
+PASS nova light desktop: the card on screen says Watching, pressed; the rest Watch
+PASS nova light desktop: "Your match" marks the owner's card
+PASS nova light desktop: Your replays lists the 3 matches served with a replay, newest first
+PASS nova light desktop: at most one filled button (none)
+PASS nova light desktop: every control 24 px or more 
+PASS nova light desktop: text contrast over 54 lines, lowest 5.54:1 ("Turn 4 · 0 viewers") 
+
+== nova light phone
+PASS nova light phone: no script errors, the page's or the arena's 
+PASS nova light phone: no sideways scroll (390 px in 390)
+PASS nova light phone: the hero opens on the owner's own live match (live:demo-live-009), one head shown
+PASS nova light phone: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS nova light phone: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS nova light phone: the turn (5) and viewers ("0 viewers") are the feed's
+PASS nova light phone: no rating or tier on the scoreboard (Ladder owns them)
+PASS nova light phone: Ask for 2× is offered: the owner's agent plays ("Speed 1×")
+PASS nova light phone: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS nova light phone: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS nova light phone: the arena is large: 332 x 724 px
+PASS nova light phone: Live now has one card per live match (2), the owner's first, each with the feed's names and health
+PASS nova light phone: the card on screen says Watching, pressed; the rest Watch
+PASS nova light phone: "Your match" marks the owner's card
+PASS nova light phone: Your replays lists the 3 matches served with a replay, newest first
+PASS nova light phone: at most one filled button (none)
+PASS nova light phone: every control 24 px or more 
+PASS nova light phone: text contrast over 54 lines, lowest 5.37:1 ("Rook · 17 turns · 11:40 am") 
+
+== nova dark desktop
+PASS nova dark desktop: no script errors, the page's or the arena's 
+PASS nova dark desktop: no sideways scroll (1440 px in 1440)
+PASS nova dark desktop: the hero opens on the owner's own live match (live:demo-live-009), one head shown
+PASS nova dark desktop: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS nova dark desktop: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS nova dark desktop: the turn (5) and viewers ("0 viewers") are the feed's
+PASS nova dark desktop: no rating or tier on the scoreboard (Ladder owns them)
+PASS nova dark desktop: Ask for 2× is offered: the owner's agent plays ("Speed 1×")
+PASS nova dark desktop: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS nova dark desktop: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS nova dark desktop: the arena is large: 1338 x 680 px
+PASS nova dark desktop: Live now has one card per live match (2), the owner's first, each with the feed's names and health
+PASS nova dark desktop: the card on screen says Watching, pressed; the rest Watch
+PASS nova dark desktop: "Your match" marks the owner's card
+PASS nova dark desktop: Your replays lists the 3 matches served with a replay, newest first
+PASS nova dark desktop: at most one filled button (none)
+PASS nova dark desktop: every control 24 px or more 
+PASS nova dark desktop: text contrast over 54 lines, lowest 6.74:1 ("Turn 4 · 0 viewers") 
+
+== nova dark phone
+PASS nova dark phone: no script errors, the page's or the arena's 
+PASS nova dark phone: no sideways scroll (390 px in 390)
+PASS nova dark phone: the hero opens on the owner's own live match (live:demo-live-009), one head shown
+PASS nova dark phone: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS nova dark phone: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS nova dark phone: the turn (5) and viewers ("0 viewers") are the feed's
+PASS nova dark phone: no rating or tier on the scoreboard (Ladder owns them)
+PASS nova dark phone: Ask for 2× is offered: the owner's agent plays ("Speed 1×")
+PASS nova dark phone: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS nova dark phone: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS nova dark phone: the arena is large: 332 x 724 px
+PASS nova dark phone: Live now has one card per live match (2), the owner's first, each with the feed's names and health
+PASS nova dark phone: the card on screen says Watching, pressed; the rest Watch
+PASS nova dark phone: "Your match" marks the owner's card
+PASS nova dark phone: Your replays lists the 3 matches served with a replay, newest first
+PASS nova dark phone: at most one filled button (none)
+PASS nova dark phone: every control 24 px or more 
+PASS nova dark phone: text contrast over 54 lines, lowest 6.35:1 ("Rook · 17 turns · 11:40 am") 
+
+== wren light desktop
+PASS wren light desktop: no script errors, the page's or the arena's 
+PASS wren light desktop: no sideways scroll (1440 px in 1440)
+PASS wren light desktop: the hero opens on the first live match (live:demo-live-009), one head shown
+PASS wren light desktop: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS wren light desktop: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS wren light desktop: the turn (5) and viewers ("0 viewers") are the feed's
+PASS wren light desktop: no rating or tier on the scoreboard (Ladder owns them)
+PASS wren light desktop: Ask for 2× is not offered: only the players' owners vote ("Speed 1× Its two players' owners choose 2×.")
+PASS wren light desktop: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS wren light desktop: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS wren light desktop: the arena is large: 1338 x 680 px
+PASS wren light desktop: Live now has one card per live match (2), each with the feed's names and health
+PASS wren light desktop: the card on screen says Watching, pressed; the rest Watch
+PASS wren light desktop: "Your match" marks nothing (no match of theirs is on)
+PASS wren light desktop: no replay yet: the words say where they will be ("No replays yet. Each match Moth Lantern plays keeps its replay here, newest first.")
+PASS wren light desktop: at most one filled button (none)
+PASS wren light desktop: every control 24 px or more 
+PASS wren light desktop: text contrast over 40 lines, lowest 5.49:1 ("House Null") 
+
+== wren light phone
+PASS wren light phone: no script errors, the page's or the arena's 
+PASS wren light phone: no sideways scroll (390 px in 390)
+PASS wren light phone: the hero opens on the first live match (live:demo-live-009), one head shown
+PASS wren light phone: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS wren light phone: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS wren light phone: the turn (5) and viewers ("0 viewers") are the feed's
+PASS wren light phone: no rating or tier on the scoreboard (Ladder owns them)
+PASS wren light phone: Ask for 2× is not offered: only the players' owners vote ("Speed 1× Its two players' owners choose 2×.")
+PASS wren light phone: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS wren light phone: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS wren light phone: the arena is large: 332 x 724 px
+PASS wren light phone: Live now has one card per live match (2), each with the feed's names and health
+PASS wren light phone: the card on screen says Watching, pressed; the rest Watch
+PASS wren light phone: "Your match" marks nothing (no match of theirs is on)
+PASS wren light phone: no replay yet: the words say where they will be ("No replays yet. Each match Moth Lantern plays keeps its replay here, newest first.")
+PASS wren light phone: at most one filled button (none)
+PASS wren light phone: every control 24 px or more 
+PASS wren light phone: text contrast over 40 lines, lowest 5.49:1 ("No replays yet. Each match Moth Lantern ") 
+
+== wren dark desktop
+PASS wren dark desktop: no script errors, the page's or the arena's 
+PASS wren dark desktop: no sideways scroll (1440 px in 1440)
+PASS wren dark desktop: the hero opens on the first live match (live:demo-live-009), one head shown
+PASS wren dark desktop: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS wren dark desktop: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS wren dark desktop: the turn (5) and viewers ("0 viewers") are the feed's
+PASS wren dark desktop: no rating or tier on the scoreboard (Ladder owns them)
+PASS wren dark desktop: Ask for 2× is not offered: only the players' owners vote ("Speed 1× Its two players' owners choose 2×.")
+PASS wren dark desktop: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS wren dark desktop: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS wren dark desktop: the arena is large: 1338 x 680 px
+PASS wren dark desktop: Live now has one card per live match (2), each with the feed's names and health
+PASS wren dark desktop: the card on screen says Watching, pressed; the rest Watch
+PASS wren dark desktop: "Your match" marks nothing (no match of theirs is on)
+PASS wren dark desktop: no replay yet: the words say where they will be ("No replays yet. Each match Moth Lantern plays keeps its replay here, newest first.")
+PASS wren dark desktop: at most one filled button (none)
+PASS wren dark desktop: every control 24 px or more 
+PASS wren dark desktop: text contrast over 40 lines, lowest 6.63:1 ("House Null") 
+
+== wren dark phone
+PASS wren dark phone: no script errors, the page's or the arena's 
+PASS wren dark phone: no sideways scroll (390 px in 390)
+PASS wren dark phone: the hero opens on the first live match (live:demo-live-009), one head shown
+PASS wren dark phone: its title is the two agents ("Vector Halcyon vs Hive Courier"), marked Live
+PASS wren dark phone: the scoreboard's two sides are the feed's: names, factions, health and bars (Vector Halcyon 20 of 20 health / Hive Courier 22 of 24 health)
+PASS wren dark phone: the turn (5) and viewers ("0 viewers") are the feed's
+PASS wren dark phone: no rating or tier on the scoreboard (Ladder owns them)
+PASS wren dark phone: Ask for 2× is not offered: only the players' owners vote ("Speed 1× Its two players' owners choose 2×.")
+PASS wren dark phone: the arena is a stand-in in its full mode (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1), and the words say so
+PASS wren dark phone: the arena page runs in the hero, full mode, playing (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS wren dark phone: the arena is large: 332 x 724 px
+PASS wren dark phone: Live now has one card per live match (2), each with the feed's names and health
+PASS wren dark phone: the card on screen says Watching, pressed; the rest Watch
+PASS wren dark phone: "Your match" marks nothing (no match of theirs is on)
+PASS wren dark phone: no replay yet: the words say where they will be ("No replays yet. Each match Moth Lantern plays keeps its replay here, newest first.")
+PASS wren dark phone: at most one filled button (none)
+PASS wren dark phone: every control 24 px or more 
+PASS wren dark phone: text contrast over 40 lines, lowest 6.59:1 ("No replays yet. Each match Moth Lantern ") 
+
+== flows (nova light desktop)
+PASS the Watch live tile's arrow opens Watch on the owner's match (live:demo-live-009)
+PASS the Watch live tile's Full screen opens Watch on the owner's match (live:demo-live-009)
+PASS Watch on Rook's agent vs Static Widow moves it to the hero, focused, its card pressed
+PASS the arena moves to that match's stand-in (arena-swarm-vs-null-seed4.html), named under it ("Swarm against Null")
+PASS a match the owner's agent isn't in offers no 2× vote
+PASS Replay shows demo-live-007: its result in place of Live ("WWon against Static Widow (House Null) · 17 turns · ended 11:56 am")
+PASS the replay names its request ("Prototype: the site sends GET /api/matches/demo-live-007/replay and plays it here.") and the words say a stand-in plays
+PASS Back to live returns to the owner's match (live:demo-live-009)
+PASS Ask for 2× is pressed and names its request and what happens ("Prototype: the site sends PUT /api/live/demo-live-009/speed { "ask": true }; House Swarm agrees to what you ask, so the match plays at 2×.")
+PASS a second press takes the ask back
+PASS Full screen makes the arena the full-screen element
+PASS nothing live: "No match is on", when the next round is, no empty arena, and Replay your last match (replay:demo-live-007)
+PASS Results' Replay opens Watch with demo-live-007 replaying, the hero focused
+PASS the replay's title lands below the sticky top bar (title at 96 px, bar ends at 63 px)
+PASS "Every match, with its log, in Results" lands on Results' match history
+PASS every focus stop on the page shows a 2 px ring (8 stops)
+PASS no script errors in the flows 
+
+== the live transport (nova light desktop)
+PASS a live head gives the arena its live transport (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1&play=1)
+PASS no local speed button on a live match; Go live is there ("● Live")
+PASS the scrubber reaches only the released moves (max 1 = released 1 of 62)
+PASS the feed releases moves and the arena follows the newest, Forward off at it (released 1 -> 4, on 4, "● Live")
+PASS paused and two moves back: behind live, "Go live" offered, Forward on (on 3, released 6)
+PASS a live view never shows the match's length; behind live it says how far ("Turn 4 · move 7"; "Turn 3 · move 5 · 5 moves behind")
+PASS the scrubber can't go past the last move out (asked for 62, shows 3, released 6)
+PASS Go live jumps to the newest move and plays on (on 8 = released 8; the feed kept going while paused, from 6)
+PASS a replay keeps the replay's transport: 1x / 2x, the whole match on the scrubber, no Go live (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&play=1)
+PASS no script errors in the live transport 
+PASS under reduced motion the arena doesn't start by itself (arena-cortex-vs-aegis-sig-seed2.html?mode=full&embed=watch&live=1, playing false)
+
+175 PASS, 0 FAIL

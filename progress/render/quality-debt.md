@@ -7,6 +7,27 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The final hardening and summary pass (session 121): the card viewer, render 116's decisions, the Alerts panel
+
+Session 121 built the card viewer on Cards & Store (`render/season1/src/cardViewer.ts`), render 116's three decisions and
+the Alerts panel's solid fill (`progress/render/evidence/season1-hardening-s121/`, `review.md`). What still falls short:
+- **Never used by a person.** Opening, walking, craft and salvage confirms are scripted clicks and keys in headless
+  Chromium; the dialog's feel on a real phone (its length: the card above the facts, about two screens) is unjudged.
+- **The page carries every viewer entry and face** (202 places per owner, about 230 KB each with the faces; home.html
+  1.4 MB -> 1.9 MB). The live site asks per card (`GET /api/collection/cards/:cardId`, served by Season 0 already); the
+  prototype has no server, so it carries them. Not a site-build pattern to copy.
+- **Craft and Salvage name the request and change nothing:** the copies, the counts, the pack points and the binder
+  don't update after a "send", so a person can't see the result (the same stand-in as Buy and Open 10).
+- **Non-text contrast on the viewer's controls was not sampled** (the stepper's and chips' outlines on its solid fill);
+  they use the page's `--edge`, measured on the lighter glass before.
+- **Prototype runs' versions in the viewer** say nothing about how many were found (the copies can't give the
+  season-wide count, as the binder).
+- **The confirm's "can't be undone"** is the prototype's words; Season 0's own salvage confirm has no Undo either, but a
+  site build might want one within a few seconds (as the loop maker's Clear).
+- Minor: a disabled Craft at the playable limit reads as a pale block (opacity .55), the Season 0 pattern; Previous /
+  Next walk the filtered places of the open tab only (not across tabs); the dialog at 1280 x 720 is taller than the
+  screen (the backdrop scrolls).
+
 ## The optional Music tile and the frosted case (session 120)
 
 Session 120 built the optional Music tile (`render/season1/src/musicTile.ts`,
@@ -18,7 +39,6 @@ Session 120 built the optional Music tile (`render/season1/src/musicTile.ts`,
   Nova's three and Wren's none. No owner state with five slots in the fit table.
 - **L's playhead is not drawn** on the tile (only the loop maker's moves); a person trying steps while it plays can't
   see where the bar is. Left out on purpose (nothing on Home moves by itself), not asked.
-- **The Alerts panel** (from session 119's list) is still not re-checked for see-through glass.
 
 ## The music tool, part two (session 119)
 
@@ -30,8 +50,6 @@ Session 119 built the LM-01 loop maker and the Music panel (`render/season1/src/
   The server routes in MUSIC.md wait on the game lane.
 - **A tempo change while playing keeps the old echo time** (the loop player sets the dotted-eighth delay at Play only);
   small, but audible on big jumps.
-- **The Alerts panel was not re-checked** for the see-through glass the Music panel had (the backdrop blur doesn't take
-  in the top bar's panels); the Music panel now has a solid fill, Alerts may need the same.
 - **Minor (design review):** the slot thumbnails are 64 x 20 px dot pictures, faint at a glance; the screen's status
   line leaves an empty band when there's nothing to say.
 
@@ -90,8 +108,6 @@ What falls short:
 
 Session 114 built the page (`render/season1/src/cardsPage.ts`, `progress/render/evidence/season1-cards-page-s114/`),
 the pick page's odds table (`src/packOdds.ts`) and the Store L / Packs tile changes. What falls short:
-- **No card viewer:** a card in the binder is a picture only; each card's copies, salvage and crafting (the menu's
-  promise, Season 0's viewer as the model) aren't built. The page says so.
 - **Pins aren't saved:** they live in the prototype's page state; the owner API has no request to save them (a Season
   1 request for the game lane, beside `collection.pinned`). The Card showcase's own note on Home ("Your best finishes
   first...") doesn't change when pins are made on the page (the faces do).
