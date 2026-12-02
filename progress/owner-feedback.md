@@ -5802,3 +5802,17 @@ Evidence: `progress/render/evidence/season1-opening-exits-s122/` (`check.txt`, s
 1. **Keep: Done lands at the top of Cards & Store** (Packs first, where the last openings are).
 2. **Keep: the summary's one plain line, "N more packs waiting" / "No more packs waiting".**
 3. **Keep: the back link shares a row with "Season 1 · the opening"** (so a phone's pack stays above the fold).
+
+---
+
+## 2026-12-03 — Owner: the lore bible's open questions
+
+The lore bible draft is the owner's document outside the repo (it comes into the repo once approved). The owner's answers:
+1. **Decision: the names are the Afterweb (the whole network) and the Lattice (the lit grid at its heart),** as two layers.
+2. **Decision: the leaders are Orra, the First Scheduler (Cortex); Custodian Vell (Aegis); Ouroba, the First Brood (Swarm; every colony's Hive Mother answers to her); Lethe, the Deallocator (Null).** Never cards.
+3. **Decision: the mascots are Tally (Cortex), Bolt (Aegis), Bloop (Swarm) and Blip (Null);** their final look comes from the art pilot.
+4. **Decision: a mascot is never a playable card;** mascots are cosmetics (and art and packs), **with a new version of each mascot every season**, so people can collect each one.
+5. **Decision: the original administrator stays a mystery.**
+6. **Season 1's first set needs a name that announces the start,** more engaging than a sector's description, in the spirit of "Status: Online". Name not decided (options with the owner).
+7. **The fifth faction's concept is decided later** (not now).
+8. **Decision: two areas of mechanics are kept free for the fifth faction: copying or stealing the opponent's programs, and rewriting a card's text.** No current faction may own them.
