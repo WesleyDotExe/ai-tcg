@@ -7,6 +7,45 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 119: the music tool build, part two (the LM-01 loop maker; the Music panel) — AWAITING FEEDBACK (four small calls)
+
+**What it delivered.** The owner's 2026-12-02 look ("a glass hardware instrument") on the approved LM-01 mockup, built
+into the Season 1 Home (`render/season1/output/home.html`; the top bar's Music, then Open the loop maker, or
+`home.html?maker`):
+- **The loop maker:** one frosted-glass case: the LM-01 badge and the Tempo and Groove knobs (sliders: drag, arrows,
+  Page Up / Down; a tap opens a plain slider on a phone) on the left; the backlit screen across the top (slot and name,
+  tempo, groove, the chords with the bar lit while playing, the 16-step position bar, the layers that are on, a status
+  line with Undo); the layer switches beside it; the six rows of chunky drum keys on the case (one tab stop, arrows,
+  Space; half a bar on a phone); Play, Presets, the five slots and "Play this loop on the site" on the right; the
+  grille along the bottom. Edits are heard live while it plays; only the playhead moves, only after Play.
+- **The five slots:** Save here (a name, checked), Replace once, Clear with Undo, Rename, Play on the site. Kept in
+  this browser behind the `{ read, write }` seam until Season 1's server; every stored slot is checked by `checkLoop`,
+  which the page now runs from the spec's own source.
+- **The Music panel:** what plays, Play / Pause (the one music setting, with the volume), "Plays on the site" (Lobby,
+  Arena theme, Shuffle my loops, the slots), Open the loop maker. Watch keeps the match music.
+
+**Evidence.** `season1-loop-maker-s119/`: `check.txt` (the browser check: behaviour, keys, knobs, slots, store, fit at
+1440 / 1280 / 1024 / phone, targets, type, contrast from the pixels in both themes), `review.md` (the design review's
+Part A on it), stills `maker-1440-light-still.jpg`, `maker-1440-dark-still.jpg`, `maker-1440-playing.jpg`,
+`maker-phone-light.jpg`, `maker-1024-light.jpg`, `maker-presets-light.jpg`, `maker-slots-light.jpg`,
+`maker-1440-wren.jpg`, `panel-light.jpg`, `panel-dark.jpg`, squint and greyscale. `test/loopMaker.test.ts` 21 tests.
+
+**Where it's strong:** one copy of the check and the slot logic runs in the page and in the tests; a bad stored slot
+can't reach the player; contrast is measured, not assumed (on key against off key 3.4:1 light, 4.4:1 dark).
+**Where it's thin:** no one has played it by hand or by ear; the slots live in one browser; the optional Home tile is
+not built (render 120).
+
+**Calls (each with a recommendation; none blocks):**
+1. **Light theme's orange is a deeper burnt orange (#d9600a)**, dark theme's the brighter #ff8a2a: the brighter one
+   held an on key under 3:1 against an off key on light glass. Recommended: keep.
+2. **A picked layer option (Bass, Arpeggio, Chords, Voice) is shown in the screen's tint with a dark ring, and a
+   switch's lit dot in the screen's ink**, not orange, so orange stays with the spec's four uses (Play, an on key, the
+   playhead, a knob's pointer). Recommended: keep.
+3. **Loading a preset or a slot over unsaved edits doesn't ask:** it loads and offers Undo for 5 s on the screen (the
+   same pattern as Clear). Recommended: keep (no dialog on a toy).
+4. **Pause in the Music panel is remembered as music off**; music left on starts on the first press anywhere on the
+   site (as Season 0's setting does). Recommended: keep.
+
 ## 2026-12-02 — Render session 118: the music tool build, part one (the loop player; the listening page) — AWAITING FEEDBACK (listen; three small calls)
 
 **What it delivered.** The owner's 2026-12-01 point 9: every sound of the approved music tool, playable for checking by
@@ -298,7 +337,7 @@ queued for it:
 
 **Evidence.** `progress/render/evidence/season1-hardening-s112/review.md` (the checks table and seven findings; the
 Home before and after, the opening's stills); `season1-ladder-tile-s112/` 190 PASS with close-ups beside main's
-(`before-s109-placed-218-light.png`, `close-L-*.png`); `season1-agent-page-s112/` 125 PASS (icons 6 of 6 the tile's;
+(`before-s109-placed-218-light.jpg`, `close-L-*.jpg`); `season1-agent-page-s112/` 125 PASS (icons 6 of 6 the tile's;
 the width against the Home's grid at 1280, 1440 and 1920 px); every other states sheet, the Home grid and the tile
 sheet pass; render suite 1373 of 1373.
 
@@ -375,7 +414,7 @@ point 7). Nothing is built (decision 24).
 **Evidence.** `progress/render/evidence/season1-music-spec-s110/`: `check.txt` 66 PASS (fit, the tiles' grid sizes,
 steps 24 px apart or more, the phone's 34 px, an on step 3:1+ against an off one and an off step's outline 3:1+ on
 its glass from the pixels in both themes, click / Space / arrow keys, the half-bar switch, no sideways scroll on a
-phone, no outside request, no AudioContext made); stills `bar-*.png`, `tile-*.png`, `maker-*.png`, `where-*.png`.
+phone, no outside request, no AudioContext made); stills `bar-*.jpg`, `tile-*.jpg`, `maker-*.jpg`, `where-*.jpg`.
 `test/musicSpec.test.ts` 20 tests.
 
 **Where it's strong:** every loop drawn passes the same check the server would run; the arena equivalence is
@@ -408,7 +447,7 @@ desktop loop maker has spare width right of the grid; the slots' storage needs t
   1,774", and this week's move as a ghost and an arrow.
 
 Open `render/season1/output/ladder-states.html` (nine states at S, M and L) or `output/home.html` with All L; close-ups
-are in `progress/render/evidence/season1-ladder-tile-s109/close-*.png`.
+are in `progress/render/evidence/season1-ladder-tile-s109/close-*.jpg`.
 
 **Evidence.** `progress/render/evidence/season1-step-c-s109/review.md` has the design review before and after, with
 greyscale stills for "nothing by colour alone". Other results:
@@ -910,7 +949,7 @@ no haptics; the card backs and the reveal are part two).
 
 **Start here:** `render/season1/output/pack-wrappers.html` (move the pointer over the packs), then
 `output/pack-pick.html?design=crest` (drag, scroll or use the arrows; tap the middle pack). Or the stills in
-`progress/render/evidence/season1-pack-wrappers-s95/` (`wrapper-crest-large.png`, `-window-`, `-bleed-`,
+`progress/render/evidence/season1-pack-wrappers-s95/` (`wrapper-crest-large.jpg`, `-window-`, `-bleed-`,
 `wrappers-1440.jpg`, `pick-crest-row.jpg`, `pick-*-picked.jpg`, `pick-phone.jpg`). Write-up: `render/season1/PACKS.md`.
 
 **What it is:** the sealed Season 1 booster as an object, in three designs with placeholder art, and the opening's
@@ -4005,7 +4044,7 @@ A small follow-up to the feed check-ins below. Three loose ends, each named in t
 
 **Evidence:**
 - **Feed summary:** `progress/render/evidence/v2-s23-feed-summary.txt`. Only the Null vs Aegis seed 3 fizzle changed; every other line over the 14 replays is identical to session 22.
-- **Stills:** `v2-s23-redirect-fizzle-1280.png` (the fizzle line, Null vs Aegis seed 3, move 33) and `v2-s23-zoomed-labels-580.png` (a hit at 580 px, its number at the row's 0.737 scale).
+- **Stills:** `v2-s23-redirect-fizzle-1280.jpg` (the fizzle line, Null vs Aegis seed 3, move 33) and `v2-s23-zoomed-labels-580.jpg` (a hit at 580 px, its number at the row's 0.737 scale).
 - **Browser check** (`board-feed-check.mjs` / `.txt`): stepping every move with the arrow key, the board's cast tags per move equal the feed's count (casts plus kept triggers); at 580 px every label over a card carries the card's zoom; at 1280 px none is scaled.
 - **Tests:** render 327 (+5). The real-match cast test (48 matches, checked against the engine's own resolver) now checks that quiet triggers get no flourish, and that without the list they come back placed on the right card. It fails if the skip is removed.
 
@@ -4034,7 +4073,7 @@ A small follow-up to the match feed check-in below. You accepted that one with a
 **Evidence:**
 - **Summary over all 14 replays:** `progress/render/evidence/v2-s22-feed-summary.txt`, from `npm run feed-transcript -w @ai-tcg/render`. It lists each replay's quiet triggers by card and its end line. It also shows the fizzles from 3 real matches (none of the 14 replays has one).
 - **Two full feeds:** `v2-s22-feed-cortex-vs-aegis-sig-seed5.txt` and `v2-s22-feed-aegis-vs-cortex-seed1.txt`. Compare them with the session-21 versions.
-- **Stills:** `v2-s22-feed-quiet-1280.png` (turns 1-4 of the seed-5 replay; turn 3 now goes straight to turn 4) and `v2-s22-feed-end-1280.png` (the end line).
+- **Stills:** `v2-s22-feed-quiet-1280.jpg` (turns 1-4 of the seed-5 replay; turn 3 now goes straight to turn 4) and `v2-s22-feed-end-1280.jpg` (the end line).
 - **Checked against the engine:** a test wraps the engine's own ability resolver and snapshots the whole game state around every trigger in 32 real matches. Every trigger the feed drops left the state exactly as it was.
 - **Browser check** (`feed-check.txt`): 14 replays at 1280 and 390 px, all pass.
 - **Length:** over the 14 replays, 3,321 engine lines become 1,497 feed entries (45%; it was 47%).
@@ -4061,7 +4100,7 @@ A small check-in on how the log pane reads. Commentary (stage 7) is still the re
 
 **Evidence:**
 - **Two full feeds as plain text:** `progress/render/evidence/v2-s21-feed-sig-seed5.txt` (the signature replay) and `v2-s21-feed-aegis-cortex-seed1.txt` (two responses, at moves 9 and 88).
-- **Stills:** `v2-s21-page-1280.png`, `v2-s21-feed-1280.png` and `v2-s21-feed-390.png` (a Hotfix response to an attack), and `v2-s21-raw-1280.png` (the same move with the engine log on).
+- **Stills:** `v2-s21-page-1280.jpg`, `v2-s21-feed-1280.jpg` and `v2-s21-feed-390.jpg` (a Hotfix response to an attack), and `v2-s21-raw-1280.jpg` (the same move with the engine log on).
 - **Length:** over the 14 replays, 3,321 engine lines become 1,547 feed entries (47%).
 - **Measured in headless Chromium** (`feed-check.txt`): all 14 replays at 1280 and 390 px. All 28 runs passed: the feed matches the replay's entries move by move, no seat names or passes appear, the switch works both ways, no sideways scroll and no page errors.
 - **Tests:** 11 new (`render/test/feed.test.ts`); render at 314. Over seven real matches they check that nothing is lost: every play, cast, attack, damage, death, draw and trigger has its entry.
@@ -4099,7 +4138,7 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
 **Evidence:**
 - **Measured in headless Chromium:** `progress/render/evidence/board-fit-check.txt` covers all 14 replays at 11 widths from 360 to 1280 px, every 4th move. All 154 runs had the right number of lines, no sideways scroll, no overlap between the two sides, no card outside its row and no page errors.
 - **Ghost check (same file):** at 600, 390 and 1280 px the ghost sits exactly on the dead card (0.0 px off) and keeps its proportions.
-- **Stills:** `v2-s20-board-fit-390.png`, `-600.png` and `-768.png` (move 90 of the seed-5 signature replay), and `v2-s20-ghost-zoomed-600.png` (move 32, a death on a zoomed row).
+- **Stills:** `v2-s20-board-fit-390.jpg`, `-600.jpg` and `-768.jpg` (move 90 of the seed-5 signature replay), and `v2-s20-ghost-zoomed-600.jpg` (move 32, a death on a zoomed row).
 - **Tests:** 8 new (`render/test/boardFit.test.ts`), render at 303.
 
 **Strong:**
@@ -4140,7 +4179,7 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
   - move 44, then →: Last Courier leaves for the board;
   - move 102, then →: Cinder Uplink dies and goes home; it now costs 7;
   - move 116, then →: it's played again for 7; the zone then reads 9, +4, played ×2.
-- **Stills** in `progress/render/evidence/v2-s8-*.png`: the waiting zones, three frame strips from video (leave, return, replay), the replayed card, the narrow layout.
+- **Stills** in `progress/render/evidence/v2-s8-*.jpg`: the waiting zones, three frame strips from video (leave, return, replay), the replayed card, the narrow layout.
 - **Measured in headless Chromium:** the zone matches the data on all 130 frames; 0 page errors.
 - **Tests:** 18 new, render at 290. Every zone movement the page shows is checked against the engine's own events over five real matches (11 plays from the zone, 3 returns), and the cost shown is the cost the engine charges at the next play.
 
@@ -4181,7 +4220,7 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
   - **New** `render/output/cortex-vs-aegis-sig-seed5.html`, with a signature card on each side. Consensus Lantern arrives at move 44 and Tollgate Daemon at move 47. Both die and come back (deaths at moves 96 and 103, replays at 100 and 116). Quorum Arbiter's art ward is on the board from move 78, next to them.
   - **New** `render/output/cortex-vs-aegis-sig-seed2.html`: four Mythic wards at once (two art, two fallback).
 - **FX sheet part 5** (`render/output/fx-sheet.html`): 15 fallback wards spinning, three per faction. Each faction's row starts with what its set Mythic would get without art.
-- **Stills** in `progress/render/evidence/v2-s7-*.png`: the gallery, an arrival on top, a ward at rest behind, a shatter, a second arrival, and the four-ward board.
+- **Stills** in `progress/render/evidence/v2-s7-*.jpg`: the gallery, an arrival on top, a ward at rest behind, a shatter, a second arrival, and the four-ward board.
 - **Measured in headless Chromium:**
   - Every arrival went from on top to behind; both deaths shattered; 0 page errors.
   - Drawing a fallback sheet takes 3-9 ms, once, at page load.
@@ -4234,7 +4273,7 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
   - **New** `aegis-vs-cortex-seed1.html`: Rate Limiter at move 117. Latent Ward at move 135 guards four units, and all four guards crack at move 150, when Rate Limiter's second tick hits their Barriers.
   - **New** `aegis-vs-cortex-seed3.html`: Dormant Exploit at move 100, Retaliation Node at 110 (on a strike) and Lockdown Field at 130.
   - **New** `cortex-vs-swarm-seed6.html`: Dormant Exploit and Rate Limiter together at move 58, then Overload Capacitor at 59.
-- **Stills** in `progress/render/evidence/`, all `v2-s5-*.png`: Kernel Panic, Lockdown Field, Retaliation Node, Egg Sac, the double Cortex flare and Overload Capacitor firing; Latent Ward's guards flying in, resting behind and cracking; Aegis Warden's guard.
+- **Stills** in `progress/render/evidence/`, all `v2-s5-*.jpg`: Kernel Panic, Lockdown Field, Retaliation Node, Egg Sac, the double Cortex flare and Overload Capacitor firing; Latent Ward's guards flying in, resting behind and cracking; Aegis Warden's guard.
 - **Measured in headless Chromium:**
   - At every one of these moves the runtime's state matched the detector: the ward is over the card while it draws in and fires, and gone after the effect lands. Guards fly in, then rest behind (fully under the card).
   - All twelve replays played to the end at fast speed with 0 page errors. Each one's ward count matched its detected signature fires.
@@ -4280,10 +4319,10 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
 **Evidence:**
 - **Replays:** `render/output/null-vs-cortex-seed4.html` (Quorum Arbiter at move 58, Null Singularity at move 121), `cortex-vs-swarm-seed11.html` (Quorum Arbiter dies at move 99), `swarm-vs-null-seed8.html` (Hive Mother arrives at 45 and dies at 83), and any Prime Aegis replay (`aegis-vs-null-seed3.html`, move 78).
 - **Stills** in `progress/render/evidence/`:
-  - over the card on arrival: `v2-s6-hive-arrival-on-top.png`, `v2-s6-singularity-arrival-on-top.png`;
-  - behind at rest: `v2-s6-hive-at-rest-behind.png`, `v2-s6-quorum-singularity-at-rest.png`, `v2-s6-prime-aegis-at-rest.png`;
-  - the shatter: `v2-s6-quorum-death-shatter.png`, `v2-s6-hive-death-shatter.png`;
-  - the lab: `v2-s6-lab-cortex-arrival-on-top.png`, `v2-s6-lab-cortex-at-rest-behind.png`.
+  - over the card on arrival: `v2-s6-hive-arrival-on-top.jpg`, `v2-s6-singularity-arrival-on-top.jpg`;
+  - behind at rest: `v2-s6-hive-at-rest-behind.jpg`, `v2-s6-quorum-singularity-at-rest.jpg`, `v2-s6-prime-aegis-at-rest.jpg`;
+  - the shatter: `v2-s6-quorum-death-shatter.jpg`, `v2-s6-hive-death-shatter.jpg`;
+  - the lab: `v2-s6-lab-cortex-arrival-on-top.jpg`, `v2-s6-lab-cortex-at-rest-behind.jpg`.
 - **Measured in headless Chromium:**
   - each Mythic's ward was fully over its card for the first ~2.5 s and fully behind by ~3.2 s;
   - Quorum Arbiter's lit seats matched the enemy count and its printed attack;
@@ -4332,7 +4371,7 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
 **Evidence:**
 - Any replay in `render/output/`; `aegis-vs-null-seed3` has the widest range.
 - `render/output/fx-sheet.html`, part 4: the desk.
-- Stills: `progress/render/evidence/v2-s4-music-controls-aegis-vs-null-seed3.png` and `v2-s4-music-desk-fx-sheet.png`.
+- Stills: `progress/render/evidence/v2-s4-music-controls-aegis-vs-null-seed3.jpg` and `v2-s4-music-desk-fx-sheet.jpg`.
 - Headless Chromium, all six replays played through:
   - the music was never silent (kills included);
   - no clipping (peak 0.62);
@@ -4370,7 +4409,7 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
 
 **Evidence:**
 - Any replay in `render/output/`: the control is at the bottom right of the controls.
-- Stills: `progress/render/evidence/v2-s3b-number-at-impact-spectacle-aegis-vs-cortex-seed6.png` (−6! on the board), `v2-s3b-number-at-impact-normal-aegis-vs-null-seed3.png`.
+- Stills: `progress/render/evidence/v2-s3b-number-at-impact-spectacle-aegis-vs-cortex-seed6.jpg` (−6! on the board), `v2-s3b-number-at-impact-normal-aegis-vs-null-seed3.jpg`.
 - Headless Chromium, all six replays: 93 player health changes, all 93 numbers on the impact point, 0 errors.
 - Headless Chromium, sound: no audio before the first click; Play starts it; one click mutes; the mute survives a reload and Play stays silent; volume 30 survives a reload; a key press starts it too; blocked storage still mutes, with no errors.
 - 10 new tests; render is at 187.
@@ -4406,10 +4445,10 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
 - `render/output/fx-sheet.html`, part 3: the sound audition grid. Switch sound on, then click any cell or play a whole row or column. A tier picker sets the volume.
 - Any replay in `render/output/`: press "Sound: off" to switch it on, then play. `aegis-vs-null-seed3` has kills, a removal, a debuff and many face hits.
 - Stills in `progress/render/evidence/`:
-  - `v2-s3-face-hit-spectacle-aegis-vs-cortex-seed6.png`;
-  - `v2-s3-face-hit-normal-aegis-vs-null-seed3.png`;
-  - `v2-s3-neutral-white-gold-aegis-vs-null-seed3.png`;
-  - `v2-s3-sound-grid.png`.
+  - `v2-s3-face-hit-spectacle-aegis-vs-cortex-seed6.jpg`;
+  - `v2-s3-face-hit-normal-aegis-vs-null-seed3.jpg`;
+  - `v2-s3-neutral-white-gold-aegis-vs-null-seed3.jpg`;
+  - `v2-s3-sound-grid.jpg`.
 - Headless Chromium on all six replays:
   - 101 player hits, every one exactly at the centre of the defender's row, none on a card, the HP bar reacting each time;
   - with sound on, real signal out of the limiter, peaking at 0.62 (no clipping), with no voices dropped by the cap;
@@ -4453,10 +4492,10 @@ A small layout check-in, from the top of the render debt list. Nothing here chan
 - `render/output/fx-sheet.html` part 2: all 25 faction × category combinations, looping.
 - Any replay in `render/output/`; aegis-vs-null-seed3 has a spell kill, a debuff from a Command and a removal.
 - Stills in `progress/render/evidence/`:
-  - `v2-s2-sheet-spell.png`, `v2-s2-sheet-debuff.png`, `v2-s2-sheet-removal-kill.png`;
-  - `v2-s2-replay-spell-kill.png` (Aegis shells shatter a Null unit);
-  - `v2-s2-replay-debuff-from-stack.png` (Bit Rot flies from its stack entry);
-  - `v2-s2-replay-removal-shatter.png` (Breach Charge destroys a Directive);
+  - `v2-s2-sheet-spell.jpg`, `v2-s2-sheet-debuff.jpg`, `v2-s2-sheet-removal-kill.jpg`;
+  - `v2-s2-replay-spell-kill.jpg` (Aegis shells shatter a Null unit);
+  - `v2-s2-replay-debuff-from-stack.jpg` (Bit Rot flies from its stack entry);
+  - `v2-s2-replay-removal-shatter.jpg` (Breach Charge destroys a Directive);
   - `v2-s2-effect-survey.txt` (80 matches).
 - Headless Chromium on all six replays:
   - every effect and kill drawn, 0 errors;
@@ -4499,7 +4538,7 @@ Size scales with the existing magnitude tier. A face hit spreads wide and flat a
 
 **Evidence:**
 - `render/output/fx-sheet.html` (all five factions, looping) and any replay in `render/output/`.
-- Stills: `progress/render/evidence/v2-s1-fx-sheet.png`, `v2-s1-cortex-travel.png`, `v2-s1-aegis-kill-floor.png` (a dead unit's empty slot keeps the Aegis scorch and settled debris), `v2-s1-null-swarm-impact.png` (lethal face hit).
+- Stills: `progress/render/evidence/v2-s1-fx-sheet.jpg`, `v2-s1-cortex-travel.jpg`, `v2-s1-aegis-kill-floor.jpg` (a dead unit's empty slot keeps the Aegis scorch and settled debris), `v2-s1-null-swarm-impact.jpg` (lethal face hit).
 - Headless Chromium on all six replays: 0 errors and 58–61 fps under autoplay. The sheet holds 60 fps at ~1,260 particles.
 - 14 new tests; render is at 141.
 

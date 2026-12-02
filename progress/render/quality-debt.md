@@ -7,19 +7,30 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The music tool, part two (session 119)
+
+Session 119 built the LM-01 loop maker and the Music panel (`render/season1/src/loopMaker.ts`,
+`progress/render/evidence/season1-loop-maker-s119/`). What still falls short:
+- **Never played by a person.** Everything is driven by scripted clicks and keys in headless Chromium; the knob drag
+  feel, the key size on a real phone and the sound by ear are unjudged.
+- **The slots live in one browser** (localStorage behind the seam): another device, or cleared site data, loses them.
+  The server routes in MUSIC.md wait on the game lane.
+- **A tempo change while playing keeps the old echo time** (the loop player sets the dotted-eighth delay at Play only);
+  small, but audible on big jumps.
+- **The optional Music tile (S / M / L) is not built** (render 120).
+- **The Alerts panel was not re-checked** for the see-through glass the Music panel had (the backdrop blur doesn't take
+  in the top bar's panels); the Music panel now has a solid fill, Alerts may need the same.
+- **Minor (design review):** the slot thumbnails are 64 x 20 px dot pictures, faint at a glance; the screen's status
+  line leaves an empty band when there's nothing to say.
+
 ## The music tool, part one (session 118)
 
 Session 118 built the loop player and the listening page (`render/season1/src/loopPlayer.ts`, `src/musicListen.ts`,
 `progress/render/evidence/season1-music-listen-s118/`). What still falls short:
 - **No person has listened.** Every sound is measured (it sounds, doesn't clip, its loudness is written down), but the
   ear check is the owner's; the measures can't say the Clap sounds like a clap.
-- **`checkLoop` is TypeScript only.** The page plays loops checked at build time; the loop maker (render 119) edits
-  loops in the browser and must run the same check there (as the spec says) — it needs a page-side copy or a shared
-  source like the player's.
 - **The runtime's `voice()` is a copy of MUS's** (musicFx.ts keeps its own inside its closure). The arena equality is
   proved on the voice lists, not on the WebAudio graph; a change to one `voice()` won't reach the other.
-- **The listening page's look is a plain glass sheet**, not the LM-01 instrument; and its status line is the only thing
-  that changes while a sound plays (no playhead), which is fine for a listening page, not for the loop maker.
 - **Swing in headless Chromium is checked as data** (the off sixteenths' times), not heard.
 
 ## The hardening pass (session 117)

@@ -5700,7 +5700,7 @@ Evidence: `progress/render/evidence/season1-watch-page-s115/` (stills, `check.tx
 
 ---
 
-## 2026-12-02 — Owner: the music tool's loop maker looks like a glass hardware instrument
+## 2026-12-02 — Owner: the music tool's loop maker looks like a glass hardware instrument (HANDLED 2026-12-02, render session 119: built as written in `render/season1/src/loopMaker.ts`, in the Season 1 Home: the frosted-glass case, the backlit screen, the "LM-01 Loop Machine" badge, the grille, chunky square drum keys, knobs that work as sliders, hardware switches, one warm orange for Play, an on key, the playhead and a knob's pointer only; 11 px labels, contrast measured from the pixels in both themes, an on key lit, filled and marked with a dark bar; nothing moves but the playhead after Play; `progress/render/evidence/season1-loop-maker-s119/`)
 
 Evidence: the owner shared a picture of hardware-style synth and drum machine designs and pointed to Teenage Engineering's designs: "should we take inspiration from these … but still use our 'Liquid Glass' style?"; then "Yes, inspired by, please generate the spec and record it."
 1. **Decision: the loop maker's look is a glass hardware instrument,** inspired by hardware synths and drum machines and by Teenage Engineering's designs, in our Liquid Glass style. **Inspired by, never copied.** The look is written into `render/season1/MUSIC.md`, the section "The loop maker's look: a glass instrument": a frosted-glass case; a backlit screen holding the step grid and readouts; a small model name (working name "LM-01 Loop Machine"); a speaker-grille strip; chunky square keys for the drum rows; knobs that work as sliders; hardware-style switches; one warm orange accent for the instrument only.
@@ -5710,7 +5710,7 @@ Evidence: the owner shared a picture of hardware-style synth and drum machine de
 
 ---
 
-## 2026-12-02 — Owner: the LM-01 instrument mockup approved; the drum keys sit on the case, not on the screen
+## 2026-12-02 — Owner: the LM-01 instrument mockup approved; the drum keys sit on the case, not on the screen (HANDLED 2026-12-02, render session 119: the mockup's layout built (badge and knobs left, the screen across the top, the layer switches beside it, the six rows of keys on the case under it, Play / the slots / Play this loop on the site / Presets on the right, the grille along the bottom; stacked in that order on a phone, the keys half a bar at a time); stills in `progress/render/evidence/season1-loop-maker-s119/`)
 
 Evidence: the "LM-01 Loop Machine" mockup on the owner's design canvas (outside the repo), drawn from the entry above. The owner: "let's go with your suggestions."
 1. **Decision: the mockup's layout is the look for the build:** the model name and the Tempo and Groove knobs on the left; the backlit screen across the top (the slot and loop name, tempo, groove, chords, a 16-step position bar with the playhead, the layers that are on); the layer switches beside it; the six rows of drum keys under it; Play, the five slots, "Play this loop on the site" and Presets on the right; the grille strip along the bottom.

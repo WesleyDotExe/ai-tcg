@@ -348,6 +348,31 @@ point 9, 2026-12-02):**
   typecheck clean; music sheet 66 PASS.
 - **Waiting on the owner:** listening (the sounds are measured, not yet heard by a person); three small calls.
 
+**Render session 119 (the music tool build, part two: the LM-01 loop maker and the Music panel; owner 2026-12-02,
+the approved mockup, 2026-12-02):**
+- **The loop maker:** `render/season1/src/loopMaker.ts`, in the Season 1 Home (`output/home.html`; Open the loop maker
+  in the Music panel, or `?maker`): one glass instrument on the approved layout: the LM-01 badge and the Tempo and
+  Groove knobs (real sliders: drag, arrows, Page Up / Down, Home / End; a tap opens a plain slider on a phone) on the
+  left; the backlit screen across the top (slot and name, "edited", tempo, groove, the chords with the bar lit, the
+  16-step position bar, the layers that are on, a status line with Undo); the layer switches and selectors beside it
+  (Pad, Bells, Bass, Arpeggio, Chords, Voice); the six rows of drum keys on the case (one tab stop, arrows, Space;
+  half a bar on a phone); Play (the one orange button), Presets, the five slots and "Play this loop on the site" on
+  the right; the grille along the bottom. A modal dialog: focus on Play, Tab kept inside, Escape (a menu first).
+- **The slots:** Save here asks a name (checked, refused in plain words), saving over a full slot asks once
+  ("Replace ...?"), Clear at once with Undo (5 s), Rename, Play on the site; kept behind the `{ read, write }` store
+  seam (`window.S1_MUSIC_STORE`, else this browser's storage, one key an owner) until Season 1's server. Every slot
+  read from the store passes `checkName` and `checkLoop`, run in the page from the spec's own source
+  (`LOOP_CHECK_SOURCE` in `musicSpec.ts`, now the single source of the TS exports too); a bad one is dropped with its
+  reason on the screen.
+- **The Music panel (top bar):** what plays and from where, Play / Pause (the one music setting, Season 0's
+  `ai-tcg.music`, with the volume), "Plays on the site" (Lobby, Arena theme, Shuffle my loops, the five slots; an empty
+  slot falls back to Lobby and says so), Open the loop maker. Music that is on starts on the first press; Watch puts it
+  aside and brings it back; the maker's Play pauses it and it returns after.
+- **Checks:** `ci/loop-maker-check.mjs` (`progress/render/evidence/season1-loop-maker-s119/`, `check.txt`, stills both
+  themes, 1440 / 1280 / 1024 / phone, squint and greyscale, `review.md`); `test/loopMaker.test.ts` 21.
+- **Not built:** the optional Music tile (S / M / L, added with Edit board).
+- **Waiting on the owner:** four small calls at the render checkpoint; the 40 sounds' ear check (render 118).
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -395,17 +420,16 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (the owner's answer on render 116's three calls may be there, or not until
-after the trip).
+as step 0 says. Read owner-feedback.md (the owner's answers on render 119's three calls, and any sound marked by ear from render
+118's listening page, may be there, or not until after the trip).
 
-Next: **render 119, the loop maker on the LM-01 layout** (`render/season1/MUSIC.md`, "The loop maker's look"; the
-player is built: `render/season1/src/loopPlayer.ts`, `LOOPS.play(loop, { steps: 0 })` repeats, `onStep` drives the
-playhead), with the five slots behind the `{ read, write }` store seam and `checkLoop` run in the page (it is TS-only
-today), the top-bar panel's "Plays on the site" and the optional tile; then a final hardening and summary. Render 118
-(the loop player and the listening page, `output/music-listen.html`) is done. After that list, sessions only harden and polish
-(owner 2026-12-01 point 8). Render 117, the hardening pass, is done: `season1-hardening-s117/review.md` (three calls).
+Next: **render 120, the optional Music tile** (S / M / L, added with Edit board, not on the default board: MUSIC.md
+"The sizes"; drawn on `render/season1/output/music-sheet.html`; its state and actions are `window.S1_MUSIC`'s, so it
+reads `state()` and opens the maker with `open()`; L's grid of what is playing tries steps without saving), then the
+final hardening and summary pass. Render 119 (the loop maker on LM-01 and the Music panel) is done:
+`season1-loop-maker-s119/`. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
 
-Waiting for the final hardening and summary pass after 118-119 (owner 2026-12-02, call 4 on render 114): the card
+Waiting for the final hardening and summary pass after the music build (118-120) (owner 2026-12-02, call 4 on render 114): the card
 viewer on Cards & Store (each card's copies, salvage and crafting, Season 0's viewer as the model).
 
 Game lane, when it resumes: the owner API has no request to save the Card showcase's pins (`collection.pinned`, a

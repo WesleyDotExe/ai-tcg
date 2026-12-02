@@ -7891,3 +7891,38 @@ What didn't work first time:
 - the test counting Play buttons also counted the script's selector string.
 
 Blocked: nothing. Next: render 119, the loop maker on the LM-01 layout.
+
+
+## 2026-12-02 — Render session 119: the music tool build, part two (the LM-01 loop maker; the Music panel)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #228, was render 118 and main holds
+it). No open PR in either lane. owner-feedback.md: the newest entry (render 118's three calls, all as recommended)
+needs nothing built; the two 2026-12-02 LM-01 entries (the glass instrument; the approved mockup) are this session:
+built and marked HANDLED.
+
+Built (`render/season1/`):
+- `src/loopMaker.ts`: `MUSIC_STATE_SOURCE` (the slots and what plays, plain JS shared by the page and the tests),
+  `loopMakerHtml()` (the instrument's fixed parts), `LOOP_MAKER_CSS`, `LOOP_MAKER_JS` (`window.S1_MUSIC`: the site
+  music, the Music panel, the loop maker).
+- `src/musicSpec.ts`: `checkLoop`, `checkName`, `encodeLoop` now come from one plain-JS source, `LOOP_CHECK_SOURCE`,
+  which the page embeds verbatim (render 118's debt: the check was TS only).
+- `src/homePage.ts`: the Music button and panel drawn by the runtime; the loop maker on the page; `?maker`.
+- `test/loopMaker.test.ts` (21), `ci/loop-maker-check.mjs`; `ci/home-grid-check.mjs` asserts the built panel
+  (it asserted the old "waiting on the music spec" text).
+
+Ran it: see `progress/render/evidence/season1-loop-maker-s119/check.txt` and `review.md` (Part A); the render suite and
+typecheck; the Home's other browser checks re-run (results in the PR).
+
+What didn't work first time:
+- the screen stretched to the layer panel's height (one grid row): the layers now span two rows beside the screen;
+- Close sat on the Bells switch: the case starts under a top band;
+- 1024 px stacked the knobs in a 150 px column: 230 px, the knobs side by side;
+- the panel closed on a source pick: the panel redraws under the click, so the Home's close-on-click saw a detached
+  target; it now ignores those;
+- the panel's glass let the tiles show through (no blur in the top bar): a solid fill;
+- 800 weight on the badge, tempo and Play broke the Home's two-weights rule (the design test caught it): 700;
+- the check's own measures: row spacing read a pressed key's 2 px offset; the edge sampler assumed a dark outline
+  (dark theme's is light): rows measured by their boxes, the edge pixel that stands out most;
+- the disabled "Play this loop on the site" looked live (seen in Wren's still): outlined at half strength.
+
+Blocked: nothing. Next: render 120, the optional Music tile (S / M / L), then the final hardening and summary pass.

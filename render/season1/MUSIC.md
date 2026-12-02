@@ -11,6 +11,14 @@ save slots, S / M / L tiles"), scheduled by the owner's 2026-12-01 point 7 for a
 - The sheet's browser check: `ci/music-sheet-check.mjs` (66 PASS: fit, target sizes, non-text contrast from the
   pixels in both themes, keys, the phone, and that the sheet makes no sound).
 
+**Built (approved 2026-12-01):** render 118 the loop player (`src/loopPlayer.ts`) and the listening page
+(`output/music-listen.html`); render 119 the loop maker on the LM-01 layout and the top-bar Music panel, both in the
+Season 1 Home (`output/home.html`; `?maker` opens the loop maker on load): `src/loopMaker.ts` (the slots and what plays
+as one plain-JS source the page and the tests share; the instrument; the runtime), `checkLoop` run in the page from
+the same source as the spec's (`LOOP_CHECK_SOURCE`), the slots behind the `{ read, write }` store seam (this browser
+until Season 1's server); checked by `ci/loop-maker-check.mjs` (`progress/render/evidence/season1-loop-maker-s119/`).
+Not built yet: the optional Home tile (S / M / L).
+
 ## What it is, in one line
 
 Your own background music for the site: pick what plays, or make a loop on a small drum machine over the game's own
@@ -181,7 +189,7 @@ music setting already uses, and say so.
 7. **Not decided, not drawn:** sharing a loop with other owners, or an agent's "walk-on" loop in its matches. These
    go to `progress/season-1-ideas.md` unless the owner wants them.
 
-## Not built (by decision 24)
+## The design sheet (render 110)
 
-No sound, no player, no storage, no server route. The sheet's steps toggle and its phone half-bar switch works so the
-grid's feel and sizes can be judged; nothing else on it does anything.
+The sheet (`output/music-sheet.html`) stays the record of the approved design: it makes no sound and stores
+nothing. The built tool is above ("Built"); the server routes are still not built (the game lane is off).
