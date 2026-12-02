@@ -401,7 +401,18 @@ call 5, 2026-12-02):**
 - **Part A and the summary of everything built:** `progress/render/evidence/season1-hardening-s121/review.md`.
 - **Checks:** `ci/card-viewer-check.mjs` 54 PASS (`season1-hardening-s121/check.txt`); `test/cardViewer.test.ts` 10,
   `test/plainWords.test.ts` 2; render suite 1,477 of 1,477; typecheck clean; regressions in the render log.
-- **Waiting on the owner:** five small calls at the render checkpoint. **The owner's list is done.**
+- **Waiting on the owner:** five small calls at the render checkpoint (answered 2026-12-02: all kept). **The owner's list is done.**
+
+**Render session 122 (a hardening pass on the opening's already-approved items, 2026-12-02):**
+- **Open another / Get packs** (the owner's call 4 on render 98): the summary says how many packs still wait; Open
+  another goes straight into the next pack's row; with none left, Get packs lands on Cards & Store's Store section
+  (`?at=store`, focused). The count is the open's answer's `waitingAfter` (the site's `wallet.unopenedPacks.length`);
+  the stand-in counts down from the pick page's `?waiting=`, which Home's links now carry with the owner and theme.
+- **A way out** (render 116, finding 6): a Cards & Store link at the pick page's top left (the kicker beside it), and
+  Done goes there.
+- **Checks:** `ci/opening-exits-check.mjs` 22 PASS (`progress/render/evidence/season1-opening-exits-s122/`); reveal 37,
+  tear 75, pick row 70 PASS; render suite 1,478 of 1,478; typecheck clean.
+- **Waiting on the owner:** three small calls at the render checkpoint.
 
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
@@ -456,11 +467,13 @@ render 118's listening page, may be there, or not until after the trip).
 **Render 121 finished the owner's list** (the final hardening and summary pass: the card viewer, render 116's three
 decisions, the Alerts panel's glass; `season1-hardening-s121/review.md` holds the summary). From here, **sessions only
 harden and polish what exists** (owner 2026-12-01, point 8): no new features, tiles, pages or rules without the owner's
-word in owner-feedback.md. The next session (render 122) works down `progress/render/quality-debt.md` from the top,
-with the design review's Part A on what it touches. Candidates, most useful first:
-- the opening's three owner-approved items (2026-11-29, answers to render 98, and render 116 finding 6): a Season 1
-  Prototype takeover within the flash budget; "Open another" to the next waiting pack, else "Get packs" to the Store; a
-  way out of the pick page (a "Cards & Store" back link) and Done going there;
+word in owner-feedback.md. Render 122 built two of the opening's three owner-approved items (Open another / Get packs;
+the back link and Done). The next session (render 123) works down `progress/render/quality-debt.md` from the top, with
+the design review's Part A on what it touches. Candidates, most useful first:
+- the opening's last owner-approved item (2026-11-29, point 3 on render 98): a Season 1 Prototype takeover within the
+  flash budget (at most one counted flash a second, no red, 0 with Reduce flashing), drawing on Season 0's (black, a
+  gold field with rays, PROTOTYPE stamped, the serial counting up, the plate landing), added to the flash sampler's
+  runs; `ci/pack-reveal-check.mjs` and `ci/opening-exits-check.mjs` must stay green;
 - after a Craft / Salvage / Buy "send", draw the next state (the copies, counts and pack points) instead of only naming
   the request (render 121's debt);
 - the viewer's controls' non-text contrast sampled from the pixels; My agent M's line cut at 1440 px (render 116
@@ -475,7 +488,7 @@ live transport releases the stand-in's moves on a clock, which the feed's own re
 finding 13), and the card viewer asks per card (`GET /api/collection/cards/:cardId`) instead of carrying every
 answer in the page (render 121).
 
-Render 121's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+Render 122's three calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
 "waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but

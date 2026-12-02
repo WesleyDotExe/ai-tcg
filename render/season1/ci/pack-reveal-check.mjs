@@ -161,15 +161,16 @@ const RED_FN = `(s) => (String(s).match(/rgba?\\([^)]*\\)/g) || []).map((m) => {
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.__reveal.phase === 'done', null, { timeout: 5000 });
   await page.waitForTimeout(700); // the NEW stamps land after the fan
-  const sum = await page.evaluate(() => ({ fc: document.querySelectorAll('.fan .fc').length, news: document.querySelectorAll('.fan .new.in').length, chips: [...document.querySelectorAll('.fan .chip')].map((c) => c.textContent), pts: document.querySelector('.sumbar .pts').textContent, acts: [...document.querySelectorAll('.sumbar button')].map((b) => b.textContent), focus: document.activeElement.textContent, names: [...document.querySelectorAll('.fan .fc')].map((f) => f.getAttribute('aria-label')) }));
+  const sum = await page.evaluate(() => ({ fc: document.querySelectorAll('.fan .fc').length, news: document.querySelectorAll('.fan .new.in').length, chips: [...document.querySelectorAll('.fan .chip')].map((c) => c.textContent), pts: document.querySelector('.sumbar .pts').textContent, acts: [...document.querySelectorAll('.sumbar .acts a')].map((b) => b.textContent), focus: document.activeElement.textContent, names: [...document.querySelectorAll('.fan .fc')].map((f) => f.getAttribute('aria-label')) }));
   ok(sum.fc === 5 && sum.news === 2 && sum.chips.join() === 'GOLD' && /\+5 pack points/.test(sum.pts) && sum.acts.join() === 'Open another,Done' && sum.focus === 'Open another',
     `beat 8: the summary fans five cards (${sum.names.join('; ')}), NEW on the two new ones, the GOLD chip, "${sum.pts}", Open another (focused) and Done`);
   await page.waitForTimeout(500);
   await shot(page, 'summary-gold-desktop.jpg');
   const clip = await page.evaluate(() => [...document.querySelectorAll('.fan .new')].map((b) => { const r = b.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return top === b || b.contains(top); }));
   ok(clip.every(Boolean), `beat 8: every NEW badge shows on top, none under the next card (${clip.join(', ')})`);
-  await page.click('.sumbar button:nth-child(2)');
-  ok(/Done/.test(await page.evaluate(() => document.getElementById('note').textContent)), 'beat 8: Done answers (on the site it goes back to Cards)');
+  // render 122: Done is a link back to Cards & Store (render 116, finding 6; ci/opening-exits-check.mjs walks it)
+  await Promise.all([page.waitForURL(/home\.html#\/cards$/), page.click('.sumbar .acts a[data-act="done"]')]);
+  ok(/home\.html#\/cards$/.test(page.url()), `beat 8: Done goes back to Cards & Store (${page.url().split('/').pop()})`);
   ok(!errors.length, `Gold: no page error${errors.length ? `: ${errors.join(' | ')}` : ''}`);
   await g.ctx.close();
 }

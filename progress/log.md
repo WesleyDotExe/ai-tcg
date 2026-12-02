@@ -5897,3 +5897,11 @@ real store's `cardHoldings` on every card. Made render 116's three decisions (Pl
 built on Season 1 (`progress/render/evidence/season1-hardening-s121/review.md`). Ran it: the new browser check
 (54 PASS), 12 new unit tests, the render suite 1,477 of 1,477, typecheck, and the Season 1 regressions (in the render
 log). The owner's render list is done; sessions now only harden and polish. Season 0 untouched; nothing blocked.
+
+**2026-12-02 — Render session 122 (a hardening pass; the opening's ways out and on).** Render lane by the owner's
+2026-11-22 point 7 (the last merged PR, #231, was render 121; main holds it; no open PR). Built two already-approved
+items on the Season 1 pack opening: the summary says how many packs still wait, Open another goes into the next pack's
+row and, with none left, Get packs goes to the Store (the owner's call 4 on render 98); a Cards & Store link at the
+pick page's top left and Done going there (render 116, finding 6). Ran it: a new browser check walking Nova's eleven
+packs from Home to the Store (22 PASS), the opening's regressions (reveal 37, tear 75, pick row 70 PASS), the render
+suite 1,478 of 1,478, typecheck. Season 0 untouched; nothing blocked.

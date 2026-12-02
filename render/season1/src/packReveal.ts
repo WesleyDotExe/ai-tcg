@@ -121,6 +121,9 @@ export interface AnswerCard {
 export interface OpenAnswer {
   setCode: string;
   packPoints: number;
+  /** Packs still waiting after this one (render 122): the site's open answers the wallet, and this is its
+   * `wallet.unopenedPacks.length`. The summary's Open another goes to the next one's row; at 0 it reads Get packs. */
+  waitingAfter?: number;
   cards: AnswerCard[];
 }
 

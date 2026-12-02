@@ -22,6 +22,14 @@ a { color: #a9bbff; }
 :root { --ctl-edge: rgba(190,205,255,.62); }
 button { font: 700 13px system-ui, sans-serif; color: var(--ink); background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 button:focus-visible, .slot:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
+/* render 122 (render 116's finding 6): the way out, at the page's top left, a link drawn as a quiet button; the
+   kicker shares its row, so a phone's centre pack stays wholly on the first screen (the pick row's check) */
+.toprow { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 4px; }
+.backbar { margin: 0; }
+@media (max-width: 600px) { main { padding-top: 8px; } }
+a.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 700 14px system-ui, sans-serif; color: var(--ink); text-decoration: none; background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 0 16px 0 12px; }
+a.back:hover { background: rgba(255,255,255,.14); }
+a.back:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
 
 .pw { position: relative; width: var(--pw); aspect-ratio: 100 / 160; flex: none; perspective: calc(var(--pw) * 5); container-type: inline-size; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #f2f5ff; }
 .pw .glow { position: absolute; inset: 8% -6%; border-radius: 40%; background: radial-gradient(closest-side, color-mix(in srgb, var(--fc) 55%, transparent), transparent); filter: blur(calc(var(--pw) * .08)); opacity: .5; transform: translateX(calc((var(--lx) - 50%) * -.08)); }

@@ -58,7 +58,7 @@ export interface OwnerPayload {
   name: string;
   login: string;
   tiles: Record<string, Record<Size, string>>;
-  shell: { credits: number; packPoints: number; unread: number; initial: string };
+  shell: { credits: number; packPoints: number; unread: number; initial: string; waiting: number };
   /** Anything else a mockup's own script needs (C: what needs you). */
   extra?: unknown;
 }
@@ -70,7 +70,7 @@ export function ownersPayload(data: HomeData, tileFn: (id: string, size: Size, d
   for (const [login, d] of Object.entries(data.owners)) {
     const tiles: Record<string, Record<Size, string>> = {};
     for (const t of TILES) tiles[t.id] = { S: tileFn(t.id, "S", d), M: tileFn(t.id, "M", d), L: tileFn(t.id, "L", d) };
-    out[login] = { name: d.me.name, login: d.me.username, tiles, shell: { credits: d.wallet.credits, packPoints: d.wallet.packPoints, unread: d.notifications.unread, initial: d.me.name.charAt(0).toUpperCase() }, extra: extra?.(d) };
+    out[login] = { name: d.me.name, login: d.me.username, tiles, shell: { credits: d.wallet.credits, packPoints: d.wallet.packPoints, unread: d.notifications.unread, initial: d.me.name.charAt(0).toUpperCase(), waiting: d.wallet.unopenedPacks.length }, extra: extra?.(d) };
   }
   return out;
 }
