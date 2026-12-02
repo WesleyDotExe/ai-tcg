@@ -5730,3 +5730,13 @@ Render 117:
 5. **Keep: Results stacks the pair below 1360 px.**
 6. **Keep: Watch's live transport** (released moves only, Go live, no local speed).
 Items 1–3 go in the final hardening and summary pass after renders 118–119 (with the card viewer), or any earlier session that touches those tiles or pages.
+
+---
+
+## 2026-12-02 — Owner: render session 118's three calls (the loop player and the listening page): all as recommended
+
+Evidence: `progress/render/evidence/season1-music-listen-s118/` (`check.txt`, `loudness.txt`, stills) and `render/season1/output/music-listen.html`; the calls in `progress/render/checkpoints.md` (render session 118).
+1. **Keep: a loop's brightness follows its layers** with the arena's own thresholds (no new knob).
+2. **Keep: Clap raised to sit with the Snare** (1.9 dB under it).
+3. **Keep: the listening page stays the place to audition sounds**, not on the menu.
+**Not yet done:** the owner's ear check of the 40 sounds (the page was sent to the owner; no sound has been reported as off so far). A sound the owner marks later is fixed in the next music or hardening session.
