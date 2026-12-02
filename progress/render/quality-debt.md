@@ -7,6 +7,21 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The music tool, part one (session 118)
+
+Session 118 built the loop player and the listening page (`render/season1/src/loopPlayer.ts`, `src/musicListen.ts`,
+`progress/render/evidence/season1-music-listen-s118/`). What still falls short:
+- **No person has listened.** Every sound is measured (it sounds, doesn't clip, its loudness is written down), but the
+  ear check is the owner's; the measures can't say the Clap sounds like a clap.
+- **`checkLoop` is TypeScript only.** The page plays loops checked at build time; the loop maker (render 119) edits
+  loops in the browser and must run the same check there (as the spec says) — it needs a page-side copy or a shared
+  source like the player's.
+- **The runtime's `voice()` is a copy of MUS's** (musicFx.ts keeps its own inside its closure). The arena equality is
+  proved on the voice lists, not on the WebAudio graph; a change to one `voice()` won't reach the other.
+- **The listening page's look is a plain glass sheet**, not the LM-01 instrument; and its status line is the only thing
+  that changes while a sound plays (no playhead), which is fine for a listening page, not for the loop maker.
+- **Swing in headless Chromium is checked as data** (the off sixteenths' times), not heard.
+
 ## The hardening pass (session 117)
 
 Session 117 ran Part A on the Home, the opening, Results, Agent and Watch (`progress/render/evidence/season1-hardening-s117/review.md`)

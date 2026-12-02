@@ -7865,3 +7865,29 @@ What didn't work first time:
 - the tile-sheet check rewrites render 101's stills when run without a folder: restored.
 
 Blocked: nothing. Next: render 118, the music tool build, part one (the listening page).
+
+
+## 2026-12-02 — Render session 118: the music tool build, part one (the loop player; the listening page)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds: every scheduled session is render until the owner says
+otherwise; the last merged PR, #227, was render 117 and main holds it). No open PR in either lane. owner-feedback.md:
+the newest entry (render 116 and 117's six calls, all as recommended) queues 1–3 for the final hardening pass; the
+2026-12-01 approval's point 9 (a listening page first) is this session: built and marked HANDLED.
+
+Built (`render/season1/`):
+- `src/loopPlayer.ts`: `LOOP_PURE_SOURCE` (`loopStep`, `loopDrum`, `loopLift`, `loopTail`) and `LOOP_RUNTIME_SOURCE`
+  (`LOOPS`: play a length or repeat, stop, volume, `render` offline), on SND's context and limiter.
+- `src/musicListen.ts`, `mockup/buildMusicListen.ts` -> `output/music-listen.html`: 40 sounds, 8 groups.
+- `test/loopPlayer.test.ts` (21), `ci/music-listen-check.mjs`.
+
+Ran it: listening check 38 PASS (`progress/render/evidence/season1-music-listen-s118/`, with `loudness.txt`); render
+suite 1,430 of 1,430; typecheck clean; music sheet 66 PASS.
+
+What didn't work first time:
+- the new Clap measured 7.6 dB under the Snare: its bursts 0.13 -> 0.3, its tail 0.09 -> 0.2 (now 1.9 dB under);
+- the volume slider was 18 px tall (under the 24 px target): 24 px;
+- the contrast measure read `color(srgb 0.6 0.9 0.7)` (a `color-mix` colour) as 0-255 numbers, so dark's "New" read
+  1.5:1 and light's passed by luck: it scales those; both themes now pass on real numbers (4.99 and 5.51:1);
+- the test counting Play buttons also counted the script's selector string.
+
+Blocked: nothing. Next: render 119, the loop maker on the LM-01 layout.

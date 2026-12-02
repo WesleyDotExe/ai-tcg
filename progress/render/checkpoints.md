@@ -7,6 +7,43 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 118: the music tool build, part one (the loop player; the listening page) — AWAITING FEEDBACK (listen; three small calls)
+
+**What it delivered.** The owner's 2026-12-01 point 9: every sound of the approved music tool, playable for checking by
+ear, on `render/season1/output/music-listen.html` (open it in a browser; nothing plays until a Play press):
+- **40 sounds in 8 groups:** the six drum rows alone (Kick, Snare, Hat, Shaker are the arena's; Clap and Perc are new),
+  Perc in each of the five faction voices, the four chord loops (pad and pulsing bass, four bars), the layers (pad,
+  bass pulse, bass drive, bells), the arpeggio in five voices at 8ths and 16ths, the three grooves, the slowest and
+  fastest tempos, and the six presets (Blank is silent). One at a time; Repeat keeps one going; Stop.
+- **The player under it is the loop maker's own** (`render/season1/src/loopPlayer.ts`), so render 119 adds the
+  instrument around it and nothing here is a demo sound. The arena presets are proved voice for voice equal to the
+  match music (`musStep`) on all 64 sixteenths at every level where a layer changes, in every faction voice, with and
+  without the bells.
+
+**Evidence.** `season1-music-listen-s118/`: `check.txt` 38 PASS (no AudioContext before a press; every sound rendered
+offline through the page's own player and limiter: all make sound, none clips (loudest −9.0 dBFS); press / stop / end by
+itself / Repeat / replace / keys; 24 px targets; text contrast 4.99:1 light, 5.51:1 dark; a phone without sideways
+scroll); `loudness.txt` (every sound's peak and RMS); stills `listen-light.jpg`, `listen-dark.jpg`, `listen-phone.jpg`,
+`playing.jpg`. `test/loopPlayer.test.ts` 21 tests; render suite 1,430 of 1,430; typecheck clean.
+
+**Where it's strong:** the arena equality is exact, not "sounds about the same"; the measures caught a real balance
+miss (the new Clap sat 7.6 dB under the Snare; raised, now 1.9 dB under).
+**Where it's thin:** nobody has listened yet: loudness is measured, taste is not. The page is a plain glass sheet, not
+the LM-01 instrument (that is render 119).
+
+**Calls (each with a recommendation; none blocks):**
+1. **A loop's brightness follows its layers** (the pad's and bass's filters open as the arena's do when it gets busy:
+   a loop with the peak's layers is as bright as the peak), since the spec has no brightness knob. Recommended: keep;
+   no new control.
+2. **Clap raised 7 dB to sit with the Snare** (measured, sounding RMS −40.6 vs −38.6 dBFS). Recommended: keep, unless
+   it sounds too loud by ear.
+3. **Keep the listening page** after the build as the place to audition every sound (not linked from the site's menu).
+   Recommended: yes; new sounds land there first.
+
+**Next:** render 119, the loop maker on the LM-01 layout.
+
+---
+
 ## 2026-12-02 — Render session 117: the hardening pass — AWAITING FEEDBACK (three small calls)
 
 **What it delivered.** The design review's Part A (`progress/render/design-review.md`) on the Home, the pack opening,
