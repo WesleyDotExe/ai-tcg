@@ -21,6 +21,7 @@ import { FACE_SCRIPT, SEALED_PACK_CSS, faceSymbols } from "../../src/site/siteFa
 import { ratingChart, ratingChartHtml, type Floor } from "./ratingChart.js";
 import { FACTS, TILES, type Fact, type Size, type TileSpec } from "./homeSpec.js";
 import { pager } from "./pager.js";
+import { mtChoices, mtMaker, mtNow, seedView } from "./musicTile.js";
 
 /* ------------------------------------------------------------------ data */
 
@@ -635,10 +636,11 @@ export const RENDER: Record<Fact, Render> = {
     return fx("alertKinds", d.notifications.notifications.length ? `<div class="kv">${chips}</div>${what}` : what, "blk");
   },
 
-  /* Music: waiting on the owner's spec (plan item 24). */
-  nowPlaying: () => fx("nowPlaying", `<span class="sub">Waiting on the music spec (plan step 6): nothing is built until you approve it.</span>`),
-  musicSlots: () => fx("musicSlots", `${lab("Save slots")}<span class="sub">5 slots, per the spec once approved.</span>`, "kv"),
-  musicMaker: () => fx("musicMaker", `${lab("Make your own")}<span class="sub">The drum machine and loop creator, per the spec once approved.</span>`, "kv"),
+  /* Music (render 120): the optional tile's facts, drawn by the same source the page's music runtime redraws them with
+     (musicTile.ts), from the owner's stored music before anything plays. */
+  nowPlaying: (d) => mtNow(seedView(d.me.username)),
+  musicSlots: (d) => mtChoices(seedView(d.me.username)),
+  musicMaker: (d) => mtMaker(seedView(d.me.username)),
 };
 
 /** A match result as the tile says it (render session 94). Every result
@@ -879,7 +881,8 @@ export function nextAction(t: TileSpec, size: Size, d: OwnerData): Action {
     case "notif":
       return d.notifications.unread ? { label: size === "S" ? "Open the latest" : "Mark all read", to: size === "S" ? "alerts" : "home", primary: false } : { label: "Settings", to: "settings", primary: false };
     case "music":
-      return { label: "Waiting on owner", to: "home", primary: false, disabled: true };
+      // Render 120: its one action is secondary at every size (the board's filled button follows the loop).
+      return { label: size === "S" ? "Play / Pause" : size === "M" ? "Pick what plays" : "Open the loop maker", to: "home", primary: false };
   }
   return { label: t.next[size], to: "home", primary: false };
 }

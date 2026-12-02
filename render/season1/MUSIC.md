@@ -17,7 +17,12 @@ Season 1 Home (`output/home.html`; `?maker` opens the loop maker on load): `src/
 as one plain-JS source the page and the tests share; the instrument; the runtime), `checkLoop` run in the page from
 the same source as the spec's (`LOOP_CHECK_SOURCE`), the slots behind the `{ read, write }` store seam (this browser
 until Season 1's server); checked by `ci/loop-maker-check.mjs` (`progress/render/evidence/season1-loop-maker-s119/`).
-Not built yet: the optional Home tile (S / M / L).
+Render 120 built the optional Home tile (S / M / L) in the same Home: `src/musicTile.ts` (its insides one plain-JS
+source, `MUSIC_TILE_SOURCE`, drawn by the music runtime from its own state), added and removed with Edit board, checked
+by `ci/music-tile-check.mjs` (`progress/render/evidence/season1-music-tile-s120/`). Its L tries steps, tempo and groove
+on what plays (`S.cur`, the page's own copy of the site loop) without saving; "Keep it in the loop maker" carries the
+tries into the maker, unsaved. The same session frosted the LM-01 case more (owner 2026-12-02, render 119 call 5): the
+case 34% glass over its tint (was 70%) in light, 30% (was 64%) in dark, the blur 64 px (was 34).
 
 ## What it is, in one line
 

@@ -373,6 +373,20 @@ the approved mockup, 2026-12-02):**
 - **Not built:** the optional Music tile (S / M / L, added with Edit board).
 - **Waiting on the owner:** four small calls at the render checkpoint; the 40 sounds' ear check (render 118).
 
+**Render session 120 (the optional Music tile; the LM-01 case frosted more; owner 2026-12-01 call 1 and 2026-12-02
+call 5, 2026-12-02):**
+- **The tile:** `render/season1/src/musicTile.ts`, on the Season 1 Home through Edit board ("Add a tile", "+ Music";
+  Remove on its edit bar; added at M at the end of the lane with the least on it). S what plays and Play / Pause; M
+  the choices (Lobby and the saved slots); L the drum grid of what plays, the tempo nudge, the groove (tried, not saved:
+  what plays changes at once, never a slot; Undo tries) and Open / "Keep it in the loop maker". Its insides are one
+  plain-JS source (`MUSIC_TILE_SOURCE`) the music runtime redraws (`window.S1_MUSIC.drawTiles`); the site plays the
+  page's own copy of its loop (`S.cur` in `loopMaker.ts`).
+- **The case:** 0.82 / 0.84 opaque, a 64 px blur; the loop maker's contrast re-measured (114 PASS).
+- **Checks:** `ci/music-tile-check.mjs` 99 PASS (`progress/render/evidence/season1-music-tile-s120/`, `fit.txt`,
+  `review.md`); `test/musicTile.test.ts` 15; render suite 1,466 of 1,466; typecheck clean; Home grid 182, CSS leak 24,
+  new-player walk 27 PASS.
+- **Waiting on the owner:** five small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -420,19 +434,22 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (the owner's answers on render 119's three calls, and any sound marked by ear from render
-118's listening page, may be there, or not until after the trip).
+as step 0 says. Read owner-feedback.md (the owner's answers on render 120's five calls, and any sound marked by ear from
+render 118's listening page, may be there, or not until after the trip).
 
-Next: **render 120, the optional Music tile** (S / M / L, added with Edit board, not on the default board: MUSIC.md
-"The sizes"; drawn on `render/season1/output/music-sheet.html`; its state and actions are `window.S1_MUSIC`'s, so it
-reads `state()` and opens the maker with `open()`; L's grid of what is playing tries steps without saving), then the
-final hardening and summary pass. Render 119 (the loop maker on LM-01 and the Music panel) is done:
-`season1-loop-maker-s119/`. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
+Next: **render 121, the final hardening and summary pass** (the music build, 118–120, is done: renders 118–120's
+evidence `season1-music-listen-s118/`, `season1-loop-maker-s119/`, `season1-music-tile-s120/`). In it: the design
+review's Part A on everything since render 117 (the loop maker, the Music panel and tile); the card viewer on Cards &
+Store (owner 2026-12-02, call 4 on render 114: each card's copies, salvage and crafting, Season 0's viewer as the
+model); render 116's three decisions (plain words for "Placement" and pack points; the empty Match history's "Open
+Agent"; a Claim button on Cards & Store's Packs); the Alerts panel's glass (render 119's debt); then the summary of
+everything built on Season 1. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
 
 Waiting for the final hardening and summary pass after the music build (118-120) (owner 2026-12-02, call 4 on render 114): the card
 viewer on Cards & Store (each card's copies, salvage and crafting, Season 0's viewer as the model).
 
-Game lane, when it resumes: the owner API has no request to save the Card showcase's pins (`collection.pinned`, a
+Game lane, when it resumes: the owner API has no request to save the Home's board (its tiles, sizes and order, and so
+whether the optional Music tile is on it; render 120), nor the music slots and source (MUSIC.md, "Server"); nor the Card showcase's pins (`collection.pinned`, a
 Season 1 field the page and the showcase read); Connect another agent has none either (render 111); Watch plays a
 captured replay until Season 1's live feed and replays are served to it (render 115; since render 117 the arena's
 live transport releases the stand-in's moves on a clock, which the feed's own releases replace). When Season 1 streams to the site, Watch's scoreboard trims to the match title, speed and Full screen

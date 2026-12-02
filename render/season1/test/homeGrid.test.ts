@@ -144,6 +144,11 @@ describe("the Season 1 Home page (B on the grid)", () => {
       // A fact the tile has no answer for yet is named as absent, never silently missing (render 103).
       expect([...factsIn(h), ...absentIn(h)].sort(), `${t.id} ${s}`).toEqual([...t.sizes[s]].sort());
       expect(h).toContain('class="qb"');
+      if (t.id === "music") {
+        // The optional Music tile (render 120): no footer; its buttons are secondary (no filled one at any size).
+        expect(h, `${t.id} ${s}`).not.toMatch(/class="btn[^"]*\bpri\b/);
+        continue;
+      }
       if (FROM_SHEET.has(t.id)) {
         // The tiles built from the sheet keep the sheet's buttons in their own foot: at most one next action (Ladder
         // S and M have none, as the sheet drew them: the arrow opens Results), never counting the arena's pause.

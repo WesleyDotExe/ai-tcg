@@ -5743,7 +5743,7 @@ Evidence: `progress/render/evidence/season1-music-listen-s118/` (`check.txt`, `l
 
 ---
 
-## 2026-12-02 — Owner: render session 119's four calls (the LM-01 loop maker and the Music panel): all kept; frost the case more
+## 2026-12-02 — Owner: render session 119's four calls (the LM-01 loop maker and the Music panel): all kept; frost the case more (READ 2026-12-02, render session 120: 1-4 kept as built, nothing to change. 5 HANDLED 2026-12-02, render session 120: the case's glass 34% over its tint in light (was 70%), 30% in dark (was 64%), the blur 64 px (was 34), so it reads 0.82 / 0.84 opaque; measured over the Home at 1440 px, the spread of a band of bare case fell from 0.0199 to 0.0079 (light) and 0.0019 to 0.0004 (dark) against main's page; the contrast checks re-run on it: an off key's outline 4.10:1 light (was 3.67), 7.11:1 dark (was 6.97), on against off 3.52 / 4.74:1, Play 4.94 / 7.84:1, the screen 6.98 / 6.61:1, `ci/loop-maker-check.mjs` 114 PASS; `src/loopMaker.ts`, `progress/render/evidence/season1-music-tile-s120/` (`check.txt`, `maker-case-*.jpg`, `loop-maker/`))
 
 Evidence: `progress/render/evidence/season1-loop-maker-s119/` (`check.txt`, `review.md`, stills); the calls in `progress/render/checkpoints.md` (render session 119).
 1. **Keep: in the light theme the orange is the deeper #d9600a,** so an on key holds 3:1 against an off key.

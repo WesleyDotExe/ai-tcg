@@ -83,10 +83,10 @@ export const FACTS = {
   unread: "unread alerts",
   alerts: "the alerts themselves, newest first",
   alertKinds: "alerts by kind",
-  // Music (waiting on the owner's spec approval).
-  nowPlaying: "the track playing",
-  musicSlots: "the 5 save slots",
-  musicMaker: "the drum machine / loop creator",
+  // Music (render 120: the optional tile; MUSIC.md "The sizes").
+  nowPlaying: "what plays on the site (a loop's name and where it comes from), with Play / Pause",
+  musicSlots: "what plays on the site, as one choice: Lobby and the saved slots",
+  musicMaker: "the drum grid of what plays, the tempo nudge and the groove (tried, not saved), and Open the loop maker",
 } as const;
 export type Fact = keyof typeof FACTS;
 
@@ -110,6 +110,8 @@ export interface TileSpec {
   /** Where it lives (owner 2026-11-29, layout C): on the board, or in the
    * top bar (Alerts and Music, as buttons beside the credit balance). */
   place: "board" | "top bar";
+  /** A top-bar tile the owner can also add to the board with Edit board (not on the default board). */
+  optional?: boolean;
   /** Decided by the owner's notes, or waiting on the owner (never guessed). */
   status: "decided" | "waiting on owner";
   /** Why, in one line, when it is not obvious. */
@@ -339,15 +341,16 @@ export const TILES: TileSpec[] = [
       L: ["nowPlaying", "musicSlots", "musicMaker"],
     },
     newPlayer: {
-      S: "Waiting on the music spec (phase 1 step 6).",
-      M: "Waiting on the music spec (phase 1 step 6).",
-      L: "Waiting on the music spec (phase 1 step 6).",
+      S: "Lobby (the site's own music), ready, with Play.",
+      M: "As S, then Lobby as the one choice and a line: make a loop in the loop maker and it can play here.",
+      L: "As M, then Lobby's drums to try, the tempo and the groove, and Open the loop maker.",
     },
-    next: { S: "Play / pause", M: "Pick a slot", L: "Make a loop" },
+    next: { S: "Play / pause", M: "Pick what plays", L: "Try a change, or open the loop maker" },
     opens: "music",
     place: "top bar",
-    status: "waiting on owner",
-    note: "Owner point 14 and plan item 24: spec first, built only after the owner approves it. The S / M / L split here is a placeholder for that spec.",
+    optional: true,
+    status: "decided",
+    note: "Owner 2026-12-01 (the music spec approved, call 1): Music is a top-bar button on every page; the tile is optional, not on the default board, added (and removed) with Edit board. Built in render 120 (musicTile.ts): S what plays and Play / Pause; M the choices (Lobby and the saved slots); L the drum grid of what plays, the tempo nudge and the groove, tried and not saved, and Open the loop maker.",
   },
 ];
 

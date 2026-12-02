@@ -7,6 +7,48 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 120: the optional Music tile; the LM-01 case frosted more — AWAITING FEEDBACK (five small calls)
+
+**What it delivered.** The last piece of the approved music spec (MUSIC.md, "The sizes"), built into the Season 1 Home
+(`render/season1/output/home.html`: Edit board, then "+ Music"):
+- **The tile is optional:** not on the default board. Edit board shows an "Add a tile" row; "+ Music" puts it on the
+  board at M; its edit bar has Remove (the default tiles' don't). S / M / L as any tile.
+- **S:** what plays on the site (its name, where it comes from, playing / ready / off) and Play / Pause.
+- **M:** S, then "Plays on the site" at the tile's foot: Lobby and the saved slots as one choice (the Arena theme or
+  Shuffle too when it is the source). A new owner: "No loops yet: make one in the loop maker."
+- **L:** M, then the drum grid of what plays (20 px keys, 24 px apart; the whole bar at 1440 and 1024 px, half a bar
+  with Steps 1–8 / 9–16 beside it at 1280), the tempo nudge, the groove, and Open the loop maker. **Tried, not
+  saved:** a key, the tempo or the groove changes what plays at once (no restart) and never a slot; "Undo tries" puts
+  it back; "Keep it in the loop maker" opens the maker on the tries, unsaved.
+- **The LM-01 case frosted more** (render 119, call 5): 0.82 / 0.84 opaque (was about 0.62 / 0.65), a 64 px blur (was
+  34); the Home's tiles no longer show through; the contrast checks re-run on it and all pass.
+
+**Evidence.** `season1-music-tile-s120/`: `check.txt` (99 PASS: Add / Remove, fit at 1440 / 1280 / 1024 for Nova and
+Wren in both themes (`fit.txt`), what it does, the phone, contrast from the pixels, the case against main's page),
+stills `tile-{S,M,L}-{nova,wren}-{light,dark}-1440.jpg`, `tile-L-nova-tried-playing.jpg`,
+`tile-L-{nova,wren}-light-1280-half.jpg` (1280's half bar), `tile-phone-S.jpg`,
+`edit-add-tray-1440.jpg`, `edit-music-added-1440.jpg`, `board-music-L-{light,dark}-1440.jpg` with squint and grey,
+`maker-case-{light,dark}-1440.jpg` and main's `-main.jpg` beside them; `review.md`; `loop-maker/` (114 PASS) and
+`home-grid/` (182 PASS) re-run. `test/musicTile.test.ts` 15 tests.
+
+**Where it's strong:** one drawing of the tile's insides, run by the page and the tests; the tries can't reach a slot;
+every size measured inside its box at three widths, both owners, both themes.
+**Where it's thin:** no one has tried it by hand or ear; the board (and so the added tile) isn't remembered across a
+reload in this prototype, as for every Edit board change; a full set of five slots shortens the choices' names to a
+few letters at 1280 px.
+
+**Calls (each with a recommendation; none blocks):**
+1. **Added at M, at the end of the column with the least on it** (Nova's: under the Card showcase). Recommended: keep
+   (the owner moves it with Edit board like any tile).
+2. **Only an optional tile can leave Home** (Remove on Music's edit bar only); the eight default tiles move and resize
+   but stay. Recommended: keep (the board follows the player's loop).
+3. **L's tries stay while paused and go when what plays changes** (a new choice, the next shuffled loop, a slot saved
+   over). Recommended: keep.
+4. **M and L's choices keep to one row:** Lobby and the saved slots only, the names shortened when there are many
+   (each in full in its title and accessible name; the Music panel lists everything). Recommended: keep.
+5. **The picked choice's blue is deepened** on the tile and in the Music panel (74% of the site blue toward black), so
+   its white text holds 4.5:1 (the plain blue was 4.4:1 in light, 3.2:1 in dark). Recommended: keep.
+
 ## 2026-12-02 — Render session 119: the music tool build, part two (the LM-01 loop maker; the Music panel) — AWAITING FEEDBACK (four small calls)
 
 **What it delivered.** The owner's 2026-12-02 look ("a glass hardware instrument") on the approved LM-01 mockup, built
