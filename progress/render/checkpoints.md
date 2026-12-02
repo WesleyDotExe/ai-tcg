@@ -7,6 +7,39 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 117: the hardening pass — AWAITING FEEDBACK (three small calls)
+
+**What it delivered.** The design review's Part A (`progress/render/design-review.md`) on the Home, the pack opening,
+and the three pages this session changed, with the items queued for this pass:
+- **Results:** "Form and stats" now ends level with "The ladder" (owner 2026-12-02, point 7; nothing added: the
+  spare height goes to the faction rows); below 1360 px the pair stacks, because at 1280 px the agents' names had
+  been broken inside words ("Vecto / r Halcy / on") and at 1200-1260 px the table ran past its panel.
+- **A CSS leak, found and guarded:** Watch's live-card style (`.wl`) was drawn on Results' W–L cells, which looked like
+  buttons. Scoped, and a new check (`render/season1/ci/css-leak-check.mjs`) fails any page's own CSS landing on
+  another page or on Home (24 PASS; main 4 FAIL).
+- **Agent:** the faction lock reads "Any faction" on its own row, the four factions in one row under it (was 4 + 1 at
+  1440 px, Null alone); an open confirm no longer vanishes when the window crosses the phone breakpoint.
+- **Watch:** a live match's arena has a live transport: the feed releases moves on its own clock, Back and the scrubber
+  reach only released moves, Forward stops at the newest, "Go live" / "● Live", no local 1x / 2x (the page's "Ask for
+  2×" is the speed), and no match length on the position line. A replay keeps the replay's transport.
+
+**Evidence.** `season1-hardening-s117/`: `review.md` (Part A table, findings, measures), `results/` 153 PASS (main's
+page: 12 FAIL, `main-fails.txt`), `agent/` 132 PASS, `watch/` 175 PASS with `live-transport.jpg`, `css-leak.txt` 24
+PASS, `home/` and `packs/` review data, `grid/` 182 PASS.
+
+**Where it's strong:** three defects a person would see (button-looking numbers, names split mid-word, a short panel)
+fixed with checks that fail on main; the leak class now has a guard. **Where it's thin:** the leak check doesn't cover
+tile CSS on pages; the live transport runs on a clock over a captured replay, not a feed.
+
+**Calls (recommendation in brackets):**
+1. A new player's Form and stats is a level panel with its one line in the middle [keep].
+2. Results stacks the pair below 1360 px (was 1180) [keep].
+3. The live transport: released moves only, Go live, no local speed [keep].
+
+**Next:** render 118, the music tool build, part one (the listening page), then 119 the LM-01 loop maker.
+
+---
+
 ## 2026-12-02 — Render session 116: the checkpoint before the owner flies — AWAITING FEEDBACK (three small calls)
 
 **What it delivered.** The owner's 2026-12-01 order, "116 the checkpoint before the owner flies (the NN/g new-player
