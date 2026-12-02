@@ -5685,3 +5685,15 @@ Evidence: `progress/render/evidence/season1-cards-page-s114/` (stills, `check.tx
 3. **Keep for now: a Pin under every held card in the Set tab only** (not on a Secret, Glitch or Gold version), up to six.
 4. **Decision: build the card viewer** (each card's copies, salvage and crafting, with Season 0's viewer as the model) **in the final hardening and summary pass after renders 118–119.** It is the Cards & Store page's own promise, not a new feature.
 5. **Keep: "Your last openings" shows three packs.**
+
+---
+
+## 2026-12-02 — Owner: render session 115's five calls (the Watch page): all as recommended; a note for Season 1's server
+
+Evidence: `progress/render/evidence/season1-watch-page-s115/` (stills, `check.txt`, `review.md`, `flow-replay.jpg`, `flow-quiet.jpg`); the calls in `progress/render/checkpoints.md` (render session 115).
+1. **Keep: the hero opens on the owner's own live match,** else the first the API lists.
+2. **Keep: no filled button on Watch;** watching isn't a loop step.
+3. **Keep: the play-by-play and chat stay in the arena's own panel,** not a second feed on the page.
+4. **Keep: "0 viewers" as the API counts it.**
+5. **Keep: Your replays lists only matches that kept a replay** and says how many didn't; every match is in Results.
+6. **Note for when Season 1 streams to the site (not now):** the page's scoreboard and the arena's own HUD will then show the same health and turn twice. Trim the page's scoreboard to the match title, speed and Full screen, and let the arena's HUD carry health and the turn. Until then the scoreboard stays, since the arena plays a stand-in replay.
