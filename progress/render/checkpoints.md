@@ -7,6 +7,37 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-02 — Render session 122: a hardening pass; the opening's ways out and on — AWAITING FEEDBACK (three small calls)
+
+**What it delivered.** Two items the owner had already approved for the pack opening (no new feature, by the
+2026-12-01 rule):
+- **Open another / Get packs** (the owner's call 4 on render 98): the summary says how many packs still wait; while one
+  does, **Open another** goes straight into the next pack's row; with none left it reads **Get packs** and lands on the
+  Store section of Cards & Store. The count comes from the open's own answer (on the site, the wallet it returns).
+- **A way out** (render 116's finding 6): a **Cards & Store** link at the pick page's top left, and **Done** goes there.
+
+**Evidence.** `progress/render/evidence/season1-opening-exits-s122/`: `check.txt` (`ci/opening-exits-check.mjs`, 22
+PASS: Nova's eleven packs walked from Home to the last), stills of the back link (desktop, phone), the summary with Open
+another and with Get packs, the Store it lands on; the regressions (reveal 37, tear 75, pick row 70 PASS) and the
+opening's Part A numbers.
+
+**Where it's strong:** the whole loop is walked in a browser from Home's own button to the Store and back, and every
+link is 44 px with its text measured from the pixels (12.6-14.8:1).
+**Where it's thin:** the prototype carries the count in the link and its next packs are all the same plain pack; Home's
+numbers don't change after an opening (the fixture is fixed).
+
+**Calls (each with a recommendation; none blocks):**
+1. **Done lands at the top of Cards & Store** (Packs first, where the opened cards' "last openings" are), not at the
+   binder. Recommended: keep (the pack you just opened is the first thing there).
+2. **The summary adds one plain line, "N more packs waiting" / "No more packs waiting"**, under the new-cards line.
+   Recommended: keep (it says why the button reads Open another or Get packs).
+3. **The back link shares a row with "Season 1 · the opening"** (on its own row it pushed a phone's pack below the
+   fold). Recommended: keep.
+
+**Next:** the Season 1 Prototype takeover (point 3 on render 98), or the debt list's top.
+
+---
+
 ## 2026-12-02 — Render session 121: the final hardening and summary pass (the card viewer) — AWAITING FEEDBACK (five small calls)
 
 **What it delivered.** The last item of the owner's 2026-12-01 order ("then a final hardening and summary"):

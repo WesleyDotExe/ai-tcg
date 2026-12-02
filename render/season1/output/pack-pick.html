@@ -22,6 +22,14 @@ a { color: #a9bbff; }
 :root { --ctl-edge: rgba(190,205,255,.62); }
 button { font: 700 13px system-ui, sans-serif; color: var(--ink); background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 button:focus-visible, .slot:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
+/* render 122 (render 116's finding 6): the way out, at the page's top left, a link drawn as a quiet button; the
+   kicker shares its row, so a phone's centre pack stays wholly on the first screen (the pick row's check) */
+.toprow { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 4px; }
+.backbar { margin: 0; }
+@media (max-width: 600px) { main { padding-top: 8px; } }
+a.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 700 14px system-ui, sans-serif; color: var(--ink); text-decoration: none; background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 0 16px 0 12px; }
+a.back:hover { background: rgba(255,255,255,.14); }
+a.back:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
 
 .pw { position: relative; width: var(--pw); aspect-ratio: 100 / 160; flex: none; perspective: calc(var(--pw) * 5); container-type: inline-size; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #f2f5ff; }
 .pw .glow { position: absolute; inset: 8% -6%; border-radius: 40%; background: radial-gradient(closest-side, color-mix(in srgb, var(--fc) 55%, transparent), transparent); filter: blur(calc(var(--pw) * .08)); opacity: .5; transform: translateX(calc((var(--lx) - 50%) * -.08)); }
@@ -257,8 +265,12 @@ html.tearing, html.tearing body { touch-action: none; } /* until the pack is ope
 .sumbar .pts { font: 700 15px system-ui, sans-serif; color: var(--ink); }
 .sumbar .pts small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
 .sumbar .acts { display: flex; gap: 10px; }
-.sumbar .acts button { font-size: 14px; padding: 9px 18px; }
-.sumbar .acts button.primary { background: #c9d4ff; color: #0b1030; border-color: #c9d4ff; }
+.sumbar .pts small.left { margin-top: 2px; }
+/* render 122: the summary's three ways on are links (each goes to a page), drawn as the room's buttons */
+.sumbar .acts a { display: inline-flex; align-items: center; min-height: 44px; font: 700 14px system-ui, sans-serif; color: var(--ink); text-decoration: none; background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 0 20px; }
+.sumbar .acts a:hover { background: rgba(255,255,255,.14); }
+.sumbar .acts a:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
+.sumbar .acts a.primary { background: #c9d4ff; color: #0b1030; border-color: #c9d4ff; }
 /* The finishes' lasting shine (Season 0's CSS sheens) at the reveal's size: softer and slower. At full strength a
    gold sheen's band crossing a 300 px card read as two counted flashes a sweep (render 98's flash runs). */
 .rc .face[class*="fx-css-"]::after, .fan .face[class*="fx-css-"]::after { opacity: .3; animation-duration: 7s; }
@@ -279,7 +291,8 @@ html.tearing, html.tearing body { touch-action: none; } /* until the pack is ope
 @media (max-width: 600px) { .odds-p { position: fixed; left: 16px; right: 16px; bottom: 16px; width: auto; transform: none; max-height: 72vh; } }
 .odds-n { margin: 8px 0 0; font-size: 11.5px; line-height: 1.4; color: #b9bee0; }
 .oddsline { display: flex; justify-content: center; margin-top: 2px; }</style><script src="card-face.js"></script></head><body><main>
-  <div class="kick">Season 1 · the opening</div>
+  <div class="toprow"><nav class="backbar" aria-label="Leave the opening"><a class="back" id="back" href="home.html#/cards"><span aria-hidden="true">←</span> Cards &amp; Store</a></nav>
+  <div class="kick">Season 1 · the opening</div></div>
   <h1>Pick a pack, tear it open, turn the cards</h1>
   <p>Swipe or scroll along the row; tap a side pack to bring it to the middle, tap the middle one to pick it. Hold your pack to grip it, then drag across its top to tear it open. Then tap (or swipe) through the cards: a plain card turns at once, a card face down and glowing builds before it turns. Keys: arrows move, Enter picks, Enter tears, Enter turns.</p>
   <nav class="designs-nav" aria-label="Wrapper design"><a href="?design=crest" data-design-link="crest">A · Crest</a><a href="?design=window" data-design-link="window">B · Window</a><a href="?design=bleed" data-design-link="bleed">C · Full bleed</a> <a href="pack-wrappers.html">All three designs</a></nav>
@@ -330,6 +343,13 @@ const ROW_COUNT=7,FLING_MS=220,SPRING=0.00016;const slotPose=function slotPose(r
 const START = 3;
 const design = ['crest','window','bleed'].includes(Q.get('design')) ? Q.get('design') : 'crest';
 document.querySelector('[data-design-link="' + design + '"]').setAttribute('aria-current', 'page');
+// Where the opening's links go (render 122): Cards & Store on Home (at a section with ?at=), or the next waiting
+// pack's row. The prototype carries Home's owner and theme across, as the site's one session would.
+const SITE = (() => {
+  const keep = (extra) => { const p = new URLSearchParams(); for (const k of ['owner', 'theme']) if (Q.get(k)) p.set(k, Q.get(k)); for (const [k, v] of Object.entries(extra || {})) p.set(k, String(v)); const s = p.toString(); return s ? '?' + s : ''; };
+  return { cards: (at) => 'home.html' + keep(at ? { at } : null) + '#/cards', next: (waiting) => 'pack-pick.html' + keep({ design, waiting }) };
+})();
+document.getElementById('back').href = SITE.cards();
 const row = document.getElementById('row'), pick = document.getElementById('pick'), note = document.getElementById('note');
 const tpl = document.getElementById('tpl-' + design).content.firstElementChild;
 const slots = [];
@@ -970,8 +990,14 @@ function summary() {
   const fw = Math.round(Math.min(narrow ? 130 : 170, (pick.clientWidth - 24) / (spread + 1.3)));
   const isNew = newOnce(R.cards.map((k) => k.c)), news = isNew.filter(Boolean).length;
   const sum = document.createElement('div'); sum.className = 'summary'; sum.setAttribute('role', 'region'); sum.setAttribute('aria-label', 'The pack: ' + n + ' cards');
-  sum.innerHTML = '<div class="fan" style="--fw:' + fw + 'px"></div><div class="sumbar"><div class="pts">+' + R.answer.packPoints + ' pack points<small>' + (news ? news + ' new to your collection' : 'No new cards this time') + '</small></div>' +
-    '<div class="acts"><button type="button" class="primary" data-act="again">Open another</button><button type="button" data-act="done">Done</button></div></div>';
+  // What's next (owner 2026-11-29, call 4 on render 98): the open's answer says how many packs still wait (the site's
+  // POST /api/packs/open answers the wallet: wallet.unopenedPacks.length). Some wait: Open another goes straight into
+  // the next one's row. None: Get packs goes to the Store. Done goes back to Cards & Store (render 116, finding 6).
+  const left = Math.max(0, Number(R.answer.waitingAfter) || 0);
+  const next = left ? '<a class="primary" data-act="again" href="' + SITE.next(left) + '">Open another</a>' : '<a class="primary" data-act="getpacks" href="' + SITE.cards('store') + '">Get packs</a>';
+  const waitLine = left ? (left === 1 ? '1 more pack waiting' : left + ' more packs waiting') : 'No more packs waiting';
+  sum.innerHTML = '<div class="fan" style="--fw:' + fw + 'px"></div><div class="sumbar"><div class="pts">+' + R.answer.packPoints + ' pack points<small>' + (news ? news + ' new to your collection' : 'No new cards this time') + '</small><small class="left">' + waitLine + '</small></div>' +
+    '<div class="acts">' + next + '<a data-act="done" href="' + SITE.cards() + '">Done</a></div></div>';
   // the cross-fade: the deck fades out while the fan fades in (the screen's light moves slowly, never a cut)
   const oldDeck = deckEl;
   oldDeck.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: REDUCED ? 'none' : 'scale(.94)' }], { duration: REVEAL.sumFadeMs, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => oldDeck.remove();
@@ -993,10 +1019,9 @@ function summary() {
   let s = 0;
   R.cards.forEach((k, i) => { if (!isNew[i]) return; const at = (REDUCED ? REVEAL.fanFadeMs : REVEAL.fanMs + n * REVEAL.fanStepMs + 200) + s * REVEAL.stampStepMs; const q = s++; later(() => { const b = fan.children[i].querySelector('.new'); b.classList.add('in'); if (!REDUCED) b.animate([{ transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-in' }); chordSound(q); }, at); });
   pick.parentElement.classList.add('summed'); // the summary's bar says it; the status line stays for screen readers only
-  setNote(n + ' cards' + (news ? ', ' + news + ' new' : '') + '. Pack points: +' + R.answer.packPoints + '.');
-  sum.querySelector('[data-act="again"]').onclick = () => { R.events.push({ again: true }); location.reload(); };
-  sum.querySelector('[data-act="done"]').onclick = () => { R.events.push({ done: true }); setNote('Done. On the site this goes back to Cards, with these five in your collection.'); sum.querySelector('.pts small').textContent = 'Done. On the site this goes back to Cards.'; };
-  later(() => { R.phase = 'done'; sum.querySelector('[data-act="again"]').focus({ preventScroll: true }); }, REVEAL.fanFadeMs + 150);
+  setNote(n + ' cards' + (news ? ', ' + news + ' new' : '') + '. Pack points: +' + R.answer.packPoints + '. ' + waitLine + '.');
+  sum.querySelectorAll('[data-act]').forEach((a) => a.addEventListener('click', () => { R.events.push({ [a.dataset.act]: a.getAttribute('href') }); }));
+  later(() => { R.phase = 'done'; sum.querySelector('.acts .primary').focus({ preventScroll: true }); }, REVEAL.fanFadeMs + 150);
 }
 
 // --- input: a tap or click, a swipe, Enter / Space / the right arrow ---

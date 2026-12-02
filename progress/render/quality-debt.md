@@ -7,6 +7,24 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The opening's ways out and on (session 122, a hardening pass)
+
+Session 122 built the owner's call 4 on render 98 and render 116's finding 6 (`progress/render/evidence/season1-opening-exits-s122/`,
+`check.txt` 22 PASS). What still falls short:
+- **The count is the stand-in's, carried in the link.** Home's "Open a pack" adds `?waiting=` (with the owner and
+  theme), and the stand-in counts down from it; the site's pick page reads the wallet and the open's answer instead.
+  Home's own numbers don't change after an opening (the fixture is fixed), so Cards & Store still says 11 waiting
+  after Nova has opened three.
+- **Every next pack in the prototype is the same plain pack** (the stand-in has one opening per `?best=`, and Open
+  another drops `best`); the walk proves the routing, not a varied run of packs.
+- **On a 390 x 844 phone the centre pack now ends at 837 px** (the back link's row cost ~12 px after the kicker moved
+  beside it and the top padding tightened): 7 px from the fold, inside the check but with little room; a longer
+  kicker or a wrapped back row would push it off.
+- **Leaving mid-reveal:** the back link stays clickable under the reveal's dim (the dim takes no pointer), but it is
+  dimmed out of sight while cards turn; coming back to a half-revealed pack (the site's `GET
+  /api/packs/:packId/opening`) is not drawn here, so the prototype just shows Cards & Store.
+- The Prototype takeover (point 3) is still queued.
+
 ## The final hardening and summary pass (session 121): the card viewer, render 116's decisions, the Alerts panel
 
 Session 121 built the card viewer on Cards & Store (`render/season1/src/cardViewer.ts`), render 116's three decisions and
@@ -84,8 +102,6 @@ Stop / Claim free pack now say what happened; the opening's NEW once per card. O
 - **No failure, loading or offline state anywhere in the prototype** (finding 13, P1): a claim with none waiting, Start
   once today's rewards are maxed or the season has ended (409s), a tile that couldn't load. The site build needs each
   in plain words. Not assessed by any check.
-- **The pick page has no way out but the browser's Back, and Done stays put** (finding 6): for the opening's next
-  session, with its queued Prototype takeover and "Open another" routing.
 - **The status lines after Start / Stop / Claim are the prototype's stand-in** for the tile redrawing from the server's
   answer; they name the request rather than showing the next state (the agent-states sheet draws that state).
 - Minor: the pick page's four-line gesture paragraph (finding 10); My agent M's line cut mid-sentence at 1440 px
@@ -284,8 +300,8 @@ Session 102 ran Part A on the opening for the first time and fixed its blocker a
 - **The summary's small line is 12.5 px and the fan's chips 10-11 px** (labels on card art); not 16 px.
 - **The flash sampler was not re-run** after the status line moved (no light changed: the line has no glow, and the
   room's dim still covers it); the tear and reveal checks were.
-- **The owner's queued opening items (answers to render 98) are still open:** a Season 1 Prototype takeover within the
-  flash budget; "Open another" to the next waiting pack, else "Get packs" to the Store (the stand-in sends no count).
+- **The owner's queued opening item (answers to render 98, point 3) is still open:** a Season 1 Prototype takeover
+  within the flash budget (point 4, Open another / Get packs, was done in render 122).
 - **`design-review.mjs`'s old edge readings in render 99-101's evidence** are low for round pills (the measure, not
   the page); their `review-data.txt` files are left as they were run.
 
@@ -361,7 +377,6 @@ Where the reveal falls short now:
   line is 25%): one counted flash.
 - **The summary's set bar, pity line and starter-hit note** (Season 0's summary has them) are not drawn: the stand-in
   doesn't send them and Season 1's set has no binder yet.
-- **"Open another" reloads to a fresh row;** on the site it should open the next waiting pack (or go to the Store).
 - **The sounds are synthesised placeholders** (WebAudio tones and noise), not designed; the Zero-Day key clicks and
   alarm especially.
 - **Tried in headless Chromium only** (a mouse, keys, real touch events at 390 px), and looked at in stills; not on a

@@ -44,8 +44,12 @@ write("pack-standin.js", `// The stand-in server for the pick page (render sessi
   window.AITCG_STANDIN = {
     open: function (req) {
       if (!req || req.torn !== true || typeof req.slot !== 'number') return Promise.reject(new Error('the pack is not torn'));
-      var a = PACKS[req.best] || PACKS.plain;
-      return new Promise(function (resolve) { setTimeout(function () { resolve(JSON.parse(JSON.stringify(a))); }, 120); });
+      var a = JSON.parse(JSON.stringify(PACKS[req.best] || PACKS.plain));
+      // The owner's packs waiting, before this one: the page's ?waiting= (Home's links carry the owner's count; the
+      // prototype's direct visit has three). The answer says how many are left, as the site's wallet does.
+      var w = parseInt(new URLSearchParams(location.search).get('waiting'), 10);
+      a.waitingAfter = Math.max(0, (w >= 1 ? w : 3) - 1);
+      return new Promise(function (resolve) { setTimeout(function () { resolve(a); }, 120); });
     }
   };
 })();

@@ -216,8 +216,11 @@ leaves on screen. Pure parts in `src/packReveal.ts` (shared with the page as `RE
   green-white, the room comes back, and a slow turning band of green and violet rings the card (no saturated red
   anywhere: Season 0's red-to-green ring is gone).
 - **Beat 8, the summary:** the cards fan in 70 ms apart with their finish chips; NEW stamps land one by one with a
-  soft chord each; the pack points and how many are new; **Open another** (a fresh row here; on the site, the next
-  pack) and **Done**. A Prototype pack's sixth card is in the deck and the fan. On a phone the fan closes up to fit.
+  soft chord each; the pack points, how many are new and how many packs still wait; **Open another** while one waits
+  (straight into the next pack's row), else **Get packs** (Cards & Store's Store section), and **Done** (back to Cards &
+  Store) (render 122, the owner's call 4 on render 98). The open's answer says how many wait: the site's `POST
+  /api/packs/open` answers the wallet, `wallet.unopenedPacks.length`. A **Cards & Store** link at the page's top left
+  leaves before a pick (render 116, finding 6). A Prototype pack's sixth card is in the deck and the fan. On a phone the fan closes up to fit.
 - **Tuned by the flash check (the same session):** the last card first cut away and the fan popped in, a counted
   flash on top of the bloom's fall: now the deck fades out as the fan fades in (500 / 650 ms) and the fan's finishes
   start their shine once it has settled. The finishes' lasting shine (Season 0's CSS sheens) at the reveal's size is

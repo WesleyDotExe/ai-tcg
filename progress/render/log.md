@@ -8014,3 +8014,37 @@ What didn't work first time:
   took L's older line's place under the emblem (190 PASS).
 
 Blocked: nothing. The owner's list is done; next sessions only harden and polish (owner 2026-12-01, point 8).
+
+
+## 2026-12-02 — Render session 122: a hardening pass; the opening's ways out and on
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #231, was render 121 and main holds it).
+No open PR in either lane. owner-feedback.md: render 121's five calls kept as built (marked READ); point 8's rule
+(only harden and polish) followed by building two items the owner had already approved for the opening: the call 4 on
+render 98 (marked HANDLED) and render 116's finding 6.
+
+Built (`render/season1/`):
+- `src/packRevealPage.ts`: the summary says how many packs still wait; **Open another** (a link into the next pack's
+  row) while one waits, else **Get packs** (to Cards & Store's Store section); **Done** goes back to Cards & Store. The
+  three are links drawn as the room's buttons, 44 px tall; focus lands on the filled one; the status line says the count.
+- `src/packWrapperPage.ts`: a **Cards & Store** back link at the pick page's top left, the kicker beside it (so the
+  phone's centre pack stays on the first screen); `SITE`, the page's links (Home's owner and theme carried across).
+- `src/packReveal.ts`: `OpenAnswer.waitingAfter` (the site's `wallet.unopenedPacks.length`); `mockup/buildPacks.ts`: the
+  stand-in counts down from the page's `?waiting=` (three on a direct visit).
+- `src/homePage.ts` / `homeShell.ts`: Home's links to the pick row carry the owner, theme and count; `?at=store` (or
+  packs / binder) lands Cards & Store at that section, focused, as a tile's link does.
+- `ci/opening-exits-check.mjs` (new), one test in `test/packReveal.test.ts`; `ci/pack-reveal-check.mjs` updated for
+  links (Done now navigates).
+
+Ran it: `progress/render/evidence/season1-opening-exits-s122/check.txt` 22 PASS (Nova's eleven packs walked from Home
+down to the last: Open another each time, then Get packs landing on the Store; Done; the back link; a phone; contrast
+from the pixels); regressions in the same folder: pack reveal 37, tear 75, wrappers and the pick row 70, all 0 FAIL;
+the opening's Part A (`pack-review-partA.txt`) equal to render 107's numbers; render suite 1,477 + 1 new of 1,478;
+typecheck clean.
+
+What didn't work first time:
+- the back link on its own row pushed a 390 x 844 phone's centre pack to 883 px (the pick row's check, 1 FAIL): the
+  kicker moved beside the link and the phone's top padding tightened, 837 px (70 PASS);
+- the reveal check clicked `.sumbar button:nth-child(2)`, now a link: updated to the links and Done's navigation.
+
+Blocked: nothing. Next: the Season 1 Prototype takeover (the owner's point 3 on render 98), or the debt list's top.

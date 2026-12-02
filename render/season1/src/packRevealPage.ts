@@ -63,8 +63,12 @@ export const REVEAL_CSS = `
 .sumbar .pts { font: 700 15px system-ui, sans-serif; color: var(--ink); }
 .sumbar .pts small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
 .sumbar .acts { display: flex; gap: 10px; }
-.sumbar .acts button { font-size: 14px; padding: 9px 18px; }
-.sumbar .acts button.primary { background: #c9d4ff; color: #0b1030; border-color: #c9d4ff; }
+.sumbar .pts small.left { margin-top: 2px; }
+/* render 122: the summary's three ways on are links (each goes to a page), drawn as the room's buttons */
+.sumbar .acts a { display: inline-flex; align-items: center; min-height: 44px; font: 700 14px system-ui, sans-serif; color: var(--ink); text-decoration: none; background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 0 20px; }
+.sumbar .acts a:hover { background: rgba(255,255,255,.14); }
+.sumbar .acts a:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
+.sumbar .acts a.primary { background: #c9d4ff; color: #0b1030; border-color: #c9d4ff; }
 /* The finishes' lasting shine (Season 0's CSS sheens) at the reveal's size: softer and slower. At full strength a
    gold sheen's band crossing a 300 px card read as two counted flashes a sweep (render 98's flash runs). */
 .rc .face[class*="fx-css-"]::after, .fan .face[class*="fx-css-"]::after { opacity: .3; animation-duration: 7s; }
@@ -393,8 +397,14 @@ function summary() {
   const fw = Math.round(Math.min(narrow ? 130 : 170, (pick.clientWidth - 24) / (spread + 1.3)));
   const isNew = newOnce(R.cards.map((k) => k.c)), news = isNew.filter(Boolean).length;
   const sum = document.createElement('div'); sum.className = 'summary'; sum.setAttribute('role', 'region'); sum.setAttribute('aria-label', 'The pack: ' + n + ' cards');
-  sum.innerHTML = '<div class="fan" style="--fw:' + fw + 'px"></div><div class="sumbar"><div class="pts">+' + R.answer.packPoints + ' pack points<small>' + (news ? news + ' new to your collection' : 'No new cards this time') + '</small></div>' +
-    '<div class="acts"><button type="button" class="primary" data-act="again">Open another</button><button type="button" data-act="done">Done</button></div></div>';
+  // What's next (owner 2026-11-29, call 4 on render 98): the open's answer says how many packs still wait (the site's
+  // POST /api/packs/open answers the wallet: wallet.unopenedPacks.length). Some wait: Open another goes straight into
+  // the next one's row. None: Get packs goes to the Store. Done goes back to Cards & Store (render 116, finding 6).
+  const left = Math.max(0, Number(R.answer.waitingAfter) || 0);
+  const next = left ? '<a class="primary" data-act="again" href="' + SITE.next(left) + '">Open another</a>' : '<a class="primary" data-act="getpacks" href="' + SITE.cards('store') + '">Get packs</a>';
+  const waitLine = left ? (left === 1 ? '1 more pack waiting' : left + ' more packs waiting') : 'No more packs waiting';
+  sum.innerHTML = '<div class="fan" style="--fw:' + fw + 'px"></div><div class="sumbar"><div class="pts">+' + R.answer.packPoints + ' pack points<small>' + (news ? news + ' new to your collection' : 'No new cards this time') + '</small><small class="left">' + waitLine + '</small></div>' +
+    '<div class="acts">' + next + '<a data-act="done" href="' + SITE.cards() + '">Done</a></div></div>';
   // the cross-fade: the deck fades out while the fan fades in (the screen's light moves slowly, never a cut)
   const oldDeck = deckEl;
   oldDeck.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: REDUCED ? 'none' : 'scale(.94)' }], { duration: REVEAL.sumFadeMs, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => oldDeck.remove();
@@ -416,10 +426,9 @@ function summary() {
   let s = 0;
   R.cards.forEach((k, i) => { if (!isNew[i]) return; const at = (REDUCED ? REVEAL.fanFadeMs : REVEAL.fanMs + n * REVEAL.fanStepMs + 200) + s * REVEAL.stampStepMs; const q = s++; later(() => { const b = fan.children[i].querySelector('.new'); b.classList.add('in'); if (!REDUCED) b.animate([{ transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 180, easing: 'ease-in' }); chordSound(q); }, at); });
   pick.parentElement.classList.add('summed'); // the summary's bar says it; the status line stays for screen readers only
-  setNote(n + ' cards' + (news ? ', ' + news + ' new' : '') + '. Pack points: +' + R.answer.packPoints + '.');
-  sum.querySelector('[data-act="again"]').onclick = () => { R.events.push({ again: true }); location.reload(); };
-  sum.querySelector('[data-act="done"]').onclick = () => { R.events.push({ done: true }); setNote('Done. On the site this goes back to Cards, with these five in your collection.'); sum.querySelector('.pts small').textContent = 'Done. On the site this goes back to Cards.'; };
-  later(() => { R.phase = 'done'; sum.querySelector('[data-act="again"]').focus({ preventScroll: true }); }, REVEAL.fanFadeMs + 150);
+  setNote(n + ' cards' + (news ? ', ' + news + ' new' : '') + '. Pack points: +' + R.answer.packPoints + '. ' + waitLine + '.');
+  sum.querySelectorAll('[data-act]').forEach((a) => a.addEventListener('click', () => { R.events.push({ [a.dataset.act]: a.getAttribute('href') }); }));
+  later(() => { R.phase = 'done'; sum.querySelector('.acts .primary').focus({ preventScroll: true }); }, REVEAL.fanFadeMs + 150);
 }
 
 // --- input: a tap or click, a swipe, Enter / Space / the right arrow ---

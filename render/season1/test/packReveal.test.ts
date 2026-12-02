@@ -144,6 +144,15 @@ describe("the Zero-Day takeover", () => {
 
 describe("the page", () => {
   const html = packPickPage();
+  it("has a way out before the pick and three ways on after the summary (render 122)", () => {
+    // render 116's finding 6: a "Cards & Store" back link, the page's first thing
+    expect(html).toMatch(/<main>\s*<div class="toprow"><nav class="backbar" aria-label="Leave the opening"><a class="back" id="back" href="home\.html#\/cards">/);
+    // the owner's call 4 on render 98: Open another while packs wait, else Get packs to the Store; Done to Cards & Store
+    expect(html).toContain(`data-act="again" href="' + SITE.next(left) + '">Open another</a>`);
+    expect(html).toContain(`data-act="getpacks" href="' + SITE.cards('store') + '">Get packs</a>`);
+    expect(html).toContain(`<a data-act="done" href="' + SITE.cards() + '">Done</a>`);
+    expect(html).not.toContain("location.reload()");
+  });
   it("holds no card, seed or odds before the tear: the cards come from the stand-in, asked for once the pack is torn", () => {
     // Render 114 (owner 2026-12-01 point 5): the one odds line is the pick page's average table, outside the row (packOdds.ts).
     expect(html.replace(/<div class="oddsline">[\s\S]*?<\/table>[\s\S]*?<\/div><\/div><\/div>/, "").replace(ODDS_JS, "").replace(ODDS_CSS, "")).not.toMatch(/seed|\bodds\b|data-card|cardId/i);

@@ -5398,7 +5398,7 @@ Next session: render 98, the opening rework part two (the reveal).
 
 ---
 
-## 2026-11-29 — Owner: answers to render session 98 (the pack opening's reveal), all 5 as recommended (READ 2026-11-29, render session 99: 1, 2 and 5 kept as built, nothing to change. 3 (a Season 1 Prototype takeover) and 4 ("Open another" to the next waiting pack, else "Get packs" to the Store) are not built yet: queued for the next session that touches the opening, in `progress/current.md` and `progress/render/quality-debt.md`. The entry's "next session: the Watch live tile" was replaced by the owner's later entry (render 99 the design review; Watch live moves to render 100))
+## 2026-11-29 — Owner: answers to render session 98 (the pack opening's reveal), all 5 as recommended (READ 2026-11-29, render session 99: 1, 2 and 5 kept as built, nothing to change. 3 (a Season 1 Prototype takeover) and 4 ("Open another" to the next waiting pack, else "Get packs" to the Store) are not built yet: queued for the next session that touches the opening, in `progress/current.md` and `progress/render/quality-debt.md`. 4 HANDLED 2026-12-02, render session 122: the open's answer carries how many packs still wait (the site's `wallet.unopenedPacks.length`); the summary says it, Open another goes into the next pack's row, and with none left it reads Get packs and lands on Cards & Store's Store section (`progress/render/evidence/season1-opening-exits-s122/check.txt`, 22 PASS). 3 (the Prototype takeover) is still queued. The entry's "next session: the Watch live tile" was replaced by the owner's later entry (render 99 the design review; Watch live moves to render 100))
 
 The owner: "It looks great!"
 
@@ -5766,7 +5766,7 @@ The frosted case (render 119, point 5) is done. Next: render 121, the final hard
 
 ---
 
-## 2026-12-02 — Owner: render session 121's five calls (the final hardening and summary pass; the card viewer): all as recommended
+## 2026-12-02 — Owner: render session 121's five calls (the final hardening and summary pass; the card viewer): all as recommended (READ 2026-12-02, render session 122: 1-5 kept as built, nothing to change; point 8's rule followed: render 122 was a hardening pass on the owner's already-approved opening items)
 
 Evidence: `progress/render/evidence/season1-hardening-s121/` (`check.txt`, `review.md` with the summary of everything built, stills); the calls in `progress/render/checkpoints.md` (render session 121).
 1. **Keep: the Results placement hero reads "Open Agent" too** (one name for one thing).

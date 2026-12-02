@@ -39,6 +39,14 @@ a { color: #a9bbff; }
 :root { --ctl-edge: rgba(190,205,255,.62); }
 button { font: 700 13px system-ui, sans-serif; color: var(--ink); background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 7px 14px; cursor: pointer; }
 button:focus-visible, .slot:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
+/* render 122 (render 116's finding 6): the way out, at the page's top left, a link drawn as a quiet button; the
+   kicker shares its row, so a phone's centre pack stays wholly on the first screen (the pick row's check) */
+.toprow { display: flex; align-items: center; gap: 8px 16px; flex-wrap: wrap; margin: 0 0 4px; }
+.backbar { margin: 0; }
+@media (max-width: 600px) { main { padding-top: 8px; } }
+a.back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font: 700 14px system-ui, sans-serif; color: var(--ink); text-decoration: none; background: rgba(255,255,255,.08); border: 1.5px solid var(--ctl-edge); border-radius: 999px; padding: 0 16px 0 12px; }
+a.back:hover { background: rgba(255,255,255,.14); }
+a.back:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
 `;
 
 /** The light driver, shared by both pages: the pointer over a live pack
@@ -180,7 +188,8 @@ export function packPickPage(): string {
   const templates = DESIGNS.map((d) => `<template id="tpl-${d.id}">${pack(d.id)}</template>`).join("");
   const lights = Object.fromEntries((Object.keys(RUNG_OF) as BestFinish[]).map((b) => [b, { full: tearLight(b, false), reduced: tearLight(b, true) }]));
   const body = `<main>
-  <div class="kick">Season 1 · the opening</div>
+  <div class="toprow"><nav class="backbar" aria-label="Leave the opening"><a class="back" id="back" href="home.html#/cards"><span aria-hidden="true">←</span> Cards &amp; Store</a></nav>
+  <div class="kick">Season 1 · the opening</div></div>
   <h1>Pick a pack, tear it open, turn the cards</h1>
   <p>Swipe or scroll along the row; tap a side pack to bring it to the middle, tap the middle one to pick it. Hold your pack to grip it, then drag across its top to tear it open. Then tap (or swipe) through the cards: a plain card turns at once, a card face down and glowing builds before it turns. Keys: arrows move, Enter picks, Enter tears, Enter turns.</p>
   <nav class="designs-nav" aria-label="Wrapper design">${DESIGNS.map((d) => `<a href="?design=${d.id}" data-design-link="${d.id}">${esc(d.name)}</a>`).join("")} <a href="pack-wrappers.html">All three designs</a></nav>
@@ -204,6 +213,13 @@ ${PICK_JS}
 const START = ${ROW_START};
 const design = ['crest','window','bleed'].includes(Q.get('design')) ? Q.get('design') : 'crest';
 document.querySelector('[data-design-link="' + design + '"]').setAttribute('aria-current', 'page');
+// Where the opening's links go (render 122): Cards & Store on Home (at a section with ?at=), or the next waiting
+// pack's row. The prototype carries Home's owner and theme across, as the site's one session would.
+const SITE = (() => {
+  const keep = (extra) => { const p = new URLSearchParams(); for (const k of ['owner', 'theme']) if (Q.get(k)) p.set(k, Q.get(k)); for (const [k, v] of Object.entries(extra || {})) p.set(k, String(v)); const s = p.toString(); return s ? '?' + s : ''; };
+  return { cards: (at) => 'home.html' + keep(at ? { at } : null) + '#/cards', next: (waiting) => 'pack-pick.html' + keep({ design, waiting }) };
+})();
+document.getElementById('back').href = SITE.cards();
 const row = document.getElementById('row'), pick = document.getElementById('pick'), note = document.getElementById('note');
 const tpl = document.getElementById('tpl-' + design).content.firstElementChild;
 const slots = [];

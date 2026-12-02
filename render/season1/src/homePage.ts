@@ -691,6 +691,17 @@ ${MUSIC_TILE_SOURCE}</script>
   });
   // Cards & Store (render 114): Packs, Store and the Card showcase open the page at their own section.
   const CSECTION = ${JSON.stringify(CARDS_SECTION)};
+  // The opening's links back (render 122): ?at=store|packs|binder lands Cards & Store at that section (Get packs is
+  // ?at=store), as a tile's link does.
+  { const at = new URLSearchParams(location.search).get('at'); if (at && Object.values(CSECTION).includes(at) && S.page() === 'cards') st.csection = at; }
+  // A link to the pick row carries this owner, the theme and how many packs wait (the site's pick page reads the
+  // wallet itself; the prototype's two pages share nothing else), so its summary knows if another waits.
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="pack-pick.html"]');
+    if (!a) return;
+    const p = new URLSearchParams({ owner: st.owner, theme: document.documentElement.dataset.theme, waiting: String(D.owners[st.owner].shell.waiting) });
+    a.href = 'pack-pick.html?' + p.toString();
+  });
   document.addEventListener('click', (e) => {
     const t = e.target.closest('[data-go="cards"]');
     if (!t) return;
