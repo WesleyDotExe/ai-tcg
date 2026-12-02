@@ -1,6 +1,7 @@
 // The Agent page's browser check (render session 111; the owner's 2026-12-01 order, point 7).
 // Render 112 (owner 2026-12-01 tidy-ups 6 and 7): the play style cards carry My agent L's icons; the page spans the
-// Home's width at 1280, 1440 and 1920 px.
+// Home's width at 1280, 1440 and 1920 px. Render 117: an open confirm survives a full-page capture and the phone
+// breakpoint.
 // Loads render/season1/output/home.html#/agent in headless Chromium for Nova (weeks in, playing, two agents, two
 // decks) and Wren (just signed up, no deck yet), light and dark, at 1440 px and a phone (390 px), and checks:
 //   - the page draws with no script error and no sideways scroll;
@@ -110,6 +111,17 @@ for (const w of [1280, 1440, 1920]) {
   await page.waitForTimeout(300);
   const a = await page.evaluate(() => { const r = document.querySelector('.ap').getBoundingClientRect(); return [Math.round(r.left), Math.round(r.right)]; });
   ok(Math.abs(a[0] - g[0]) <= 1 && Math.abs(a[1] - g[1]) <= 1, `${w} px: the Agent page spans the Home's width (page ${a[0]}-${a[1]}, Home's grid ${g[0]}-${g[1]})`);
+  await page.close();
+}
+
+// Render 117: the faction lock lays out "Any faction" on its own row and the factions together under it, none alone
+// on a row (at 1440 px it had been 4 + 1, Null alone), from a phone to 1920 px.
+for (const w of [390, 721, 1024, 1280, 1440, 1920]) {
+  const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+  await page.goto(`${PAGE}?owner=nova&theme=light#/agent`);
+  await page.waitForTimeout(300);
+  const rows = await page.evaluate(() => { const o = [...document.querySelectorAll('.lk .opt')]; const tops = [...new Set(o.map((e) => Math.round(e.getBoundingClientRect().top)))]; return tops.map((t) => o.filter((e) => Math.round(e.getBoundingClientRect().top) === t).length); });
+  ok(rows[0] === 1 && rows.slice(1).every((n) => n > 1 && n === rows[1]), `${w} px: the faction lock's rows are ${rows.join(' + ')} ("Any faction" alone, then the factions in even rows)`);
   await page.close();
 }
 
@@ -231,9 +243,16 @@ for (const owner of ['nova', 'wren']) {
   await page.click('.agrow .btn:has-text("Connect")');
   ask = await page.textContent('.ap-agents .confirm p');
   ok(/Connect Quill Static\?/.test(ask) && /after the match on now/.test(ask), `Connect asks, naming the live match: "${ask}"`);
-  // A viewport shot: a full-page capture resizes the window, which redraws the page (the shell's phone breakpoint).
   await page.$eval('.ap-agents', (e) => e.scrollIntoView({ block: 'center' }));
   await page.screenshot({ type: 'jpeg', quality: 80, path: join(OUT, 'flow-connect.jpg') });
+  // Render 117: the shell redraws only Home at the phone breakpoint, so the open confirm survives a full-page capture
+  // and a window dragged to a phone's width and back (it had been wiped by both).
+  await page.screenshot({ type: 'jpeg', quality: 60, fullPage: true, path: join(OUT, 'flow-connect-full.jpg') });
+  const kept1 = await page.evaluate(() => !!document.querySelector('.ap-agents .confirm'));
+  await page.setViewportSize({ width: 600, height: 900 }); await page.waitForTimeout(150);
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.waitForTimeout(150);
+  const kept2 = await page.evaluate(() => !!document.querySelector('.ap-agents .confirm'));
+  ok(kept1 && kept2, `an open confirm survives a full-page capture (${kept1}) and the window crossing 720 px and back (${kept2})`);
   await page.click('.ap-agents .ap-keep');
   // The play style panel still confirms here.
   await page.click('.ps [data-pick="tempo"]');

@@ -323,6 +323,16 @@ rule, 2026-12-02):**
   second half of the same `review.md`.
 - **Waiting on the owner:** three small calls at the render checkpoint (none blocks).
 
+**Render session 117 (the hardening pass, 2026-12-02):** Part A on the Home, the opening, Results, Agent and Watch
+(`progress/render/evidence/season1-hardening-s117/review.md`). Results: "Form and stats" level with "The ladder"
+(owner 2026-12-02 point 7; the spare height goes to the faction rows), the pair stacking below 1360 px (names had
+broken inside words), and Watch's `.wl` card style no longer drawn on the W–L cells; a new `ci/css-leak-check.mjs`
+fails any page's own CSS landing on another page (24 PASS; main 4 FAIL). Agent: the faction lock "Any faction" then
+the four factions in one row (was 4 + 1); an open confirm survives the phone breakpoint (only Home redraws there).
+Watch: a live match's arena gets a live transport (`?live=1`: moves released on a clock, Back and the scrubber over
+the released ones only, Go live / "● Live", no local speed, no match length shown). Checks: Results 153, Agent 132,
+Watch 175 PASS. Three small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -373,22 +383,18 @@ At the start: check for an open render PR; if one is open, fix it if it has fail
 as step 0 says. Read owner-feedback.md (the owner's answer on render 116's three calls may be there, or not until
 after the trip).
 
-Next: **render 117, the hardening pass** (render 116, the checkpoint before the owner flies, is done:
-`season1-checkpoint-s116/review.md`). Then: 118-119 the music tool build (the spec approved 2026-12-01:
-`render/season1/MUSIC.md`; start with a listening page for every sound, the owner's point 9); then a final hardening
-and summary. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
-
-Waiting for the next hardening pass (render 117):
-- the Results page at 1440 px: "Form and stats" evened with "The ladder" beside it (owner 2026-12-02, point 7);
-- render 114's and 115's open items in `progress/render/quality-debt.md` (the binder draws every place at once; Watch's
-  arena transport is a replay's under a live match).
+Next: **render 118, the music tool build, part one** (the spec approved 2026-12-01: `render/season1/MUSIC.md`, with
+the LM-01 look approved 2026-12-02; start with a listening page for every sound, the owner's point 9), then 119 the
+loop maker on the LM-01 layout; then a final hardening and summary. After that list, sessions only harden and polish
+(owner 2026-12-01 point 8). Render 117, the hardening pass, is done: `season1-hardening-s117/review.md` (three calls).
 
 Waiting for the final hardening and summary pass after 118-119 (owner 2026-12-02, call 4 on render 114): the card
 viewer on Cards & Store (each card's copies, salvage and crafting, Season 0's viewer as the model).
 
 Game lane, when it resumes: the owner API has no request to save the Card showcase's pins (`collection.pinned`, a
 Season 1 field the page and the showcase read); Connect another agent has none either (render 111); Watch plays a
-captured replay until Season 1's live feed and replays are served to it (render 115). When Season 1 streams to the site, Watch's scoreboard trims to the match title, speed and Full screen
+captured replay until Season 1's live feed and replays are served to it (render 115; since render 117 the arena's
+live transport releases the stand-in's moves on a clock, which the feed's own releases replace). When Season 1 streams to the site, Watch's scoreboard trims to the match title, speed and Full screen
 (owner 2026-12-02, note 6 on render 115). The site build also needs each press's failure in plain words (render 116,
 finding 13).
 

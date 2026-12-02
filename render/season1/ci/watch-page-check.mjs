@@ -278,6 +278,55 @@ for (const owner of ['nova', 'wren']) {
   await page.close();
 }
 
+// The arena's live transport (render 117): a live head gives the arena `live=1`; the feed releases moves on its own
+// clock; Back and the scrubber reach only what is out, Forward stops at the last move out, the local 1x / 2x is
+// gone (the page's Ask for 2× is the match's speed), and Go live returns to the newest move. A replay keeps the
+// replay's transport.
+{
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  const errs = []; page.on('pageerror', (e) => errs.push(String(e)));
+  await page.goto(`${PAGE}?owner=nova&theme=light#/watch`);
+  await page.waitForSelector('.wpg');
+  say('\n== the live transport (nova light desktop)');
+  const a = await arenaState(page);
+  const fr = page.frames().find((f) => /arena-.*\.html/.test(f.url()));
+  const T = () => fr.evaluate(() => { const $ = (id) => document.getElementById(id); return { speed: !$('speed').hidden && $('speed').getClientRects().length > 0, golive: $('golive').hidden ? null : $('golive').textContent, atLive: document.body.dataset.atLive, released: Number(document.body.dataset.released), beat: Number(document.body.dataset.beat), beats: window.__s1.beats, max: Number($('scrub').max), next: $('next').disabled, label: $('scrub').getAttribute('aria-label'), pos: $('pos').textContent }; });
+  ok(a && a.url.includes('live=1'), `a live head gives the arena its live transport (${a && a.url})`);
+  let t = await T();
+  ok(!t.speed && t.golive !== null, `no local speed button on a live match; Go live is there ("${t.golive}")`);
+  ok(t.max === t.released && t.released < t.beats - 1, `the scrubber reaches only the released moves (max ${t.max} = released ${t.released} of ${t.beats - 1})`);
+  await page.waitForTimeout(3500);
+  const t2 = await T();
+  ok(t2.released > t.released && t2.beat === t2.released && t2.atLive === 'true' && t2.golive === '● Live' && t2.next, `the feed releases moves and the arena follows the newest, Forward off at it (released ${t.released} -> ${t2.released}, on ${t2.beat}, "${t2.golive}")`);
+  // Pause and step back: behind live; the feed goes on; Forward stops at the last move out; Go live returns.
+  await fr.click('#play');
+  const paused = (await T()).beat;
+  await fr.click('#prev'); await fr.click('#prev');
+  const t3 = await T();
+  ok(t3.beat === paused - 2 && t3.atLive === 'false' && t3.golive === 'Go live' && !t3.next, `paused and two moves back: behind live, "Go live" offered, Forward on (on ${t3.beat}, released ${t3.released})`);
+  ok(!t2.pos.includes('/') && !t3.pos.includes('/') && /\d+ moves? behind$/.test(t3.pos), `a live view never shows the match's length; behind live it says how far ("${t2.pos}"; "${t3.pos}")`);
+  await fr.evaluate(() => { const sc = document.getElementById('scrub'); sc.value = String(window.__s1.beats - 1); sc.dispatchEvent(new Event('input')); });
+  const t4 = await T();
+  ok(t4.beat <= t4.released && t4.beat < t4.beats - 1, `the scrubber can't go past the last move out (asked for ${t4.beats - 1}, shows ${t4.beat}, released ${t4.released})`);
+  await page.waitForTimeout(2500);
+  await fr.click('#golive');
+  const t5 = await T();
+  ok(t5.beat === t5.released && t5.atLive === 'true' && t5.released > t3.released, `Go live jumps to the newest move and plays on (on ${t5.beat} = released ${t5.released}; the feed kept going while paused, from ${t3.released})`);
+  // A replay keeps the replay's transport.
+  const key = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-watch^="replay:"]')].find((x) => x.getClientRects().length); return b && b.dataset.watch; });
+  if (key) {
+    await page.locator(`[data-watch="${key}"]`).filter({ visible: true }).first().click();
+    await page.waitForTimeout(600);
+    const ar = await arenaState(page);
+    const fr2 = page.frames().find((f) => /arena-.*\.html/.test(f.url()));
+    const r = await fr2.evaluate(() => ({ speed: !document.getElementById('speed').hidden, golive: !document.getElementById('golive').hidden, max: Number(document.getElementById('scrub').max), beats: window.__s1.beats }));
+    ok(!ar.url.includes('live=1') && r.speed && !r.golive && r.max === r.beats - 1, `a replay keeps the replay's transport: 1x / 2x, the whole match on the scrubber, no Go live (${ar.url})`);
+  } else ok(false, 'a replay to open on the page (none shown)');
+  await page.screenshot({ type: 'jpeg', quality: 80, path: join(OUT, 'live-transport.jpg') });
+  ok(errs.length === 0, `no script errors in the live transport ${errs.join(' | ')}`);
+  await page.close();
+}
+
 // Reduced motion: the arena waits for its own Play (WCAG 2.2.2, 2.3.3).
 {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });

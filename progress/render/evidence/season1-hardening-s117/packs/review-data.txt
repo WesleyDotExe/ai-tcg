@@ -1,0 +1,170 @@
+
+=== desktop-1-pick-row ===
+  text runs: 8 (475 characters)
+  families: system-ui 100%
+  weights: 400 84%, 700 16% (2 in use)
+  sizes: 16px 84%, 26px 9%, 13px 5%, 14px 2%; under 12 px 0%, under 14 px 5%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 16px lh 1.50
+  text contrast: 8 lines, lowest against the mean 6.89; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 91x38 5.36; a "B · Window" 111x38 4.64; a "C · Full bleed" 124x38 4.51; a "All three designs" 152x38 4.39; button "Probability" 86x44 1.00
+
+=== desktop-2-picked ===
+  text runs: 9 (536 characters)
+  families: system-ui 100%
+  weights: 400 86%, 700 14% (2 in use)
+  sizes: 16px 86%, 26px 8%, 13px 4%, 14px 2%; under 12 px 0%, under 14 px 4%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 16px lh 1.50
+  text contrast: 9 lines, lowest against the mean 6.89; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 91x38 5.36; a "B · Window" 111x38 4.64; a "C · Full bleed" 124x38 4.51; a "All three designs" 152x38 4.39; button "Probability" 86x44 1.00
+
+=== desktop-3-deck ===
+  text runs: 9 (518 characters)
+  families: system-ui 100%
+  weights: 400 86%, 700 14% (2 in use)
+  sizes: 16px 86%, 26px 8%, 13px 4%, 14px 2%; under 12 px 0%, under 14 px 4%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 16px lh 1.50
+  text contrast: 9 lines, lowest against the mean 6.89; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 91x38 5.36; a "B · Window" 111x38 4.64; a "C · Full bleed" 124x38 4.51; a "All three designs" 152x38 4.39; button "Probability" 86x44 1.00
+
+=== desktop-4-plain-face ===
+  text runs: 9 (514 characters)
+  families: system-ui 100%
+  weights: 400 86%, 700 14% (2 in use)
+  sizes: 16px 86%, 26px 8%, 13px 4%, 14px 2%; under 12 px 0%, under 14 px 4%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 16px lh 1.50
+  text contrast: 9 lines, lowest against the mean 6.89; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 91x38 5.36; a "B · Window" 111x38 4.64; a "C · Full bleed" 124x38 4.51; a "All three designs" 152x38 4.39; button "Probability" 86x44 1.00
+
+=== desktop-5-gold-hit ===
+  text runs: 9 (512 characters)
+  families: system-ui 100%
+  weights: 400 86%, 700 14% (2 in use)
+  sizes: 16px 86%, 26px 8%, 13px 4%, 14px 2%; under 12 px 0%, under 14 px 4%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 16px lh 1.50
+  text contrast: 9 lines, lowest against the mean 6.89; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 91x38 5.36; a "B · Window" 111x38 4.64; a "C · Full bleed" 124x38 4.51; a "All three designs" 152x38 4.39; button "Probability" 86x44 1.00
+
+=== desktop-7-summary ===
+  text runs: 15 (539 characters)
+  families: system-ui 100%
+  weights: 400 79%, 700 21% (2 in use)
+  sizes: 16px 74%, 26px 8%, 14px 5%, 12.5px 4%, 13px 4%, 15px 3%, 11px 1%, 10px 1%; under 12 px 2%, under 14 px 10%
+  uppercase runs: 1: "GOLD" (4)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 16px lh 1.50
+  text contrast: 15 lines, lowest against the mean 6.18; under 4.5:1 (mean / worst tenth): "NEW" 11px 12.16 / 1.80; "GOLD" 10px 6.18 / 1.97; "NEW" 11px 11.90 / 2.07
+  controls: a "A · Crest" 91x38 5.36; a "B · Window" 111x38 4.64; a "C · Full bleed" 124x38 4.51; a "All three designs" 152x38 4.39; button "Open another" 131x37 13.24; button "Done" 74x37 4.81; button "Probability" 86x44 1.00
+
+=== desktop-6-zero-day-terminal ===
+  text runs: 8 (475 characters)
+  families: system-ui 100%
+  weights: 400 84%, 700 16% (2 in use)
+  sizes: 16px 84%, 26px 9%, 13px 5%, 14px 2%; under 12 px 0%, under 14 px 5%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 16px lh 1.50
+  text contrast: 8 lines, lowest against the mean 9.98; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 91x38 1.04; a "B · Window" 111x38 1.04; a "C · Full bleed" 124x38 1.04; a "All three designs" 152x38 1.04; button "Probability" 86x44 1.00
+
+=== phone-1-pick-row ===
+  text runs: 7 (464 characters)
+  families: system-ui 100%
+  weights: 400 86%, 700 14% (2 in use)
+  sizes: 15px 86%, 26px 9%, 13px 5%; under 12 px 0%, under 14 px 5%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 7 lines, lowest against the mean 6.34; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 4.82; a "B · Window" 106x36 3.98; a "C · Full bleed" 118x36 3.99; a "All three designs" 144x36 4.20
+
+=== phone-2-picked ===
+  text runs: 6 (463 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: "Your pack. Hold it, then swipe across the to" (2 lines)
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45; "Your pack. Hold it, then" 15px lh 1.45
+  text contrast: 6 lines, lowest against the mean 6.34; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 4.82; a "B · Window" 106x36 3.98; a "C · Full bleed" 118x36 3.99; a "All three designs" 144x36 4.20
+
+=== phone-3-deck ===
+  text runs: 6 (427 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 6 lines, lowest against the mean 6.34; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 4.82; a "B · Window" 106x36 3.98; a "C · Full bleed" 118x36 3.99; a "All three designs" 144x36 4.20
+
+=== phone-4-plain-face ===
+  text runs: 6 (423 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 6 lines, lowest against the mean 6.34; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 4.82; a "B · Window" 106x36 3.98; a "C · Full bleed" 118x36 3.99; a "All three designs" 144x36 4.20
+
+=== phone-5-gold-hit ===
+  text runs: 6 (421 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 6 lines, lowest against the mean 6.34; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 4.82; a "B · Window" 106x36 3.98; a "C · Full bleed" 118x36 3.99; a "All three designs" 144x36 4.20
+
+=== phone-7-summary ===
+  text runs: 12 (465 characters)
+  families: system-ui 100%
+  weights: 400 91%, 700 9% (2 in use)
+  sizes: 15px 89%, 12.5px 5%, 14px 3%, 11px 1%, 10px 1%; under 12 px 2%, under 14 px 7%
+  uppercase runs: 1: "GOLD" (4)
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 12 lines, lowest against the mean 6.34; under 4.5:1 (mean / worst tenth): "NEW" 11px 11.96 / 1.85; "NEW" 11px 12.41 / 1.92; "GOLD" 10px 6.39 / 2.14
+  controls: a "A · Crest" 87x36 4.82; a "B · Window" 106x36 3.98; a "C · Full bleed" 118x36 3.99; a "All three designs" 144x36 4.20; button "Open another" 131x37 13.24; button "Done" 74x37 4.81
+
+=== phone-6-zero-day-terminal ===
+  text runs: 5 (401 characters)
+  families: system-ui 100%
+  weights: 400 100% (1 in use)
+  sizes: 15px 100%; under 12 px 0%, under 14 px 0%
+  uppercase runs: 0
+  centred over 1 line: none
+  multi-line body text: "Swipe or scroll along th" 15px lh 1.45
+  text contrast: 5 lines, lowest against the mean 9.96; under 4.5:1 (mean / worst tenth): none
+  controls: a "A · Crest" 87x36 1.04; a "B · Window" 106x36 1.04; a "C · Full bleed" 118x36 1.04; a "All three designs" 144x36 1.04
+
+=== summary ===
+desktop-1-pick-row             weights 2  families 1  text min 6.89  lines<4.5 0  controls<3:1 1  caps runs 0
+desktop-2-picked               weights 2  families 1  text min 6.89  lines<4.5 0  controls<3:1 1  caps runs 0
+desktop-3-deck                 weights 2  families 1  text min 6.89  lines<4.5 0  controls<3:1 1  caps runs 0
+desktop-4-plain-face           weights 2  families 1  text min 6.89  lines<4.5 0  controls<3:1 1  caps runs 0
+desktop-5-gold-hit             weights 2  families 1  text min 6.89  lines<4.5 0  controls<3:1 1  caps runs 0
+desktop-7-summary              weights 2  families 1  text min 6.18  lines<4.5 3  controls<3:1 1  caps runs 1
+desktop-6-zero-day-terminal    weights 2  families 1  text min 9.98  lines<4.5 0  controls<3:1 5  caps runs 0
+phone-1-pick-row               weights 2  families 1  text min 6.34  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-2-picked                 weights 1  families 1  text min 6.34  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-3-deck                   weights 1  families 1  text min 6.34  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-4-plain-face             weights 1  families 1  text min 6.34  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-5-gold-hit               weights 1  families 1  text min 6.34  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-7-summary                weights 2  families 1  text min 6.34  lines<4.5 3  controls<3:1 0  caps runs 1
+phone-6-zero-day-terminal      weights 1  families 1  text min 9.96  lines<4.5 0  controls<3:1 4  caps runs 0

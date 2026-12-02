@@ -5662,7 +5662,7 @@ Evidence: `progress/render/evidence/season1-agent-page-s111/` (stills, `check.tx
 
 ---
 
-## 2026-12-02 — Owner: render sessions 112 and 113's six calls (hardening; the Results page): all as recommended (READ 2026-12-02, render session 114: 1-6 kept as built, nothing to change; 7, the Results page's "Form and stats" evened with "The ladder" at 1440 px, is queued for the next hardening pass (render 117) in `progress/current.md`)
+## 2026-12-02 — Owner: render sessions 112 and 113's six calls (hardening; the Results page): all as recommended (READ 2026-12-02, render session 114: 1-6 kept as built, nothing to change; 7, the Results page's "Form and stats" evened with "The ladder" at 1440 px, is queued for the next hardening pass (render 117) in `progress/current.md`. 7 HANDLED 2026-12-02, render session 117: side by side the two panels take the row's height and Form and stats gives its spare height to the faction rows (nothing added): both end at 940 px at 1440 (were 940 / 892); below 1360 px the pair stacks (at 1280 the names had broken inside words); checked by `ci/results-page-check.mjs` at five widths, `progress/render/evidence/season1-hardening-s117/results/` 153 PASS (main: 12 FAIL))
 
 Evidence: `progress/render/evidence/season1-hardening-s112/`, `season1-ladder-tile-s112/`, `season1-agent-page-s112/`, `season1-results-page-s113/`; the calls in `progress/render/checkpoints.md` (render sessions 112 and 113).
 Render 112:

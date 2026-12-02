@@ -1,0 +1,134 @@
+
+=== nova-1440-light ===
+  families: -apple-system 100%
+  weights: 400 53%, 700 47% (2 in use)
+  sizes (most text first): 12.5px 25%, 12px 21%, 11.5px 16%, 13px 16%, 14px 8%, 14.5px 7%, 26px 2%, 19px 2%; under 12 px 17%, under 14 px 78%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.53-4.25, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.83 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-phone-light ===
+  families: -apple-system 100%
+  weights: 700 81%, 400 19% (2 in use)
+  sizes (most text first): 13px 42%, 12px 19%, 11px 13%, 12.5px 9%, 22px 5%, 14px 5%, 20px 4%, 30px 1%; under 12 px 13%, under 14 px 84%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 3 runs, line height 1.05-1.15, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.30-4.42, median 4.02), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.81 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-1440-dark ===
+  families: -apple-system 100%
+  weights: 400 53%, 700 47% (2 in use)
+  sizes (most text first): 12.5px 25%, 12px 21%, 11.5px 16%, 13px 16%, 14px 8%, 14.5px 7%, 26px 2%, 19px 2%; under 12 px 17%, under 14 px 78%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.68-6.85, median 5.30), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 5.17 (personality "Current"); tiles under 4.5:1: none
+
+=== nova-phone-dark ===
+  families: -apple-system 100%
+  weights: 700 81%, 400 19% (2 in use)
+  sizes (most text first): 13px 42%, 12px 19%, 11px 13%, 12.5px 9%, 22px 5%, 14px 5%, 20px 4%, 30px 1%; under 12 px 13%, under 14 px 84%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 3 runs, line height 1.05-1.15, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.83-6.90, median 5.28), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 6.32 (lastResult "Won"); tiles under 4.5:1: none
+
+=== wren-1440-light ===
+  families: -apple-system 100%
+  weights: 400 55%, 700 45% (2 in use)
+  sizes (most text first): 12.5px 30%, 12px 19%, 11.5px 15%, 13px 14%, 14px 7%, 14.5px 7%, 26px 2%, 19px 1%; under 12 px 16%, under 14 px 79%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 5 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.53-4.25, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 5.20 (buyPacks "100 more credits"); tiles under 4.5:1: none
+
+=== wren-phone-light ===
+  families: -apple-system 100%
+  weights: 700 77%, 400 23% (2 in use)
+  sizes (most text first): 13px 35%, 12px 22%, 12.5px 14%, 11px 12%, 22px 7%, 20px 6%, 14px 4%; under 12 px 12%, under 14 px 83%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 4 runs, line height 1.05-1.45, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.30-4.42, median 4.02), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 5.41 (bestCards "1/20"); tiles under 4.5:1: none
+
+=== wren-1440-dark ===
+  families: -apple-system 100%
+  weights: 400 55%, 700 45% (2 in use)
+  sizes (most text first): 12.5px 30%, 12px 19%, 11.5px 15%, 13px 14%, 14px 7%, 14.5px 7%, 26px 2%, 19px 1%; under 12 px 16%, under 14 px 79%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 5 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.69-6.85, median 5.13), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 5.19 (personality "Current"); tiles under 4.5:1: none
+
+=== wren-phone-dark ===
+  families: -apple-system 100%
+  weights: 700 77%, 400 23% (2 in use)
+  sizes (most text first): 13px 35%, 12px 22%, 12.5px 14%, 11px 12%, 22px 7%, 20px 6%, 14px 4%; under 12 px 12%, under 14 px 83%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 4 runs, line height 1.05-1.45, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.83-6.90, median 5.06), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 7.25 (personality "Play style"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-S ===
+  families: -apple-system 100%
+  weights: 700 83%, 400 17% (2 in use)
+  sizes (most text first): 14px 35%, 13px 20%, 12px 18%, 12.5px 12%, 11px 5%, 26px 5%, 20px 3%, 30px 1%; under 12 px 5%, under 14 px 56%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 0 runs, line height n/a
+  controls' edge against the glass: 26 measured (secondary edges 3.53-4.41, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.83 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-M ===
+  families: -apple-system 100%
+  weights: 700 67%, 400 33% (2 in use)
+  sizes (most text first): 12px 29%, 12.5px 16%, 13px 15%, 14px 13%, 14.5px 12%, 26px 3%, 11.5px 3%, 19px 3%; under 12 px 4%, under 14 px 65%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 1 runs, line height 1.15-1.15, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.53-4.25, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.83 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-L ===
+  families: -apple-system 100%
+  weights: 400 50%, 700 50% (2 in use)
+  sizes (most text first): 12.5px 25%, 12px 21%, 11.5px 19%, 13px 16%, 14px 8%, 14.5px 6%, 26px 2%, 19px 1%; under 12 px 20%, under 14 px 82%
+  uppercase runs: 0
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.53-4.32, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 5.23 (buyPacks "Season Zero · 50 cards"); tiles under 4.5:1: none
+
+=== summary ===
+nova-1440-light              weights 2  families -apple-system  <12px 17%  <14px 78%  longest caps 0  black 0  controls<3:1 0  text min 4.83  primaries 1
+nova-phone-light             weights 2  families -apple-system  <12px 13%  <14px 84%  longest caps 0  black 0  controls<3:1 0  text min 4.81  primaries 1
+nova-1440-dark               weights 2  families -apple-system  <12px 17%  <14px 78%  longest caps 0  black 0  controls<3:1 0  text min 5.17  primaries 1
+nova-phone-dark              weights 2  families -apple-system  <12px 13%  <14px 84%  longest caps 0  black 0  controls<3:1 0  text min 6.32  primaries 1
+wren-1440-light              weights 2  families -apple-system  <12px 16%  <14px 79%  longest caps 0  black 0  controls<3:1 0  text min 5.20  primaries 1
+wren-phone-light             weights 2  families -apple-system  <12px 12%  <14px 83%  longest caps 0  black 0  controls<3:1 0  text min 5.41  primaries 1
+wren-1440-dark               weights 2  families -apple-system  <12px 16%  <14px 79%  longest caps 0  black 0  controls<3:1 0  text min 5.19  primaries 1
+wren-phone-dark              weights 2  families -apple-system  <12px 12%  <14px 83%  longest caps 0  black 0  controls<3:1 0  text min 7.25  primaries 1
+nova-1440-light-all-S        weights 2  families -apple-system  <12px 5%  <14px 56%  longest caps 0  black 0  controls<3:1 0  text min 4.83  primaries 1
+nova-1440-light-all-M        weights 2  families -apple-system  <12px 4%  <14px 65%  longest caps 0  black 0  controls<3:1 0  text min 4.83  primaries 1
+nova-1440-light-all-L        weights 2  families -apple-system  <12px 20%  <14px 82%  longest caps 0  black 0  controls<3:1 0  text min 5.23  primaries 1

@@ -186,7 +186,10 @@ export const SHELL_SCRIPT = `window.SHELL = (() => {
       }
     });
     window.addEventListener('hashchange', redraw);
-    matchMedia(PHONE).addEventListener('change', redraw);
+    // Only Home's tiles change with the phone breakpoint (each shows its S face there); the pages lay out by CSS alone,
+    // so crossing it must not redraw one and drop what is open on it (an Agent page confirm, a picked filter; render
+    // 117: a full-page capture or a window dragged past 720 px had wiped an open confirm).
+    matchMedia(PHONE).addEventListener('change', () => { if (page() === 'home') redraw(); });
     window.addEventListener('resize', () => masonry());
     press('#m-owner', 'owner', st.owner); press('#m-board', 'board', st.boardName); press('#m-theme', 'theme', theme);
     redraw();

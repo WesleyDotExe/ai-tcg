@@ -410,7 +410,14 @@ export const RESULTS_PAGE_CSS = `
 .pips li { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 700 16px var(--sans); color: var(--muted); box-shadow: inset 0 0 0 1.5px var(--edge); border: 0; }
 .pips li.done { background: var(--accent); color: #fff; box-shadow: none; } .pips li.now { box-shadow: inset 0 0 0 2.5px var(--accent); color: var(--ink); }
 /* Two columns: the ladder, form and stats. */
-.rs-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: start; }
+.rs-cols { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 16px; align-items: stretch; }
+/* The pair ends level (owner 2026-12-02, point 7: nothing added): both panels take the row's height, and Form and
+   stats gives its spare height to the faction rows, which spread over it, so no band of empty glass sits under it. */
+.rs-cols > #stats { display: flex; flex-direction: column; }
+.rs-cols > #stats > [data-fact="factionWinRate"] { flex: 1; display: flex; flex-direction: column; }
+.rs-cols > #stats .rs-fac { flex: 1; justify-content: space-evenly; }
+/* A player with no match yet: the one line that says what will show here sits in the middle of the level panel. */
+.rs-cols > #stats > p.why[data-fact="form"] { margin-block: auto; max-width: 34em; }
 .rs-sec h2 { margin: 0 0 4px; }
 .rs-lad { display: flex; gap: 20px; align-items: flex-start; margin-top: 8px; }
 .rs-lad .ld-svg { flex: none; } .rs-lad .ld-svg svg { width: 252px; height: auto; max-width: 100%; max-height: none; }
@@ -424,7 +431,7 @@ export const RESULTS_PAGE_CSS = `
 .rs-tab .ag { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .rs-tab .av { width: 34px; height: 34px; border-radius: 50%; overflow: hidden; flex: none; display: grid; place-items: center; background: radial-gradient(circle at 50% 35%, #2a2f6e, #0b0e26); }
 .rs-tab .av svg { width: 74%; height: 74%; }
-.rs-tab .an { display: flex; flex-direction: column; min-width: 0; } .rs-tab .an b { font-weight: 700; overflow-wrap: anywhere; } .rs-tab .an small { color: var(--muted); font-size: 13.5px; }
+.rs-tab .an { display: flex; flex-direction: column; min-width: 0; } .rs-tab .an b { font-weight: 700; overflow-wrap: break-word; } .rs-tab .an small { color: var(--muted); font-size: 13.5px; }
 .rs-tab .tr { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 700; }
 .rs-tab .tr .emblem, .rs-tab .tr svg { width: 22px; height: 22px; flex: none; }
 .rs-tab .tr.placing { font-weight: 400; color: var(--muted); }
@@ -476,9 +483,13 @@ export const RESULTS_PAGE_CSS = `
 .rs-paid li b { font-variant-numeric: tabular-nums; color: color-mix(in srgb, var(--ok) 50%, var(--ink)); }
 .rs-paid li.mut b { color: var(--muted); }
 .rs-paid li.tot { border-bottom: 0; font-weight: 700; } .rs-paid li.tot b { color: var(--ink); }
+/* Below 1360 px the ladder's column can't hold the levels and the standings side by side without squeezing the
+   agents' names onto two or three lines (and at 1200-1260 px the table ran past its panel): the pair stacks. */
+@media (max-width: 1360px) {
+  .rs-cols { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 1180px) {
   .rs-hero { grid-template-columns: auto minmax(0, 1fr); } .rs-hero .rs-chart, .rs-hero .rs-place { grid-column: 1 / -1; }
-  .rs-cols { grid-template-columns: minmax(0, 1fr); }
   .rs-earn { grid-template-columns: auto minmax(0, 1fr); } .rs-earn > :last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 720px) {

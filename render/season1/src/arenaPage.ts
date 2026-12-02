@@ -124,6 +124,9 @@ button { font: inherit; }
 .transport { display: flex; align-items: center; gap: 8px; padding: 6px 14px; border-top: 1px solid var(--line); background: #080b1c; min-width: 0; }
 .transport input[type=range] { flex: 1; min-width: 60px; accent-color: var(--rim); }
 .transport .pos { font-size: 12px; color: var(--dim); white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* A live match (render 117): Go live when behind, "● Live" (red dot, the word) at the edge; Forward stops there. */
+.transport .golive { white-space: nowrap; } .transport .golive.at { color: #ff8a9b; box-shadow: inset 0 0 0 1.5px #ff8a9b; }
+.transport .btn:disabled { opacity: .45; cursor: default; }
 
 /* the side panel: Play-by-play | Chat */
 .panel { border-left: 1px solid var(--line); background: linear-gradient(180deg, #0b0f26, #070918); display: flex; flex-direction: column; min-height: 0; min-width: 0; }
@@ -202,7 +205,7 @@ export function renderArenaPage(data: ArenaData): string {
   <div class="stage" id="stage"><div class="turnline" id="turnline"></div><div class="held" id="held"></div><div class="hand" id="hand"></div><div class="reader" id="reader" hidden></div></div>
   <div class="hud near" id="hudNear"></div>
   <div class="transport"><button class="btn" id="prev" type="button" aria-label="Back one move">◀</button><button class="btn" id="play" type="button">▶ Play</button>
-   <button class="btn" id="next" type="button" aria-label="Forward one move">▶︎▶︎</button><button class="btn" id="speed" type="button" aria-label="Speed">1x</button>
+   <button class="btn" id="next" type="button" aria-label="Forward one move">▶︎▶︎</button><button class="btn" id="speed" type="button" aria-label="Speed">1x</button><button class="btn golive" id="golive" type="button" hidden>Go live</button>
    <input type="range" id="scrub" min="0" value="0" aria-label="Replay position"><span class="pos" id="pos"></span></div>
  </div>
  <div class="panel"><div class="tabs" role="tablist"><button data-t="pbp" class="on" role="tab" aria-selected="true" type="button">PLAY-BY-PLAY</button><button data-t="chat" role="tab" aria-selected="false" type="button">CHAT</button></div>

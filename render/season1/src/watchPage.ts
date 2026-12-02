@@ -258,7 +258,8 @@ export const WATCH_PAGE_JS = `(() => {
     const quiet = h.dataset.now === 'quiet';
     stage.hidden = quiet; cap.hidden = quiet;
     if (!quiet) {
-      const src = h.dataset.arena + '?mode=full&embed=watch' + (reduced() ? '' : '&play=1');
+      // A live match gets the arena's live transport (render 117): no scrubbing past the last move out, no local speed.
+      const src = h.dataset.arena + '?mode=full&embed=watch' + (h.dataset.now.startsWith('live:') ? '&live=1' : '') + (reduced() ? '' : '&play=1');
       if (f.dataset.src !== src) { f.dataset.src = src; f.src = src; }
       f.title = 'The arena: ' + (t ? t.textContent.replace(' vs ', ' against ') : 'the match');
       cap.querySelector('[data-stand-name]').textContent = h.dataset.stand;
@@ -351,9 +352,9 @@ export const WATCH_PAGE_CSS = `
 .wt-sec h2 { margin: 0 0 4px; }
 .wt-live, .wt-rep { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
 .wt-live { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.wl { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
-.wl.on, .wr.on { box-shadow: inset 0 0 0 2px var(--accent); }
-.wl > .wt-chip { align-self: flex-start; }
+.wpg .wl { display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+.wpg .wl.on, .wpg .wr.on { box-shadow: inset 0 0 0 2px var(--accent); }
+.wpg .wl > .wt-chip { align-self: flex-start; }
 .wl-s { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .wl-s li { display: grid; grid-template-columns: minmax(0, 1fr) 30px; gap: 4px 10px; align-items: center; }
 .wl-n { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; min-width: 0; font-size: 16px; } .wl-n .fdot { align-self: center; }
@@ -362,7 +363,7 @@ export const WATCH_PAGE_CSS = `
 .wl-hn { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
 .wl-f { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .wl-t { font-size: 15px; color: var(--muted); }
-.wr { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
+.wpg .wr { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; box-shadow: inset 0 0 0 1px var(--line); }
 .wr-n { flex: 1; min-width: 0; display: flex; flex-direction: column; font-size: 16px; } .wr-n small { font-size: 14px; color: var(--muted); }
 @media (max-width: 1100px) { .wt-cols { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 720px) {
