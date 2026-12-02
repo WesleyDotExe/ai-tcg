@@ -5816,3 +5816,10 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 6. **Season 1's first set needs a name that announces the start,** more engaging than a sector's description, in the spirit of "Status: Online". Name not decided (options with the owner).
 7. **The fifth faction's concept is decided later** (not now).
 8. **Decision: two areas of mechanics are kept free for the fifth faction: copying or stealing the opponent's programs, and rewriting a card's text.** No current faction may own them.
+
+---
+
+## 2026-12-03 — Owner: Season 1's first set is "Hello, World"
+
+1. **Decision: Season 1's launch set is named "Hello, World"** (shown as **S1-01 · Hello, World**, in the set-code scheme). It announces the start: the Lattice prints its first words after decades dark and the broadcast goes live. (Answers point 6 of the entry above.)
+2. **Not decided:** the set's sector (proposed to the owner: the lost game server, still running its last match).
