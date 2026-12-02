@@ -313,6 +313,16 @@ Ladder entries, 2026-12-01):**
   regressions in the render log.
 - **Waiting on the owner:** five small calls at the render checkpoint.
 
+**Render session 116 (the checkpoint before the owner flies; owner 2026-12-01 point 7 and the 2026-11-28 standing
+rule, 2026-12-02):**
+- **The NN/g review of the new player's whole journey** (Home, each tile, the presses, the four pages, a first pack,
+  the Store), walked by `render/season1/ci/new-player-walk.mjs` (27 PASS): 15 findings in
+  `progress/render/evidence/season1-checkpoint-s116/review.md`. Fixed: Start / Stop / Claim free pack now say what
+  happened (a status line naming the request and the next state); the opening's summary marks NEW once per card.
+- **A summary of everything built** on Season 1, what's left in the owner's order and what waits on the game lane: the
+  second half of the same `review.md`.
+- **Waiting on the owner:** three small calls at the render checkpoint (none blocks).
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -360,12 +370,13 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (the owner's answer on render 115's five calls may be there).
+as step 0 says. Read owner-feedback.md (the owner's answer on render 116's three calls may be there, or not until
+after the trip).
 
-Next: **render 116, the checkpoint before the owner flies** (render 115, the Watch page, is done: every page behind
-the menu is built): the NN/g new-player review (Part B) and a summary of everything built. Then: 117 hardening; 118-119 the music tool build (the spec approved 2026-12-01: `render/season1/MUSIC.md`; start
-with a listening page for every sound, the owner's point 9); then a final hardening and summary. After that list,
-sessions only harden and polish (owner 2026-12-01 point 8).
+Next: **render 117, the hardening pass** (render 116, the checkpoint before the owner flies, is done:
+`season1-checkpoint-s116/review.md`). Then: 118-119 the music tool build (the spec approved 2026-12-01:
+`render/season1/MUSIC.md`; start with a listening page for every sound, the owner's point 9); then a final hardening
+and summary. After that list, sessions only harden and polish (owner 2026-12-01 point 8).
 
 Waiting for the next hardening pass (render 117):
 - the Results page at 1440 px: "Form and stats" evened with "The ladder" beside it (owner 2026-12-02, point 7);
@@ -377,13 +388,16 @@ viewer on Cards & Store (each card's copies, salvage and crafting, Season 0's vi
 
 Game lane, when it resumes: the owner API has no request to save the Card showcase's pins (`collection.pinned`, a
 Season 1 field the page and the showcase read); Connect another agent has none either (render 111); Watch plays a
-captured replay until Season 1's live feed and replays are served to it (render 115).
+captured replay until Season 1's live feed and replays are served to it (render 115). When Season 1 streams to the site, Watch's scoreboard trims to the match title, speed and Full screen
+(owner 2026-12-02, note 6 on render 115). The site build also needs each press's failure in plain words (render 116,
+finding 13).
 
 Waiting for the next session that touches the opening (owner 2026-11-29, answers to render 98):
 - a Season 1 Prototype takeover within the flash budget;
 - "Open another" to the next waiting pack, else "Get packs" to the Store.
+- a way out of the pick page (a "Cards & Store" back link) and Done going there (render 116, finding 6).
 
-Render 115's five calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
+Render 116's three calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
 "waiting on owner", and the session moves on.
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but

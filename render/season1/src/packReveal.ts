@@ -224,6 +224,22 @@ export function tapAction(state: { top: number; count: number; face: "down" | "u
 /** The summary's fan: each card's x offset (share of a card's width), its
  * turn (deg) and its drop (share of its height), for n cards. On a narrow
  * screen (`narrow`) the fan closes up so it fits. */
+/** Which of a pack's cards carry NEW in the summary (render 116, the NN/g review): the first copy of each new
+ * entry only, as the economy counts "new to your collection" (store.ts: one per card across a bulk open) and as
+ * Season 0's summary folds it. The economy marks every copy of a card the owner didn't hold as new, so two copies of
+ * one card in a pack would otherwise read "NEW" twice and count twice. An entry is the binder's place: a secret's
+ * code, a Glitch version, or the card itself (any other finish); the collector number names the card here. */
+export function newOnce(cards: { isNew: boolean; collectorNumber: string; finish: string; secret: { code: string } | null }[]): boolean[] {
+  const seen = new Set();
+  return cards.map((c) => {
+    if (!c.isNew) return false;
+    const key = c.secret ? 'secret:' + c.secret.code : c.finish === 'glitch' ? 'glitch:' + c.collectorNumber : 'card:' + c.collectorNumber;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
 export function fanPose(i: number, n: number, narrow: boolean): { x: number; rot: number; y: number } {
   const mid = (n - 1) / 2, d = i - mid;
   const spread = narrow ? 0.5 : 0.78, turn = narrow ? 6 : 5;
@@ -241,4 +257,4 @@ export function redShare(hex: string): number {
 /** The script the page runs: the same functions and numbers, as plain JavaScript. */
 export const REVEAL_JS = `const REVEAL=${JSON.stringify(REVEAL)};const ZERO_DAY=${JSON.stringify(ZERO_DAY)};const ZERO_DAY_LINES=${JSON.stringify(ZERO_DAY_LINES)};const REVEAL_COLOURS=${JSON.stringify(REVEAL_COLOURS)};` +
   `const TELL_GLOW=${JSON.stringify(TELL_GLOW)};` +
-  `const planCard=${planCard.toString()};const revealLight=${revealLight.toString()};const bloomStart=${bloomStart.toString()};const tapAction=${tapAction.toString()};const fanPose=${fanPose.toString()};`;
+  `const planCard=${planCard.toString()};const revealLight=${revealLight.toString()};const bloomStart=${bloomStart.toString()};const tapAction=${tapAction.toString()};const fanPose=${fanPose.toString()};const newOnce=${newOnce.toString()};`;

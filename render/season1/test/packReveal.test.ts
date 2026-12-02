@@ -8,7 +8,7 @@ import { ODDS_CSS, ODDS_JS } from "../src/packOdds.js";
 import { describe, expect, it } from "vitest";
 import { openShowcase } from "../../src/packDemo.js";
 import { FACTION_TELL_HEX, RUNG_OF, TELL_BACKDROPS } from "../../src/packOpening.js";
-import { answerOf, bloomStart, fanPose, planCard, REVEAL, REVEAL_COLOURS, REVEAL_JS, redShare, revealLight, STANDIN_PACK, tapAction, ZERO_DAY, ZERO_DAY_LINES, type AnswerCard } from "../src/packReveal.js";
+import { answerOf, bloomStart, fanPose, newOnce, planCard, REVEAL, REVEAL_COLOURS, REVEAL_JS, redShare, revealLight, STANDIN_PACK, tapAction, ZERO_DAY, ZERO_DAY_LINES, type AnswerCard } from "../src/packReveal.js";
 import { REDUCED_CEILING, STORYBOARD } from "../src/openingStoryboard.js";
 import { packPickPage } from "../src/packWrapperPage.js";
 
@@ -158,5 +158,21 @@ describe("the page", () => {
     // the page's copy of planCard gives the same plan
     const fn = new Function(`${REVEAL_JS}; return planCard;`)() as (c: AnswerCard) => unknown;
     for (const l of ["No hit", "Gold", "Zero-Day"]) for (const c of pack(l).cards) expect(fn(c)).toEqual(planCard(c));
+  });
+});
+
+describe("the summary's NEW (render 116)", () => {
+  const c = (n: string, isNew: boolean, finish = "standard", secret: { code: string } | null = null) => ({ collectorNumber: n, isNew, finish, secret });
+  it("marks the first copy of each new card only, as the economy counts it", () => {
+    // two copies of one card the owner didn't hold: both arrive isNew from the economy; one NEW
+    expect(newOnce([c("104/124", true), c("104/124", true), c("113/124", true), c("118/124", false)])).toEqual([true, false, true, false]);
+  });
+  it("counts a Glitch version and a secret as their own binder places", () => {
+    expect(newOnce([c("104/124", true), c("104/124", true, "glitch"), c("104/124", true, "secret", { code: "S0-S03" }), c("104/124", true, "glitch")])).toEqual([true, true, true, false]);
+  });
+  it("is the page's own copy", () => {
+    const fn = new Function(`${REVEAL_JS}; return newOnce;`)() as typeof newOnce;
+    const cards = [c("1/9", true), c("1/9", true), c("2/9", true)];
+    expect(fn(cards)).toEqual(newOnce(cards));
   });
 });

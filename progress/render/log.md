@@ -7804,3 +7804,28 @@ What didn't work first time:
 
 Blocked: nothing (the live feed and replays for Season 1 are the game lane's, with Season 1's server). Next: render
 116, the checkpoint before the owner flies.
+
+## 2026-12-02 — Render session 116: the checkpoint before the owner flies (the NN/g new-player review; a summary)
+
+Lane: render (the owner's 2026-11-22 point 7 still holds: every scheduled session is render until the owner says
+otherwise; the last merged PR, #225, was render 115 and main holds it). No open PR in either lane. The owner's answer on
+render 115's calls was waiting (all as recommended; point 6 a note for when Season 1 streams): marked read.
+
+Built:
+- `ci/new-player-walk.mjs`: the journey as Wren at 1440 px and a phone (Home also dark): each tile's words and "?",
+  the presses, the four pages, a first pack step by step, the way to the Store; checks for the two fixes.
+- The fixes: Start / Stop / Claim free pack's status line (`src/homePage.ts`, `.said`, over the tile's foot on Home);
+  `newOnce` in `src/packReveal.ts` (NEW once per binder place) used by the summary in `src/packRevealPage.ts`; 3 tests.
+- `progress/render/evidence/season1-checkpoint-s116/review.md`: Part B (15 findings) and the summary of everything built.
+
+Ran it: walk 27 PASS, 0 FAIL; Home grid 182 PASS, 0 FAIL, 1 OPEN; pack reveal 37; pack tear 75; Agent page 125;
+render suite 1,409 of 1,409; typecheck clean.
+
+What didn't work first time:
+- the status line's own background was the theme's translucent glass, so the tile's buttons showed through it: it now
+  has a solid tint per theme (light #e3f3ea / #145a33, dark #12301f / #c9f5da);
+- it used weight 600, and the Home's two-weights test (400 and 700) failed: now 700, like the Agent page's saved line;
+- the rebuild rewrote `output/pack-standin.js` with fresh random copy ids only; restored, so the diff holds no noise.
+
+Blocked: nothing. Next: render 117, the hardening pass.
+

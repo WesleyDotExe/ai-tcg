@@ -5688,7 +5688,7 @@ Evidence: `progress/render/evidence/season1-cards-page-s114/` (stills, `check.tx
 
 ---
 
-## 2026-12-02 — Owner: render session 115's five calls (the Watch page): all as recommended; a note for Season 1's server
+## 2026-12-02 — Owner: render session 115's five calls (the Watch page): all as recommended; a note for Season 1's server (READ 2026-12-02, render session 116: 1-5 kept as built, nothing to change; 6 noted for when Season 1 streams to the site (the scoreboard trimmed to the title, speed and Full screen), kept in `progress/current.md`'s game-lane list)
 
 Evidence: `progress/render/evidence/season1-watch-page-s115/` (stills, `check.txt`, `review.md`, `flow-replay.jpg`, `flow-quiet.jpg`); the calls in `progress/render/checkpoints.md` (render session 115).
 1. **Keep: the hero opens on the owner's own live match,** else the first the API lists.
