@@ -5763,3 +5763,15 @@ Evidence: `progress/render/evidence/season1-music-tile-s120/` (`check.txt`, `fit
 4. **Keep: M and L's choices keep to one row** (Lobby and the saved slots, names shortened when there are many; the Music panel lists everything).
 5. **Keep: the picked choice's deeper blue** on the tile and in the Music panel (4.5:1 for its white text).
 The frosted case (render 119, point 5) is done. Next: render 121, the final hardening and summary pass (the card viewer; the 2026-12-02 wording and button fixes; a summary), then only hardening and polish (2026-12-01, point 8).
+
+---
+
+## 2026-12-02 — Owner: render session 121's five calls (the final hardening and summary pass; the card viewer): all as recommended
+
+Evidence: `progress/render/evidence/season1-hardening-s121/` (`check.txt`, `review.md` with the summary of everything built, stills); the calls in `progress/render/checkpoints.md` (render session 121).
+1. **Keep: the Results placement hero reads "Open Agent" too** (one name for one thing).
+2. **Keep: while a free pack waits, Claim is Cards & Store's filled button** and Open a pack is outlined.
+3. **Keep: the viewer opens from an empty place too** ("Not held yet"; crafting starts there).
+4. **Keep: Salvage asks once and says "This can't be undone."** (no Undo in the prototype; the site build may add a few seconds' Undo).
+5. **Keep: the card opens the viewer; Pin stays its own small button under the card.**
+The owner's 2026-12-01 list is complete. From here the 2026-12-01 rule applies (point 8): sessions only harden and polish what exists.
