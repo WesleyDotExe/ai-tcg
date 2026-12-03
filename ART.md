@@ -96,6 +96,12 @@ blinks where motion is allowed), on a dark fade over the art's top third; the fa
 prompts follow the card-illustration recipe, start "Full-bleed portrait trading card booster pack illustration:",
 set the scene in the set's sector, and add "The top third of the image is dark, quiet negative space."
 
+## Rank emblems
+
+Kept as drawn in code (owner, 2026-12-03): the six tier emblems in `render/season1/src/tierEmblem.ts` (a shield,
+fins, laurels, a winged hexagon, a winged diamond, Mythic's crowned gem), with pips for the three steps. No painted
+versions. Mythic's colour mixes all four faction colours, so the top rank belongs to no faction.
+
 ## Mascots
 
 Season 1's mascots (Tally, Bolt, Bloop, Blip) are kept exactly as made, in their original colours: a mascot's colours do not have to match its faction. Each season gets a new version of each mascot (see `LORE.md`).

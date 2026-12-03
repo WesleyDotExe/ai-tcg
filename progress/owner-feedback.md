@@ -5882,3 +5882,12 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 3. **Decision: the four covers' art is chosen** (one per faction, each a scene inside the lost game server waking up), in `art/packs/s1-01/`, with the layout in `mockup.html` and described in `ART.md`.
 4. **Decision: the set name on packs and as the set's logo is `hello, world`,** lowercase like the original program's output, in VT323 terminal lettering, Lattice cream, with a block cursor after it. The set's name in ordinary text stays "Hello, World". Every set gets its own lettering; the Afterweb logo is the constant on every pack.
 5. **Not decided:** painting out the two tiny figures at the bottom of the Cortex cover.
+
+---
+
+## 2026-12-03 — Owner: keep the rank emblems drawn in code
+
+1. **Decision: the six rank emblems stay as drawn in code** (`render/season1/src/tierEmblem.ts`); no painted versions.
+2. **Fix: the placement badge.** Its "3/5 placed" text overflows the dashed shield; make it fit at every size it is drawn.
+3. **Change: Mythic's colour mixes all four faction colours** (a prism of cyan, orange, green and violet) in place of plain violet, which is Null's colour, so the top rank belongs to no faction. Recorded in `ART.md`.
+4. With this, the identity art list is complete: the art style, mascots, faction emblems, default card back, name, logo and subheading, the S1-01 set lettering and pack art, and the rank emblems.
