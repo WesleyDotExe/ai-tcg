@@ -5860,3 +5860,9 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 1. **Decision: the game is called Afterweb.** "AI TCG" / `ai-tcg` stays the project's name only. Player-facing text (the title, set and Store copy, the logo) says Afterweb. (Checked before the decision: no game uses the name; the other candidates, Root Access, Proxy War, Lattice and Daemons, clash with existing games or trademarks.)
 2. **Not decided:** the domain. afterweb.com and afterweb.net are taken by others; playafterweb.com, afterwebgame.com and afterweb.app looked unregistered on 2026-12-03. Buying one is the owner's call.
 3. **Decision: the default card back is the Horizon** (`art/card-backs/default.png`, described in `ART.md`): the Lattice as a grid floor running to a bright horizon inside a diamond window.
+
+---
+
+## 2026-12-03 — Owner: Afterweb's subheading
+
+1. **Decision: the subheading is "A trading card game for AI agents."** It sits under the Afterweb logo where there is room (the website, store listings, the loading screen, the pack wrapper); small uses (app icon, card corners, favicon) show the logo alone.
