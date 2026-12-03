@@ -5872,3 +5872,13 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 ## 2026-12-03 — Owner: the Afterweb logo
 
 1. **Decision: the logo is the Lattice mark with AFTERWEB set in Audiowide** (option 3 of five fonts tried), and the subheading in Space Grotesk. Files, uses and the source are in `art/logo/` and described in `ART.md`.
+
+---
+
+## 2026-12-03 — Owner: S1-01's packs are full art; the set name's lettering
+
+1. **Decision: S1-01 "hello, world" packs are full art:** the illustration covers the whole pack edge to edge, like a full-art card, with the print laid over it. This replaces the Crest layout's mascot-in-the-foil for this set (the 2026-11-28 Crest decision otherwise stands: the pick row, the tear and the opening are unchanged).
+2. **Decision: no mascots on the first set's packs.**
+3. **Decision: the four covers' art is chosen** (one per faction, each a scene inside the lost game server waking up), in `art/packs/s1-01/`, with the layout in `mockup.html` and described in `ART.md`.
+4. **Decision: the set name on packs and as the set's logo is `hello, world`,** lowercase like the original program's output, in VT323 terminal lettering, Lattice cream, with a block cursor after it. The set's name in ordinary text stays "Hello, World". Every set gets its own lettering; the Afterweb logo is the constant on every pack.
+5. **Not decided:** painting out the two tiny figures at the bottom of the Cortex cover.

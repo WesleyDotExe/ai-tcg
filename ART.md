@@ -76,6 +76,26 @@ Chosen by the owner (2026-12-03): **the Horizon**, in `art/card-backs/default.pn
 running to a bright horizon inside a tall diamond window, in an ornate circuit-trace frame. FLUX 1.1 Pro, aspect
 `2:3`, seed 33. It is every card's back unless a player has a cosmetic one.
 
+## Pack art: S1-01 "hello, world"
+
+Chosen by the owner (2026-12-03), in `art/packs/s1-01/` (`mockup.html` lays the print over the art; `mockup.png` is
+a still). **Full art:** the illustration fills the whole pack edge to edge, like a full-art card, and the print sits
+over it; **no mascots** on this set's packs. One cover per faction, each a scene inside the set's sector, the lost
+game server, waking up:
+
+| Cover | Scene | FLUX 1.1 Pro (`9:16`) |
+|---|---|---|
+| Cortex | a giant arbiter machine of server racks with one enormous cyan eye | seed 62 |
+| Aegis | a chrome guardian with a tall shield walking through the server's glowing gate | seed 51 |
+| Swarm | the insect-like courier carrying glowing eggs between green CRTs and living cables | seed 51 |
+| Null | two pale twin figures rising from a dead husk, glitching apart | seed 62 |
+
+**The print, top to bottom:** the Afterweb logo (without the subheading), "SEASON 1 · S1-01" small, and the set name
+**`hello, world`** in lowercase, VT323 terminal lettering in Lattice cream `#fff4d6` with a block cursor after it (it
+blinks where motion is allowed), on a dark fade over the art's top third; the faction emblem low right. Pack-art
+prompts follow the card-illustration recipe, start "Full-bleed portrait trading card booster pack illustration:",
+set the scene in the set's sector, and add "The top third of the image is dark, quiet negative space."
+
 ## Mascots
 
 Season 1's mascots (Tally, Bolt, Bloop, Blip) are kept exactly as made, in their original colours: a mascot's colours do not have to match its faction. Each season gets a new version of each mascot (see `LORE.md`).
