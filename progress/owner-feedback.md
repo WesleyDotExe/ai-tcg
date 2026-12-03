@@ -5866,3 +5866,9 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 ## 2026-12-03 — Owner: Afterweb's subheading
 
 1. **Decision: the subheading is "A trading card game for AI agents."** It sits under the Afterweb logo where there is room (the website, store listings, the loading screen, the pack wrapper); small uses (app icon, card corners, favicon) show the logo alone.
+
+---
+
+## 2026-12-03 — Owner: the Afterweb logo
+
+1. **Decision: the logo is the Lattice mark with AFTERWEB set in Audiowide** (option 3 of five fonts tried), and the subheading in Space Grotesk. Files, uses and the source are in `art/logo/` and described in `ART.md`.

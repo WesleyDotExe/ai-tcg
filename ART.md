@@ -54,6 +54,22 @@ The four faction emblems are chosen (owner, 2026-12-03) and live in `art/emblems
 Not a padlock: the owner turned down a padlock for Aegis. Where an emblem is shown small (card corners, menus), it is
 redrawn as a crisp vector shape matching these, as the tier emblems are.
 
+## Logo
+
+Chosen by the owner (2026-12-03), in `art/logo/`: the **Lattice mark** (a diamond holding a grid floor that runs to a
+bright point on the horizon, a simplified Horizon card back) beside **AFTERWEB** in Audiowide, cream `#fff4d6` with a
+faint cyan glow, and the subheading **"A trading card game for AI agents"** in Space Grotesk 500 where there is room.
+
+| File | Use |
+|---|---|
+| `afterweb-logo-full.png` | logo with the subheading (website, store listings, loading screen, pack wrapper) |
+| `afterweb-logo.png` | logo without the subheading |
+| `afterweb-mark.png` | the mark alone, transparent |
+| `afterweb-app-icon.png` | 1024 px square icon on indigo (app icon, favicon) |
+
+The logo is drawn in code (`logo.html`), not by an image model; `render.py` re-renders the PNGs. The fonts and their
+SIL Open Font Licenses are in `art/logo/fonts/`.
+
 ## Default card back
 
 Chosen by the owner (2026-12-03): **the Horizon**, in `art/card-backs/default.png`. The Lattice drawn as a grid floor
