@@ -5905,3 +5905,10 @@ The owner is away from about 10 December into January. Render sessions work thro
 5. **The checkpoint before the owner's absence:** the design review's Parts A and B over the whole Season 1 prototype, the fixes it finds that are small, and one summary page for the owner's return (what was built, what is waiting on the owner, the screens to look at first). Write it into `progress/render/checkpoints.md`.
 
 **When the list is done, stop.** A session that finds all five items done builds nothing, opens no PR, and adds one line to `progress/render/notes-for-owner.md` saying so. The owner pauses the scheduled task until January.
+
+---
+
+## 2026-12-04 — Owner: render session 123's four calls; the packs keep the Crest's print
+
+1. **Session 123's top bar and logo layout: approved.** All four calls kept as recommended: the logo drawn in code (dark ink on the light theme), the mark alone on a phone, the full logo with the subheading at Home's foot, and the top bar giving way sooner to fit the logo.
+2. **The packs: option A (Crest)'s print layout,** over the full-art covers decided on 2026-12-03: the Afterweb logo at the top, "SEASON 1 · S1-01" under it, then the set name, and the faction emblem low right, with the art filling the whole pack behind it (as `art/packs/s1-01/mockup.html` lays it out). Not B's window or C's centred band. Goal-list item 2 builds it.
