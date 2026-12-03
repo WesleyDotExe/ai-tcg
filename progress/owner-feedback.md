@@ -5838,3 +5838,10 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 1. **Decision: Season 1's mascots are the four flat, screen-print poster designs from the art pilot (Recraft V3), kept exactly as made, original designs and original colours.** The images are in `art/mascots/season1/` (`tally.png`, `bolt.png`, `bloop.png`, `blip.png`).
 2. **Decision: a mascot's colours do not have to match its faction's colour.** (Recolouring them to the faction colours was tried; the owner preferred the originals.)
 3. **Not decided:** the mascot descriptions in `LORE.md` were written before the art and no longer match it (for example, Bloop is not shown in threes, and Blip's missing pixel is not shown). Whether to update them is the owner's call.
+
+---
+
+## 2026-12-03 — Owner: the card art style
+
+1. **Decision: card art (illustrations, card backs and victory frames) is made with FLUX 1.1 Pro, using the colour fix:** the faction colour is the scene's dominant colour and violet is only a faint glow on the horizon. The rules and the prompt recipe are in the new `ART.md` (repo root); reference images from the pilot are in `art/reference/`. `TASKS.md` step 1 now points at `ART.md`.
+2. Mascots keep Recraft V3's flat poster style (the entry above).
