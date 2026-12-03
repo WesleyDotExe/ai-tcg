@@ -5845,3 +5845,10 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 
 1. **Decision: card art (illustrations, card backs and victory frames) is made with FLUX 1.1 Pro, using the colour fix:** the faction colour is the scene's dominant colour and violet is only a faint glow on the horizon. The rules and the prompt recipe are in the new `ART.md` (repo root); reference images from the pilot are in `art/reference/`. `TASKS.md` step 1 now points at `ART.md`.
 2. Mascots keep Recraft V3's flat poster style (the entry above).
+
+---
+
+## 2026-12-03 — Owner: the four faction emblems
+
+1. **Decision: the faction emblems are chosen** and live in `art/emblems/` (`cortex.png`, `aegis.png`, `swarm.png`, `null.png`), described in `ART.md`: Cortex, a hexagonal node with one eye; **Aegis, a bastion** (a fortress seen from above, concentric walls with towers and a glowing core); Swarm, three eggs in a honeycomb star; Null, a violet ring with a chunk broken out and the missing pixel floating away (drawn in code, `art/emblems/null-emblem.py`).
+2. **Decision: no padlock for Aegis.** The owner turned down the shield-and-padlock emblem.

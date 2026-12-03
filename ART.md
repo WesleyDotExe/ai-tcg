@@ -40,6 +40,20 @@ Semi-neo retro-future cyberpunk digital painting: neon light and deep shadow on 
 
 Record the seed with every image that is kept, so it can be remade.
 
+## Faction emblems
+
+The four faction emblems are chosen (owner, 2026-12-03) and live in `art/emblems/`:
+
+| Faction | Emblem | Made with |
+|---|---|---|
+| Cortex | a hexagonal node with one eye at its centre | FLUX 1.1 Pro, seed 22 |
+| Aegis | a bastion: a fortress seen from above, concentric walls with towers and a glowing core | FLUX 1.1 Pro, seed 22 |
+| Swarm | three eggs inside a honeycomb star | FLUX 1.1 Pro, seed 22 |
+| Null | a violet ring with a chunk broken out and the missing pixel floating away | drawn in code: `art/emblems/null-emblem.py` |
+
+Not a padlock: the owner turned down a padlock for Aegis. Where an emblem is shown small (card corners, menus), it is
+redrawn as a crisp vector shape matching these, as the tier emblems are.
+
 ## Mascots
 
 Season 1's mascots (Tally, Bolt, Bloop, Blip) are kept exactly as made, in their original colours: a mascot's colours do not have to match its faction. Each season gets a new version of each mascot (see `LORE.md`).
