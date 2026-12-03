@@ -134,8 +134,10 @@ for (const phone of [false, true]) {
   ok(sum.badges === firstNew.size && sum.cards.filter((l) => / new$/.test(l)).length === firstNew.size, `NEW once per card: ${sum.badges} badges for ${firstNew.size} different new cards (${names.length} cards, ${new Set(names).size} different)`);
   ok(new RegExp(`^${firstNew.size} new`).test(sum.line ?? '') || (firstNew.size === 0 && /No new/.test(sum.line ?? '')), `the summary's count matches the badges (${sum.line})`);
   await shot(page, `open-5-summary-${phone ? 'phone' : '1440'}.jpg`);
-  await page.click('[data-act="done"]'); await page.waitForTimeout(300);
-  say(`after Done: ${flat(await page.$eval('.pts small', (e) => e.textContent))} (url stays ${page.url().split('/').pop()})`);
+  // Done goes back to Cards & Store since render 122 (render 116's finding 6); the walk follows it (render 123).
+  await Promise.all([page.waitForNavigation({ timeout: 8000 }).catch(() => {}), page.click('[data-act="done"]')]); await page.waitForTimeout(600);
+  const after = page.url().split('/output/').pop();
+  ok(/^home\.html/.test(after) && /#\/cards/.test(after), `Done lands on Cards & Store (${after})`);
   ok(errors.length === 0, `opening: no script error (${errors.join('; ') || 'none'})`);
   await ctx.close();
 }

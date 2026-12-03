@@ -5894,7 +5894,7 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 
 ---
 
-## 2026-12-03 — Owner: the goal list until the owner's trip; then the scheduled task is paused
+## 2026-12-03 — Owner: the goal list until the owner's trip; then the scheduled task is paused (item 1 HANDLED 2026-12-03, render session 123: everything player-facing in the Season 1 prototype says Afterweb: the logo drawn from `art/logo/logo.html` in `render/season1/src/brand.ts` (the mark and AFTERWEB in Audiowide, embedded) in Home's top bar (the mark alone on a phone), the full logo with the subheading at Home's foot, "Afterweb ·" page titles with the mark as the icon, every pack wrapper's wordmark, Season 0's small pack on the Store, the opening's and the arena's card backs; `ai-tcg` kept in code; `ci/afterweb-name-check.mjs` 41 PASS, `progress/render/evidence/season1-afterweb-name-s123/`; four small calls in `progress/render/checkpoints.md`. Items 2-5 open)
 
 The owner is away from about 10 December into January. Render sessions work through this list **in order, one item per session** (an item may take two), under the existing rules: only inside `render/season1/` (Season 0 is not changed), hardening and polish only, nothing new beyond what is listed, the design review's Part A on what each touches, evidence in the PR. Read `ART.md` and `LORE.md` first. This list outranks `progress/current.md`'s candidates and `quality-debt.md` until it is done.
 

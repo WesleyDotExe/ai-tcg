@@ -7,6 +7,37 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-03 — Render session 123: the name, Afterweb, across the Season 1 prototype — AWAITING FEEDBACK (four small calls)
+
+**What it delivered.** Item 1 of the owner's list before the trip. Every player-facing place in the Season 1 prototype
+says Afterweb: Home's top bar carries the logo (the Lattice mark and AFTERWEB in Audiowide), Home's foot the full logo
+with "A trading card game for AI agents", the page titles start "Afterweb ·" with the mark as the tab icon, and every
+pack wrapper, Season 0's small pack on the Store, the opening's card backs and the arena's held hand carry the logo or
+the mark. Nothing says "AI·TCG" any more (a test reads every built page and source file for it).
+
+**Evidence.** `progress/render/evidence/season1-afterweb-name-s123/`: `check.txt` (41 PASS), the top bar and foot in
+both themes and on a phone, the packs, the arena's backs, the squint and greyscale stills, `review.md` (Part A, all
+pass; three faults found and fixed), the regressions.
+
+**Where it's strong:** one logo function draws every copy from the logo's own source, so it is sharp at every size; the
+top bar no longer overruns the window anywhere from 340 to 1600 px (main's did, at 730–960 and 1190–1260 px).
+**Where it's thin:** the card backs are an interim (the mark over AFTERWEB on the old navy back) until item 3 puts the
+Horizon back in; the packs' print is still the old layout until item 2.
+
+**Calls (each with a recommendation; none blocks):**
+1. **The logo is drawn in code from `art/logo/logo.html`, not placed as the PNG,** so that on the light theme the word
+   can be dark ink (#1c2152, 12.3:1) instead of the cream, which would be about 1.1:1 on the light glass. The mark, the
+   typeface, the case and the tracking are the same. Recommended: keep (the PNGs stay the master files elsewhere).
+2. **On a phone (470 px and narrower) the top bar shows the mark alone,** still named "Afterweb" for screen readers;
+   the full word would push the bell and settings off screen. Recommended: keep (ART.md: "the mark where small").
+3. **The full logo with the subheading sits at the foot of Home** (centred, 30 px), the one place in the prototype with
+   room for it. Recommended: keep; the site's landing page, loading screen and store listings use it later.
+4. **To fit the logo, the top bar gives way sooner:** the wallet's pack points hide at 1300 px and less (was 1180),
+   "Season 1" at 1460 px and less (was 1180), and between 721 and 1060 px the places sit on a second row. Recommended:
+   keep (the alternative, a smaller logo, would read worse than the pack points' line).
+
+---
+
 ## 2026-12-02 — Render session 122: a hardening pass; the opening's ways out and on — AWAITING FEEDBACK (three small calls)
 
 **What it delivered.** Two items the owner had already approved for the pack opening (no new feature, by the

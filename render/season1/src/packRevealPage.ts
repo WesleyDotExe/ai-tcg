@@ -9,6 +9,7 @@
 // face code (the website's card-face bundle, output/card-face.js, the same
 // packFaceHtml the Collection and the Season 0 opening draw).
 
+import { backLogoHtml } from "./brand.js";
 import { FACTION_TELL_HEX } from "../../src/packOpening.js";
 import { REVEAL_COLOURS, REVEAL_JS } from "./packReveal.js";
 
@@ -31,7 +32,7 @@ export const REVEAL_CSS = `
   linear-gradient(160deg, #1a2160, #0a0d26 60%, #141a4a);
   box-shadow: inset 0 0 0 3px rgba(200,215,255,.55), inset 0 0 0 7px rgba(10,13,38,.9), inset 0 0 0 8px rgba(200,215,255,.25), 0 10px 28px rgba(0,0,0,.6);
   display: grid; place-items: center; }
-.rc .rb span { font: 900 calc(var(--cw) * .1) system-ui, sans-serif; letter-spacing: .08em; color: rgba(230,236,255,.85); text-shadow: 0 0 10px rgba(120,150,255,.8); }
+.rc .rb .aw-back { font-size: calc(var(--cw) * .072); }
 .rc .rb .rh { position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none; box-shadow: inset 0 0 calc(var(--cw) * .14) color-mix(in srgb, var(--gc, #7fe3ff) 85%, transparent), inset 0 0 0 2px var(--gc, #7fe3ff); background: radial-gradient(70% 55% at 50% 50%, color-mix(in srgb, var(--gc, #7fe3ff) 22%, transparent), transparent 75%); }
 .rc .rg { position: absolute; inset: -22%; border-radius: 18%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, var(--gc, #7fe3ff) 30%, color-mix(in srgb, var(--gc, #7fe3ff) 40%, transparent) 62%, transparent 100%); filter: blur(10px); }
 .rc .cface { position: absolute; inset: 0; --cw: 100%; }
@@ -78,6 +79,7 @@ export const REVEAL_CSS = `
 export const REVEAL_CLIENT = `
 ${REVEAL_JS}
 const FACTION_WARD = ${JSON.stringify(FACTION_TELL_HEX)};
+const REVEAL_BACK_LOGO = ${JSON.stringify(backLogoHtml())};
 const R = window.__reveal = { phase: 'none', asked: false, answer: null, askedAt: null, answerAt: null, top: 0, face: 'down', holdUntil: 0, busy: false, events: [], lights: [], lastBigLight: -1e9, cards: [] };
 let deckEl = null, shakeEl = null, dimEl = null, blackEl = null, bloomEl = null, termEl = null, revealEl = null;
 const FACE = () => window.SITE_FACE;
@@ -159,7 +161,7 @@ function startReveal() {
     el.style.zIndex = String(n - i);
     el.style.transform = 'translate(' + (Math.min(i, 4) * 1.2) + 'px,' + (-Math.min(i, 4) * 1.6) + 'px) rotate(' + ((Math.min(i, 4) - 2) * 0.8) + 'deg)';
     el.innerHTML = '<div class="rg"></div><div class="ring"></div><svg class="ward" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="40" stroke-width="1.6"/><circle r="46" stroke-width=".8" stroke-dasharray="3 5"/></svg>' +
-      '<div class="rin"><div class="rb"><span>AI·TCG</span><i class="rh"></i></div><div class="rf">' + faceMarkup(c) + '</div></div>';
+      '<div class="rin"><div class="rb">' + REVEAL_BACK_LOGO + '<i class="rh"></i></div><div class="rf">' + faceMarkup(c) + '</div></div>';
     el.style.setProperty('--wc', wardColour(c.face.faction));
     shakeEl.appendChild(el);
     return { c, el, plan: planCard(c), light: revealLight(c, reducedFlash()), face: 'down' };

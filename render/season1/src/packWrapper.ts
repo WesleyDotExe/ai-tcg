@@ -8,8 +8,8 @@
 // rules without a browser. Fenced off in render/season1/: nothing outside
 // this folder imports it.
 //
-// What every design lays out (owner 2026-11-28, point 6): the AI·TCG
-// wordmark; the set's name as the title ("Set name" until the owner names a
+// What every design lays out (owner 2026-11-28, point 6): the wordmark
+// (the Afterweb logo since 2026-12-03); the set's name as the title ("Set name" until the owner names a
 // set: never a made-up name presented as real); "Season X" and the set code
 // small; the set symbol. The faction mascot is the hero (placeholder art
 // until the January art pass: the art region is the one the real art fills).
@@ -22,6 +22,7 @@
 // where the browser allows it, otherwise a slow sweep; with reduced motion it
 // holds still (point 4, FLASH.md's rules: a soft sweep, never a flash).
 
+import { logoHtml } from "./brand.js";
 import { esc } from "../../src/site/siteModel.js";
 import { FACTION_HEX } from "../../src/site/siteModel.js";
 
@@ -255,6 +256,12 @@ export interface PackOpts { design: DesignId; mascot: Mascot; set?: PackSet; px:
 /** One sealed pack, `px` wide. Its light is set through CSS variables on the
  * root (--ty, --tx, --lx, --ly, --holo), which the page's script drives with
  * lightAt(); without the script it sits in the still pose. */
+/** The logo's size on a pack (cqw): the region's own size, made smaller
+ * where the mark and AFTERWEB (about 9 em wide, its glow aside) would overrun its width. */
+export function logoEm(r: Region): number {
+  return Math.min((r.size ?? 7) * 0.8, ((r.w / PACK.w) * 100) / 9.2);
+}
+
 export function packHtml(o: PackOpts): string {
   const d = designOf(o.design);
   const set = o.set ?? S1_FIRST;
@@ -264,7 +271,8 @@ export function packHtml(o: PackOpts): string {
     `<div class="rg rg-${r.id}${d.scrim.includes(r.id) ? " scrim" : ""}${cls}" data-region="${r.id}" style="left:${pct(r.x, PACK.w)};top:${pct(r.y, PACK.h)};width:${pct(r.w, PACK.w)};height:${pct(r.h, PACK.h)};${r.size ? `font-size:${r.size}cqw;` : ""}${r.align ? `text-align:${r.align};justify-content:${r.align === "left" ? "flex-start" : r.align === "right" ? "flex-end" : "center"};` : ""}">${inner}</div>`;
   const parts = d.regions.map((r) => {
     switch (r.id) {
-      case "wordmark": return reg(r, `<span class="wm">AI<i>·</i>TCG</span>`);
+      // The Afterweb logo (owner 2026-12-03), sized so its 9 em fit the region's width.
+      case "wordmark": return reg(r, `<span class="wm" style="font-size:${logoEm(r).toFixed(2)}cqw">${logoHtml({ decorative: true })}</span>`);
       case "season": return small ? "" : reg(r, `<span class="sl">${esc(seasonLine(set))}<i aria-hidden="true"> · </i>${esc(set.code)}</span>`);
       case "title": return reg(r, `<span class="ti${set.name ? "" : " placeholder"}">${esc(setTitle(set))}</span>`);
       case "symbol": return reg(r, SET_SYMBOL_SVG);
@@ -297,8 +305,7 @@ export function packCss(): string {
 .pw .rg-art { z-index: 1; display: block; }
 .pw .rg-art .mascot { width: 100%; height: 100%; display: block; }
 .pw .rg-symbol { color: #f2f5ff; filter: drop-shadow(0 0 2cqw color-mix(in srgb, var(--fc) 80%, transparent)); } .pw .rg-symbol svg { width: 100%; height: 100%; }
-.pw .wm { font-weight: 900; letter-spacing: .06em; white-space: nowrap; background: linear-gradient(180deg, #ffffff 0%, #dfe9ff 42%, #8fa6d8 52%, #f4f0ff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.8)) drop-shadow(0 0 1.6cqw rgba(0,0,0,.6)); }
-.pw .wm i { font-style: normal; color: var(--fc); -webkit-text-fill-color: color-mix(in srgb, var(--fc) 60%, #fff); }
+.pw .wm { display: inline-flex; white-space: nowrap; filter: drop-shadow(0 .3cqw .5cqw rgba(0,0,0,.8)) drop-shadow(0 0 1.6cqw rgba(0,0,0,.6)); }
 .pw .sl { font: 700 1em/1 ui-monospace, Menlo, monospace; letter-spacing: .18em; text-transform: uppercase; color: #f6f8ff; white-space: nowrap; text-shadow: 0 0 .6cqw #000, 0 0 1.4cqw rgba(0,0,0,.95), 0 0 3cqw rgba(0,0,0,.9); }
 .pw .sl i { font-style: normal; color: color-mix(in srgb, var(--fc) 50%, #fff); }
 .pw .ti { font-weight: 900; letter-spacing: .01em; color: #fff; white-space: nowrap; text-shadow: 0 .5cqw 1.4cqw rgba(0,0,0,.75), 0 0 3cqw color-mix(in srgb, var(--fc) 55%, transparent); }

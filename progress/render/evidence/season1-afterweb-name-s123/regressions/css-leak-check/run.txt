@@ -1,0 +1,28 @@
+(node:8130) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  nova desktop home: no other page's CSS lands on its 4605 elements
+PASS  nova desktop agent: no other page's CSS lands on its 428 elements
+PASS  nova desktop results: no other page's CSS lands on its 591 elements
+PASS  nova desktop cards: no other page's CSS lands on its 6544 elements
+PASS  nova desktop watch: no other page's CSS lands on its 122 elements
+PASS  nova desktop: no script error
+PASS  nova phone home: no other page's CSS lands on its 4311 elements
+PASS  nova phone agent: no other page's CSS lands on its 428 elements
+PASS  nova phone results: no other page's CSS lands on its 496 elements
+PASS  nova phone cards: no other page's CSS lands on its 6544 elements
+PASS  nova phone watch: no other page's CSS lands on its 121 elements
+PASS  nova phone: no script error
+PASS  wren desktop home: no other page's CSS lands on its 2232 elements
+PASS  wren desktop agent: no other page's CSS lands on its 217 elements
+PASS  wren desktop results: no other page's CSS lands on its 404 elements
+PASS  wren desktop cards: no other page's CSS lands on its 3055 elements
+PASS  wren desktop watch: no other page's CSS lands on its 98 elements
+PASS  wren desktop: no script error
+PASS  wren phone home: no other page's CSS lands on its 1962 elements
+PASS  wren phone agent: no other page's CSS lands on its 217 elements
+PASS  wren phone results: no other page's CSS lands on its 314 elements
+PASS  wren phone cards: no other page's CSS lands on its 3055 elements
+PASS  wren phone watch: no other page's CSS lands on its 97 elements
+PASS  wren phone: no script error
+
+24 PASS, 0 FAIL

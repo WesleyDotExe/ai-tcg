@@ -8048,3 +8048,48 @@ What didn't work first time:
 - the reveal check clicked `.sumbar button:nth-child(2)`, now a link: updated to the links and Done's navigation.
 
 Blocked: nothing. Next: the Season 1 Prototype takeover (the owner's point 3 on render 98), or the debt list's top.
+
+
+## 2026-12-03 — Render session 123: the name (Afterweb), item 1 of the owner's list before the trip
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #232, was render 122 and main holds it).
+No open PR in either lane. owner-feedback.md: the 2026-12-03 entries read (the launch set, the lore bible in
+`LORE.md`, the art guide in `ART.md`, the name, logo, emblems, card back, S1-01 packs, rank emblems); the goal list
+until the trip outranks current.md's candidates, so this session did its item 1 (marked HANDLED there).
+
+Built (`render/season1/`):
+- `src/brand.ts` (new): the Afterweb logo drawn from `art/logo/logo.html`: the Lattice mark as id-free SVG (the grid's
+  rays and rungs cut to the diamond in code, so copies can share a page and sit in hidden subtrees), AFTERWEB in
+  Audiowide and the subheading in Space Grotesk, both embedded from `art/logo/fonts/` (no outside request); `logoHtml`,
+  `backLogoHtml`, `faviconLink`, `pageTitle`, `BRAND_CSS` (a light ink for the light theme). `src/brandMark.ts`: the
+  mark's numbers, pure, for the arena's browser bundle.
+- Home's top bar (`homePage.ts`, `homeMockupB.ts`): the logo in the Home link with a focus ring; the mark alone at
+  470 px and less; "Season 1" darker (5.7:1); the page foot with the full logo and subheading; titles and a favicon.
+- The top bar's overrun (on main before this: 730–960 and 1190–1260 px): the places on a row of their own at
+  721–1060 px, the wallet's pack points hidden at 1300 px and less, "Season 1" at 1460 px and less.
+- `packWrapper.ts`: every design's wordmark is the logo, sized to its region (`logoEm`); `homeFacts.sealedPack`: Season
+  0's pack on Season 1's pages carries it; `packWrapperPage.ts` / `packRevealPage.ts`: the tear's stack and the dealt
+  backs carry the mark over AFTERWEB; `arenaClient.ts`: the arena's back texture draws the mark; page titles.
+- `ci/afterweb-name-check.mjs` (new), `test/brand.test.ts` (8); `ci/pack-wrapper-check.mjs`,
+  `ci/pack-reveal-check.mjs` and `test/packWrapper.test.ts` now ask for the logo; `test/designReview.test.ts`'s
+  two-weights rule excepts the logo's classes as it already excepted `.brand` and `.logo`.
+- `ci/new-player-walk.mjs`: render 122 made Done navigate to Cards & Store, and the walk still read the summary
+  after it (it crashed there, unnoticed); it now follows Done and checks it lands on `home.html#/cards` (29 PASS).
+
+Ran it: `progress/render/evidence/season1-afterweb-name-s123/check.txt` 41 PASS (no "AI·TCG" on eight pages, titles,
+the Audiowide word loaded, the top bar inside the window at every 10 px from 340 to 1600 in both themes, contrast from
+the pixels, the foot, every pack's logo inside its region); `review.md` (Part A); regressions in `regressions/`
+(pick row and wrappers 70, reveal 37, tear 75, opening exits 22, Home grid 182, CSS leak 24, the new player's walk 29,
+Cards & Store 161, mockup B 68, tile sheet 37: all 0 FAIL); the render suite 1,486 of 1,486; typecheck clean.
+
+What didn't work first time:
+- both scripts on the pick page declared `const BACK_LOGO` (the whole page's script stopped: an empty pick row): the
+  reveal's is `REVEAL_BACK_LOGO`;
+- the logo at 19 px pushed the phone's bell and settings past a 390 px screen: the mark alone at 470 px and less;
+- sweeping the top bar found main's own overruns (above), which the logo widened: fixed, not just held level;
+- the Window design's logo ran 1 px past its region (8.6 em assumed; the glow and tracking make it about 9): sized by 9.2;
+- the new check found "Season 1" at 3.64:1 and the foot's subheading drawn at 6.7 px (its proportion at a 22 px word):
+  #7a5000, and a 13 px floor with a 30 px foot logo;
+- the type test's two weights read the subheading's Space Grotesk 500: the logo excepted (as `.brand` already was).
+
+Blocked: nothing. Next: item 2, the S1-01 packs (may take two sessions).

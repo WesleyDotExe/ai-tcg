@@ -29,6 +29,7 @@ import { ICONS, esc, icon } from "../../src/site/siteModel.js";
 import { BACKGROUNDS } from "../../src/site/siteLook.js";
 import { TIER_HEX } from "../../src/site/siteStanding.js";
 import { TILES, type Size } from "./homeSpec.js";
+import { BRAND_CSS, faviconLink, logoHtml, pageTitle } from "./brand.js";
 import { dayMost, homeArt, isPlaced, nextAction, resultOf, sealedPack, tileFacts, type HomeData, type OwnerData } from "./homeFacts.js";
 import { MASONRY_CSS, MOCK_STRIP_CSS, OPEN_LABEL, PLACES, SHELL_SCRIPT, boardsWith, editControls, mockStrip, opensOf, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 
@@ -146,13 +147,24 @@ button { font: inherit; color: inherit; }
 /* Two weights on a screen, 400 and 700 (render session 99): a <b> inside bold text stays 700, never "bolder" (900). */
 b, strong { font-weight: 700; }
 ${MOCK_STRIP_CSS}
+${BRAND_CSS}
 .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 /* The top bar. */
 .topnav { position: sticky; top: 0; z-index: 10; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 10px 26px; background: var(--glass); border-bottom: 1px solid var(--glass-edge); box-shadow: 0 6px 24px rgba(40,40,120,.08); backdrop-filter: blur(26px) saturate(180%); -webkit-backdrop-filter: blur(26px) saturate(180%); }
-.brand { display: flex; align-items: baseline; gap: 8px; text-decoration: none; color: inherit; }
-.brand b { font: 900 21px/1 system-ui, sans-serif; letter-spacing: .02em; background: linear-gradient(180deg, #2b3a8f, #6a4cff 55%, #2fa8f0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-:root[data-theme="dark"] .brand b { background-image: linear-gradient(180deg, #fff 0%, #bfe3ff 45%, #6a8cff 58%, #e6d2ff 100%); filter: drop-shadow(0 0 8px rgba(110,140,255,.45)); }
-.brand small { font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .24em; color: #c58a12; }
+.brand { display: flex; align-items: center; gap: 9px; text-decoration: none; color: inherit; border-radius: 10px; }
+.brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+/* The Afterweb logo (owner 2026-12-03; brand.ts): dark ink on the light glass, the source's cream on dark. */
+.brand .aw-logo { font-size: 19px; }
+:root[data-theme="dark"] .brand .aw-light { --aw-ink: #fff4d6; --aw-glow: 0 0 .25em rgba(53,201,255,.55), 0 0 .03em #fff; }
+/* A phone's top bar has room for the mark only (ART.md: "the mark or app icon where small"); it is still named Afterweb. */
+@media (max-width: 470px) { .brand .aw-word { display: none; } .brand .aw-logo { font-size: 17px; } }
+/* The page foot: the full logo, with the subheading (owner 2026-12-03: "where there is room"). */
+.sitefoot { display: flex; justify-content: center; padding: 28px 16px 40px; }
+.sitefoot .aw-logo { font-size: 30px; }
+:root[data-theme="dark"] .sitefoot .aw-light { --aw-ink: #fff4d6; --aw-sub: #9fb0d8; --aw-glow: 0 0 .25em rgba(53,201,255,.55), 0 0 .03em #fff; }
+@media (max-width: 470px) { .sitefoot .aw-logo { font-size: 24px; } }
+.brand small { font: 700 10.5px ui-monospace, Menlo, monospace; letter-spacing: .24em; color: #7a5000; }
+:root[data-theme="dark"] .brand small { color: #e0a53a; }
 .places { display: flex; gap: 4px; padding: 4px; border-radius: 16px; background: var(--soft); box-shadow: var(--soft-edge); }
 .nav { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 12px; color: var(--muted); text-decoration: none; font: 700 14px var(--sans); white-space: nowrap; }
 .nav:hover { color: var(--ink); }
@@ -308,8 +320,12 @@ ${art.css}
 .pg { padding: 20px 22px; border-radius: 24px; background: var(--glass); border: 1px solid var(--glass-edge); box-shadow: var(--shadow); backdrop-filter: blur(28px); max-width: 760px; }
 .pg h2 { margin: 0 0 6px; } .pg ul { margin: 6px 0 12px; } .pg .sub { display: block; }
 @media (max-width: 1180px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .s-L, .tile[data-tile="watch"].s-L { grid-column: span 2; } .topnav { grid-template-columns: auto 1fr auto; } .places { justify-self: center; } .nav { padding: 8px 10px; } }
+/* A tablet's top bar (render session 123): the places take a row of their own under the logo and the right-hand
+   controls, as on a phone but with their labels beside the icons (one row of three overran 730-1050 px). */
+@media (min-width: 721px) and (max-width: 1060px) { .topnav { grid-template-columns: 1fr auto; row-gap: 8px; } .places { grid-column: 1 / -1; grid-row: 2; justify-self: center; } }
 @media (max-width: 720px) {
   .topnav { grid-template-columns: 1fr auto; padding: 8px 14px 6px; row-gap: 6px; }
+  .brand .aw-logo { font-size: 15px; }
   .places { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; justify-content: space-between; padding: 3px; }
   .places .nav { flex: 1; flex-direction: column; gap: 2px; padding: 6px 2px; font-size: 11px; }
   .right .wallet { display: none; }
@@ -333,12 +349,12 @@ export function mockupBPage(data: HomeData): string {
   const payload = payloadJson({ owners, boards: B_BOARDS, pages, takenAt: data.takenAt, theme: "light", tz: Object.values(data.owners)[0]!.daily.timeZone });
   const places = PLACES.map((p) => `<a href="#/${p.id}" data-go="${p.id}" class="nav">${icon(p.icon as keyof typeof ICONS, 18)}<span>${p.name}</span></a>`).join("");
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Season 1 Home, mockup B</title>
+<title>${esc(pageTitle("Season 1 Home, mockup B"))}</title>${faviconLink()}
 <style>
 ${bCss(art)}</style></head><body>
 ${mockStrip("Mockup B · the headline first", owners, data.takenAt, "light")}
 <header class="topnav" aria-label="Main">
-  <a class="brand" href="#/home" data-go="home"><b>AI·TCG</b><small>SEASON 1</small></a>
+  <a class="brand" href="#/home" data-go="home">${logoHtml({ cls: "aw-light" })}<small>SEASON 1</small></a>
   <nav class="places" aria-label="Places">${places}</nav>
   <div class="right" id="right"></div>
 </header>

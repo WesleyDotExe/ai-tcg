@@ -12,6 +12,7 @@
 //
 // Fenced off: nothing outside render/season1/ imports this.
 
+import { logoHtml } from "./brand.js";
 import { LIVE_PACK_ODDS } from "@ai-tcg/economy";
 import { CARD_REGISTRY } from "@ai-tcg/engine";
 import { FACTION_HEX, esc } from "../../src/site/siteModel.js";
@@ -768,7 +769,7 @@ function plateOf(setCode: string): string {
 /** Season 0's sealed pack (the markup siteShop.sealedPackHtml draws, with
  * its plate), `px` wide. */
 export function sealedPack(setCode: string, px: number | string, setName = "Season Zero"): string {
-  return `<div class="spk" style="--pw:${typeof px === "number" ? `${Math.round(px)}px` : px}" aria-hidden="true"><div class="wrap"><div class="pa">${plateOf(setCode)}</div><div class="crimp t"></div><div class="logo">AI·TCG</div><div class="emb"><svg><use href="#setsym"/></svg></div><div class="set">${esc(setName.toUpperCase())}</div><div class="crimp b"></div></div></div>`;
+  return `<div class="spk" style="--pw:${typeof px === "number" ? `${Math.round(px)}px` : px}" aria-hidden="true"><div class="wrap"><div class="pa">${plateOf(setCode)}</div><div class="crimp t"></div><div class="logo aw-on">${logoHtml({ decorative: true })}</div><div class="emb"><svg><use href="#setsym"/></svg></div><div class="set">${esc(setName.toUpperCase())}</div><div class="crimp b"></div></div></div>`;
 }
 
 type Offer = OwnerData["packs"]["offer"][number];

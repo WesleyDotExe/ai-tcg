@@ -18,6 +18,7 @@
 // - a right panel with Play-by-play and Chat tabs (Chat: coming soon);
 // - "Watch as" swaps the seats: the camera moves to the other side.
 // Placeholder art throughout. Not the Season 0 site; nothing links here.
+import { DIAMOND, HORIZON, MARK_VIEW, markGrid } from "./brandMark.js";
 import * as THREE from "three";
 import {
   SEATS, otherSeat, seatSign, restYaw, viewerYaw, sceneAt, hudAt, motionsBetween, beatFrames, beatMs,
@@ -144,6 +145,23 @@ function faceCanvas(f: CardFace): HTMLCanvasElement {
   return cv;
 }
 
+/** The Lattice mark (art/logo/logo.html), `h` px tall, centred on (cx, cy). */
+function drawMark(g: CanvasRenderingContext2D, cx: number, cy: number, h: number): void {
+  const k = h / MARK_VIEW.h, x = (v: number) => cx + (v - MARK_VIEW.w / 2) * k, y = (v: number) => cy + (v - MARK_VIEW.h / 2) * k;
+  const pts = [DIAMOND.top, DIAMOND.right, DIAMOND.bottom, DIAMOND.left];
+  const diamond = () => { g.beginPath(); pts.forEach(([px, py], i) => (i ? g.lineTo(x(px), y(py)) : g.moveTo(x(px), y(py)))); g.closePath(); };
+  g.save();
+  diamond(); g.fillStyle = "#0d1a3a"; g.fill();
+  g.beginPath(); g.moveTo(x(50), y(10)); g.lineTo(x(52.5), y(HORIZON)); g.lineTo(x(47.5), y(HORIZON)); g.closePath(); g.globalAlpha = 0.6; g.fillStyle = "#fff0c2"; g.fill();
+  g.globalAlpha = 0.85; g.strokeStyle = "#35c9ff"; g.lineWidth = 1.3 * k;
+  for (const s of markGrid()) { g.beginPath(); g.moveTo(x(s.x1), y(s.y1)); g.lineTo(x(s.x2), y(s.y2)); g.stroke(); }
+  g.globalAlpha = 1; g.strokeStyle = "#fff0c2"; g.lineWidth = 2 * k; g.beginPath(); g.moveTo(x(DIAMOND.left[0]), y(HORIZON)); g.lineTo(x(DIAMOND.right[0]), y(HORIZON)); g.stroke();
+  g.shadowColor = "rgba(53,201,255,.8)"; g.shadowBlur = 6 * k;
+  g.fillStyle = "#ffffff"; g.beginPath(); g.arc(x(50), y(HORIZON), 4.5 * k, 0, Math.PI * 2); g.fill();
+  diamond(); g.lineJoin = "round"; g.strokeStyle = "#35c9ff"; g.lineWidth = 5 * k; g.stroke();
+  g.restore();
+}
+
 function backCanvas(seat: Seat): HTMLCanvasElement {
   const W = 256, H = 358;
   const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
@@ -155,10 +173,10 @@ function backCanvas(seat: Seat): HTMLCanvasElement {
   // draw here instead (the cardBack slot's code-drawn spec, then its art).
   g.strokeStyle = c; g.globalAlpha = 0.28; g.lineWidth = 3;
   for (let y = -20; y < H + 20; y += 26) { g.beginPath(); for (let x = 0; x <= W; x += 32) g.lineTo(x, y + ((x / 32) % 2 ? 12 : 0)); g.stroke(); }
-  g.globalAlpha = 1; g.fillStyle = "#05060d"; g.beginPath(); g.arc(W / 2, H / 2, 46, 0, Math.PI * 2); g.fill();
-  g.strokeStyle = c; g.lineWidth = 5; g.beginPath(); g.arc(W / 2, H / 2, 46, 0, Math.PI * 2); g.stroke();
-  g.fillStyle = c; g.font = "bold 24px sans-serif"; g.textAlign = "center"; g.fillText("AI·TCG", W / 2, H / 2 + 9);
-  g.lineWidth = 8; g.strokeRect(4, 4, W - 8, H - 8);
+  g.globalAlpha = 1;
+  // The Afterweb mark at the centre (owner 2026-12-03: the name; the mark where small), from brandMark.ts's numbers.
+  drawMark(g, W / 2, H / 2, 150);
+  g.strokeStyle = c; g.lineWidth = 8; g.strokeRect(4, 4, W - 8, H - 8);
   return cv;
 }
 

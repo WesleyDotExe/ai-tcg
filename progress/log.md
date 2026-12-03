@@ -5905,3 +5905,13 @@ row and, with none left, Get packs goes to the Store (the owner's call 4 on rend
 pick page's top left and Done going there (render 116, finding 6). Ran it: a new browser check walking Nova's eleven
 packs from Home to the Store (22 PASS), the opening's regressions (reveal 37, tear 75, pick row 70 PASS), the render
 suite 1,478 of 1,478, typecheck. Season 0 untouched; nothing blocked.
+
+**2026-12-03 — Render session 123 (the name, Afterweb; item 1 of the owner's list before the trip).** Render lane by
+the owner's 2026-11-22 point 7 (the last merged PR, #232, was render 122; main holds it; no open PR). Everything
+player-facing in the Season 1 prototype now says Afterweb: the logo, drawn from `art/logo/logo.html` in
+`render/season1/src/brand.ts` with its fonts embedded, in Home's top bar (the mark alone on a phone) and, with the
+subheading, at Home's foot; "Afterweb ·" page titles with the mark as the icon; every pack wrapper, Season 0's small
+pack on Season 1's pages, and the opening's and the arena's card backs. Sweeping the top bar across widths found it
+already overran the window at 730–960 and 1190–1260 px on main; fixed (a second row for the places on tablets, the
+pack points and "Season 1" giving way sooner). Ran it: a new browser check (41 PASS), 8 unit tests, the Season 1
+regressions (in the render log), typecheck. Season 0 untouched; nothing blocked. Next: item 2, the S1-01 packs.
