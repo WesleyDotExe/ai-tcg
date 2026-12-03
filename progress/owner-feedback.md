@@ -5830,3 +5830,11 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 
 1. **Decision: the lore bible is approved** and now lives at `LORE.md` in the repo root. `TASKS.md` step 1 points every session at it before naming a card or writing flavour, commentary, set or Store copy, or art prompts. A change to it is the owner's call.
 2. **Decision: S1-01 · Hello, World's sector is the lost game server, still running its last match.** (Answers the entry above's point 2.)
+
+---
+
+## 2026-12-03 — Owner: Season 1's mascots
+
+1. **Decision: Season 1's mascots are the four flat, screen-print poster designs from the art pilot (Recraft V3), kept exactly as made, original designs and original colours.** The images are in `art/mascots/season1/` (`tally.png`, `bolt.png`, `bloop.png`, `blip.png`).
+2. **Decision: a mascot's colours do not have to match its faction's colour.** (Recolouring them to the faction colours was tried; the owner preferred the originals.)
+3. **Not decided:** the mascot descriptions in `LORE.md` were written before the art and no longer match it (for example, Bloop is not shown in threes, and Blip's missing pixel is not shown). Whether to update them is the owner's call.
