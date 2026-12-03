@@ -5891,3 +5891,17 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 2. **Fix: the placement badge.** Its "3/5 placed" text overflows the dashed shield; make it fit at every size it is drawn.
 3. **Change: Mythic's colour mixes all four faction colours** (a prism of cyan, orange, green and violet) in place of plain violet, which is Null's colour, so the top rank belongs to no faction. Recorded in `ART.md`.
 4. With this, the identity art list is complete: the art style, mascots, faction emblems, default card back, name, logo and subheading, the S1-01 set lettering and pack art, and the rank emblems.
+
+---
+
+## 2026-12-03 — Owner: the goal list until the owner's trip; then the scheduled task is paused
+
+The owner is away from about 10 December into January. Render sessions work through this list **in order, one item per session** (an item may take two), under the existing rules: only inside `render/season1/` (Season 0 is not changed), hardening and polish only, nothing new beyond what is listed, the design review's Part A on what each touches, evidence in the PR. Read `ART.md` and `LORE.md` first. This list outranks `progress/current.md`'s candidates and `quality-debt.md` until it is done.
+
+1. **The name.** Everything player-facing in the Season 1 prototype says **Afterweb**: the "AI·TCG" wordmark becomes the Afterweb logo (`art/logo/afterweb-logo.png`; `afterweb-logo-full.png` with the subheading where there is room, the mark or app icon where small). `ai-tcg` stays the project's name in code and docs.
+2. **The S1-01 packs.** The pick row, the tear and the opening use the four full-art covers in `art/packs/s1-01/` with the print as `art/packs/s1-01/mockup.html` lays it out: the Afterweb logo, "SEASON 1 · S1-01", `hello, world` in VT323 (Lattice cream, block cursor, blinking only where motion is allowed), the faction emblem low right; no mascots. `S1_FIRST` gets its name ("Hello, World" in text; the lettering lowercase on the pack). The flash rules, `ci/pack-tear-check.mjs`, `ci/pack-reveal-check.mjs` and the Store and Packs tiles' sizes must stay green. This item may take two sessions.
+3. **The card back, the emblems and the two rank emblem fixes.** The default card back (`art/card-backs/default.png`) wherever a card's back is drawn; the faction emblems (`art/emblems/`) where the prototype marks a faction at large sizes, a matching vector shape where small; the placement badge's "3/5 placed" fits its shield at every size; Mythic's colour mixes the four faction colours (ART.md).
+4. **A decision brief for January** (`progress/january-decisions.md`, plain language, no code): the choices for Season 1's **server**, **domain** (playafterweb.com and afterwebgame.com looked free on 2026-12-03; the owner buys one) and **sign-in**, each with the options, costs, what each needs from the owner, and a recommendation; within the rules that the game runs with no outside services except payments and nothing personal goes in the repo.
+5. **The checkpoint before the owner's absence:** the design review's Parts A and B over the whole Season 1 prototype, the fixes it finds that are small, and one summary page for the owner's return (what was built, what is waiting on the owner, the screens to look at first). Write it into `progress/render/checkpoints.md`.
+
+**When the list is done, stop.** A session that finds all five items done builds nothing, opens no PR, and adds one line to `progress/render/notes-for-owner.md` saying so. The owner pauses the scheduled task until January.
