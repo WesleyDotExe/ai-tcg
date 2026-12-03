@@ -7,6 +7,24 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The name, Afterweb (session 123)
+
+Session 123 put the Afterweb logo everywhere the Season 1 prototype said AI·TCG (`progress/render/evidence/season1-afterweb-name-s123/`,
+`check.txt` 41 PASS, `review.md`). What still falls short:
+- **The card backs are an interim:** the mark over AFTERWEB on the old navy back (the opening) and on the old chevron
+  back (the arena), not the owner's Horizon back (`art/card-backs/default.png`); item 3 of the owner's list.
+- **The packs' print is the old layout with the logo dropped in:** the wordmark regions were sized for "AI·TCG", so
+  the logo is drawn to fit them (on the Window design at 4.3 cqw, about 7 px on a 150 px pack: legible but small);
+  item 2 replaces the print with the S1-01 layout.
+- **The tablet's top bar (721–1060 px) is a second row,** checked for fit and contrast in headless Chromium only; how
+  it feels on a real tablet, and whether the places' row should centre or stretch, is unjudged.
+- **The wallet's pack points now hide from 1300 px down** (was 1180): a 1280 px laptop no longer sees them in the top
+  bar (they are on Cards & Store and in the Alerts panel's words).
+- **About 36 KB of embedded fonts (base64) on every page that shows the logo** (Audiowide and Space Grotesk, so the
+  pages stay self-contained). Fine for a prototype; the site build serves the two fonts once, cached.
+- **The arena draws the mark on a 2D canvas** from the same numbers; its glow is a canvas shadow, not the CSS
+  drop-shadow, so it reads a little softer than the page's copies.
+
 ## The opening's ways out and on (session 122, a hardening pass)
 
 Session 122 built the owner's call 4 on render 98 and render 116's finding 6 (`progress/render/evidence/season1-opening-exits-s122/`,

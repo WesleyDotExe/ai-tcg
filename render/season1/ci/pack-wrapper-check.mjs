@@ -9,7 +9,8 @@
 //     the face's safe area (inside the crimps), each piece of text inside its
 //     own region (nothing runs past it), no two pieces of print overlapping;
 //   - "Set name" is the title, "Season 1" and "S1-01" are there (packs 150 px
-//     and up), the wordmark reads AI·TCG;
+//     and up), the wordmark is the Afterweb logo (the mark and AFTERWEB;
+//     owner 2026-12-03, render session 123);
 //   - text size: on a pack 150 px or wider all print draws at 6.5 px or more;
 //     on a smaller one the title still does (the rest is the picture);
 //   - text contrast measured from the pixels on the three large packs at three
@@ -85,7 +86,7 @@ async function layout(page, label) {
         const inner = rg.firstElementChild?.getBoundingClientRect();
         const rel = { x: (r.left - face.left) / u, y: (r.top - face.top) / u, w: r.width / u, h: r.height / u };
         const fs = rg.firstElementChild ? parseFloat(getComputedStyle(rg.firstElementChild).fontSize) : 0;
-        regions[rg.dataset.region] = { rel, box: { l: r.left, t: r.top, r: r.right, b: r.bottom }, inner: inner && { l: inner.left, t: inner.top, r: inner.right, b: inner.bottom }, text: rg.textContent.trim(), fs };
+        regions[rg.dataset.region] = { rel, box: { l: r.left, t: r.top, r: r.right, b: r.bottom }, inner: inner && { l: inner.left, t: inner.top, r: inner.right, b: inner.bottom }, text: rg.textContent.trim(), fs, mark: !!rg.querySelector('.aw-mark polygon') };
       }
       out.push({ who, width: face.width, regions });
     }
@@ -107,7 +108,7 @@ async function layout(page, label) {
       if (A.r > B.l + 0.5 && B.r > A.l + 0.5 && A.b > B.t + 0.5 && B.b > A.t + 0.5) overlap.push(`${p.who} ${print[a]}/${print[c]}`);
     }
     if (R.title?.text !== 'Set name') missing.push(`${p.who} title "${R.title?.text}"`);
-    if (R.wordmark?.text !== 'AI·TCG') missing.push(`${p.who} wordmark "${R.wordmark?.text}"`);
+    if (R.wordmark?.text !== 'AFTERWEB' || !R.wordmark?.mark) missing.push(`${p.who} wordmark "${R.wordmark?.text}"${R.wordmark?.mark ? '' : ' (no mark)'}`);
     if (p.width >= 150 && R.season?.text.replace(/\s+/g, ' ') !== 'Season 1 · S1-01') missing.push(`${p.who} season "${R.season?.text}"`);
     if (!R.symbol) missing.push(`${p.who} symbol`);
   }
@@ -115,7 +116,7 @@ async function layout(page, label) {
   ok(!unsafe.length, `${label}: all print inside the safe area, clear of the crimps${unsafe.length ? `: ${unsafe.slice(0, 4).join('; ')}` : ''}`);
   ok(!worstFit, `${label}: every text inside its own region${worstFit ? `: ${worstFit.slice(0, 300)}` : ''}`);
   ok(!overlap.length, `${label}: no two pieces of print overlap${overlap.length ? `: ${overlap.slice(0, 4).join('; ')}` : ''}`);
-  ok(!missing.length, `${label}: every pack: the wordmark AI·TCG, the title "Set name", the symbol; "Season 1 · S1-01" from 150 px${missing.length ? `: ${missing.slice(0, 4).join('; ')}` : ''}`);
+  ok(!missing.length, `${label}: every pack: the Afterweb logo (mark and AFTERWEB), the title "Set name", the symbol; "Season 1 · S1-01" from 150 px${missing.length ? `: ${missing.slice(0, 4).join('; ')}` : ''}`);
   ok(!small.length, `${label}: print at 6.5 px or more where it is shown (the title at every size)${small.length ? `: ${small.slice(0, 4).join('; ')}` : ''}`);
   const smallest = res.filter((p) => p.width < 70)[0];
   if (smallest) note(`smallest pack ${Math.round(smallest.width)} px: title ${smallest.regions.title.fs.toFixed(1)} px, wordmark ${smallest.regions.wordmark.fs.toFixed(1)} px (a picture at this size; the Store tile names it in text)`);

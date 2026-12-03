@@ -1675,3 +1675,9 @@ The opening's second half is built: tear a pack in `render/season1/output/pack-p
 one tap a plain card; no bloom without a hit; a Prototype takeover of its own (recommended); where Open another goes
 on the site; the fastest thumb's one counted flash. Waiting on owner, none blocks; the next session moves on to the
 Watch live tile. Still waiting on you from earlier: the music spec; the pack art design.
+
+Render session 123 (2026-12-03): item 1 of your list before the trip is done: the Season 1 prototype says Afterweb
+everywhere (open `render/season1/output/home.html`: the top bar, and the foot for the full logo with the subheading).
+Four small calls at the top of `progress/render/checkpoints.md` (the logo drawn in code so it can be dark ink on the
+light theme; the mark alone on a phone; the full logo at Home's foot; the top bar giving way sooner). None blocks;
+the next session starts item 2, the S1-01 packs.

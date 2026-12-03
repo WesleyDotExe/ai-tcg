@@ -43,7 +43,7 @@ describe("the wrapper designs", () => {
     expect(S1_FIRST.code).toMatch(CODE_RE);
     for (const d of DESIGNS) {
       const h = packHtml({ design: d.id, mascot: "Cortex", px: 250 });
-      expect(h).toContain(">Set name<"); expect(h).toContain("Season 1"); expect(h).toContain("S1-01"); expect(h).toContain("AI<i>·</i>TCG");
+      expect(h).toContain(">Set name<"); expect(h).toContain("Season 1"); expect(h).toContain("S1-01"); expect(h).toContain(">AFTERWEB<"); expect(h).toContain('class="aw-mark"'); // the Afterweb logo (render 123)
       expect(h).toContain('class="ti placeholder"');
     }
   });

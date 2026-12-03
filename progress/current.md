@@ -414,6 +414,18 @@ call 5, 2026-12-02):**
   tear 75, pick row 70 PASS; render suite 1,478 of 1,478; typecheck clean.
 - **Waiting on the owner:** three small calls at the render checkpoint.
 
+**Render session 123 (the name, Afterweb; item 1 of the owner's 2026-12-03 list before the trip):**
+- **The logo everywhere the prototype said AI·TCG:** `render/season1/src/brand.ts` draws it from `art/logo/logo.html`
+  (the mark id-free, AFTERWEB in Audiowide and the subheading in Space Grotesk, both embedded): Home's top bar (the
+  mark alone at 470 px and less), the full logo at Home's foot, "Afterweb ·" titles and the mark as the icon, every pack
+  wrapper, Season 0's small pack on Season 1's pages, the opening's backs, the arena's back texture (`brandMark.ts`).
+- **The top bar fits the window everywhere** (main's overran at 730–960 and 1190–1260 px): the places on a second row
+  at 721–1060 px, pack points hidden at 1300 px and less, "Season 1" at 1460 px and less and darker (5.7:1).
+- **Checks:** `ci/afterweb-name-check.mjs` 41 PASS (`progress/render/evidence/season1-afterweb-name-s123/`, with Part A
+  in `review.md`); `test/brand.test.ts` 8; the regressions in that folder's `regressions/`, all 0 FAIL (the new player's
+  walk fixed to follow render 122's Done); render suite 1,486 of 1,486; typecheck clean.
+- **Waiting on the owner:** four small calls at the render checkpoint.
+
 **Before that — build-order stage: Stage 4+ (the living system), now driven by the Season 0 checklist at the top of
 `progress/roadmap.md` (owner 2026-11-01: Season 0 is the MVP; scope LOCKED 2026-11-06: freeze 9 Nov, features done
 1 Dec, clean-up 2-4 Dec, Season 0 starts 5 Dec and, owner 2026-11-13, ends at 00:00 27 Dec Sydney, by the server).
@@ -461,23 +473,25 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (the owner's answers on render 121's five calls, and any sound marked by ear from
-render 118's listening page, may be there, or not until after the trip).
+as step 0 says. Read owner-feedback.md (render 123's four calls may be answered, or not until after the trip).
 
-**Render 121 finished the owner's list** (the final hardening and summary pass: the card viewer, render 116's three
-decisions, the Alerts panel's glass; `season1-hardening-s121/review.md` holds the summary). From here, **sessions only
-harden and polish what exists** (owner 2026-12-01, point 8): no new features, tiles, pages or rules without the owner's
-word in owner-feedback.md. Render 122 built two of the opening's three owner-approved items (Open another / Get packs;
-the back link and Done). The next session (render 123) works down `progress/render/quality-debt.md` from the top, with
-the design review's Part A on what it touches. Candidates, most useful first:
-- the opening's last owner-approved item (2026-11-29, point 3 on render 98): a Season 1 Prototype takeover within the
-  flash budget (at most one counted flash a second, no red, 0 with Reduce flashing), drawing on Season 0's (black, a
-  gold field with rays, PROTOTYPE stamped, the serial counting up, the plate landing), added to the flash sampler's
-  runs; `ci/pack-reveal-check.mjs` and `ci/opening-exits-check.mjs` must stay green;
-- after a Craft / Salvage / Buy "send", draw the next state (the copies, counts and pack points) instead of only naming
-  the request (render 121's debt);
-- the viewer's controls' non-text contrast sampled from the pixels; My agent M's line cut at 1440 px (render 116
-  finding 12); the pick page's four-line gesture paragraph (finding 10).
+**The owner's 2026-12-03 list before the trip outranks everything below, one item a session, in order** (read
+`ART.md` and `LORE.md` first; only inside `render/season1/`; hardening and polish only; Part A on what it touches;
+evidence in the PR). Item 1 (the name) is done (render 123). **Next: item 2, the S1-01 packs** (may take two sessions):
+the pick row, the tear and the opening use the four full-art covers in `art/packs/s1-01/` (`cortex.png`, `aegis.png`, `swarm.png`,
+`null.png`) with the print as `art/packs/s1-01/mockup.html` lays it out: the Afterweb logo (`logoHtml()` in
+`src/brand.ts`, no subheading), "SEASON 1 · S1-01", `hello, world` in VT323 (Lattice cream `#fff4d6`, a block cursor
+blinking only where motion is allowed; the font is in `art/logo/fonts/vt323.woff2`, embed it as brand.ts embeds
+Audiowide), the faction emblem low right (`art/emblems/`); no mascots. `S1_FIRST` in `src/packWrapper.ts` gets its name
+("Hello, World" in text; the lettering lowercase on the pack). The images will need embedding or copying next to the
+output pages (the pages are self-contained today: decide, and keep the Home's size in mind; `home.html` is about 1.9 MB).
+Keep green: the flash rules, `ci/pack-tear-check.mjs`, `ci/pack-reveal-check.mjs`, `ci/pack-wrapper-check.mjs`
+(its region checks were written for the three placeholder designs: the full-art layout replaces them, so rewrite those
+checks for the new print rather than deleting them), `ci/opening-exits-check.mjs`, and the Store and Packs tiles' sizes
+(`ci/home-grid-check.mjs`). Then item 3 (the card back, the emblems, the two rank emblem fixes), item 4 (the January
+decision brief, `progress/january-decisions.md`), item 5 (the checkpoint before the absence, Parts A and B). **When all
+five are done, stop:** a session that finds them done builds nothing, opens no PR, and adds one line to
+`progress/render/notes-for-owner.md`.
 
 Game lane, when it resumes: the owner API has no request to save the Home's board (its tiles, sizes and order, and so
 whether the optional Music tile is on it; render 120), nor the music slots and source (MUSIC.md, "Server"); nor the Card showcase's pins (`collection.pinned`, a
@@ -486,10 +500,8 @@ captured replay until Season 1's live feed and replays are served to it (render 
 live transport releases the stand-in's moves on a clock, which the feed's own releases replace). When Season 1 streams to the site, Watch's scoreboard trims to the match title, speed and Full screen
 (owner 2026-12-02, note 6 on render 115). The site build also needs each press's failure in plain words (render 116,
 finding 13), and the card viewer asks per card (`GET /api/collection/cards/:cardId`) instead of carrying every
-answer in the page (render 121).
-
-Render 122's three calls are in `progress/render/checkpoints.md`. A call only the owner can make goes in the notes as
-"waiting on owner", and the session moves on.
+answer in the page (render 121). Season 1's launch set (about 56 new cards from `LORE.md`) is the game lane's first job
+in January (owner 2026-12-03).
 
 Game lane (when it resumes; owner 2026-11-22 points 5 and 6): `season:setup` asks for "at least 12 characters" but
 the check and the Mac mini guide say 10, so make them match; and add the rehearsal-to-launch switch to

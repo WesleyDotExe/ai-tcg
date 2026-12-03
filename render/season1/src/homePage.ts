@@ -37,6 +37,7 @@ import { ICONS, esc, icon } from "../../src/site/siteModel.js";
 import { TILES, type Size } from "./homeSpec.js";
 import { CARDS_PER_PACK, featured, homeArt, nextAction, tileById, tileFacts, type HomeData, type OwnerData } from "./homeFacts.js";
 import { B_TONE, bCss, heroArt } from "./homeMockupB.js";
+import { faviconLink, logoHtml, pageTitle } from "./brand.js";
 import { SHELL_SCRIPT, editControls, mockStrip, ownersPayload, payloadJson, type Board } from "./homeShell.js";
 import { GRID, GRID_JS } from "./homeGrid.js";
 import { AGENT_PAGE_CSS, AGENT_PAGE_JS, agentPageHtml } from "./agentPage.js";
@@ -514,7 +515,9 @@ ${PACKS_CSS}
 .pop p { margin: 0; } .pop .sub { line-height: 1.45; }
 .pop > .btn { align-self: flex-start; }
 .tile :is(footer, .foot) .btn[hidden] { display: none; }
-@media (max-width: 1180px) { .topnav .wallet .pp { display: none; } .topnav .brand small { display: none; } }
+/* The top bar on one row (render session 123, with the Afterweb logo): the wallet's pack points and the "Season 1" tag give way first. */
+@media (max-width: 1300px) { .topnav .wallet .pp { display: none; } }
+@media (max-width: 1460px) { .topnav .brand small { display: none; } }
 @media (max-width: ${GRID.phoneMax}px) {
   .topnav .right .wallet { display: inline-flex; padding: 6px 10px; font-size: 13px; }
   .topnav .wallet .cw-p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -570,7 +573,7 @@ export function homePage(data: HomeData): string {
   const payload = payloadJson({ owners, boards: GRID_BOARDS, pages, takenAt: data.takenAt, theme: "light", tz: Object.values(data.owners)[0]!.daily.timeZone, grid: GRID, lanes: GRID.lanes, to: ALERT_TO_C, addable: ADDABLE });
   const places = PLACES_C.map((p) => `<a href="#/${p.id}" data-go="${p.id}" class="nav">${icon(p.icon as keyof typeof ICONS, 18)}<span>${esc(p.name)}</span></a>`).join("");
   return `<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Season 1 Home</title>
+<title>${esc(pageTitle("Season 1 Home"))}</title>${faviconLink()}
 <style>
 ${bCss(art)}
 ${GRID_CSS}
@@ -579,11 +582,12 @@ ${MUSIC_TILE_CSS}
 ${ADD_CSS}</style></head><body>
 ${mockStrip("Season 1 Home · layout C prototype (prototype controls, not part of the design)", owners, data.takenAt, "light")}
 <header class="topnav" aria-label="Main">
-  <a class="brand" href="#/home" data-go="home"><b>AI·TCG</b><small>SEASON 1</small></a>
+  <a class="brand" href="#/home" data-go="home">${logoHtml({ cls: "aw-light" })}<small>SEASON 1</small></a>
   <nav class="places" aria-label="Places">${places}</nav>
   <div class="right" id="right"></div>
 </header>
 <main id="main"></main>
+<footer class="sitefoot">${logoHtml({ sub: true, cls: "aw-light" })}</footer>
 ${loopMakerHtml()}
 ${art.defs}
 ${boastGlyphSymbols()}

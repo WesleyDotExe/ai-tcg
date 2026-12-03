@@ -5,6 +5,7 @@
 // Pure: HTML strings out. Self-contained: no outside requests. Fenced off in
 // render/season1/.
 
+import { BRAND_CSS, backLogoHtml, faviconLink, pageTitle } from "./brand.js";
 import { ODDS_CSS, ODDS_JS, oddsHtml } from "./packOdds.js";
 import { esc } from "../../src/site/siteModel.js";
 import { DESIGNS, LIGHT_JS, MASCOTS, packCss, packHtml, S1_FIRST, type DesignId } from "./packWrapper.js";
@@ -94,8 +95,8 @@ requestAnimationFrame(lightLoop);
 `;
 
 function shell(title: string, body: string, script: string, extraCss = "", head = ""): string {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title>` +
-    `<style>${ROOM_CSS}${packCss()}${PICK_CSS}${extraCss}</style>${head}</head><body>${body}<script>${script}</script></body></html>`;
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(pageTitle(title))}</title>${faviconLink()}` +
+    `<style>${BRAND_CSS}${ROOM_CSS}${packCss()}${PICK_CSS}${extraCss}</style>${head}</head><body>${body}<script>${script}</script></body></html>`;
 }
 
 /** The three designs, each large with its light, in the four covers, and at
@@ -114,7 +115,7 @@ export function packWrappersPage(): string {
   <div class="kick">Season 1 · phase 2 · render session 95</div>
   <h1>Booster packs: three wrapper designs</h1>
   <p>The sealed pack as an object: crimped seals top and bottom, a pillow curve across the face, light on the edges, a highlight that slides as the pack turns, a holographic sheen, a soft reflection and a glow. Move the pointer over the page (or tilt a phone) and the packs follow it; left alone, the light sweeps slowly. With reduced motion it holds still.</p>
-  <p>Every design carries the AI·TCG wordmark, the set's name as its title ("${esc("Set name")}" until the set is named), "Season 1" and the set code ${esc(S1_FIRST.code)} small, and the set symbol. The mascots are placeholder art; January's art pass fills the same space.</p>
+  <p>Every design carries the Afterweb logo, the set's name as its title ("${esc("Set name")}" until the set is named), "Season 1" and the set code ${esc(S1_FIRST.code)} small, and the set symbol. The mascots are placeholder art; January's art pass fills the same space.</p>
   <p><span class="drive" id="drive">Light: …</span> <button type="button" id="tilt" hidden>Use the phone's tilt</button></p>
   <div class="designs">${cards}</div>
 </main>`;
@@ -174,7 +175,7 @@ html.tearing, html.tearing body { touch-action: none; } /* until the pack is ope
   linear-gradient(160deg, #1a2160, #0a0d26 60%, #141a4a);
   box-shadow: inset 0 0 0 3px rgba(200,215,255,.55), inset 0 0 0 7px rgba(10,13,38,.9), inset 0 0 0 8px rgba(200,215,255,.25), 0 6px 18px rgba(0,0,0,.55);
   display: grid; place-items: center; }
-.stack .back span { font: 900 22px system-ui, sans-serif; letter-spacing: .08em; color: rgba(230,236,255,.85); text-shadow: 0 0 10px rgba(120,150,255,.8); }
+.stack .back .aw-back { font-size: 15px; }
 .scrap { position: absolute; width: 9px; height: 6px; background: linear-gradient(135deg, #e6ecff, #7d88aa); clip-path: polygon(0 20%, 70% 0, 100% 60%, 30% 100%); }
 .controls { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
 .controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
@@ -334,6 +335,7 @@ if (Q.get('flash') === 'reduced') lessFlash.checked = true;
 // The Sound switch is the game's one sound setting (Season 0's key and shape, { muted, volume }): it starts as the owner
 // left it anywhere in the game, and a change here is remembered there too. Not remembered when storage is blocked.
 const SOUND_KEY = 'ai-tcg.sound';
+const BACK_LOGO = ${JSON.stringify(backLogoHtml())};
 let soundPref = {};
 try { const raw = localStorage.getItem(SOUND_KEY); if (raw) { const p = JSON.parse(raw); if (p && typeof p === 'object') soundPref = p; } } catch (_) {}
 if (soundPref.muted === true) soundBox.checked = false;
@@ -378,7 +380,7 @@ function buildOverlay(k) {
   ov = document.createElement('div'); ov.className = 'ov';
   const L = light();
   ov.style.setProperty('--tell', L.colour); ov.style.setProperty('--fc', pwEl.style.getPropertyValue('--fc'));
-  ov.innerHTML = '<div class="stack" aria-hidden="true">' + Array.from({ length: OPEN.cards }, (_, i) => '<div class="back" style="transform:translate(' + (i * 1.2) + 'px,' + (-i * 1.6) + 'px) rotate(' + ((i - 2) * 0.8) + 'deg)"><span>AI·TCG</span></div>').join('') + '</div>' +
+  ov.innerHTML = '<div class="stack" aria-hidden="true">' + Array.from({ length: OPEN.cards }, (_, i) => '<div class="back" style="transform:translate(' + (i * 1.2) + 'px,' + (-i * 1.6) + 'px) rotate(' + ((i - 2) * 0.8) + 'deg)">' + BACK_LOGO + '</div>').join('') + '</div>' +
     '<div class="leak"></div><div class="seam"></div>' +
     '<svg class="cut" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true">' + FOIL_DEFS +
     '<polygon id="cutshadow" fill="rgba(2,3,12,.62)" filter="url(#cutsoft)"/>' +

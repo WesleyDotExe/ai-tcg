@@ -103,7 +103,7 @@ const RED_FN = `(s) => (String(s).match(/rgba?\\([^)]*\\)/g) || []).map((m) => {
     `stand-in: asked once, for the picked slot (${JSON.stringify(r0.events[0])}), once the pack is torn (${o.join(' -> ')}); it answered five cards`);
   const refused = await page.evaluate(() => window.AITCG_STANDIN.open({ slot: 3 }).then(() => 'answered', (e) => 'refused: ' + e.message));
   ok(refused.startsWith('refused'), `stand-in: a pack that isn't torn gets no cards (${refused})`);
-  const deck = await page.evaluate(() => ({ cards: document.querySelectorAll('.deck .rc').length, stack: getComputedStyle(document.querySelector('.slot.chosen .stack')).visibility, backs: [...document.querySelectorAll('.deck .rc .rb')].every((b) => /AI·TCG/.test(b.textContent)), w: document.querySelector('.deck').getBoundingClientRect().width }));
+  const deck = await page.evaluate(() => ({ cards: document.querySelectorAll('.deck .rc').length, stack: getComputedStyle(document.querySelector('.slot.chosen .stack')).visibility, backs: [...document.querySelectorAll('.deck .rc .rb')].every((b) => /AFTERWEB/.test(b.textContent) && !!b.querySelector('.aw-mark')), w: document.querySelector('.deck').getBoundingClientRect().width }));
   ok(deck.cards === 5 && deck.stack === 'hidden' && deck.backs, `deal: the stack the tear left became the deck: five backs (${deck.cards}), ${Math.round(deck.w)} px wide; the old stack hidden (${deck.stack})`);
   await shot(page, 'deck-desktop.jpg');
   // beat 5: the first card snaps over: about its long edge, edge-on at the middle

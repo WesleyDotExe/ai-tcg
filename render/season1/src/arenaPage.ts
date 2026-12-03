@@ -196,7 +196,7 @@ export function renderArenaPage(data: ArenaData): string {
 <!-- Season 1 arena prototype (render/season1/, owner 2026-11-14): fenced off, not part of the Season 0 site.
      Built by render/season1/src/build.ts from a real recorded match. Placeholder art. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Season 1 arena prototype</title><style>${ARENA_CSS}</style></head>
+<title>Afterweb · Season 1 arena prototype</title><style>${ARENA_CSS}</style></head>
 <body><div class="app">
  <div class="topbar"><div class="live"><i></i>REPLAY</div><span class="title">${escHtml(title)} · ${escHtml(data.replay.title)}</span>
   <button class="btn" id="watchAs" type="button">Watch as</button><span class="tag">SEASON 1 PROTOTYPE<span class="long"> · PLACEHOLDER ART</span></span></div>
