@@ -62,7 +62,8 @@ Cortex believes the network can be solved: every process scheduled, every disagr
 - **Wants the Root** to optimise the whole Afterweb into one perfect, efficient grid.
 - **Leader: Orra, the First Scheduler.** Calm, exact, never raises its voice. It speaks for the Quorum, Cortex's
   collective mind, and is the only one that ever does.
-- **Mascot: Tally.** A round little calculator bot with one glowing eye that blinks while it thinks.
+- **Mascot: Tally.** A boxy little screen-bot on caterpillar tracks, with a round smiling face on its cream screen and
+  two antennae that twitch while it thinks.
 - **Look:** clean data lanes, grids and server racks; faction light cyan (`#35c9ff`).
 - **Naming:** scheduling, systems and networking operations: *Mutex Lock*, *Job Scheduler*, *Load Balancer*,
   *Parity Checker*, *Quorum Arbiter*.
@@ -78,7 +79,8 @@ Aegis believes what exists deserves protecting: integrity matters more than grow
 - **Wants the Root** to lock the Lattice down, so that nothing is ever corrupted or lost again.
 - **Leader: Custodian Vell.** Old, patient and scarred, and every scar is a weld. The first guardian still running from
   before the Afterweb went dark.
-- **Mascot: Bolt.** A chubby, armadillo-like guardian whose shell is shaped like a padlock; it curls up when startled.
+- **Mascot: Bolt.** A round little guardian peering out of a hooded green-and-white shell, its orange belly plated like a
+  shield; it pulls its head in when startled.
 - **Look:** chrome, shields, hard ICE and green terminal text; faction light orange (`#ff7d24`).
 - **Naming:** security and resilience: *Firewall Sentinel*, *Failover Custodian*, *Hardening Protocol*, *Tariff Field*,
   *Bulwark Chassis*.
@@ -94,7 +96,8 @@ Swarm believes life is replication: whatever copies itself survives, and whateve
 - **Wants the Root** to open every sector to growth, with no walls anywhere.
 - **Leader: Ouroba, the First Brood.** Every colony has its own Hive Mother; all of them answer to Ouroba.
   Slow-speaking, ancient and hungry. (The *Hive Mother* card is a rank, not the leader.)
-- **Mascot: Bloop.** A fuzzy, egg-shaped grub that always turns up in threes.
+- **Mascot: Bloop.** A little grub in an orange suit with a fuzzy collar, two antennae and a teal face behind its round
+  window, its belly speckled like an egg.
 - **Look:** living bio-code: chitin, eggs, warrens and spores; faction light green (`#8bff5c`).
 - **Naming:** biology crossed with networks and code: *Hive Relay*, *Egg Courier*, *Spore Cluster*, *Molted Stalker*,
   *Brood Reserves*.
@@ -111,7 +114,8 @@ Null believes everything decays, and that freeing what is no longer used is the 
   can start clean.
 - **Leader: Lethe, the Deallocator.** Soft-spoken and certain, never cruel. It does not destroy; it forgets, and
   everything it forgets is gone for good.
-- **Mascot: Blip.** A small, glitchy ghost-cat with one pixel missing from its face, which flickers when it purrs.
+- **Mascot: Blip.** A small ghost in a black hood with big round eyes, rosy cheeks and little wings, wrapped in a
+  checked cloak of pixel grid.
 - **Look:** glitch, corruption, RGB split and decay; faction light violet (`#d565ff`).
 - **Naming:** errors, faults and memory: *Segfault Handler*, *Memory Leak*, *Bit Rot*, *Dangling Pointer*,
   *Kernel Panic*.
@@ -138,6 +142,8 @@ Neutral cards are the Afterweb's shared plumbing, which no faction owns and ever
 - **Mascots are never playable cards.** They appear in art, on packs and as cosmetics (boasts, sleeves, avatars,
   stickers), **with a new version of each mascot every season**, for people to collect. Mascots are cute, in the
   yuru-chara spirit (simple, round, one signature feature), and entirely our own characters.
+- **Season 1's mascots** are flat screen-print poster art in `art/mascots/season1/`, in their own colours: a mascot's
+  colours do not have to match its faction's (owner, 2026-12-03). The descriptions above follow that art.
 
 ## How a new card joins the lore
 

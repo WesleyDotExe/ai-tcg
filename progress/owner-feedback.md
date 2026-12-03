@@ -5912,3 +5912,12 @@ The owner is away from about 10 December into January. Render sessions work thro
 
 1. **Session 123's top bar and logo layout: approved.** All four calls kept as recommended: the logo drawn in code (dark ink on the light theme), the mark alone on a phone, the full logo with the subheading at Home's foot, and the top bar giving way sooner to fit the logo.
 2. **The packs: option A (Crest)'s print layout,** over the full-art covers decided on 2026-12-03: the Afterweb logo at the top, "SEASON 1 · S1-01" under it, then the set name, and the faction emblem low right, with the art filling the whole pack behind it (as `art/packs/s1-01/mockup.html` lays it out). Not B's window or C's centred band. Goal-list item 2 builds it.
+
+---
+
+## 2026-12-04 — Owner: the lore follows the mascot art; the Cortex cover stays; cosmetics test art before the trip
+
+1. **Decision: the lore changes to match Season 1's mascot art** (not the art to match the lore). `LORE.md`'s four mascot lines now describe the art in `art/mascots/season1/` (Tally a screen-bot on tracks, Bolt a guardian in a hooded shell, Bloop a grub in an orange suit, Blip a hooded ghost with a pixel-grid cloak), and say a mascot's colours need not match its faction's. Bloop no longer "turns up in threes"; Blip's missing pixel is dropped.
+2. **Decision: the Cortex pack cover keeps its two tiny figures** (the 2026-12-03 open point is closed: leave them).
+3. The owner will listen to the music listening page later (session 118's sounds are still unheard).
+4. Cosmetics test art (boasts, card backs, avatars, arenas, coins) is being made with the owner before the trip, to see them; nothing is decided or for the prototype until the owner picks.
