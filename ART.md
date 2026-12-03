@@ -54,6 +54,12 @@ The four faction emblems are chosen (owner, 2026-12-03) and live in `art/emblems
 Not a padlock: the owner turned down a padlock for Aegis. Where an emblem is shown small (card corners, menus), it is
 redrawn as a crisp vector shape matching these, as the tier emblems are.
 
+## Default card back
+
+Chosen by the owner (2026-12-03): **the Horizon**, in `art/card-backs/default.png`. The Lattice drawn as a grid floor
+running to a bright horizon inside a tall diamond window, in an ornate circuit-trace frame. FLUX 1.1 Pro, aspect
+`2:3`, seed 33. It is every card's back unless a player has a cosmetic one.
+
 ## Mascots
 
 Season 1's mascots (Tally, Bolt, Bloop, Blip) are kept exactly as made, in their original colours: a mascot's colours do not have to match its faction. Each season gets a new version of each mascot (see `LORE.md`).

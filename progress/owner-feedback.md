@@ -5852,3 +5852,11 @@ The lore bible draft is the owner's document outside the repo (it comes into the
 
 1. **Decision: the faction emblems are chosen** and live in `art/emblems/` (`cortex.png`, `aegis.png`, `swarm.png`, `null.png`), described in `ART.md`: Cortex, a hexagonal node with one eye; **Aegis, a bastion** (a fortress seen from above, concentric walls with towers and a glowing core); Swarm, three eggs in a honeycomb star; Null, a violet ring with a chunk broken out and the missing pixel floating away (drawn in code, `art/emblems/null-emblem.py`).
 2. **Decision: no padlock for Aegis.** The owner turned down the shield-and-padlock emblem.
+
+---
+
+## 2026-12-03 — Owner: the game is called Afterweb; the default card back
+
+1. **Decision: the game is called Afterweb.** "AI TCG" / `ai-tcg` stays the project's name only. Player-facing text (the title, set and Store copy, the logo) says Afterweb. (Checked before the decision: no game uses the name; the other candidates, Root Access, Proxy War, Lattice and Daemons, clash with existing games or trademarks.)
+2. **Not decided:** the domain. afterweb.com and afterweb.net are taken by others; playafterweb.com, afterwebgame.com and afterweb.app looked unregistered on 2026-12-03. Buying one is the owner's call.
+3. **Decision: the default card back is the Horizon** (`art/card-backs/default.png`, described in `ART.md`): the Lattice as a grid floor running to a bright horizon inside a diamond window.
