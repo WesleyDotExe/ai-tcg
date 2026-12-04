@@ -1,0 +1,6 @@
+PASS home.html: no "AI·TCG" in its text or labels; no page error
+PASS home.html: title "Afterweb · Season 1 Home", the mark as its icon
+PASS home-mockup-b.html: no "AI·TCG" in its text or labels; no page error
+PASS home-mockup-b.html: title "Afterweb · Season 1 Home, mockup B", the mark as its icon
+PASS pack-pick.html: no "AI·TCG" in its text or labels; no page error
+PASS pack-pick.html: title "Afterweb · Season 1 packs: pick, tear and reveal", the mark as its icon
