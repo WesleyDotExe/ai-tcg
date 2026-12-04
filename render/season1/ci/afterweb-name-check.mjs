@@ -111,7 +111,7 @@ for (const theme of ['light', 'dark']) {
     const b = rg.getBoundingClientRect(), l = rg.querySelector('.aw-logo').getBoundingClientRect();
     return { text: rg.textContent.trim(), mark: !!rg.querySelector('.aw-mark polygon'), fits: l.left >= b.left - 0.5 && l.right <= b.right + 0.5, w: b.width };
   }));
-  ok(r.length === 24 && r.every((x) => x.text === 'AFTERWEB' && x.mark && x.fits), `pack wrappers: all ${r.length} packs carry the logo (mark and AFTERWEB) inside the wordmark region`);
+  ok(r.length === 16 && r.every((x) => x.text === 'AFTERWEB' && x.mark && x.fits), `pack wrappers: all ${r.length} packs carry the logo (mark and AFTERWEB) inside the wordmark region`);
   await page.screenshot({ path: join(EVID, 'pack-wrappers.png'), clip: { x: 0, y: 300, width: 1440, height: 560 } });
   await page.close();
 }

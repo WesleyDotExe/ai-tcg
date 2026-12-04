@@ -1,0 +1,43 @@
+Afterweb, the name (render session 123): 40 PASS, 1 FAIL
+PASS home.html: no "AI·TCG" in its text or labels; no page error
+PASS home.html: title "Afterweb · Season 1 Home", the mark as its icon
+PASS home-mockup-b.html: no "AI·TCG" in its text or labels; no page error
+PASS home-mockup-b.html: title "Afterweb · Season 1 Home, mockup B", the mark as its icon
+PASS pack-pick.html: no "AI·TCG" in its text or labels; no page error
+PASS pack-pick.html: title "Afterweb · Season 1 packs: pick, tear and reveal", the mark as its icon
+PASS pack-wrappers.html: no "AI·TCG" in its text or labels; no page error
+PASS pack-wrappers.html: title "Afterweb · Season 1 packs: Hello, World", the mark as its icon
+PASS arena-cortex-vs-aegis-sig-seed2.html: no "AI·TCG" in its text or labels; no page error
+PASS arena-cortex-vs-aegis-sig-seed2.html: title "Afterweb · Season 1 arena prototype"
+PASS tile-sheet.html: no "AI·TCG" in its text or labels; no page error
+PASS store-states.html: no "AI·TCG" in its text or labels; no page error
+PASS packs-states.html: no "AI·TCG" in its text or labels; no page error
+PASS light: the word is set in Audiowide, embedded and loaded (Audiowide)
+PASS light: the top bar fits the window at every width 340-1600 px (10 px steps)
+PASS light wide 1600: the brand link is named "Afterweb"; the mark (34 px) and AFTERWEB (19 px), Season 1
+PASS light 1600: "Season 1" beside the logo where there is room
+PASS light 1600: AFTERWEB 12.32:1 against the top bar (4.5:1)
+PASS light 1600: "Season 1" 5.74:1 (4.5:1)
+PASS light desktop 1440: the brand link is named "Afterweb"; the mark (34 px) and AFTERWEB (19 px)
+PASS light 1440: AFTERWEB 12.28:1 against the top bar (4.5:1)
+PASS light tablet 1100: the brand link is named "Afterweb"; the mark (34 px) and AFTERWEB (19 px)
+PASS light 1100: AFTERWEB 12.29:1 against the top bar (4.5:1)
+PASS light phone 390: the brand link is named "Afterweb"; the mark alone (27 px)
+PASS light: the page foot holds the full logo with the subheading (295 x 63 px; the subheading 13 px)
+PASS light: the foot's word 9.40:1 and subheading 5.17:1 (4.5:1)
+PASS dark: the word is set in Audiowide, embedded and loaded (Audiowide)
+PASS dark: the top bar fits the window at every width 340-1600 px (10 px steps)
+PASS dark wide 1600: the brand link is named "Afterweb"; the mark (34 px) and AFTERWEB (19 px), Season 1
+PASS dark 1600: "Season 1" beside the logo where there is room
+PASS dark 1600: AFTERWEB 14.50:1 against the top bar (4.5:1)
+PASS dark 1600: "Season 1" 7.24:1 (4.5:1)
+PASS dark desktop 1440: the brand link is named "Afterweb"; the mark (34 px) and AFTERWEB (19 px)
+PASS dark 1440: AFTERWEB 14.45:1 against the top bar (4.5:1)
+PASS dark tablet 1100: the brand link is named "Afterweb"; the mark (34 px) and AFTERWEB (19 px)
+PASS dark 1100: AFTERWEB 14.41:1 against the top bar (4.5:1)
+PASS dark phone 390: the brand link is named "Afterweb"; the mark alone (27 px)
+PASS dark: the page foot holds the full logo with the subheading (295 x 63 px; the subheading 13 px)
+PASS dark: the foot's word 11.05:1 and subheading 5.33:1 (4.5:1)
+FAIL pack wrappers: all 16 packs carry the logo (mark and AFTERWEB) inside the wordmark region
+PASS the opening: the tear's stack of backs and the dealt backs are drawn with the mark over AFTERWEB (both scripts; the dealt backs are checked in the page by pack-reveal-check)
+     arena: the held hand's backs (a canvas texture) carry the mark: see arena-backs.png
