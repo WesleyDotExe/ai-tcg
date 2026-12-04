@@ -107,3 +107,16 @@ PASS none: S draws no pack; M exactly the featured pack (none on sale)
 PASS none: L draws 1 and 10 of each of 0 offer(s), one offer a page
 PASS none: each pack has Buy (carrying its purchase) only when 449 credits cover it, else how many more; the price on the art is the price (0 packs)
 PASS light: no tile is the hero panel (72 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.2:1, buyPacks "1 pack · 5 cards")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.1:1, buyPacks "100 more credits")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.1:1, buyPacks "100 more credits")
+
+=== dark ===
+PASS dark: no tile is the hero panel (72 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.3:1, buyPacks "100 more credits")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.1:1, buyPacks "100 more credits")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.1:1, buyPacks "100 more credits")
+PASS no page errors
+PASS no outside requests
+
+116 PASS, 0 FAIL
