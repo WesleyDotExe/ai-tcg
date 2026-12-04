@@ -1,0 +1,127 @@
+tear=6000@gold (picked, gripped and torn open (one drag across)), tapping 900 ms after the page is ready: PASS
+  180 frames at 30 fps (6.0 s, 180 drawn), 0 taps, ended at its time (the pack: opened)
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 2.40 s (flashed area 39% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.035 -> 0.02 at 3.10 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/13%  0.27:1/9%  0.53:1/9%  0.80:0/4%  1.07:0/5%  1.33:0/10%  1.60:0/13%  1.87:0/16%
+    2.13:1/19%  2.40:2/39%  2.67:2/33%  2.93:2/26%  3.20:1/16%  3.47:0/3%  3.73:0/3%  4.00:0/3%
+    4.27:0/3%  4.53:0/0%  4.80:0/0%
+  (sampled in 28 s: drawing 16 s, measuring 5 s)
+
+idle=5000 (the page at rest), tapping 900 ms after the page is ready: PASS
+  150 frames at 30 fps (5.0 s, 150 drawn), 0 taps, ended at its time
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 0.5 flashes (1 changes) from 3.17 s (flashed area 10% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.04 -> 0.038 at 0.17 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:0/4%  0.27:0/2%  0.53:0/1%  0.80:0/1%  1.07:0/1%  1.33:0/1%  1.60:0/1%  1.87:0/1%
+    2.13:0/1%  2.40:0/1%  2.67:0/6%  2.93:1/9%  3.20:1/10%  3.47:0/6%  3.73:0/1%  4.00:0/1%
+  (sampled in 32 s: drawing 23 s, measuring 5 s)
+
+sweep=5000 (the pointer swept across and back every 600 ms), tapping 900 ms after the page is ready: PASS
+  150 frames at 30 fps (5.0 s, 150 drawn), 0 taps, ended at its time
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 0.5 flashes (1 changes) from 0.63 s (flashed area 25% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.04 -> 0.037 at 4.20 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/21%  0.27:1/22%  0.53:1/22%  0.80:1/21%  1.07:1/20%  1.33:1/21%  1.60:1/20%  1.87:1/23%
+    2.13:1/24%  2.40:1/23%  2.67:1/23%  2.93:1/22%  3.20:1/22%  3.47:1/21%  3.73:1/21%  4.00:1/22%
+  (sampled in 34 s: drawing 24 s, measuring 5 s)
+
+tear=6000@gold:tap (picked, gripped and torn open (a tap on the top: the 600 ms tear)), tapping 900 ms after the page is ready: PASS
+  180 frames at 30 fps (6.0 s, 180 drawn), 0 taps, ended at its time (the pack: opened)
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 0.5 flashes (1 changes) from 1.77 s (flashed area 21% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.035 -> 0.02 at 2.47 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/14%  0.27:1/10%  0.53:1/6%  0.80:0/2%  1.07:0/3%  1.33:0/3%  1.60:1/10%  1.87:1/21%
+    2.13:1/20%  2.40:1/18%  2.67:1/10%  2.93:0/3%  3.20:0/3%  3.47:0/3%  3.73:0/2%  4.00:0/0%
+    4.27:0/0%  4.53:0/0%  4.80:0/0%
+  (sampled in 28 s: drawing 16 s, measuring 5 s)
+
+tear=6000@plain:scrub (picked, gripped and torn open (a frantic scrubbing drag, five times a second for 1.6 s)), tapping 900 ms after the page is ready: PASS
+  180 frames at 30 fps (6.0 s, 180 drawn), 0 taps, ended at its time (the pack: opened)
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 3.40 s (flashed area 36% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.033 -> 0.019 at 4.10 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/15%  0.27:1/11%  0.53:1/8%  0.80:0/3%  1.07:0/4%  1.33:0/10%  1.60:0/14%  1.87:0/18%
+    2.13:1/22%  2.40:1/23%  2.67:2/29%  2.93:2/28%  3.20:2/28%  3.47:2/35%  3.73:1/15%  4.00:1/11%
+    4.27:1/9%  4.53:0/3%  4.80:0/3%
+  (sampled in 28 s: drawing 17 s, measuring 5 s)
+
+open=0@plain (picked, torn open and revealed to the summary (one drag across)), tapping 900 ms after the page is ready: PASS
+  465 frames at 30 fps (15.5 s, 465 drawn), 7 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 2.40 s (flashed area 33% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.02 -> 0.042 at 13.97 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/16%  0.27:1/13%  0.53:1/11%  0.80:0/3%  1.07:0/4%  1.33:0/10%  1.60:0/14%  1.87:1/17%
+    2.13:1/20%  2.40:2/33%  2.67:1/25%  2.93:1/16%  3.20:1/13%  3.47:0/4%  3.73:0/4%  4.00:0/4%
+    4.27:0/4%  4.53:0/0%  4.80:0/0%  5.07:1/0%  5.33:1/0%  5.60:1/0%  5.87:0/0%  6.13:1/21%
+    6.40:1/21%  6.67:1/21%  6.93:1/21%  7.20:0/0%  7.47:1/21%  7.73:1/21%  8.00:1/21%  8.27:0/0%
+    8.53:1/10%  8.80:1/10%  9.07:1/10%  9.33:1/10%  9.60:0/1%  9.87:0/1%  10.13:1/6%  10.40:1/6%
+    10.67:1/7%  10.93:1/7%  11.20:0/5%  11.47:0/5%  11.73:0/0%  12.00:1/19%  12.27:1/19%  12.53:1/19%
+    12.80:0/0%  13.07:1/2%  13.33:1/5%  13.60:1/5%  13.87:1/5%  14.13:0/2%  14.40:0/3%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | flip:4,mode:snap | tap:key,act:summary,top:4 | summary:5 || lights: dim@10.40s=0.33 glow@10.40s=0.34 settle@11.49s=0.12 roomUp@11.49s=0
+  (sampled in 69 s: drawing 41 s, measuring 12 s)
+
+open=0@gold (picked, torn open and revealed to the summary (one drag across)), tapping 900 ms after the page is ready: PASS
+  663 frames at 30 fps (22.1 s, 663 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 17.83 s (flashed area 53% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.01 -> 0.049 at 17.13 s
+  single flashes big enough to count (over 25% of a field): 18.33 s (30%)
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/15%  0.27:1/12%  0.53:1/10%  0.80:0/3%  1.07:0/5%  1.33:0/10%  1.60:0/13%  1.87:0/17%
+    2.13:1/20%  2.40:2/39%  2.67:2/34%  2.93:2/26%  3.20:1/13%  3.47:0/3%  3.73:0/3%  4.00:0/3%
+    4.27:0/3%  4.53:0/0%  4.80:0/0%  5.07:1/1%  5.33:1/1%  5.60:1/1%  5.87:0/0%  6.13:1/24%
+    6.40:1/24%  6.67:1/24%  6.93:1/24%  7.20:0/0%  7.47:1/18%  7.73:1/18%  8.00:1/18%  8.27:0/0%
+    8.53:1/14%  8.80:1/14%  9.07:1/14%  9.33:1/14%  9.60:0/1%  9.87:0/1%  10.13:1/6%  10.40:1/6%
+    10.67:1/8%  10.93:1/8%  11.20:0/6%  11.47:0/6%  11.73:0/0%  12.00:1/11%  12.27:1/11%  12.53:1/11%
+    12.80:0/0%  13.07:0/0%  13.33:0/1%  13.60:0/1%  13.87:0/3%  14.13:0/4%  14.40:0/4%  14.67:0/4%
+    14.93:0/5%  15.20:0/11%  15.47:0/11%  15.73:0/12%  16.00:0/12%  16.27:1/21%  16.53:2/34%  16.80:2/34%
+    17.07:2/31%  17.33:1/12%  17.60:2/52%  17.87:2/53%  18.13:2/53%  18.40:1/14%  18.67:0/11%  18.93:0/11%
+    19.20:0/11%  19.47:0/11%  19.73:1/16%  20.00:1/15%  20.27:1/15%  20.53:1/11%  20.80:0/8%  21.07:0/8%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:gold,stages:3 | flip:4,mode:held,ms:1243 | land:4,hit:true,finish:gold | tap:key,act:summary,top:4 | summary:5 || lights: dim@10.40s=0.33 glow@10.40s=0.34 settle@11.50s=0.12 roomUp@11.50s=0 dim@13.70s=0.66 glow@13.70s=0.34 glow@14.77s=0.48 glow@15.84s=0.62 roomUp@18.32s=0 bloom@18.32s=0.565
+  (sampled in 99 s: drawing 58 s, measuring 17 s)
+
+open=0@zeroDay (picked, torn open and revealed to the summary (one drag across)), tapping 900 ms after the page is ready: PASS
+  891 frames at 30 fps (29.7 s, 891 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 2.5 flashes (5 changes) from 25.47 s (flashed area 94% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.062 -> 0.025 at 27.90 s
+  single flashes big enough to count (over 25% of a field): 7.03 s (27%), 25.53 s (50%)
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/15%  0.27:1/11%  0.53:1/9%  0.80:0/3%  1.07:0/5%  1.33:0/12%  1.60:0/14%  1.87:0/16%
+    2.13:1/20%  2.40:2/40%  2.67:2/32%  2.93:2/28%  3.20:1/14%  3.47:0/3%  3.73:0/3%  4.00:0/3%
+    4.27:0/3%  4.53:0/0%  4.80:0/0%  5.07:1/0%  5.33:1/0%  5.60:1/0%  5.87:0/0%  6.13:2/27%
+    6.40:2/27%  6.67:2/27%  6.93:2/27%  7.20:0/0%  7.47:1/20%  7.73:1/20%  8.00:1/20%  8.27:0/0%
+    8.53:0/7%  8.80:0/7%  9.07:0/7%  9.33:0/7%  9.60:0/1%  9.87:0/1%  10.13:1/6%  10.40:1/6%
+    10.67:1/8%  10.93:1/9%  11.20:0/8%  11.47:0/8%  11.73:0/0%  12.00:1/12%  12.27:1/12%  12.53:1/12%
+    12.80:0/0%  13.07:0/1%  13.33:0/1%  13.60:0/1%  13.87:0/1%  14.13:0/1%  14.40:0/3%  14.67:0/4%
+    14.93:0/4%  15.20:0/5%  15.47:0/10%  15.73:0/12%  16.00:0/12%  16.27:0/12%  16.53:0/12%  16.80:0/14%
+    17.07:0/16%  17.33:0/16%  17.60:0/16%  17.87:0/17%  18.13:0/17%  18.40:0/17%  18.67:0/17%  18.93:0/14%
+    19.20:0/6%  19.47:0/7%  19.73:0/10%  20.00:0/9%  20.27:0/7%  20.53:0/8%  20.80:0/6%  21.07:0/6%
+    21.33:0/6%  21.60:0/7%  21.87:0/7%  22.13:0/7%  22.40:0/6%  22.67:0/8%  22.93:0/6%  23.20:0/6%
+    23.47:0/6%  23.73:0/7%  24.00:0/7%  24.27:0/15%  24.53:1/19%  24.80:3/65%  25.07:4/94%  25.33:4/94%
+    25.60:4/86%  25.87:2/39%  26.13:2/34%  26.40:1/23%  26.67:2/32%  26.93:2/25%  27.20:2/43%  27.47:2/38%
+    27.73:1/15%  28.00:1/11%  28.27:0/1%  28.53:0/1%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:zeroDay,stages:4 | takeover:zeroDay,card:4 | terminal:5 | land:4,hit:true,finish:zeroDay | tap:key,act:summary,top:4 | summary:5 || lights: dim@10.42s=0.33 glow@10.42s=0.34 settle@11.52s=0.12 roomUp@11.52s=0 dim@13.72s=0.7 glow@13.72s=0.34 glow@15.02s=0.48 glow@16.32s=0.62 glow@17.62s=0.76 black@19.15s=0.94 terminal@19.85s=0.12 roomUp@25.81s=0 bloom@25.81s=0.62
+  (sampled in 113 s: drawing 68 s, measuring 22 s)
+
+PASS idle=5000 (the page at rest): worst 0.5 flashes/s (1 changes), red 0/s, 0 counted flashes, screen jump 0.04->0.038, 5.0 s, 0 taps, ended at its time
+PASS sweep=5000 (the pointer swept across and back every 600 ms): worst 0.5 flashes/s (1 changes), red 0/s, 0 counted flashes, screen jump 0.04->0.037, 5.0 s, 0 taps, ended at its time
+PASS tear=6000@gold (picked, gripped and torn open (one drag across)): worst 1 flashes/s (2 changes), red 0/s, 0 counted flashes, screen jump 0.035->0.02, 6.0 s, 0 taps, ended at its time (the pack: opened)
+PASS tear=6000@gold:tap (picked, gripped and torn open (a tap on the top: the 600 ms tear)): worst 0.5 flashes/s (1 changes), red 0/s, 0 counted flashes, screen jump 0.035->0.02, 6.0 s, 0 taps, ended at its time (the pack: opened)
+PASS tear=6000@plain:scrub (picked, gripped and torn open (a frantic scrubbing drag, five times a second for 1.6 s)): worst 1 flashes/s (2 changes), red 0/s, 0 counted flashes, screen jump 0.033->0.019, 6.0 s, 0 taps, ended at its time (the pack: opened)
+PASS open=0@gold (picked, torn open and revealed to the summary (one drag across)): worst 1 flashes/s (2 changes), red 0/s, 1 counted flash, screen jump 0.01->0.049, 22.1 s, 8 taps, ended at the summary
+PASS open=0@zeroDay (picked, torn open and revealed to the summary (one drag across)): worst 2.5 flashes/s (5 changes), red 0/s, 2 counted flashes, screen jump 0.062->0.025, 29.7 s, 8 taps, ended at the summary
+PASS open=0@plain (picked, torn open and revealed to the summary (one drag across)): worst 1 flashes/s (2 changes), red 0/s, 0 counted flashes, screen jump 0.02->0.042, 15.5 s, 7 taps, ended at the summary
