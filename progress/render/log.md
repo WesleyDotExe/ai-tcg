@@ -8093,3 +8093,41 @@ What didn't work first time:
 - the type test's two weights read the subheading's Space Grotesk 500: the logo excepted (as `.brand` already was).
 
 Blocked: nothing. Next: item 2, the S1-01 packs (may take two sessions).
+
+## 2026-12-04 — Render session 124: the S1-01 packs (full art), item 2 of the owner's list before the trip
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; the last merged PR, #233, was render 123 and main holds it).
+No open PR. owner-feedback.md: the 2026-12-04 entries read (render 123's calls approved; the packs keep Crest's print
+over full art; the lore follows the mascot art; the Cortex cover keeps its figures); item 2 done and marked HANDLED.
+
+Built (`render/season1/`):
+- `src/packWrapper.ts`: one layout (`LAYOUT`, the mockup's px over 2.4): the art edge to edge with a dark fade over the
+  top 48%, the logo, "SEASON 1 · S1-01" (Space Grotesk 500), `hello, world` in VT323 (embedded) with a block cursor
+  (blinking every 1.06 s in steps on a live pack only; still elsewhere and with reduced motion), the faction emblem
+  low right; `Cover`, `COVERS`, `coverOf`, `packLabel` (each cover's scene in the pack's accessible name);
+  `S1_FIRST` named "Hello, World", lettered `hello, world` (`setLettering`); `packArtCss` embeds each cover and emblem
+  once per page; the sheen lowered to 0.16 over the art. The placeholder designs and mascots removed.
+- `assets/s1-01/` and `mockup/prepPackArt.py`: web-sized WebP copies of the owner's art (covers 540 px, 46-80 KB;
+  emblems 128 px); the originals untouched.
+- `src/packWrapperPage.ts`: the covers sheet (four covers large and at 128 / 96 / 62 px); the pick row by `?cover=`
+  (one cover per row), four templates, the cover links; Open another keeps the cover. `src/tileSheet.ts`: the S1-01
+  pack and the set's name on the Store tile.
+- Checks: `ci/pack-wrapper-check.mjs` rewritten for the new print (the art decodes, one per cover, fills the face; the
+  mockup's order; VT323 loaded; the cursor); the tear, exits, name and new-player checks follow `?cover=`; the name
+  check counts 16 packs; tests rewritten in `test/packWrapper.test.ts` and `test/brand.test.ts`.
+
+Ran it: `progress/render/evidence/season1-s1-01-packs-s124/`: the pack check 94 PASS; regressions tear 75, reveal 37,
+opening exits 22, name 41, tile sheet 37, Cards & Store 161, the new player's walk 29, CSS leak 24, Home grid 182,
+Store tile 116, Packs tile 94 (all 0 FAIL); the flash sampler on the pick page (idle, sweep, three tears, three whole
+openings) and the covers sheet (idle, sweep): all PASS, worst 2.5 flashes/s (Zero-Day's arrival, as before), no red;
+the sheen measure in `holo/`; the opening's review stills and Part A (`review.md`); render suite 1,488 of 1,488;
+typecheck clean. `home.html` unchanged (the Home draws no S1-01 pack).
+
+What didn't work first time:
+- the sheen at 0.30 hazed the art (it lifted the dark scenes by about 0.03 mean luminance): 0.16;
+- the first edit lowering it was in a command the sandbox refused, so the first check ran at 0.30: caught by reading
+  the source back, re-run on rebuilt pages;
+- a CSS change made the cover links 32 px tall (main's 38): restored;
+- the name check still counted render 95's 24 packs: 16 now.
+
+Blocked: nothing. Next: item 3 (the Horizon card back, the emblems, the two rank emblem fixes).

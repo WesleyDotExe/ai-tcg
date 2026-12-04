@@ -8,7 +8,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 16px lh 1.50
   text contrast: 11 lines, lowest against the mean 6.79; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 76x32 5.66; a "Aegis" 69x32 4.35; a "Swarm" 79x32 4.28; a "Null" 55x32 4.22; a "All four covers" 135x32 4.15; button "Probability" 86x44 1.00
+  controls: a "Cortex" 76x38 5.37; a "Aegis" 69x38 4.61; a "Swarm" 79x38 4.56; a "Null" 55x38 4.50; a "All four covers" 135x38 4.39; button "Probability" 86x44 1.00
 
 === desktop-2-picked ===
   text runs: 12 (535 characters)
@@ -19,7 +19,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 16px lh 1.50
   text contrast: 12 lines, lowest against the mean 6.79; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 76x32 5.66; a "Aegis" 69x32 4.35; a "Swarm" 79x32 4.28; a "Null" 55x32 4.22; a "All four covers" 135x32 4.15; button "Probability" 86x44 1.00
+  controls: a "Cortex" 76x38 5.37; a "Aegis" 69x38 4.61; a "Swarm" 79x38 4.56; a "Null" 55x38 4.50; a "All four covers" 135x38 4.39; button "Probability" 86x44 1.00
 
 === desktop-3-deck ===
   text runs: 12 (517 characters)
@@ -30,7 +30,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 16px lh 1.50
   text contrast: 12 lines, lowest against the mean 6.79; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 76x32 5.66; a "Aegis" 69x32 4.35; a "Swarm" 79x32 4.28; a "Null" 55x32 4.22; a "All four covers" 135x32 4.15; button "Probability" 86x44 1.00
+  controls: a "Cortex" 76x38 5.37; a "Aegis" 69x38 4.61; a "Swarm" 79x38 4.56; a "Null" 55x38 4.50; a "All four covers" 135x38 4.39; button "Probability" 86x44 1.00
 
 === desktop-4-plain-face ===
   text runs: 12 (513 characters)
@@ -41,7 +41,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 16px lh 1.50
   text contrast: 12 lines, lowest against the mean 6.79; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 76x32 5.66; a "Aegis" 69x32 4.35; a "Swarm" 79x32 4.28; a "Null" 55x32 4.22; a "All four covers" 135x32 4.15; button "Probability" 86x44 1.00
+  controls: a "Cortex" 76x38 5.37; a "Aegis" 69x38 4.61; a "Swarm" 79x38 4.56; a "Null" 55x38 4.50; a "All four covers" 135x38 4.39; button "Probability" 86x44 1.00
 
 === desktop-5-gold-hit ===
   text runs: 12 (511 characters)
@@ -52,7 +52,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 16px lh 1.50
   text contrast: 12 lines, lowest against the mean 6.79; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 76x32 5.66; a "Aegis" 69x32 4.35; a "Swarm" 79x32 4.28; a "Null" 55x32 4.22; a "All four covers" 135x32 4.15; button "Probability" 86x44 1.00
+  controls: a "Cortex" 76x38 5.37; a "Aegis" 69x38 4.61; a "Swarm" 79x38 4.56; a "Null" 55x38 4.50; a "All four covers" 135x38 4.39; button "Probability" 86x44 1.00
 
 === desktop-7-summary ===
   text runs: 19 (558 characters)
@@ -63,7 +63,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 16px lh 1.50
   text contrast: 19 lines, lowest against the mean 6.19; under 4.5:1 (mean / worst tenth): "NEW" 11px 12.16 / 1.80; "GOLD" 10px 6.19 / 1.97; "NEW" 11px 11.90 / 2.07
-  controls: a "Cortex" 76x32 5.66; a "Aegis" 69x32 4.35; a "Swarm" 79x32 4.28; a "Null" 55x32 4.22; a "All four covers" 135x32 4.15; button "Probability" 86x44 1.00
+  controls: a "Cortex" 76x38 5.37; a "Aegis" 69x38 4.61; a "Swarm" 79x38 4.56; a "Null" 55x38 4.50; a "All four covers" 135x38 4.39; button "Probability" 86x44 1.00
 
 === desktop-6-zero-day-terminal ===
   text runs: 11 (474 characters)
@@ -74,7 +74,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 16px lh 1.50
   text contrast: 11 lines, lowest against the mean 9.97; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 76x32 1.04; a "Aegis" 69x32 1.04; a "Swarm" 79x32 1.04; a "Null" 55x32 1.04; a "All four covers" 135x32 1.04; button "Probability" 86x44 1.00
+  controls: a "Cortex" 76x38 1.04; a "Aegis" 69x38 1.04; a "Swarm" 79x38 1.04; a "Null" 55x38 1.04; a "All four covers" 135x38 1.04; button "Probability" 86x44 1.00
 
 === phone-1-pick-row ===
   text runs: 10 (463 characters)
@@ -84,8 +84,8 @@
   uppercase runs: 0
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 15px lh 1.45
-  text contrast: 10 lines, lowest against the mean 6.39; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 73x32 5.34; a "Aegis" 66x32 3.98; a "Swarm" 75x32 4.03; a "Null" 53x32 4.01; a "All four covers" 128x32 4.03
+  text contrast: 10 lines, lowest against the mean 6.40; under 4.5:1 (mean / worst tenth): none
+  controls: a "Cortex" 73x36 4.83; a "Aegis" 66x36 3.93; a "Swarm" 75x36 4.03; a "Null" 53x36 4.05; a "All four covers" 128x36 4.29
 
 === phone-2-picked ===
   text runs: 7 (448 characters)
@@ -95,8 +95,8 @@
   uppercase runs: 0
   centred over 1 line: "Your pack. Hold it, then swipe across the to" (2 lines)
   multi-line body text: "Swipe or scroll along th" 15px lh 1.45; "Your pack. Hold it, then" 15px lh 1.45
-  text contrast: 7 lines, lowest against the mean 6.39; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 73x32 5.34; a "Aegis" 66x32 3.98; a "Swarm" 75x32 4.03; a "Null" 53x32 4.01; a "All four covers" 128x32 4.03
+  text contrast: 7 lines, lowest against the mean 6.40; under 4.5:1 (mean / worst tenth): none
+  controls: a "Cortex" 73x36 4.83; a "Aegis" 66x36 3.93; a "Swarm" 75x36 4.03; a "Null" 53x36 4.05; a "All four covers" 128x36 4.29
 
 === phone-3-deck ===
   text runs: 7 (412 characters)
@@ -106,8 +106,8 @@
   uppercase runs: 0
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 15px lh 1.45
-  text contrast: 7 lines, lowest against the mean 6.39; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 73x32 5.34; a "Aegis" 66x32 3.98; a "Swarm" 75x32 4.03; a "Null" 53x32 4.01; a "All four covers" 128x32 4.03
+  text contrast: 7 lines, lowest against the mean 6.40; under 4.5:1 (mean / worst tenth): none
+  controls: a "Cortex" 73x36 4.83; a "Aegis" 66x36 3.93; a "Swarm" 75x36 4.03; a "Null" 53x36 4.05; a "All four covers" 128x36 4.29
 
 === phone-4-plain-face ===
   text runs: 7 (408 characters)
@@ -117,8 +117,8 @@
   uppercase runs: 0
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 15px lh 1.45
-  text contrast: 7 lines, lowest against the mean 6.39; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 73x32 5.34; a "Aegis" 66x32 3.98; a "Swarm" 75x32 4.03; a "Null" 53x32 4.01; a "All four covers" 128x32 4.03
+  text contrast: 7 lines, lowest against the mean 6.40; under 4.5:1 (mean / worst tenth): none
+  controls: a "Cortex" 73x36 4.83; a "Aegis" 66x36 3.93; a "Swarm" 75x36 4.03; a "Null" 53x36 4.05; a "All four covers" 128x36 4.29
 
 === phone-5-gold-hit ===
   text runs: 7 (406 characters)
@@ -128,8 +128,8 @@
   uppercase runs: 0
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 15px lh 1.45
-  text contrast: 7 lines, lowest against the mean 6.39; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 73x32 5.34; a "Aegis" 66x32 3.98; a "Swarm" 75x32 4.03; a "Null" 53x32 4.01; a "All four covers" 128x32 4.03
+  text contrast: 7 lines, lowest against the mean 6.40; under 4.5:1 (mean / worst tenth): none
+  controls: a "Cortex" 73x36 4.83; a "Aegis" 66x36 3.93; a "Swarm" 75x36 4.03; a "Null" 53x36 4.05; a "All four covers" 128x36 4.29
 
 === phone-7-summary ===
   text runs: 14 (470 characters)
@@ -139,8 +139,8 @@
   uppercase runs: 1: "GOLD" (4)
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 15px lh 1.45
-  text contrast: 14 lines, lowest against the mean 6.39; under 4.5:1 (mean / worst tenth): "NEW" 11px 11.96 / 1.85; "NEW" 11px 12.51 / 2.11; "GOLD" 10px 6.43 / 2.14
-  controls: a "Cortex" 73x32 5.34; a "Aegis" 66x32 3.98; a "Swarm" 75x32 4.03; a "Null" 53x32 4.01; a "All four covers" 128x32 4.03
+  text contrast: 14 lines, lowest against the mean 6.40; under 4.5:1 (mean / worst tenth): "NEW" 11px 11.96 / 1.85; "NEW" 11px 12.41 / 1.92; "GOLD" 10px 6.40 / 2.14
+  controls: a "Cortex" 73x36 4.83; a "Aegis" 66x36 3.93; a "Swarm" 75x36 4.03; a "Null" 53x36 4.05; a "All four covers" 128x36 4.29
 
 === phone-6-zero-day-terminal ===
   text runs: 6 (386 characters)
@@ -151,7 +151,7 @@
   centred over 1 line: none
   multi-line body text: "Swipe or scroll along th" 15px lh 1.45
   text contrast: 6 lines, lowest against the mean 9.96; under 4.5:1 (mean / worst tenth): none
-  controls: a "Cortex" 73x32 1.04; a "Aegis" 66x32 1.04; a "Swarm" 75x32 1.04; a "Null" 53x32 1.04; a "All four covers" 128x32 1.04
+  controls: a "Cortex" 73x36 1.04; a "Aegis" 66x36 1.04; a "Swarm" 75x36 1.04; a "Null" 53x36 1.04; a "All four covers" 128x36 1.04
 
 === summary ===
 desktop-1-pick-row             weights 2  families 1  text min 6.79  lines<4.5 0  controls<3:1 1  caps runs 0
@@ -161,10 +161,10 @@ desktop-4-plain-face           weights 2  families 1  text min 6.79  lines<4.5 0
 desktop-5-gold-hit             weights 2  families 1  text min 6.79  lines<4.5 0  controls<3:1 1  caps runs 0
 desktop-7-summary              weights 2  families 1  text min 6.19  lines<4.5 3  controls<3:1 1  caps runs 1
 desktop-6-zero-day-terminal    weights 2  families 1  text min 9.97  lines<4.5 0  controls<3:1 6  caps runs 0
-phone-1-pick-row               weights 2  families 1  text min 6.39  lines<4.5 0  controls<3:1 0  caps runs 0
-phone-2-picked                 weights 1  families 1  text min 6.39  lines<4.5 0  controls<3:1 0  caps runs 0
-phone-3-deck                   weights 1  families 1  text min 6.39  lines<4.5 0  controls<3:1 0  caps runs 0
-phone-4-plain-face             weights 1  families 1  text min 6.39  lines<4.5 0  controls<3:1 0  caps runs 0
-phone-5-gold-hit               weights 1  families 1  text min 6.39  lines<4.5 0  controls<3:1 0  caps runs 0
-phone-7-summary                weights 2  families 1  text min 6.39  lines<4.5 3  controls<3:1 0  caps runs 1
+phone-1-pick-row               weights 2  families 1  text min 6.40  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-2-picked                 weights 1  families 1  text min 6.40  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-3-deck                   weights 1  families 1  text min 6.40  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-4-plain-face             weights 1  families 1  text min 6.40  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-5-gold-hit               weights 1  families 1  text min 6.40  lines<4.5 0  controls<3:1 0  caps runs 0
+phone-7-summary                weights 2  families 1  text min 6.40  lines<4.5 3  controls<3:1 0  caps runs 1
 phone-6-zero-day-terminal      weights 1  families 1  text min 9.96  lines<4.5 0  controls<3:1 5  caps runs 0

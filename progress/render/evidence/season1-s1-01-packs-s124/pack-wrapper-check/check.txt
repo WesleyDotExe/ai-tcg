@@ -28,7 +28,7 @@ PASS wrappers, phone 390: print at 6.5 px or more where it is shown (the title a
      smallest pack 62 px: title 9.7 px, wordmark 3.1 px (a picture at this size; the Store tile names it in text)
 PASS wrappers, phone: no sideways scroll (page 390 px wide)
 PASS wrappers, phone: no page error
-PASS light, left alone: a slow sweep (the highlight moved 23.6% of the face in 1 s; "Light: slow sweep")
+PASS light, left alone: a slow sweep (the highlight moved 23.9% of the face in 1 s; "Light: slow sweep")
 PASS light, a pointer over a pack: the pack turns toward it (turn 5.3° with the pointer right, -5.3° left) and the highlight moves against the turn; "Light: following the pointer"
 PASS light, reduced motion: still (two shots 1.5 s apart are the same pixels, the cursor not animated: none; "Light: still (reduced motion)", highlight at 68.9%)
 PASS pick row (cortex): seven packs: 7
@@ -43,7 +43,7 @@ PASS pick row (cortex): a tap on a side pack brings it to the centre without pic
 PASS pick row (cortex): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
 PASS pick row (cortex): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
 PASS pick row (cortex): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
-PASS pick row (cortex): the picked pack lifts out (top 340 -> 301 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (cortex): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
 PASS pick row (cortex): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
 PASS pick row (cortex): Enter picks the centre pack too
 PASS pick row (cortex): no page error
@@ -59,7 +59,7 @@ PASS pick row (aegis): a tap on a side pack brings it to the centre without pick
 PASS pick row (aegis): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
 PASS pick row (aegis): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
 PASS pick row (aegis): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
-PASS pick row (aegis): the picked pack lifts out (top 340 -> 301 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (aegis): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
 PASS pick row (aegis): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
 PASS pick row (aegis): Enter picks the centre pack too
 PASS pick row (aegis): no page error
@@ -75,7 +75,7 @@ PASS pick row (swarm): a tap on a side pack brings it to the centre without pick
 PASS pick row (swarm): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
 PASS pick row (swarm): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
 PASS pick row (swarm): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
-PASS pick row (swarm): the picked pack lifts out (top 340 -> 301 px, 270 -> 292 px wide), the rest fade (opacity 0.01); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (swarm): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
 PASS pick row (swarm): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
 PASS pick row (swarm): Enter picks the centre pack too
 PASS pick row (swarm): no page error
@@ -91,11 +91,11 @@ PASS pick row (null): a tap on a side pack brings it to the centre without picki
 PASS pick row (null): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
 PASS pick row (null): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
 PASS pick row (null): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
-PASS pick row (null): the picked pack lifts out (top 340 -> 301 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (null): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
 PASS pick row (null): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
 PASS pick row (null): Enter picks the centre pack too
 PASS pick row (null): no page error
-PASS pick row, phone 390: no sideways scroll (390 px), the centre pack wholly on screen (95-295 x 508-829)
+PASS pick row, phone 390: no sideways scroll (390 px), the centre pack wholly on screen (95-295 x 516-837)
 PASS pick row, phone: a tap on the right-hand neighbour brings it to the centre (4)
 PASS pick row, phone: no page error
 PASS pick row, reduced motion: a key moves the row at once, no easing (pos 4 one frame later)

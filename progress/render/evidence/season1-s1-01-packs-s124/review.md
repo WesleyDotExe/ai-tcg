@@ -18,7 +18,7 @@ Stills: `pack-wrapper-check/cover-{cortex,aegis,swarm,null}-large.png` (the four
 | 4 | Consistency | Pass | The cover links reuse the old design links' style (same 38 px pill); every pack is one markup in every place. |
 | 5 | Look-alikes behave alike | Pass | The pack is a picture (`role="img"`); the cover links are links. |
 | 6 | Purposeful colour | Pass | Colour on the pack is the art's; the print is cream and white, the cursor cream; the one filled control is unchanged. |
-| 7 | Non-text contrast | Pass (one known) | Cover links 3.98-5.66:1 against the room; "Probability" 1.00 is the text-link button as on main (render 114, unchanged). The emblem has a dark halo and a faint ring so it holds on light art. |
+| 7 | Non-text contrast | Pass (one known) | Cover links 4.39-5.37:1 against the room (38 px tall); "Probability" 1.00 is the text-link button as on main (render 114, unchanged). The emblem has a dark halo and a faint ring so it holds on light art. |
 | 8 | Text contrast | Pass | From the pixels on the four large packs at three light positions: logo 10.0:1 lowest, season line 6.2:1, lettering 7.6:1 (large). The blind-measure control fails as it should. |
 | 9 | Not colour alone | Pass | Each cover's faction is named in the pack's accessible name and on the sheet; on the pack the emblem's shape says it. |
 | 10 | One sans-serif family | Pass | The page's interface stays one family (`review-data.txt`: system-ui 100%). VT323, Audiowide and Space Grotesk are the pack's own print (the set lettering, the logo, the season line), as the item allows for card and pack lettering. |
@@ -33,4 +33,4 @@ Motion: the cursor blinks on a live pack only (on and off every 1.06 s, in steps
 reduced motion (checked); the flash sampler runs on both pages are in `flash/`.
 
 Found and fixed in this session: the sheen's haze over the art (3); the cover links at 32 px tall from a CSS change
-of this session (restored to main's 38 px before the final run).
+of this session (restored to main's 38 px before the final run: 4.39-5.37:1 against the room, `review/review-data.txt`).

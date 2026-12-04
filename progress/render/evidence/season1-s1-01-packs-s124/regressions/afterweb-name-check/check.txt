@@ -1,4 +1,4 @@
-Afterweb, the name (render session 123): 40 PASS, 1 FAIL
+Afterweb, the name (render session 123): 41 PASS, 0 FAIL
 PASS home.html: no "AI·TCG" in its text or labels; no page error
 PASS home.html: title "Afterweb · Season 1 Home", the mark as its icon
 PASS home-mockup-b.html: no "AI·TCG" in its text or labels; no page error
@@ -38,6 +38,6 @@ PASS dark 1100: AFTERWEB 14.41:1 against the top bar (4.5:1)
 PASS dark phone 390: the brand link is named "Afterweb"; the mark alone (27 px)
 PASS dark: the page foot holds the full logo with the subheading (295 x 63 px; the subheading 13 px)
 PASS dark: the foot's word 11.05:1 and subheading 5.33:1 (4.5:1)
-FAIL pack wrappers: all 16 packs carry the logo (mark and AFTERWEB) inside the wordmark region
+PASS pack wrappers: all 16 packs carry the logo (mark and AFTERWEB) inside the wordmark region
 PASS the opening: the tear's stack of backs and the dealt backs are drawn with the mark over AFTERWEB (both scripts; the dealt backs are checked in the page by pack-reveal-check)
      arena: the held hand's backs (a canvas texture) carry the mark: see arena-backs.png

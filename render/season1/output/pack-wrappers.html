@@ -109,7 +109,7 @@ a.back:focus-visible { outline: 2px solid #8fa6ff; outline-offset: 4px; }
 .stagewrap > .pick { margin-top: 0; }
 .stagewrap > .picked-note { position: absolute; left: 16px; right: 16px; bottom: 6px; margin: 0; max-width: none; z-index: 29; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 10px rgba(5,7,26,.9); }
 .stagewrap.summed > .picked-note { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.designs-nav { display: flex; gap: 8px; flex-wrap: wrap; } .designs-nav a { display: inline-flex; align-items: center; min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1.5px solid var(--ctl-edge); text-decoration: none; } .designs-nav a[aria-current] { background: rgba(143,166,255,.22); }
+.designs-nav { display: flex; gap: 8px; flex-wrap: wrap; } .designs-nav a { padding: 6px 12px; border-radius: 999px; border: 1.5px solid var(--ctl-edge); text-decoration: none; } .designs-nav a[aria-current] { background: rgba(143,166,255,.22); }
 @media (prefers-reduced-motion: reduce) { .pick.picked .slot:not(.chosen), .slot.chosen { transition: none; } }
 .pick.picked { cursor: default; touch-action: none; }
 html.tearing, html.tearing body { touch-action: none; } /* until the pack is open, a swipe anywhere near it is a tear, never a scroll */
