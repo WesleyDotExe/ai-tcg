@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
 import { BRAND_CSS, DIAMOND, HORIZON, backLogoHtml, faviconLink, logoHtml, markGrid, markSvg, pageTitle } from "../src/brand.js";
 import { homePage } from "../src/homePage.js";
-import { packHtml, DESIGNS, logoEm, PACK } from "../src/packWrapper.js";
+import { packHtml, COVERS, logoEm, PACK, regionOf } from "../src/packWrapper.js";
 import { sealedPack, type HomeData } from "../src/homeFacts.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -66,13 +66,13 @@ describe("Afterweb where the prototype said AI·TCG", () => {
     expect(h).toContain('<link rel="icon"');
   });
 
-  it("every pack design carries the logo, sized inside its wordmark region", () => {
-    for (const d of DESIGNS) {
-      const html = packHtml({ design: d.id, mascot: "Cortex", px: 250 });
+  it("every pack cover carries the logo, sized inside its wordmark region", () => {
+    for (const c of COVERS) {
+      const html = packHtml({ cover: c, px: 250 });
       const wm = html.match(/data-region="wordmark"[^>]*>([\s\S]*?)<\/div>/)![1]!;
       expect(wm).toContain(">AFTERWEB<");
       expect(wm).toContain('class="aw-mark"');
-      const r = d.regions.find((x) => x.id === "wordmark")!;
+      const r = regionOf("wordmark");
       // about 9 em wide at logoEm cqw: inside the region's width (in cqw, the pack being 100 cqw wide)
       expect(logoEm(r) * 9).toBeLessThanOrEqual(((r.w / PACK.w) * 100) * 1.0001);
     }

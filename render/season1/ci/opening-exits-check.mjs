@@ -102,7 +102,7 @@ async function textContrast(page, sel) {
   const again = s.acts.find((a) => a.act === 'again'), done = s.acts.find((a) => a.act === 'done');
   ok(s.left === `${waiting - 1 === 1 ? '1 more pack' : `${waiting - 1} more packs`} waiting` && again?.primary && again.text === 'Open another' && done?.text === 'Done' && s.acts.length === 2,
     `the summary says "${s.left}" and offers ${s.acts.map((a) => `"${a.text}"${a.primary ? ' (primary)' : ''}`).join(' and ')}`);
-  ok(again && again.href === `pack-pick.html?owner=nova&theme=dark&design=crest&waiting=${waiting - 1}` && done.href === 'home.html?owner=nova&theme=dark#/cards',
+  ok(again && again.href === `pack-pick.html?owner=nova&theme=dark&cover=cortex&waiting=${waiting - 1}` && done.href === 'home.html?owner=nova&theme=dark#/cards',
     `Open another goes to the next pack's row (${again?.href}); Done to Cards & Store (${done?.href})`);
   ok(s.focus === 'again' && /more packs? waiting\.$/.test(s.note), `focus lands on Open another; the status line says the count too ("${s.note}")`);
   ok(s.acts.every((a) => a.h >= 44 && a.inView), `both links 44 px tall or more (${s.acts.map((a) => Math.round(a.h)).join(', ')}) and on screen`);
@@ -159,7 +159,7 @@ async function textContrast(page, sel) {
   await page.goto(OUT + 'pack-pick.html');
   await openPack(page);
   const s = await summaryState(page);
-  ok(s.left === '2 more packs waiting' && s.acts[0].href === 'pack-pick.html?design=crest&waiting=2' && s.acts[1].href === 'home.html#/cards', `a direct visit: "${s.left}", ${s.acts.map((a) => a.href).join(' / ')}`);
+  ok(s.left === '2 more packs waiting' && s.acts[0].href === 'pack-pick.html?cover=cortex&waiting=2' && s.acts[1].href === 'home.html#/cards', `a direct visit: "${s.left}", ${s.acts.map((a) => a.href).join(' / ')}`);
   ok(errors.length === 0, `no page errors${errors.length ? ': ' + errors.slice(0, 3).join(' | ') : ''}`);
   await ctx.close();
 }

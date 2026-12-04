@@ -7,6 +7,45 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-04 — Render session 124: the S1-01 packs, full art — AWAITING FEEDBACK (five small calls)
+
+**What it delivered.** Item 2 of the owner's list before the trip, in one session. The pick row, the tear and the
+opening, and the covers sheet, draw S1-01's real packs: each of the four covers (`art/packs/s1-01/`) fills the pack
+edge to edge, with Crest's print over it as `art/packs/s1-01/mockup.html` lays it out: the Afterweb logo, "SEASON 1 ·
+S1-01", `hello, world` in VT323 (Lattice cream, embedded) with a block cursor, the faction emblem low right; no
+mascots. `S1_FIRST` is named "Hello, World" (the tile sheet's Store tile now says it); the three placeholder designs
+and their mascots are retired.
+
+**Look at first:** `render/season1/output/pack-wrappers.html` (the four covers) and
+`render/season1/output/pack-pick.html?cover=swarm` (pick, hold, drag across the top). Stills:
+`progress/render/evidence/season1-s1-01-packs-s124/pack-wrapper-check/cover-*-large.png` next to `art/packs/s1-01/mockup.png`.
+
+**Evidence.** `progress/render/evidence/season1-s1-01-packs-s124/`: the rewritten pack check (`pack-wrapper-check/`,
+94 PASS: the art decodes, one image per cover, fills the face; the print in the mockup's order inside the safe area;
+VT323 loaded; the cursor blinks on a live pack and is still elsewhere and with reduced motion; text contrast from the
+pixels 6.2:1 or more), the flash sampler on both pages (`flash/`), the regressions (`regressions/`), the sheen
+measure (`holo/`), the opening's review stills (`review/`) and Part A (`review.md`).
+
+**Where it's strong:** the pack is the owner's mockup, measured against it region by region, and still the foil
+object of render 95 (the light, the crimps, the tear); the art rides in the page once, not once per pack.
+**Where it's thin:** the opening's card backs are still the interim (item 3); the Home's Store and Packs tiles still
+draw Season 0's pack, because the Season 0 server sells only that (the tile sheet's design draws S1-01).
+
+**Calls (each with a recommendation; none blocks):**
+1. **Which cover a row shows.** One cover per row (your 2026-11-28 rule), chosen by `?cover=`, Cortex when none is
+   given. On the site the server would say. Recommended: the cover of the owner's agent's faction, so a Swarm player
+   opens Swarm packs; the other covers by choice.
+2. **The sheen over the art lowered** from 0.30 to 0.16: at 0.30 the rainbow lifted the dark scenes (mean luminance
+   +0.03, a visible haze; `holo/` has both). The highlight and the streak are unchanged. Recommended: keep.
+3. **The cursor blinks only on a pack someone is looking at** (the pick row's centre, the sheet's large packs), every
+   1.06 s in steps; still on small and side packs and with reduced motion. Recommended: keep.
+4. **The season line in Space Grotesk 500,** as the mockup (it was the placeholder's bold monospace). Recommended: keep.
+5. **The art in the pages is a web-sized copy** (a cover 540 px wide WebP, 46-80 KB; an emblem 128 px), made by
+   `render/season1/mockup/prepPackArt.py`; the pick page grew from 166 KB to about 520 KB; the Home is unchanged.
+   The originals stay the masters. Recommended: keep; the site serves the same copies as files.
+
+---
+
 ## 2026-12-03 — Render session 123: the name, Afterweb, across the Season 1 prototype — AWAITING FEEDBACK (four small calls)
 
 **What it delivered.** Item 1 of the owner's list before the trip. Every player-facing place in the Season 1 prototype

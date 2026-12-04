@@ -117,7 +117,7 @@ for (const theme of ['light', 'dark']) {
 }
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await page.goto(url('pack-pick.html?design=crest')); await page.waitForTimeout(1200);
+  await page.goto(url('pack-pick.html?cover=cortex')); await page.waitForTimeout(1200);
   const backs = await page.evaluate(() => { const js = [...document.scripts].map((s) => s.textContent).join('\n'); return ['const BACK_LOGO = "<span class=\\"aw-back', 'const REVEAL_BACK_LOGO = "<span class=\\"aw-back'].every((k) => js.includes(k)); });
   ok(backs, `the opening: the tear's stack of backs and the dealt backs are drawn with the mark over AFTERWEB (both scripts; the dealt backs are checked in the page by pack-reveal-check)`);
   await page.close();

@@ -106,7 +106,7 @@ for (const phone of [false, true]) {
   const { ctx, page, errors } = await open(PICK, phone);
   say(`== 4. The first pack (${phone ? 'phone' : '1440 px'})`);
   say(`the page's words: ${flat(await page.$eval('body', (e) => [...e.querySelectorAll('h1, h2, p')].slice(0, 4).map((x) => x.textContent).join(' / ')))}`);
-  const exits = await page.$$eval('a', (as) => as.map((a) => `${a.textContent.replace(/\s+/g, ' ').trim()} -> ${a.getAttribute('href')}`).filter((x) => !/design=|pack-wrappers/.test(x)));
+  const exits = await page.$$eval('a', (as) => as.map((a) => `${a.textContent.replace(/\s+/g, ' ').trim()} -> ${a.getAttribute('href')}`).filter((x) => !/cover=|pack-wrappers/.test(x)));
   say(`links out of the page other than the prototype's design switches: ${exits.join(', ') || 'none'}`);
   await shot(page, `open-1-row-${phone ? 'phone' : '1440'}.jpg`);
   await page.focus('#pick'); await page.keyboard.press('Enter'); await page.waitForTimeout(650);

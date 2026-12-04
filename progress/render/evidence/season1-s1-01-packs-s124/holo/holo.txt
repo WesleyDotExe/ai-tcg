@@ -1,0 +1,10 @@
+The sheen over S1-01's full art, the large pack at the still light (render session 124)
+
+Cortex holo 0.30: art (lower half) mean luminance 0.122, RMS contrast 0.098
+Cortex holo 0.16: art (lower half) mean luminance 0.090, RMS contrast 0.095
+Aegis holo 0.30: art (lower half) mean luminance 0.156, RMS contrast 0.132
+Aegis holo 0.16: art (lower half) mean luminance 0.128, RMS contrast 0.127
+Swarm holo 0.30: art (lower half) mean luminance 0.212, RMS contrast 0.205
+Swarm holo 0.16: art (lower half) mean luminance 0.182, RMS contrast 0.206
+Null holo 0.30: art (lower half) mean luminance 0.159, RMS contrast 0.151
+Null holo 0.16: art (lower half) mean luminance 0.127, RMS contrast 0.145

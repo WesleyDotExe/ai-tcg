@@ -7,15 +7,27 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The S1-01 packs (session 124)
+
+Session 124 put S1-01's four full-art covers with Crest's print on the pick row, the tear and the opening
+(`progress/render/evidence/season1-s1-01-packs-s124/`). What still falls short:
+- **The Home's Store and Packs tiles still draw Season 0's pack** (the server sells only Season 0's); only the design
+  tile sheet draws S1-01 on the Store. When Season 1's Store has its own offer, the tiles take `packHtml`.
+- **The torn strip and the scraps keep render 97's silver foil look;** with full art the strip that flies off is the
+  top of the illustration, which reads right, but the lining's colours were tuned on the dark placeholder foil and
+  have not been looked at again on the four covers frame by frame.
+- **The emblems are photos of glowing emblems shrunk to 128 px,** round-cropped. ART.md asks for a crisp vector shape
+  where an emblem is small: at the Store's 62 px pack the emblem is 10 px and reads as a coloured dot (item 3).
+- **The cover a row shows is a query parameter** (`?cover=`); nothing chooses it for the owner yet (checkpoint call 1).
+- **The pick page is about 520 KB** with the art inside; fine for a prototype, not for a phone on a slow line.
+- **No real-device look:** the art's colours and the cursor's blink were judged in headless Chromium stills only.
+
 ## The name, Afterweb (session 123)
 
 Session 123 put the Afterweb logo everywhere the Season 1 prototype said AI·TCG (`progress/render/evidence/season1-afterweb-name-s123/`,
 `check.txt` 41 PASS, `review.md`). What still falls short:
 - **The card backs are an interim:** the mark over AFTERWEB on the old navy back (the opening) and on the old chevron
   back (the arena), not the owner's Horizon back (`art/card-backs/default.png`); item 3 of the owner's list.
-- **The packs' print is the old layout with the logo dropped in:** the wordmark regions were sized for "AI·TCG", so
-  the logo is drawn to fit them (on the Window design at 4.3 cqw, about 7 px on a 150 px pack: legible but small);
-  item 2 replaces the print with the S1-01 layout.
 - **The tablet's top bar (721–1060 px) is a second row,** checked for fit and contrast in headless Chromium only; how
   it feels on a real tablet, and whether the places' row should centre or stretch, is unjudged.
 - **The wallet's pack points now hide from 1300 px down** (was 1180): a 1280 px laptop no longer sees them in the top

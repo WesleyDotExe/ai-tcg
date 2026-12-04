@@ -5,59 +5,80 @@ import { ODDS_CSS, ODDS_JS } from "../src/packOdds.js";
 import { describe, expect, it } from "vitest";
 import { analyse, blocksOf, FlashTracker } from "../src/flashScan.js";
 import {
-  CODE_RE, DESIGNS, inSafe, LIGHT, LIGHT_JS, lightAt, MASCOTS, overlaps, packHtml, PLACEHOLDER_NAME, S1_FIRST, SAFE, setTitle, TEXT_REGIONS,
-  type LightInput,
+  CODE_RE, COVERS, coverOf, CURSOR_BLINK_MS, FADE, inSafe, LAYOUT, LIGHT, LIGHT_JS, lightAt, overlaps, PACK, packCss, packHtml, PLACEHOLDER_NAME,
+  regionOf, S1_FIRST, SAFE, setLettering, setTitle, TEXT_REGIONS, type LightInput,
 } from "../src/packWrapper.js";
 import { dragSlots, ease, PICK_JS, restingSlot, ROW_COUNT, slotPose } from "../src/packPick.js";
 import { packPickPage, packWrappersPage } from "../src/packWrapperPage.js";
 
-describe("the wrapper designs", () => {
-  it("are three, each laying out the wordmark, the season line, the title, the symbol and the art once", () => {
-    expect(DESIGNS.map((d) => d.id)).toEqual(["crest", "window", "bleed"]);
-    for (const d of DESIGNS) expect(d.regions.map((r) => r.id).sort(), d.id).toEqual(["art", "season", "symbol", "title", "wordmark"]);
+describe("the S1-01 pack (full art, Crest's print; owner 2026-12-03 and 2026-12-04)", () => {
+  it("lays out the art, the logo, the season line, the set's lettering and the emblem once each", () => {
+    expect(LAYOUT.map((r) => r.id).sort()).toEqual(["art", "emblem", "season", "title", "wordmark"]);
   });
-  it("keep all print (text and symbol) inside the safe area, clear of the crimps", () => {
-    for (const d of DESIGNS) for (const r of d.regions) if (r.id !== "art") expect(inSafe(r), `${d.id} ${r.id}`).toBe(true);
-    // The art may run to the edges only in the full-bleed design.
-    for (const d of DESIGNS) if (d.id !== "bleed") expect(inSafe(d.regions.find((r) => r.id === "art")!), d.id).toBe(true);
+  it("runs the art edge to edge and keeps all print (text and emblem) inside the safe area, clear of the crimps", () => {
+    expect(regionOf("art")).toMatchObject({ x: 0, y: 0, w: PACK.w, h: PACK.h });
+    for (const r of LAYOUT) if (r.id !== "art") expect(inSafe(r), r.id).toBe(true);
   });
-  it("never let two pieces of print overlap; the print overlaps the art only on a scrim (the full bleed)", () => {
-    for (const d of DESIGNS) {
-      const print = d.regions.filter((r) => r.id !== "art"), art = d.regions.find((r) => r.id === "art")!;
-      for (let i = 0; i < print.length; i++) for (let j = i + 1; j < print.length; j++) expect(overlaps(print[i]!, print[j]!), `${d.id}: ${print[i]!.id} / ${print[j]!.id}`).toBe(false);
-      for (const p of print) if (TEXT_REGIONS.includes(p.id) && overlaps(p, art)) expect(d.scrim, `${d.id} ${p.id} on the art`).toContain(p.id);
-    }
+  it("never lets two pieces of print overlap; logo, season line and lettering in that order, top to bottom, on the fade over the top third", () => {
+    const print = LAYOUT.filter((r) => r.id !== "art");
+    for (let i = 0; i < print.length; i++) for (let j = i + 1; j < print.length; j++) expect(overlaps(print[i]!, print[j]!), `${print[i]!.id} / ${print[j]!.id}`).toBe(false);
+    const [w, s, t] = (["wordmark", "season", "title"] as const).map(regionOf);
+    expect(w!.y + w!.h).toBeLessThanOrEqual(s!.y); expect(s!.y + s!.h).toBeLessThanOrEqual(t!.y);
+    for (const r of TEXT_REGIONS.map(regionOf)) expect(r.y + r.h, r.id).toBeLessThanOrEqual(PACK.h * FADE);
+    for (const r of TEXT_REGIONS.map(regionOf)) expect(r.x + r.w / 2, `${r.id} centred`).toBeCloseTo(PACK.w / 2, 5);
+    const e = regionOf("emblem");
+    expect(e.x + e.w).toBeGreaterThan(PACK.w * 0.85); expect(e.y + e.h).toBeGreaterThan(PACK.h * 0.85); // low right
   });
-  it("make the set's name the title: larger than the wordmark and the season line in every design", () => {
-    for (const d of DESIGNS) {
-      const size = (id: string) => d.regions.find((r) => r.id === id)!.size!;
-      expect(size("title"), d.id).toBeGreaterThan(size("wordmark"));
-      expect(size("season"), d.id).toBeLessThan(size("wordmark"));
-    }
+  it("makes the set's name the largest print, the season line the smallest", () => {
+    const size = (id: "title" | "wordmark" | "season") => regionOf(id).size!;
+    expect(size("title")).toBeGreaterThan(size("wordmark"));
+    expect(size("season")).toBeLessThan(size("wordmark"));
   });
-  it("say \"Set name\" until the set is named, never a made-up name; Season 1 and the code S1-01 small", () => {
-    expect(S1_FIRST.name).toBeNull();
-    expect(setTitle(S1_FIRST)).toBe(PLACEHOLDER_NAME);
-    expect(setTitle({ ...S1_FIRST, name: "  " })).toBe(PLACEHOLDER_NAME);
-    expect(setTitle({ ...S1_FIRST, name: "Example" })).toBe("Example");
+  it("names the set Hello, World in text and letters it `hello, world` on the pack; Season 1 and the code S1-01 small", () => {
+    expect(S1_FIRST.name).toBe("Hello, World");
+    expect(setTitle(S1_FIRST)).toBe("Hello, World");
+    expect(setLettering(S1_FIRST)).toBe("hello, world");
     expect(S1_FIRST.code).toMatch(CODE_RE);
-    for (const d of DESIGNS) {
-      const h = packHtml({ design: d.id, mascot: "Cortex", px: 250 });
-      expect(h).toContain(">Set name<"); expect(h).toContain("Season 1"); expect(h).toContain("S1-01"); expect(h).toContain(">AFTERWEB<"); expect(h).toContain('class="aw-mark"'); // the Afterweb logo (render 123)
-      expect(h).toContain('class="ti placeholder"');
+    // a set not yet named still says "Set name", never a made-up name, and prints no lettering of its own
+    const unnamed = { ...S1_FIRST, name: null };
+    expect(setTitle(unnamed)).toBe(PLACEHOLDER_NAME); expect(setLettering(unnamed)).toBe(PLACEHOLDER_NAME);
+    expect(setTitle({ ...S1_FIRST, name: "  " })).toBe(PLACEHOLDER_NAME);
+    expect(setLettering({ ...S1_FIRST, lettering: null })).toBe("Hello, World");
+    for (const c of COVERS) {
+      const h = packHtml({ cover: c, px: 250 });
+      expect(h).toContain('<span class="ti">hello, world<b class="cur" aria-hidden="true"></b></span>');
+      expect(h).toContain("Season 1"); expect(h).toContain("S1-01"); expect(h).toContain(">AFTERWEB<"); expect(h).toContain('class="aw-mark"');
+      expect(h).toContain(`data-cover="${c}"`);
+      expect(h).toContain(`aria-label="Hello, World, Season 1, S1-01: a sealed pack, the ${c} cover`);
+      expect(h).not.toMatch(/mascot|PLACEHOLDER ART/i); // no mascots on this set's packs (owner 2026-12-03)
     }
+    expect(packHtml({ cover: "Null", px: 250, set: unnamed })).toContain('class="ti placeholder">Set name<');
   });
-  it("drop the season line on a small pack (Store sizes), keeping the wordmark, title and symbol", () => {
-    const h = packHtml({ design: "crest", mascot: "Aegis", px: 62 });
+  it("drops the season line on a small pack (Store sizes), keeping the logo, lettering, emblem and art", () => {
+    const h = packHtml({ cover: "Aegis", px: 62 });
     expect(h).not.toContain('data-region="season"');
-    for (const r of ["wordmark", "title", "symbol", "art"]) expect(h).toContain(`data-region="${r}"`);
+    for (const r of ["wordmark", "title", "emblem", "art"]) expect(h).toContain(`data-region="${r}"`);
   });
-  it("draw a placeholder mascot for each faction (shapes on a circuit field, not a glyph), marked as placeholder art", () => {
-    for (const m of MASCOTS) {
-      const h = packHtml({ design: "crest", mascot: m, px: 200 });
-      expect(h).toContain("PLACEHOLDER ART");
-      expect((h.match(/<(path|rect|circle)/g) ?? []).length, m).toBeGreaterThan(10);
+  it("embeds each cover and emblem once in the CSS (web-sized copies of the owner's art), never once per pack", () => {
+    const css = packCss();
+    for (const c of COVERS) {
+      expect(css).toContain(`.pw[data-cover="${c}"] .art { background-image: url(data:image/webp;base64,`);
+      expect(css).toContain(`.pw[data-cover="${c}"] .emb { background-image: url(data:image/webp;base64,`);
     }
+    expect((css.match(/data:image\/webp/g) ?? []).length).toBe(8);
+    expect(css).toContain('font-family: "VT323"');
+    expect(packHtml({ cover: "Swarm", px: 250 })).not.toContain("data:image");
+    expect(css.length).toBeLessThan(450_000); // four covers and emblems, the font: about a third of a megabyte
+  });
+  it("blinks the cursor in steps at a terminal's rate, only on a live pack and never with reduced motion", () => {
+    const css = packCss();
+    expect(CURSOR_BLINK_MS).toBeGreaterThanOrEqual(1000); // under one change every half second: far from a flash rate
+    expect(css).toMatch(/animation: pw-blink \d+ms steps\(1, end\) infinite/);
+    expect(css).toContain(".pw:not([data-live]) .cur");
+    expect(css).toMatch(/prefers-reduced-motion: reduce\)[^\n]*\.pw \.cur \{ animation: none; \}/);
+  });
+  it("reads the cover from a query, Cortex when absent or unknown", () => {
+    expect(coverOf("aegis")).toBe("Aegis"); expect(coverOf("NULL")).toBe("Null"); expect(coverOf(null)).toBe("Cortex"); expect(coverOf("crest")).toBe("Cortex");
   });
 });
 
@@ -148,18 +169,19 @@ describe("the pages", () => {
       expect(h).not.toMatch(/@import|url\(["']?https?:/);
     }
   });
-  it("the pick page holds one pack per design and nothing that tells packs apart: no seed, no card, no odds line", () => {
+  it("the pick page holds one pack per cover and nothing that tells packs apart: no seed, no card, no odds line", () => {
     const h = packPickPage();
-    expect((h.match(/<template id="tpl-/g) ?? []).length).toBe(3);
+    expect((h.match(/<template id="tpl-/g) ?? []).length).toBe(4);
     // Render 114 (owner 2026-12-01 point 5): the one odds line is the average table, outside the row (packOdds.ts).
     expect(h.replace(/<div class="oddsline">[\s\S]*?<\/table>[\s\S]*?<\/div><\/div><\/div>/, "").replace(ODDS_JS, "").replace(ODDS_CSS, "")).not.toMatch(/seed|same odds|\bodds\b/i);
     expect((h.match(/data-odds>/g) ?? []).length).toBe(1);
   });
-  it("the wrapper sheet shows each design large, in the four covers and at the Store's sizes", () => {
+  it("the covers sheet shows each of the four covers large and at the pick row's and the Store's sizes", () => {
     const h = packWrappersPage();
-    expect((h.match(/data-hero/g) ?? []).length).toBe(3);
-    expect((h.match(/data-cover/g) ?? []).length).toBe(12);
-    expect((h.match(/data-size/g) ?? []).length).toBe(9);
+    expect((h.match(/data-hero/g) ?? []).length).toBe(4);
+    expect((h.match(/data-cover-card=/g) ?? []).length).toBe(4);
+    expect((h.match(/data-size/g) ?? []).length).toBe(12);
+    expect((h.match(/data:image\/webp/g) ?? []).length).toBe(8); // the art once per page
   });
 });
 

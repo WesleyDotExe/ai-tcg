@@ -107,7 +107,7 @@ async function pickCentre(g) {
 
 // ---------- the row: no buttons; the keyboard still works; a pick is final ----------
 {
-  const g = await open('?design=crest');
+  const g = await open('?cover=cortex');
   const { page, errors } = g;
   const btns = await page.evaluate(() => [...document.querySelectorAll('main button:not([hidden]):not(.odds-b)')].map((b) => b.textContent.trim()));
   const ids = await page.evaluate(() => ['prev', 'next', 'choose', 'again'].filter((id) => document.getElementById(id)));
@@ -160,7 +160,7 @@ for (const dev of ['desktop', 'phone']) {
   const phone = dev === 'phone';
   // zone geometry
   {
-    const g = await open('?design=crest', { phone });
+    const g = await open('?cover=cortex', { phone });
     const b = await pickCentre(g);
     // the page computes the zone at the gesture: press and release beside everything to read it
     const z = await g.page.evaluate(({ b, phone }) => tearZone({ left: b.l, top: b.t, width: b.w, height: b.h }, phone), { b, phone });
@@ -171,7 +171,7 @@ for (const dev of ['desktop', 'phone']) {
     await g.ctx.close();
   }
   for (const [name, [sx, sy], [mx, my], wob] of DRAGS) {
-    const g = await open('?design=crest&best=gold', { phone });
+    const g = await open('?cover=cortex&best=gold', { phone });
     const b = await pickCentre(g);
     const a = { x: b.l + sx * b.w, y: b.t + sy * b.h }, e = { x: a.x + mx * b.w, y: a.y + my * b.w };
     await gesture(g, wob ? crooked(a, e) : line(a, e));
@@ -184,7 +184,7 @@ for (const dev of ['desktop', 'phone']) {
   }
   // a tap in the zone; a tap below it; a drag that starts lower; a short drag then another
   {
-    const g = await open('?design=crest', { phone });
+    const g = await open('?cover=cortex', { phone });
     const b = await pickCentre(g);
     const p = { x: b.l + b.w * 0.5, y: b.t + b.h * 0.6 };
     await gesture(g, [p]); await g.page.waitForTimeout(400);
@@ -210,7 +210,7 @@ for (const dev of ['desktop', 'phone']) {
     await g.ctx.close();
   }
   for (const [where, sx, sy] of [['on the crimp', 0.7, 0.03], ['in the margin above the pack', 0.3, -0.06]]) {
-    const g = await open('?design=crest', { phone });
+    const g = await open('?cover=cortex', { phone });
     const b = await pickCentre(g);
     const t0 = Date.now();
     await gesture(g, [{ x: b.l + b.w * sx, y: b.t + b.h * sy }]);
@@ -225,7 +225,7 @@ for (const dev of ['desktop', 'phone']) {
 
 // ---------- the grip and the tell ----------
 {
-  const g = await open('?design=crest&best=gold');
+  const g = await open('?cover=cortex&best=gold');
   const { page } = g;
   const b = await pickCentre(g);
   const P = { x: b.l + b.w * 0.75, y: b.t + b.h * 0.6 };
@@ -246,7 +246,7 @@ for (const dev of ['desktop', 'phone']) {
   await g.ctx.close();
 }
 for (const [q, what, test] of [['?best=plain', 'a plain pack', (op) => op === 0], ['?best=gold&flash=reduced', 'a Gold with Reduce flashing on', (op) => op > 0 && op <= 0.25]]) {
-  const g = await open('?design=crest&' + q.slice(1));
+  const g = await open('?cover=cortex&' + q.slice(1));
   const b = await pickCentre(g);
   await g.page.mouse.move(b.l + b.w / 2, b.t + b.h * 0.6); await g.page.mouse.down(); await g.page.waitForTimeout(800);
   const op = await g.page.evaluate(() => +getComputedStyle(document.querySelector('.slot.chosen .seam')).opacity);
@@ -257,7 +257,7 @@ for (const [q, what, test] of [['?best=plain', 'a plain pack', (op) => op === 0]
 
 // ---------- the open and the tear's moments, as stills ----------
 {
-  const g = await open('?design=crest&best=gold');
+  const g = await open('?cover=cortex&best=gold');
   const { page } = g;
   const b = await pickCentre(g);
   const a = { x: b.l + b.w * 0.12, y: b.t + b.h * 0.07 };
@@ -318,7 +318,7 @@ const samplePoints = (page) => page.evaluate(() => {
 const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
 const foil = {};
 for (const best of ['plain', 'gold']) {
-  const g = await open(`?design=crest&best=${best}&rip=4242&light=still`, { dsf: 2 });
+  const g = await open(`?cover=cortex&best=${best}&rip=4242&light=still`, { dsf: 2 });
   const b = await pickCentre(g);
   await tearMidway(g, b);
   const sp = await samplePoints(g.page);
@@ -342,7 +342,7 @@ note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (c
 {
   const shapes = [];
   for (const q of ['', '', '&rip=4242', '&rip=4242']) {
-    const g = await open('?design=crest&best=gold' + q);
+    const g = await open('?cover=cortex&best=gold' + q);
     const b = await pickCentre(g);
     const a = { x: b.l + b.w * 0.2, y: b.t + b.h * 0.08 };
     await gesture(g, line(a, { x: a.x + b.w * 0.4, y: a.y }));
@@ -362,7 +362,7 @@ note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (c
 }
 // the lining's highlight follows the light
 {
-  const g = await open('?design=crest&best=plain&rip=77&light=sweep');
+  const g = await open('?cover=cortex&best=plain&rip=77&light=sweep');
   const b = await pickCentre(g);
   await tearMidway(g, b);
   const xs = [];
@@ -373,7 +373,7 @@ note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (c
 }
 // reduced motion keeps the look, the curl at rest
 {
-  const g = await open('?design=crest&best=gold&rip=4242', { reduce: true });
+  const g = await open('?cover=cortex&best=gold&rip=4242', { reduce: true });
   const b = await pickCentre(g);
   await tearMidway(g, b);
   const r = await g.page.evaluate(() => { const O = window.__open; return { drawn: document.getElementById('cutlip').getAttribute('points'), still: cutShape(FT.edge, FT.widths, FT.stripWidths, FT.fibres, O.cut, O.dir, O.gapOpen, true).lip, moving: cutShape(FT.edge, FT.widths, FT.stripWidths, FT.fibres, O.cut, O.dir, O.gapOpen, false).lip, gap: !!document.getElementById('cutgap').getAttribute('points'), shadow: !!document.getElementById('cutshadow').getAttribute('points') }; });
@@ -385,7 +385,7 @@ note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (c
 {
   const ctx = await browser.newContext({ viewport: DESK });
   const page = await ctx.newPage();
-  await page.goto(url('?design=crest'));
+  await page.goto(url('?cover=cortex'));
   await page.waitForTimeout(300);
   const first = await page.evaluate(() => document.getElementById('sound').checked);
   await page.click('#sound');
@@ -403,7 +403,7 @@ note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (c
 }
 // hardening: the stage no longer clips the light above a picked pack (a short window)
 {
-  const g = await open('?design=crest&best=gold', { view: { width: 1280, height: 640 } });
+  const g = await open('?cover=cortex&best=gold', { view: { width: 1280, height: 640 } });
   const b = await pickCentre(g);
   const r = await g.page.evaluate(() => { const p = document.getElementById('pick'), cs = getComputedStyle(p), l = document.querySelector('.slot.chosen .leak').getBoundingClientRect(), pr = p.getBoundingClientRect(); return { ox: cs.overflowX, oy: cs.overflowY, leakTop: l.top, pickTop: pr.top, sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }; });
   const a = { x: b.l + b.w * 0.2, y: b.t + b.h * 0.08 };
@@ -414,7 +414,7 @@ note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (c
   await g.ctx.close();
 }
 {
-  const g = await open('?design=crest&best=gold', { phone: true });
+  const g = await open('?cover=cortex&best=gold', { phone: true });
   await pickCentre(g);
   const r = await g.page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   ok(r.sw <= r.cw, `hardening: on a phone the picked pack's light never widens the page (${r.sw} px in ${r.cw})`);
@@ -423,7 +423,7 @@ note(`the torn foil, rip 4242: tear-midway-plain.jpg and tear-midway-gold.jpg (c
 
 // ---------- reduced motion ----------
 {
-  const g = await open('?design=crest&best=gold', { reduce: true });
+  const g = await open('?cover=cortex&best=gold', { reduce: true });
   const { page } = g;
   const b = await pickCentre(g);
   await page.mouse.move(b.l + b.w * 0.6, b.t + b.h * 0.6); await page.mouse.down(); await page.waitForTimeout(900);
