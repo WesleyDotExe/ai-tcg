@@ -1,0 +1,2 @@
+PASS 1280 px: the Cards & Store page spans the Home's width (page 26-1254, Home's grid 26-1254)
+PASS 1440 px: the Cards & Store page spans the Home's width (page 26-1414, Home's grid 26-1414)
