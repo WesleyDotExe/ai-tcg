@@ -1,0 +1,39 @@
+Pack reveal check (render session 98): 37 PASS, 0 FAIL
+PASS stand-in: after the pick and before the tear, no card on the page and the stand-in not even requested (requests: pack-pick.html, card-face.js)
+PASS stand-in: asked once, for the picked slot ({"ask":3}), once the pack is torn (torn -> open -> opened); it answered five cards
+PASS stand-in: a pack that isn't torn gets no cards (refused: the pack is not torn)
+PASS deal: the stack the tear left became the deck: five backs (5), 300 px wide; the old stack hidden (hidden)
+PASS beat 5: a plain card turns in 150 ms about its long edge: 92% of its width a quarter of the way, 4% at the middle (edge-on: a sliver, never a full-card cut), 100% at the end
+PASS beat 5: the next tap flies the card off and turns the one under it, one tap a card ({"tap":"key","act":"fly","top":0} {"fly":0} {"flip":1,"mode":"snap"})
+PASS beat 6: the Rare waits face down and glowing for its own tap (top 3, down; glow 0.14, under the flash line)
+PASS beat 6: taps during the build are ignored (2 ignored; still card 4)
+PASS beat 6: a Rare isn't a hit: it lands on a soft settle (0.12), no bloom
+PASS beat 6: the Gold's build, sampled every 250 ms until its flip: the room dims (to 0.66), the back's glow only climbs (0.31 0.34 0.34 0.34 0.44 0.48 0.48 0.48 0.57 0.62 0.62 0.62), the card trembles
+PASS beat 6: three stages in the tell's colours, each brighter (#7fe3ff 0.34, #c48bff 0.48, #ffcf6a 0.62)
+PASS beat 7: one bloom for the Gold, in its colour (#ffcf6a), at 0.56 near its peak (capped at 0.62), more than a second after any other big light
+PASS beat 7: the bloom has fallen (0.000), the room is back up (0.000), and the Gold's own shine is on (true)
+PASS beat 8: the summary fans five cards (Spawning Pulse; Kinetic Buffer; Hardlight Shell; Parity Checker, new; Aegis Overwatch, GOLD, new), NEW on the two new ones, the GOLD chip, "+5 pack points2 new to your collection2 more packs waiting", Open another (focused) and Done
+PASS beat 8: every NEW badge shows on top, none under the next card (true, true)
+PASS beat 8: Done goes back to Cards & Store (cards)
+PASS Gold: no page error
+PASS no hit: 7 taps to the summary (four plain cards one tap each, the Rare's build and its move on, the summary), no bloom anywhere
+PASS no hit: no page error
+PASS Zero-Day: the room goes dark (0.94), the terminal types "ZERO-DAY DETECTED" and the breach (5 lines), in rgb(109, 255, 168), the cursor blinking
+PASS Zero-Day: the card arrives with one bloom in the cold green-white (#dcffee) and the ring, a slow turning band (opacity 0.87)
+PASS Zero-Day: no colour of the takeover, the glows, the bloom, the ring or the wards is saturated red (highest red share 0.42, the line is 0.8)
+PASS Zero-Day: on to the summary (1 more taps)
+PASS Zero-Day: no page error
+PASS Prototype: the bonus sixth card joins the deck (six cards)
+PASS Prototype: the summary fans six cards with the PROTOTYPE chip (PROTOTYPE)
+PASS Reduce flashing: every light low: the bloom 0.07, the glows 0.08 0.08 0.11 0.14 0.17, the dims 0.33 0.35
+PASS Prototype: no page error
+PASS reduced motion: a card's face cross-fades in (1 fade, 0 turns)
+PASS reduced motion: no motes (0), no shake, no tremble, all the way to the summary
+PASS reduced motion: the Gold still lands its one bloom (the moment is kept)
+PASS reduced motion: no page error
+PASS phone: the deck fits the screen with a gutter (84-306 px, 222 px wide)
+PASS phone: a touch tap turns the first card, a swipe flies it off and turns the next (tap:flip swipe:fly)
+PASS phone: the summary's fan inside the screen (9-381 px), no sideways scroll (390 px)
+PASS phone: no page error
+PASS Open another: a fresh row of seven packs, nothing picked ({"picked":null,"slots":7,"reveal":"none"})
+
