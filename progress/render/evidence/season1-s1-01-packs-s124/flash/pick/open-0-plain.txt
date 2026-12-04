@@ -1,0 +1,15 @@
+open=0@plain (picked, torn open and revealed to the summary (one drag across)), tapping 900 ms after the page is ready: PASS
+  465 frames at 30 fps (15.5 s, 465 drawn), 7 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 2.40 s (flashed area 33% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.02 -> 0.042 at 13.97 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/16%  0.27:1/13%  0.53:1/11%  0.80:0/3%  1.07:0/4%  1.33:0/10%  1.60:0/14%  1.87:1/17%
+    2.13:1/20%  2.40:2/33%  2.67:1/25%  2.93:1/16%  3.20:1/13%  3.47:0/4%  3.73:0/4%  4.00:0/4%
+    4.27:0/4%  4.53:0/0%  4.80:0/0%  5.07:1/0%  5.33:1/0%  5.60:1/0%  5.87:0/0%  6.13:1/21%
+    6.40:1/21%  6.67:1/21%  6.93:1/21%  7.20:0/0%  7.47:1/21%  7.73:1/21%  8.00:1/21%  8.27:0/0%
+    8.53:1/10%  8.80:1/10%  9.07:1/10%  9.33:1/10%  9.60:0/1%  9.87:0/1%  10.13:1/6%  10.40:1/6%
+    10.67:1/7%  10.93:1/7%  11.20:0/5%  11.47:0/5%  11.73:0/0%  12.00:1/19%  12.27:1/19%  12.53:1/19%
+    12.80:0/0%  13.07:1/2%  13.33:1/5%  13.60:1/5%  13.87:1/5%  14.13:0/2%  14.40:0/3%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | flip:4,mode:snap | tap:key,act:summary,top:4 | summary:5 || lights: dim@10.40s=0.33 glow@10.40s=0.34 settle@11.49s=0.12 roomUp@11.49s=0

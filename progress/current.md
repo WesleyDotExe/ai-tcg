@@ -414,6 +414,20 @@ call 5, 2026-12-02):**
   tear 75, pick row 70 PASS; render suite 1,478 of 1,478; typecheck clean.
 - **Waiting on the owner:** three small calls at the render checkpoint.
 
+**Render session 124 (the S1-01 packs, full art; item 2 of the owner's 2026-12-03 list before the trip):**
+- **S1-01's real packs in the opening:** the pick row, the tear and the opening, and the covers sheet
+  (`render/season1/output/pack-wrappers.html`), draw the four full-art covers with Crest's print as
+  `art/packs/s1-01/mockup.html` lays it out (`render/season1/src/packWrapper.ts` `LAYOUT`, `packHtml`, `packCss`):
+  the logo, "SEASON 1 · S1-01", `hello, world` in embedded VT323 with a block cursor (blinking only on a live pack,
+  never with reduced motion), the faction emblem low right; no mascots. One cover per row by `?cover=` (Cortex by
+  default). `S1_FIRST` is "Hello, World" (lettered `hello, world`). The three placeholder designs are retired.
+- **The art embedded** as web-sized copies once per page in the CSS (`render/season1/assets/s1-01/`, made by
+  `mockup/prepPackArt.py`); the sheen lowered to 0.16 over the art (it hazed it at 0.30).
+- **Checks:** `ci/pack-wrapper-check.mjs` rewritten for the new print (94 PASS), the flash sampler, the opening's
+  regressions and the Store and Packs tiles in `progress/render/evidence/season1-s1-01-packs-s124/`; Part A in its
+  `review.md`; render suite 1,488 of 1,488; typecheck clean.
+- **Waiting on the owner:** five small calls at the render checkpoint (mainly: which cover a row shows on the site).
+
 **Render session 123 (the name, Afterweb; item 1 of the owner's 2026-12-03 list before the trip):**
 - **The logo everywhere the prototype said AI·TCG:** `render/season1/src/brand.ts` draws it from `art/logo/logo.html`
   (the mark id-free, AFTERWEB in Audiowide and the subheading in Space Grotesk, both embedded): Home's top bar (the
@@ -473,22 +487,19 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (render 123's four calls may be answered, or not until after the trip).
+as step 0 says. Read owner-feedback.md (render 123's and 124's calls may be answered, or not until after the trip).
 
 **The owner's 2026-12-03 list before the trip outranks everything below, one item a session, in order** (read
 `ART.md` and `LORE.md` first; only inside `render/season1/`; hardening and polish only; Part A on what it touches;
-evidence in the PR). Item 1 (the name) is done (render 123). **Next: item 2, the S1-01 packs** (may take two sessions):
-the pick row, the tear and the opening use the four full-art covers in `art/packs/s1-01/` (`cortex.png`, `aegis.png`, `swarm.png`,
-`null.png`) with the print as `art/packs/s1-01/mockup.html` lays it out: the Afterweb logo (`logoHtml()` in
-`src/brand.ts`, no subheading), "SEASON 1 · S1-01", `hello, world` in VT323 (Lattice cream `#fff4d6`, a block cursor
-blinking only where motion is allowed; the font is in `art/logo/fonts/vt323.woff2`, embed it as brand.ts embeds
-Audiowide), the faction emblem low right (`art/emblems/`); no mascots. `S1_FIRST` in `src/packWrapper.ts` gets its name
-("Hello, World" in text; the lettering lowercase on the pack). The images will need embedding or copying next to the
-output pages (the pages are self-contained today: decide, and keep the Home's size in mind; `home.html` is about 1.9 MB).
-Keep green: the flash rules, `ci/pack-tear-check.mjs`, `ci/pack-reveal-check.mjs`, `ci/pack-wrapper-check.mjs`
-(its region checks were written for the three placeholder designs: the full-art layout replaces them, so rewrite those
-checks for the new print rather than deleting them), `ci/opening-exits-check.mjs`, and the Store and Packs tiles' sizes
-(`ci/home-grid-check.mjs`). Then item 3 (the card back, the emblems, the two rank emblem fixes), item 4 (the January
+evidence in the PR). Item 1 (the name) is done (render 123); item 2 (the S1-01 packs) is done (render 124).
+**Next: item 3, the card back, the emblems and the two rank emblem fixes:** the default card back
+(`art/card-backs/default.png`, the Horizon) wherever a card's back is drawn (the opening's stack and dealt backs,
+`backLogoHtml` in `src/brand.ts` and the `.stack .back` CSS in `src/packWrapperPage.ts` / `src/packRevealPage.ts`; the
+arena's back texture in `src/arenaClient.ts`), embedded as a web-sized copy as render 124 did the covers
+(`mockup/prepPackArt.py` is the pattern); the faction emblems (`art/emblems/`) where the prototype marks a faction at
+large sizes, and a matching vector shape where small (ART.md; the S1-01 pack's emblem at the Store's 62 px is a 10 px
+photo today: a vector there is part of this item); the placement badge's "3/5 placed" fitting its shield at every
+size, and Mythic's colour mixing the four faction colours (`src/tierEmblem.ts`). Then item 4 (the January
 decision brief, `progress/january-decisions.md`), item 5 (the checkpoint before the absence, Parts A and B). **When all
 five are done, stop:** a session that finds them done builds nothing, opens no PR, and adds one line to
 `progress/render/notes-for-owner.md`.

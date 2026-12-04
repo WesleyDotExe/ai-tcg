@@ -1,6 +1,8 @@
-// The pages for the owner (render session 95): the three wrapper designs
-// side by side with their light (output/pack-wrappers.html), and the pick
-// row in each design (output/pack-pick.html?design=crest|window|bleed).
+// The pages for the owner (render session 95; S1-01's full-art covers since
+// render session 124): the four covers with their light, large and at the
+// sizes the Home and the Store draw packs (output/pack-wrappers.html), and the
+// pick row in one cover (output/pack-pick.html?cover=cortex|aegis|swarm|null;
+// owner 2026-11-28: every pack in a row looks the same).
 //
 // Pure: HTML strings out. Self-contained: no outside requests. Fenced off in
 // render/season1/.
@@ -8,7 +10,7 @@
 import { BRAND_CSS, backLogoHtml, faviconLink, pageTitle } from "./brand.js";
 import { ODDS_CSS, ODDS_JS, oddsHtml } from "./packOdds.js";
 import { esc } from "../../src/site/siteModel.js";
-import { DESIGNS, LIGHT_JS, MASCOTS, packCss, packHtml, S1_FIRST, type DesignId } from "./packWrapper.js";
+import { COVER_SCENE, COVERS, LIGHT_JS, packCss, packHtml, S1_FIRST, setLettering, setTitle, type Cover } from "./packWrapper.js";
 import { PICK_JS, ROW_COUNT, ROW_START } from "./packPick.js";
 import { RUNG_OF } from "../../src/packOpening.js";
 import { TEAR_JS, tearLight, type BestFinish } from "./packTear.js";
@@ -31,6 +33,7 @@ a { color: #a9bbff; }
 .designs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; margin-top: 18px; }
 .design { border: 1px solid var(--line); border-radius: 18px; padding: 22px 18px 18px; background: rgba(10,14,40,.55); display: flex; flex-direction: column; align-items: center; gap: 14px; }
 .design h3 { margin: 0; font-size: 17px; align-self: flex-start; } .design p { margin: 0; font-size: 13.5px; align-self: stretch; }
+.design .sizes { margin-top: 4px; }
 .stage { display: grid; place-items: center; padding: 8px 0 44px; width: 100%; }
 .covers { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; padding-bottom: 26px; }
 .sizes { display: flex; flex-wrap: wrap; gap: 14px; align-items: flex-end; justify-content: center; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, #eef1fb, #dfe5f6); width: 100%; }
@@ -99,27 +102,25 @@ function shell(title: string, body: string, script: string, extraCss = "", head 
     `<style>${BRAND_CSS}${ROOM_CSS}${packCss()}${PICK_CSS}${extraCss}</style>${head}</head><body>${body}<script>${script}</script></body></html>`;
 }
 
-/** The three designs, each large with its light, in the four covers, and at
- * the sizes the Home and the Store draw packs. */
+/** S1-01's four covers, each large with its light and at the sizes the pick row and the Store draw packs. */
 export function packWrappersPage(): string {
-  const cards = DESIGNS.map((d) => `
-  <section class="design" data-design-card="${d.id}">
-    <h3>${esc(d.name)}</h3>
-    <div class="stage">${packHtml({ design: d.id, mascot: "Cortex", px: 250, attrs: `data-live data-hero` })}</div>
-    <p>${esc(d.pitch)}</p>
-    <div class="covers">${MASCOTS.map((m) => packHtml({ design: d.id, mascot: m, px: 112, attrs: "data-live data-cover" })).join("")}</div>
-    <div class="sizes">${[[128, "Pick row, far"], [96, "Store L"], [62, "Store M"]].map(([px, what]) => `<figure>${packHtml({ design: d.id, mascot: "Aegis", px: px as number, attrs: "data-size" })}<figcaption>${esc(String(what))} · ${px} px</figcaption></figure>`).join("")}</div>
-    <a href="pack-pick.html?design=${d.id}">Pick a pack in this design →</a>
+  const cards = COVERS.map((c) => `
+  <section class="design" data-cover-card="${c}">
+    <h3>${esc(c)} cover</h3>
+    <div class="stage">${packHtml({ cover: c, px: 250, attrs: `data-live data-hero` })}</div>
+    <p>${esc(COVER_SCENE[c].charAt(0).toUpperCase() + COVER_SCENE[c].slice(1))}.</p>
+    <div class="sizes">${[[128, "Pick row, far"], [96, "Store L"], [62, "Store M"]].map(([px, what]) => `<figure>${packHtml({ cover: c, px: px as number, attrs: "data-size" })}<figcaption>${esc(String(what))} · ${px} px</figcaption></figure>`).join("")}</div>
+    <a href="pack-pick.html?cover=${c.toLowerCase()}">Pick a pack in this cover →</a>
   </section>`).join("");
   const body = `<main>
-  <div class="kick">Season 1 · phase 2 · render session 95</div>
-  <h1>Booster packs: three wrapper designs</h1>
-  <p>The sealed pack as an object: crimped seals top and bottom, a pillow curve across the face, light on the edges, a highlight that slides as the pack turns, a holographic sheen, a soft reflection and a glow. Move the pointer over the page (or tilt a phone) and the packs follow it; left alone, the light sweeps slowly. With reduced motion it holds still.</p>
-  <p>Every design carries the Afterweb logo, the set's name as its title ("${esc("Set name")}" until the set is named), "Season 1" and the set code ${esc(S1_FIRST.code)} small, and the set symbol. The mascots are placeholder art; January's art pass fills the same space.</p>
+  <div class="kick">Season 1 · ${esc(S1_FIRST.code)} · render session 124</div>
+  <h1>Booster packs: ${esc(setTitle(S1_FIRST))}, four covers</h1>
+  <p>${esc(S1_FIRST.code)}'s packs are full art: each cover's illustration fills the pack edge to edge, a scene inside the lost game server waking up. Over it, top to bottom: the Afterweb logo, "Season 1 · ${esc(S1_FIRST.code)}", the set's name as its lettering, <code>${esc(setLettering(S1_FIRST))}</code> with a block cursor, and the faction's emblem low right. No mascots on this set's packs.</p>
+  <p>The sealed pack as an object: crimped seals top and bottom, a pillow curve, light on the edges, a highlight that slides as the pack turns, a holographic sheen, a soft reflection and a glow. Move the pointer over the page (or tilt a phone) and the packs follow it; left alone, the light sweeps slowly. With reduced motion it holds still and the cursor stops blinking.</p>
   <p><span class="drive" id="drive">Light: …</span> <button type="button" id="tilt" hidden>Use the phone's tilt</button></p>
   <div class="designs">${cards}</div>
 </main>`;
-  return shell("Season 1 packs: wrapper designs", body, LIGHT_DRIVER);
+  return shell(`Season 1 packs: ${setTitle(S1_FIRST)}`, body, LIGHT_DRIVER);
 }
 
 // ---------- the pick row ----------
@@ -182,18 +183,18 @@ html.tearing, html.tearing body { touch-action: none; } /* until the pack is ope
 @media (prefers-reduced-motion: reduce) { .tearcue::before, .tearcue i { animation: none; } .tearcue.nudge { animation: none; } }
 `;
 
-/** The pick row in one design. Every slot is the same markup: one pack,
+/** The pick row in one cover. Every slot is the same markup: one pack,
  * cloned; only its place tells it apart. */
 export function packPickPage(): string {
-  const pack = (id: DesignId) => packHtml({ design: id, mascot: "Cortex", px: PICK_PX });
-  const templates = DESIGNS.map((d) => `<template id="tpl-${d.id}">${pack(d.id)}</template>`).join("");
+  const pack = (c: Cover) => packHtml({ cover: c, px: PICK_PX });
+  const templates = COVERS.map((c) => `<template id="tpl-${c.toLowerCase()}">${pack(c)}</template>`).join("");
   const lights = Object.fromEntries((Object.keys(RUNG_OF) as BestFinish[]).map((b) => [b, { full: tearLight(b, false), reduced: tearLight(b, true) }]));
   const body = `<main>
   <div class="toprow"><nav class="backbar" aria-label="Leave the opening"><a class="back" id="back" href="home.html#/cards"><span aria-hidden="true">←</span> Cards &amp; Store</a></nav>
   <div class="kick">Season 1 · the opening</div></div>
   <h1>Pick a pack, tear it open, turn the cards</h1>
   <p>Swipe or scroll along the row; tap a side pack to bring it to the middle, tap the middle one to pick it. Hold your pack to grip it, then drag across its top to tear it open. Then tap (or swipe) through the cards: a plain card turns at once, a card face down and glowing builds before it turns. Keys: arrows move, Enter picks, Enter tears, Enter turns.</p>
-  <nav class="designs-nav" aria-label="Wrapper design">${DESIGNS.map((d) => `<a href="?design=${d.id}" data-design-link="${d.id}">${esc(d.name)}</a>`).join("")} <a href="pack-wrappers.html">All three designs</a></nav>
+  <nav class="designs-nav" aria-label="Pack cover">${COVERS.map((c) => `<a href="?cover=${c.toLowerCase()}" data-cover-link="${c.toLowerCase()}">${esc(c)}</a>`).join("")} <a href="pack-wrappers.html">All four covers</a></nav>
   <div class="stagewrap"><div class="pick" id="pick" tabindex="0" role="listbox" aria-label="Packs to pick from"><div class="row" id="row"></div></div>
   <p class="picked-note" id="note" aria-live="polite"></p></div>
   <div class="oddsline">${oddsHtml("Season Zero")}</div>
@@ -212,17 +213,18 @@ const ODDS_LINE_CSS = `.oddsline { display: flex; justify-content: center; margi
 const PICK_CLIENT = `
 ${PICK_JS}
 const START = ${ROW_START};
-const design = ['crest','window','bleed'].includes(Q.get('design')) ? Q.get('design') : 'crest';
-document.querySelector('[data-design-link="' + design + '"]').setAttribute('aria-current', 'page');
+// The row's cover (owner 2026-11-28: one cover per row, every pack in it the same): ?cover=, Cortex by default.
+const cover = ${JSON.stringify(COVERS.map((c) => c.toLowerCase()))}.includes((Q.get('cover') || '').toLowerCase()) ? Q.get('cover').toLowerCase() : 'cortex';
+document.querySelector('[data-cover-link="' + cover + '"]').setAttribute('aria-current', 'page');
 // Where the opening's links go (render 122): Cards & Store on Home (at a section with ?at=), or the next waiting
 // pack's row. The prototype carries Home's owner and theme across, as the site's one session would.
 const SITE = (() => {
   const keep = (extra) => { const p = new URLSearchParams(); for (const k of ['owner', 'theme']) if (Q.get(k)) p.set(k, Q.get(k)); for (const [k, v] of Object.entries(extra || {})) p.set(k, String(v)); const s = p.toString(); return s ? '?' + s : ''; };
-  return { cards: (at) => 'home.html' + keep(at ? { at } : null) + '#/cards', next: (waiting) => 'pack-pick.html' + keep({ design, waiting }) };
+  return { cards: (at) => 'home.html' + keep(at ? { at } : null) + '#/cards', next: (waiting) => 'pack-pick.html' + keep({ cover, waiting }) };
 })();
 document.getElementById('back').href = SITE.cards();
 const row = document.getElementById('row'), pick = document.getElementById('pick'), note = document.getElementById('note');
-const tpl = document.getElementById('tpl-' + design).content.firstElementChild;
+const tpl = document.getElementById('tpl-' + cover).content.firstElementChild;
 const slots = [];
 for (let k = 0; k < ROW_COUNT; k++) {
   const s = document.createElement('div');

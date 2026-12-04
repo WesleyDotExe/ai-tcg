@@ -1,36 +1,42 @@
-# Season 1 packs: three wrapper designs and the pick row
+# Season 1 packs: S1-01 "hello, world" (full art) and the pick row
 
-Render session 95: the owner's Season 1 plan, phase 2 step 3 ("three pack-wrapper designs with placeholder art"),
-carrying the owner's 2026-11-28 entries: the pack and its opening at the quality of the reference (the pack as a foil
-object, its light and shine, picking a pack from several); every pack in the row the same booster, each with its own
-server-held seed, no "same odds" line; and set names on packs. Fenced off like the rest of `render/season1/`: no
-Season 0 page changed.
+Render session 95 built the pack as a foil object and the pick row on three placeholder designs; render session 124
+(item 2 of the owner's 2026-12-03 list before the trip) put S1-01's real packs on them: the owner's four full-art
+covers with option A (Crest)'s print (owner 2026-12-03 and 2026-12-04). The placeholder designs (A Crest, B Window,
+C Full bleed) and their mascots are retired. Fenced off like the rest of `render/season1/`: no Season 0 page changed.
 
-**Look at:** `output/pack-wrappers.html` (the three designs side by side: large, in the four covers, at the Store's
-sizes) and `output/pack-pick.html?design=crest|window|bleed` (the row). Stills:
-`progress/render/evidence/season1-pack-wrappers-s95/`.
+**Look at:** `output/pack-wrappers.html` (the four covers, large with their light and at the pick row's and the
+Store's sizes) and `output/pack-pick.html?cover=cortex|aegis|swarm|null` (the row; Cortex when absent). Stills:
+`progress/render/evidence/season1-s1-01-packs-s124/`.
 
-## What every design carries
+## What every S1-01 pack carries
 
-The owner's point 6 (2026-11-28): the **AI·TCG wordmark**; **the set's name as the title**, "Set name" until the owner
-names the set (`S1_FIRST.name` is `null`; `setTitle` never makes a name up); **"Season 1" and the set code `S1-01`
-small** (the code scheme proposed in `progress/season-1-ideas.md`, "Set names"); **the set symbol** (a placeholder:
-Season 0's hex and dot with a second ring). The **faction mascot is the hero**: placeholder art per faction (shapes
-on a circuit field, marked "PLACEHOLDER ART"); January's art pass fills the same region and nothing else moves.
+As `art/packs/s1-01/mockup.html` lays it out (ART.md, "Pack art"), in pack units of 100 x 160 (`LAYOUT` in
+`src/packWrapper.ts`, the mockup's px over 2.4):
 
-| | A · Crest | B · Window | C · Full bleed |
-|---|---|---|---|
-| Idea | the classic booster | a HUD window | the art is the pack |
-| Wordmark | centred under the top crimp | top left | centred on a glass strip |
-| Title | large, under the wordmark | large, in a band below the window | large, on a scrim in the lower third |
-| Season line | between the wordmark and title | over the title | under the title |
-| Symbol | low right | top right | under the season line |
-| The mascot | stands in the middle of the foil | inside a cut-corner window | fills the face edge to edge |
+- **The art, edge to edge** (owner 2026-12-03: full art): one cover per faction, a scene inside the lost game server
+  waking up; no mascots on this set's packs. A dark fade over the top 48% that the print sits on.
+- **Top to bottom, centred:** the **Afterweb logo** without the subheading (`logoHtml`, drawn in code, render 123);
+  **"SEASON 1 · S1-01"** small in Space Grotesk 500; the set's name as its lettering, **`hello, world`**, lowercase,
+  VT323 in Lattice cream `#fff4d6` with the logo's faint cyan glow and a **block cursor** after it.
+- **The faction emblem low right** (`art/emblems/`), round with a dark halo, as the mockup draws it.
 
-The layout is data (`DESIGNS` in `src/packWrapper.ts`, in pack units of 100 x 160): every piece of print sits inside
-the safe area (inside the crimps, clear of the edge light), no two overlap, text over the art only on a scrim. Under
-150 px wide (the Store tile's sizes) the season line is dropped: it would draw at 4-6 px. At 62 px the title still
-draws at 7.8 px; the wordmark is then a picture (4.5 px), and the Store tile names the pack in text beside it.
+`S1_FIRST` is `{ name: "Hello, World", lettering: "hello, world", season: 1, code: "S1-01" }`: the name in ordinary
+text everywhere (labels, the Store tile), the lettering only on the pack. A set not yet named still prints "Set name"
+and never a made-up name.
+
+**The cursor blinks only where motion is allowed:** on a live pack (the pick row's centre pack, the covers sheet's
+large ones), on and off every 1.06 s in steps; still on a pack that isn't live, and with reduced motion. It is about
+2% of the pack's face, far under the flash rule's area.
+
+**The art in the pages:** the pages stay self-contained, so the art rides in them as web-sized copies
+(`assets/s1-01/`, made from the owner's originals by `mockup/prepPackArt.py`: a cover 540 px wide, 46-80 KB WebP; an
+emblem 128 px), each once per page in the CSS (`packArtCss`, keyed by the pack's `data-cover`), never once per pack.
+The originals in `art/` are untouched. The pick page grew from 166 KB to about 520 KB; the Home doesn't draw an S1-01
+pack, so `home.html` is unchanged.
+
+Under 150 px wide (the Store tile's sizes) the season line is dropped: it would draw under 6 px. At 62 px the
+lettering still draws at 9.7 px; the logo is then a picture, and the Store tile names the pack in text beside it.
 
 ## The pack as an object
 
@@ -40,11 +46,12 @@ Built from layers in CSS on one markup (`packHtml`, `packCss`), so the real art 
   metal sheen, shadowed onto the face.
 - **The pillow:** the face darkens toward its sides and toward the crimps, where a real pack pinches, with a soft
   static lobe of light high on the left: it reads as curved, not flat.
-- **The foil:** a faction-tinted metal gradient with a fine diagonal grain.
+- **The foil:** a fine diagonal grain over the art, as on a printed foil wrapper (render 95's faction-tinted metal
+  gradient is under the art now, only a fallback colour).
 - **The light** (`lightAt`, one function the page and the tests share): the pack turns up to 14° toward the pointer
   (desktop) or with the phone's tilt (where the browser gives it; iOS asks first, behind a button shown only on touch
   screens); left alone, a slow sweep, across and back every 7 s. As it turns, a **specular highlight** and a narrow
-  **gloss streak** slide across the face against the turn, the **holographic sheen** shifts its colours, and the
+  **gloss streak** slide across the face against the turn, the **holographic sheen** shifts its colours (0.16 at most over the full art since render 124: 0.30, tuned on the dark placeholder foil, lifted the art's blacks by about 0.03 in mean luminance, a haze; `evidence/season1-s1-01-packs-s124/holo/`), and the
   **edges** catch the light on the side facing it.
 - **Under and behind it:** a soft reflection below (fading out) and a glow in the faction's colour behind.
 - **Reduced motion:** the still pose (a light high on the left), nothing listens, nothing moves.
@@ -61,7 +68,7 @@ it, swept as fast as a pointer, read by `flashScan.ts`: 0 changes) and by the sa
 `src/packPick.ts` (pure: the row's geometry and motion; the page runs the same functions as `PICK_JS`) and the page's
 client in `src/packWrapperPage.ts`:
 
-- **Seven packs** of one design, one cover. The centre one large and facing the owner; its neighbours turned 40°
+- **Seven packs** of one cover (owner 2026-11-28: one cover per row; `?cover=`). The centre one large and facing the owner; its neighbours turned 40°
   inward, 76% the size and 58% the light; two more behind each side, smaller and dimmer; the row fades out past them.
 - **Moving:** drag or swipe (a pack's width of drag is about one pack); a fling carries on a little (up to three packs)
   and **snaps** to a pack with a critically damped spring (no overshoot, settles in about 0.4 s); the wheel or a

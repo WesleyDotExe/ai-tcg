@@ -1,0 +1,22 @@
+open=0@zeroDay (picked, torn open and revealed to the summary (one drag across)), tapping 900 ms after the page is ready: PASS
+  891 frames at 30 fps (29.7 s, 891 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 2.5 flashes (5 changes) from 25.47 s (flashed area 94% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.062 -> 0.025 at 27.90 s
+  single flashes big enough to count (over 25% of a field): 7.03 s (27%), 25.53 s (50%)
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/15%  0.27:1/11%  0.53:1/9%  0.80:0/3%  1.07:0/5%  1.33:0/12%  1.60:0/14%  1.87:0/16%
+    2.13:1/20%  2.40:2/40%  2.67:2/32%  2.93:2/28%  3.20:1/14%  3.47:0/3%  3.73:0/3%  4.00:0/3%
+    4.27:0/3%  4.53:0/0%  4.80:0/0%  5.07:1/0%  5.33:1/0%  5.60:1/0%  5.87:0/0%  6.13:2/27%
+    6.40:2/27%  6.67:2/27%  6.93:2/27%  7.20:0/0%  7.47:1/20%  7.73:1/20%  8.00:1/20%  8.27:0/0%
+    8.53:0/7%  8.80:0/7%  9.07:0/7%  9.33:0/7%  9.60:0/1%  9.87:0/1%  10.13:1/6%  10.40:1/6%
+    10.67:1/8%  10.93:1/9%  11.20:0/8%  11.47:0/8%  11.73:0/0%  12.00:1/12%  12.27:1/12%  12.53:1/12%
+    12.80:0/0%  13.07:0/1%  13.33:0/1%  13.60:0/1%  13.87:0/1%  14.13:0/1%  14.40:0/3%  14.67:0/4%
+    14.93:0/4%  15.20:0/5%  15.47:0/10%  15.73:0/12%  16.00:0/12%  16.27:0/12%  16.53:0/12%  16.80:0/14%
+    17.07:0/16%  17.33:0/16%  17.60:0/16%  17.87:0/17%  18.13:0/17%  18.40:0/17%  18.67:0/17%  18.93:0/14%
+    19.20:0/6%  19.47:0/7%  19.73:0/10%  20.00:0/9%  20.27:0/7%  20.53:0/8%  20.80:0/6%  21.07:0/6%
+    21.33:0/6%  21.60:0/7%  21.87:0/7%  22.13:0/7%  22.40:0/6%  22.67:0/8%  22.93:0/6%  23.20:0/6%
+    23.47:0/6%  23.73:0/7%  24.00:0/7%  24.27:0/15%  24.53:1/19%  24.80:3/65%  25.07:4/94%  25.33:4/94%
+    25.60:4/86%  25.87:2/39%  26.13:2/34%  26.40:1/23%  26.67:2/32%  26.93:2/25%  27.20:2/43%  27.47:2/38%
+    27.73:1/15%  28.00:1/11%  28.27:0/1%  28.53:0/1%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:zeroDay,stages:4 | takeover:zeroDay,card:4 | terminal:5 | land:4,hit:true,finish:zeroDay | tap:key,act:summary,top:4 | summary:5 || lights: dim@10.42s=0.33 glow@10.42s=0.34 settle@11.52s=0.12 roomUp@11.52s=0 dim@13.72s=0.7 glow@13.72s=0.34 glow@15.02s=0.48 glow@16.32s=0.62 glow@17.62s=0.76 black@19.15s=0.94 terminal@19.85s=0.12 roomUp@25.81s=0 bloom@25.81s=0.62

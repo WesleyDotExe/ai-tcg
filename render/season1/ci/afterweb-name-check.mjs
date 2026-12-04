@@ -111,13 +111,13 @@ for (const theme of ['light', 'dark']) {
     const b = rg.getBoundingClientRect(), l = rg.querySelector('.aw-logo').getBoundingClientRect();
     return { text: rg.textContent.trim(), mark: !!rg.querySelector('.aw-mark polygon'), fits: l.left >= b.left - 0.5 && l.right <= b.right + 0.5, w: b.width };
   }));
-  ok(r.length === 24 && r.every((x) => x.text === 'AFTERWEB' && x.mark && x.fits), `pack wrappers: all ${r.length} packs carry the logo (mark and AFTERWEB) inside the wordmark region`);
+  ok(r.length === 16 && r.every((x) => x.text === 'AFTERWEB' && x.mark && x.fits), `pack wrappers: all ${r.length} packs carry the logo (mark and AFTERWEB) inside the wordmark region`);
   await page.screenshot({ path: join(EVID, 'pack-wrappers.png'), clip: { x: 0, y: 300, width: 1440, height: 560 } });
   await page.close();
 }
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await page.goto(url('pack-pick.html?design=crest')); await page.waitForTimeout(1200);
+  await page.goto(url('pack-pick.html?cover=cortex')); await page.waitForTimeout(1200);
   const backs = await page.evaluate(() => { const js = [...document.scripts].map((s) => s.textContent).join('\n'); return ['const BACK_LOGO = "<span class=\\"aw-back', 'const REVEAL_BACK_LOGO = "<span class=\\"aw-back'].every((k) => js.includes(k)); });
   ok(backs, `the opening: the tear's stack of backs and the dealt backs are drawn with the mark over AFTERWEB (both scripts; the dealt backs are checked in the page by pack-reveal-check)`);
   await page.close();

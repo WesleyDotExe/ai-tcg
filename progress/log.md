@@ -5915,3 +5915,13 @@ pack on Season 1's pages, and the opening's and the arena's card backs. Sweeping
 already overran the window at 730–960 and 1190–1260 px on main; fixed (a second row for the places on tablets, the
 pack points and "Season 1" giving way sooner). Ran it: a new browser check (41 PASS), 8 unit tests, the Season 1
 regressions (in the render log), typecheck. Season 0 untouched; nothing blocked. Next: item 2, the S1-01 packs.
+
+**2026-12-04 — Render session 124 (the S1-01 packs, full art; item 2 of the owner's list before the trip).** Render
+lane by the owner's 2026-11-22 point 7 (the last merged PR, #233, was render 123; main holds it; no open PR). The pick
+row, the tear and the opening, and the covers sheet, draw S1-01's four full-art covers with Crest's print as the
+owner's mockup lays it out: the Afterweb logo, "SEASON 1 · S1-01", `hello, world` in VT323 with a block cursor
+(blinking only on a live pack, never with reduced motion), the faction emblem low right; no mascots; one cover per row
+(`?cover=`). `S1_FIRST` is "Hello, World". The art rides in the pages as web-sized copies, once per page. Ran it: the
+rewritten pack check 94 PASS, the opening's regressions and the Store and Packs tiles all 0 FAIL, the flash sampler all
+PASS, render suite 1,488 of 1,488, typecheck clean (`progress/render/evidence/season1-s1-01-packs-s124/`). Season 0
+untouched; nothing blocked. Next: item 3.

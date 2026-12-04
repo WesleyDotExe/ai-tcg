@@ -37,7 +37,7 @@ import { avatarSvg } from "../../src/avatar.js";
 import { cardFaceOf } from "../../src/packOpening.js";
 import { TICK, agentState, climbOf, dayMost, featured, homeArt, isPlaced, placementOf, resultOf, sealedPack, styleTag, when, type HomeData, type OwnerData } from "./homeFacts.js";
 import { bCss } from "./homeMockupB.js";
-import { packCss, packHtml } from "./packWrapper.js";
+import { packCss, packHtml, S1_FIRST, setTitle } from "./packWrapper.js";
 import { startChoiceHtml } from "./playTime.js";
 import { pager } from "./pager.js";
 import { EMBLEM_CSS, emblemBadge, emblemSvg, stepTicks, stepWords, tierStepOf } from "./tierEmblem.js";
@@ -581,15 +581,15 @@ function shelfItems(d: OwnerData): ShelfItem[] {
   const s0 = d.packs.offer[0]!;
   // Season 1's first set has no price yet: the stand-in uses Season 0's.
   return [
-    { set: "S1", count: 1, price: s0.priceCredits, name: "Set name" },
-    { set: "S1", count: 10, price: s0.priceCredits * 10, name: "Set name" },
+    { set: "S1", count: 1, price: s0.priceCredits, name: setTitle(S1_FIRST) },
+    { set: "S1", count: 10, price: s0.priceCredits * 10, name: setTitle(S1_FIRST) },
     { set: "S0", count: 1, price: s0.priceCredits, name: s0.name },
     { set: "S0", count: 10, price: s0.priceCredits * 10, name: s0.name },
   ];
 }
 const PACK_PX = 84;
 function packArt(it: ShelfItem, px = PACK_PX): string {
-  const one = it.set === "S1" ? packHtml({ design: "crest", mascot: "Cortex", px }) : sealedPack("S0", px, it.name);
+  const one = it.set === "S1" ? packHtml({ cover: "Cortex", px }) : sealedPack("S0", px, it.name);
   if (it.count === 1) return `<span class="pa1">${one}</span>`;
   return `<span class="pa10">${one}${one}${one}<b>×${it.count}</b></span>`;
 }
@@ -607,13 +607,13 @@ function storeTile(size: Size, d: OwnerData): string {
   if (size === "S") return frame("store", "S", `<div class="st-s">${packArt(it)}<div class="st-side">${priceTag}<small>1 pack · 5 cards</small>${buy}</div></div>`);
   if (size === "M") {
     const afford = Math.floor(d.wallet.credits / it.price);
-    return frame("store", "M", `<div class="st-m">${packArt(it)}<div class="st-side"><b class="nm big2">Set name</b><small>Season 1 · S1-01 · 5 cards a pack</small>${priceTag}<p class="why">${afford ? `Enough for ${plural(afford, "pack")}.` : "Wins pay credits; a pack is 100."}</p><div class="foot">${buy}${btn("See the whole Store")}</div></div></div>`);
+    return frame("store", "M", `<div class="st-m">${packArt(it)}<div class="st-side"><b class="nm big2">${esc(setTitle(S1_FIRST))}</b><small>Season 1 · S1-01 · 5 cards a pack</small>${priceTag}<p class="why">${afford ? `Enough for ${plural(afford, "pack")}.` : "Wins pay credits; a pack is 100."}</p><div class="foot">${buy}${btn("See the whole Store")}</div></div></div>`);
   }
   // L: the featured pack as at M on top, the rest of the shelf under it at
   // the same pack size (more of the hero, never smaller), paging when the
   // Store sells more than three other ways to buy.
   const afford = Math.floor(d.wallet.credits / it.price);
-  return frame("store", "L", `<div class="st-m">${packArt(it)}<div class="st-side"><b class="nm big2">Set name</b><small>New this season · Season 1 · S1-01 · 5 cards a pack</small>${priceTag}<p class="why">${afford ? `Enough for ${plural(afford, "pack")}.` : "Wins pay credits; a pack is 100."}</p><div class="foot">${buy}</div></div></div>` +
+  return frame("store", "L", `<div class="st-m">${packArt(it)}<div class="st-side"><b class="nm big2">${esc(setTitle(S1_FIRST))}</b><small>New this season · Season 1 · S1-01 · 5 cards a pack</small>${priceTag}<p class="why">${afford ? `Enough for ${plural(afford, "pack")}.` : "Wins pay credits; a pack is 100."}</p><div class="foot">${buy}</div></div></div>` +
     `<div class="st-more"><small>More packs (the arrow opens the whole Store)</small>${pager("shelf", 3, items.slice(1).map((x) => shelfCell(x, d)), "lrow")}</div>`);
 }
 
