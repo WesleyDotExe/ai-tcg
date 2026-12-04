@@ -1,0 +1,13 @@
+
+=== Nova (weeks in) ===
+
+[recommended, 1440x900] 6 columns, unit 218px, 4 rows, 0 holes: agent L 2x2@0,0, collection L 2x2@0,2, ladder M 2x1@2,0, history M 2x1@2,1, watch L 2x2@2,2, daily M 2x1@4,0, store M 2x1@4,1, packs L 2x2@4,2
+PASS [recommended, 1440x900]: every tile its shape on the 6-column grid (unit 218px, square), on its grid lines, where the layout code says, none overlapping
+PASS [recommended, 1440x900]: three columns in loop order, each tile in its own, no gap inside a column (columns 4 / 4 / 4 rows)
+PASS [recommended, 1440x900]: Watch live L is the same glass as the other tiles (not the hero panel)
+PASS [recommended, 1440x900]: no tile is the hero panel; My agent L is the same glass as the other tiles
+PASS [recommended, 1440x900]: every tile shows the spec's facts at its size, its name, its question and one next action
+PASS [recommended, 1440x900]: Watch live L's arena is landscape (418x352) and wholly inside the tile
+PASS [recommended, 1440x900]: Watch live L is 2 x 2 units, the arena across the tile's width (418px of 452px)
+(fit) [recommended, 1440x900]: every tile fits its box
+PASS [recommended, 1440x900]: no sideways scroll (0px)
