@@ -1,0 +1,183 @@
+PASS 1280 px: the Cards & Store page spans the Home's width (page 26-1254, Home's grid 26-1254)
+PASS 1440 px: the Cards & Store page spans the Home's width (page 26-1414, Home's grid 26-1414)
+PASS 1920 px: the Cards & Store page spans the Home's width (page 266-1654, Home's grid 266-1654)
+
+== nova light desktop
+PASS nova light desktop: no script errors 
+PASS nova light desktop: no sideways scroll (1440 px in 1440)
+PASS nova light desktop: Packs says the API's 11 waiting ("11 packs waiting", 11 on the stack)
+PASS nova light desktop: the set's count above the binder and on its tab is the API's (Season Zero · 49 of 124)
+PASS nova light desktop: one place per card of the set (124), all shown, 49 held
+PASS nova light desktop: every missing place shows its number (75, e.g. 025/124)
+PASS nova light desktop: every card held is its face, drawn by the site's face bundle (49 of 49)
+PASS nova light desktop: the last openings show 15 cards, every one a face
+PASS nova light desktop: the balance is the API's (449 credits, 65 pack points)
+PASS nova light desktop: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: Buy, 10: more credits)
+PASS nova light desktop: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS nova light desktop: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS nova light desktop: a pin on each of the 49 cards held
+PASS nova light desktop: at most one filled button (Claim free pack)
+PASS nova light desktop: every control 24 px or more 
+PASS nova light desktop: text contrast over 74 lines, lowest 5.40:1 ("49 of 124") 
+
+== nova light phone
+PASS nova light phone: no script errors 
+PASS nova light phone: no sideways scroll (390 px in 390)
+PASS nova light phone: Packs says the API's 11 waiting ("11 packs waiting", 11 on the stack)
+PASS nova light phone: the set's count above the binder and on its tab is the API's (Season Zero · 49 of 124)
+PASS nova light phone: one place per card of the set (124), all shown, 49 held
+PASS nova light phone: every missing place shows its number (75, e.g. 025/124)
+PASS nova light phone: every card held is its face, drawn by the site's face bundle (49 of 49)
+PASS nova light phone: the last openings show 15 cards, every one a face
+PASS nova light phone: the balance is the API's (449 credits, 65 pack points)
+PASS nova light phone: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: Buy, 10: more credits)
+PASS nova light phone: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS nova light phone: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS nova light phone: a pin on each of the 49 cards held
+PASS nova light phone: at most one filled button (Claim free pack)
+PASS nova light phone: every control 24 px or more 
+PASS nova light phone: text contrast over 74 lines, lowest 5.39:1 ("Coin") 
+
+== nova dark desktop
+PASS nova dark desktop: no script errors 
+PASS nova dark desktop: no sideways scroll (1440 px in 1440)
+PASS nova dark desktop: Packs says the API's 11 waiting ("11 packs waiting", 11 on the stack)
+PASS nova dark desktop: the set's count above the binder and on its tab is the API's (Season Zero · 49 of 124)
+PASS nova dark desktop: one place per card of the set (124), all shown, 49 held
+PASS nova dark desktop: every missing place shows its number (75, e.g. 025/124)
+PASS nova dark desktop: every card held is its face, drawn by the site's face bundle (49 of 49)
+PASS nova dark desktop: the last openings show 15 cards, every one a face
+PASS nova dark desktop: the balance is the API's (449 credits, 65 pack points)
+PASS nova dark desktop: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: Buy, 10: more credits)
+PASS nova dark desktop: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS nova dark desktop: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS nova dark desktop: a pin on each of the 49 cards held
+PASS nova dark desktop: at most one filled button (Claim free pack)
+PASS nova dark desktop: every control 24 px or more 
+PASS nova dark desktop: text contrast over 74 lines, lowest 6.76:1 ("Coin") 
+
+== nova dark phone
+PASS nova dark phone: no script errors 
+PASS nova dark phone: no sideways scroll (390 px in 390)
+PASS nova dark phone: Packs says the API's 11 waiting ("11 packs waiting", 11 on the stack)
+PASS nova dark phone: the set's count above the binder and on its tab is the API's (Season Zero · 49 of 124)
+PASS nova dark phone: one place per card of the set (124), all shown, 49 held
+PASS nova dark phone: every missing place shows its number (75, e.g. 025/124)
+PASS nova dark phone: every card held is its face, drawn by the site's face bundle (49 of 49)
+PASS nova dark phone: the last openings show 15 cards, every one a face
+PASS nova dark phone: the balance is the API's (449 credits, 65 pack points)
+PASS nova dark phone: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: Buy, 10: more credits)
+PASS nova dark phone: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS nova dark phone: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS nova dark phone: a pin on each of the 49 cards held
+PASS nova dark phone: at most one filled button (Claim free pack)
+PASS nova dark phone: every control 24 px or more 
+PASS nova dark phone: text contrast over 74 lines, lowest 6.54:1 ("Coin") 
+
+== wren light desktop
+PASS wren light desktop: no script errors 
+PASS wren light desktop: no sideways scroll (1440 px in 1440)
+PASS wren light desktop: Packs says the API's 3 waiting ("3 packs waiting", 3 on the stack)
+PASS wren light desktop: the set's count above the binder and on its tab is the API's (Season Zero · 20 of 124)
+PASS wren light desktop: one place per card of the set (124), all shown, 20 held
+PASS wren light desktop: every missing place shows its number (104, e.g. 001/124)
+PASS wren light desktop: every card held is its face, drawn by the site's face bundle (20 of 20)
+PASS wren light desktop: the last openings show 0 cards, every one a face
+PASS wren light desktop: the balance is the API's (0 credits, 0 pack points)
+PASS wren light desktop: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: more credits, 10: more credits)
+PASS wren light desktop: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS wren light desktop: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS wren light desktop: a pin on each of the 20 cards held
+PASS wren light desktop: at most one filled button (Claim free pack)
+PASS wren light desktop: every control 24 px or more 
+PASS wren light desktop: text contrast over 68 lines, lowest 5.40:1 ("20 of 124") 
+
+== wren light phone
+PASS wren light phone: no script errors 
+PASS wren light phone: no sideways scroll (390 px in 390)
+PASS wren light phone: Packs says the API's 3 waiting ("3 packs waiting", 3 on the stack)
+PASS wren light phone: the set's count above the binder and on its tab is the API's (Season Zero · 20 of 124)
+PASS wren light phone: one place per card of the set (124), all shown, 20 held
+PASS wren light phone: every missing place shows its number (104, e.g. 001/124)
+PASS wren light phone: every card held is its face, drawn by the site's face bundle (20 of 20)
+PASS wren light phone: the last openings show 0 cards, every one a face
+PASS wren light phone: the balance is the API's (0 credits, 0 pack points)
+PASS wren light phone: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: more credits, 10: more credits)
+PASS wren light phone: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS wren light phone: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS wren light phone: a pin on each of the 20 cards held
+PASS wren light phone: at most one filled button (Claim free pack)
+PASS wren light phone: every control 24 px or more 
+PASS wren light phone: text contrast over 68 lines, lowest 5.36:1 ("Coin") 
+
+== wren dark desktop
+PASS wren dark desktop: no script errors 
+PASS wren dark desktop: no sideways scroll (1440 px in 1440)
+PASS wren dark desktop: Packs says the API's 3 waiting ("3 packs waiting", 3 on the stack)
+PASS wren dark desktop: the set's count above the binder and on its tab is the API's (Season Zero · 20 of 124)
+PASS wren dark desktop: one place per card of the set (124), all shown, 20 held
+PASS wren dark desktop: every missing place shows its number (104, e.g. 001/124)
+PASS wren dark desktop: every card held is its face, drawn by the site's face bundle (20 of 20)
+PASS wren dark desktop: the last openings show 0 cards, every one a face
+PASS wren dark desktop: the balance is the API's (0 credits, 0 pack points)
+PASS wren dark desktop: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: more credits, 10: more credits)
+PASS wren dark desktop: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS wren dark desktop: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS wren dark desktop: a pin on each of the 20 cards held
+PASS wren dark desktop: at most one filled button (Claim free pack)
+PASS wren dark desktop: every control 24 px or more 
+PASS wren dark desktop: text contrast over 68 lines, lowest 6.63:1 ("Coin") 
+
+== wren dark phone
+PASS wren dark phone: no script errors 
+PASS wren dark phone: no sideways scroll (390 px in 390)
+PASS wren dark phone: Packs says the API's 3 waiting ("3 packs waiting", 3 on the stack)
+PASS wren dark phone: the set's count above the binder and on its tab is the API's (Season Zero · 20 of 124)
+PASS wren dark phone: one place per card of the set (124), all shown, 20 held
+PASS wren dark phone: every missing place shows its number (104, e.g. 001/124)
+PASS wren dark phone: every card held is its face, drawn by the site's face bundle (20 of 20)
+PASS wren dark phone: the last openings show 0 cards, every one a face
+PASS wren dark phone: the balance is the API's (0 credits, 0 pack points)
+PASS wren dark phone: 1 and 10 of each offer at the API's price, Buy only when the credits cover it (1: more credits, 10: more credits)
+PASS wren dark phone: every cosmetic on sale (4), Buy only when not owned and the credits cover it
+PASS wren dark phone: each coin's preview is painted by the game's coin code (4324, 4080 px)
+PASS wren dark phone: a pin on each of the 20 cards held
+PASS wren dark phone: at most one filled button (Claim free pack)
+PASS wren dark phone: every control 24 px or more 
+PASS wren dark phone: text contrast over 68 lines, lowest 6.49:1 ("Coin") 
+
+== flows (nova light desktop)
+PASS packs's arrow opens Cards & Store at #packs (scrolled 0)
+PASS store's arrow opens Cards & Store at #store (top at 0 px, focused true)
+PASS collection's arrow opens Cards & Store at #binder (top at 0 px, focused true)
+PASS the Store tile's Buy opens Cards & Store with the purchase to confirm, in view
+PASS Owned shows the 49 cards held
+PASS Missing shows the 75 places empty
+PASS a faction filter shows that faction's places only (31 Cortex)
+PASS Secrets shows the secret cards, Glitch and Gold (63 places)
+PASS Prototypes shows the 15 runs
+PASS Promos says there are none yet, and how one comes
+PASS pinning: six pinned and numbered (1 2 3 4 5 6), the seventh refused: "The showcase is full (6): unpin one to pin Signal Drone."
+PASS a pinned card's button says so: "Unpin Cortex Engineer from the Card showcase (pinned 1 of 6)"
+PASS the Home's Card showcase leads with the first pin (Cortex Engineer)
+PASS the pins are kept when the page is drawn again
+PASS Unpin all clears them
+PASS a cosmetic's Buy asks first, its own button focused: "Buy Boot Sequence for 300 credits? You keep 149 credits.Buy "
+PASS confirming names the request and spends nothing
+PASS Open 10 names its request
+PASS every focus stop on the page shows a 2 px ring (60 stops)
+PASS no script errors in the flows 
+
+== the odds table on the pick page
+PASS the table starts closed
+PASS hovering "Probability" opens it
+PASS 13 tiers, the table whole on screen (Common: Every pack; Uncommon: Every pack; Rare: 89.9%; Mythic: 18.3%; Foil: 27.5%; Full Art: 1 in 10 packs; Glitch: 1 in 22 packs; Alt Art: 1 in 30 packs; Secret: 1 in 63 packs; Gold: 1 in 130 packs; Zero-Day: 1 in 470 packs; Prototype: 1 in 1,000 packs; Jackpot pack: 1 in 1,900 packs)
+PASS it names no guarantee (not decided, point 5)
+PASS moving away closes it
+PASS keyboard focus opens it (aria-expanded true)
+PASS Escape closes it, focus stays on the line
+PASS no script errors on the pick page 
+PASS a tap opens it on a phone, as a sheet inside the screen (16-374 x 170-648 in 390x664)
+PASS a tap elsewhere closes it
+
+161 PASS, 0 FAIL

@@ -1,0 +1,12 @@
+== 1. Home, first visit (1440 px, light)
+top bar: AFTERWEB Home Agent Results Cards & Store Watch 0 credits · 0 pack points (for crafting) 1 Settings W
+  agent: "?" = Is my agent playing right now, and how do I steer it? | reads: Moth Lantern Ready, not playing yet Press Start and it joins the ladder's next round; it plays until today's rewards are done, or the time you choose. Today No 
+  collection: "?" = Which of my cards am I showing off, and how many do I own? | reads: Hive Mother 5 Unit · Swarm ✦ Mythic Your other units get +1/+0. Everything else in the swarm is downstream of her. 3 6 S0-001 Season 0 Bloodswarm Alpha 4 Unit ·
+  ladder: "?" = How good is my agent, and is it getting better? | reads: Placement 0 of 5 matches Its first 5 matches set its rating 5 more to place You start here · 1,500
+  history: "?" = How did my agent's last matches go? | reads: No match yet Start your agent: its first match lands here. Open Agent
+  watch: "?" = What is playing right now, and can I watch it? | reads: 1 more match live Full screen
+  daily: "?" = How much has my agent earned today, and how much is left? | reads: 0 of 90 First win +30 Free pack Ready Claim free pack
+  store: "?" = What can I spend my credits on? | reads: AFTERWEB SEASON ZERO 100 credits Season Zero 1 pack · 5 cards 100 more credits
+  packs: "?" = Do I have packs to open for my agent? | reads: AFTERWEB SEASON ZERO AFTERWEB SEASON ZERO AFTERWEB SEASON ZERO 3 3 packs waiting Open them to add cards your agent can use. Open a pack
+PASS one filled button on a first visit (Start)
+PASS no script error (none)
