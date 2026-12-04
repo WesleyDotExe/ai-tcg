@@ -85,3 +85,16 @@ PASS new-none, unit 231px: the stack grows with the tile (S 127, M 163, L 258 px
 PASS new-none: the button is "Get packs in the Store" (S "Buy packs"; not a loop step)
 PASS new-none: no size says anything of the guarantees (owner 2026-12-01 point 4, render 114); no last pulls
 PASS light: no tile is the hero panel (63 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, unopened "New cards go straight to you")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, unopened "New cards go straight to you")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 5.7:1, unopened "Open them to add cards your ")
+
+=== dark ===
+PASS dark: no tile is the hero panel (63 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.9:1, unopened "New cards go straight to you")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, unopened "Wins pay credits; the Store ")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, unopened "Open them to add cards your ")
+PASS no page errors
+PASS no outside requests
+
+94 PASS, 0 FAIL
