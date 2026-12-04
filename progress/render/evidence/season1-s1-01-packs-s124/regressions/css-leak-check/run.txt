@@ -1,0 +1,3 @@
+(node:7512) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  nova desktop home: no other page's CSS lands on its 4605 elements
