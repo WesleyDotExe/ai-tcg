@@ -5921,3 +5921,15 @@ The owner is away from about 10 December into January. Render sessions work thro
 2. **Decision: the Cortex pack cover keeps its two tiny figures** (the 2026-12-03 open point is closed: leave them).
 3. The owner will listen to the music listening page later (session 118's sounds are still unheard).
 4. Cosmetics test art (boasts, card backs, avatars, arenas, coins) is being made with the owner before the trip, to see them; nothing is decided or for the prototype until the owner picks.
+
+---
+
+## 2026-12-05 — Owner: render session 124's five calls
+
+All five kept as recommended:
+
+1. **A player's pack row shows the cover of their agent's faction** (a Cortex agent's owner sees Cortex packs).
+2. **The lower holographic sheen over the art (0.16)** stays.
+3. **The cursor after `hello, world` blinks only on the live pack**, never on the row's other packs or the Store tile, and never with reduced motion.
+4. **The season line stays in Space Grotesk 500**, as the mockup has it.
+5. **The pages keep the web-sized copies of the pack art** (the originals in `art/` stay untouched).
