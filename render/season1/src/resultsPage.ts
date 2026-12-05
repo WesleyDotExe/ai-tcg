@@ -26,11 +26,11 @@
 // Pure: the view (resultsPageView) is plain data, tested on its own; the HTML (resultsPageHtml) is drawn from it.
 
 import { FACTION_HEX, esc } from "../../src/site/siteModel.js";
-import { TIER_HEX } from "../../src/site/siteStanding.js";
 import { avatarSvg } from "../../src/avatar.js";
 import { dayMost, isPlaced, placementOf, resultOf, when, type OwnerData } from "./homeFacts.js";
 import { ratingChart, ratingChartHtml, type Floor } from "./ratingChart.js";
-import { emblemBadge, emblemSvg, stepWords, tierStepOf, type TierStep } from "./tierEmblem.js";
+import { FMARK_CSS, factionMarkSvg } from "./factionMark.js";
+import { S1_TIER_HEX, emblemBadge, emblemSvg, stepWords, tierStepOf, type TierStep } from "./tierEmblem.js";
 import { ladderSvg, paySteps, payRing } from "./tileSheet.js";
 
 const n0 = (x: number) => Math.round(x).toLocaleString("en-AU");
@@ -192,7 +192,8 @@ export const bucketOf = (m: { tone: MatchView["tone"] }) => (m.tone === "win" ? 
 
 /* ------------------------------------------------------------------ the HTML */
 
-const facDot = (f: string | null) => (f ? `<i class="fdot" style="--fc:${FACTION_HEX[f] ?? FACTION_HEX.Neutral}" aria-hidden="true"></i>` : "");
+// A faction is marked by its emblem, a crisp vector at this size (render 125; ART.md, "Faction emblems").
+const facDot = (f: string | null) => (f ? factionMarkSvg(f, { px: 16, cls: "fdot" }) : "");
 
 /** The hero: where the agent stands. Ladder L's emblem (larger), the numbers beside it, the chart on the right. */
 function heroHtml(v: ResultsView, d: OwnerData): string {
@@ -214,7 +215,7 @@ function heroHtml(v: ResultsView, d: OwnerData): string {
       `</ul>`;
     const c = ratingChart(d.stats.rating.chart, d.ladder.tiers.filter((t) => t.from !== null) as Floor[], v.rating);
     right = c
-      ? `<figure class="rs-chart" data-fact="trend"><figcaption><b>Rating, 30 days</b><small>${n0(c.first)} to ${n0(v.rating)}, the tier floors dashed</small></figcaption>${ratingChartHtml(c, TIER_HEX, esc)}</figure>`
+      ? `<figure class="rs-chart" data-fact="trend"><figcaption><b>Rating, 30 days</b><small>${n0(c.first)} to ${n0(v.rating)}, the tier floors dashed</small></figcaption>${ratingChartHtml(c, S1_TIER_HEX, esc)}</figure>`
       : `<div class="rs-chart" data-fact="trend"><p class="why">No rated match in the last 30 days.</p></div>`;
   } else {
     const p = v.placement;
@@ -232,7 +233,7 @@ function heroHtml(v: ResultsView, d: OwnerData): string {
 /** The ladder: the levels (the tile's own SVG, with names) beside the standings in full. */
 function ladderHtml(v: ResultsView, d: OwnerData): string {
   const rows = v.standings.map((s) => {
-    const tc = TIER_HEX[s.tier] ?? TIER_HEX.Placement ?? "#7b84a8";
+    const tc = S1_TIER_HEX[s.tier] ?? S1_TIER_HEX.Placement ?? "#7b84a8";
     const tier = s.placing
       ? `<span class="tr placing"><span class="tw">Placing · </span>${s.placing.done} of ${s.placing.of}</span>`
       : `<span class="tr" style="--tc:${tc}">${emblemSvg(s.tier, { px: 22, cls: "mini" })}<span class="tw">${esc(s.step)}</span></span>`;
@@ -371,7 +372,8 @@ export const RESULTS_PAGE_CSS = `
 .rs .btn:focus-visible, .rs .lnk:focus-visible, .rs .chipbtn:focus-visible, .rs summary:focus-visible, .rs .rs-sec:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rs .rs-sec:focus:not(:focus-visible) { outline: none; }
 .rs .lnk { border: 0; background: none; padding: 4px 2px; min-height: 24px; font: 700 15px var(--sans); color: color-mix(in srgb, var(--accent) 62%, var(--ink)); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.rs .fdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); margin-right: 6px; vertical-align: 1px; flex: none; }
+${FMARK_CSS}
+.rs .fdot { margin-right: 6px; vertical-align: -3px; }
 .rs .kv { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 16px; }
 .rs .kv > span:first-child { color: var(--muted); min-width: 92px; } .rs .kv small { color: var(--muted); font-size: 14px; }
 /* The hero: the emblem, the numbers, the chart. */

@@ -1,0 +1,102 @@
+Season 1 S1-01 packs (full art) and the pick row (render sessions 95-96, 124): 94 PASS, 0 FAIL
+
+PASS wrappers, 1440: every pack's cover image decodes (8 of 8 images, covers 540 px wide), one per cover (4 distinct), the same on every pack of a cover, and fills the face edge to edge
+PASS wrappers, 1440: 16 packs drawn (4 covers large, each at 3 smaller sizes): 16
+PASS wrappers, 1440: the print in the mockup's order: logo, season line, lettering top to bottom inside the top 48%, the emblem low right
+PASS wrappers, 1440: all print inside the safe area, clear of the crimps
+PASS wrappers, 1440: every text inside its own region
+PASS wrappers, 1440: no two pieces of print overlap
+PASS wrappers, 1440: every pack: the Afterweb logo (mark and AFTERWEB), "hello, world" in VT323 with its cursor, the emblem; "Season 1 · S1-01" from 150 px
+PASS wrappers, 1440: print at 6.5 px or more where it is shown (the title at every size)
+     smallest pack 62 px: title 9.7 px, wordmark 3.1 px (a picture at this size; the Store tile names it in text)
+PASS wrappers: text contrast from the pixels on the four large packs at three light positions, 4.5:1 (3:1 large): all meet it
+     Cortex: wordmark lowest 11.8:1 (12 px), season lowest 7.7:1 (12 px), title lowest 10.3:1 (39 px, large)
+     Aegis: wordmark lowest 12.4:1 (12 px), season lowest 7.6:1 (12 px), title lowest 9.7:1 (39 px, large)
+     Swarm: wordmark lowest 12.2:1 (12 px), season lowest 8.1:1 (12 px), title lowest 10.0:1 (39 px, large)
+     Null: wordmark lowest 12.4:1 (12 px), season lowest 8.5:1 (12 px), title lowest 11.1:1 (39 px, large)
+PASS wrappers: the contrast measure isn't blind: the season line drawn dim grey (#5a6380, no halo) reads 1.7-2.1:1, a fail
+PASS cursor: blinks on a live pack (opacity 1 / 0 over 1.2 s; pw-blink 1.06s steps(1)), still and lit on a pack that isn't live (1)
+PASS wrappers, 1440: no page error
+PASS wrappers, phone 390: every pack's cover image decodes (8 of 8 images, covers 540 px wide), one per cover (4 distinct), the same on every pack of a cover, and fills the face edge to edge
+PASS wrappers, phone 390: 16 packs drawn (4 covers large, each at 3 smaller sizes): 16
+PASS wrappers, phone 390: the print in the mockup's order: logo, season line, lettering top to bottom inside the top 48%, the emblem low right
+PASS wrappers, phone 390: all print inside the safe area, clear of the crimps
+PASS wrappers, phone 390: every text inside its own region
+PASS wrappers, phone 390: no two pieces of print overlap
+PASS wrappers, phone 390: every pack: the Afterweb logo (mark and AFTERWEB), "hello, world" in VT323 with its cursor, the emblem; "Season 1 · S1-01" from 150 px
+PASS wrappers, phone 390: print at 6.5 px or more where it is shown (the title at every size)
+     smallest pack 62 px: title 9.7 px, wordmark 3.1 px (a picture at this size; the Store tile names it in text)
+PASS wrappers, phone: no sideways scroll (page 390 px wide)
+PASS wrappers, phone: no page error
+PASS light, left alone: a slow sweep (the highlight moved 22.4% of the face in 1 s; "Light: slow sweep")
+PASS light, a pointer over a pack: the pack turns toward it (turn 5.3° with the pointer right, -5.3° left) and the highlight moves against the turn; "Light: following the pointer"
+PASS light, reduced motion: still (two shots 1.5 s apart are the same pixels, the cursor not animated: none; "Light: still (reduced motion)", highlight at 68.9%)
+PASS pick row (cortex): seven packs: 7
+PASS pick row (cortex): every pack in the row is the cortex cover (owner 2026-11-28: one cover per row): Cortex
+PASS pick row (cortex): the centre pack largest and in front (270 px), its neighbours smaller and dimmer (183 px at 0.58, 183 px at 0.58), more behind (170 px at 0.42, 170 px at 0.42)
+PASS pick row (cortex): only the centre pack's light is live
+PASS pick row (cortex): before the pick nothing tells one pack from another (every slot the same markup, no other attributes, no seed / card / odds in the page)
+PASS pick row (cortex): ArrowRight moves one pack and settles on it (4)
+PASS pick row (cortex): ArrowLeft twice: pack 2
+PASS pick row (cortex): a wheel step moves one pack (3)
+PASS pick row (cortex): a tap on a side pack brings it to the centre without picking it (1)
+PASS pick row (cortex): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
+PASS pick row (cortex): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
+PASS pick row (cortex): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
+PASS pick row (cortex): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (cortex): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
+PASS pick row (cortex): Enter picks the centre pack too
+PASS pick row (cortex): no page error
+PASS pick row (aegis): seven packs: 7
+PASS pick row (aegis): every pack in the row is the aegis cover (owner 2026-11-28: one cover per row): Aegis
+PASS pick row (aegis): the centre pack largest and in front (270 px), its neighbours smaller and dimmer (183 px at 0.58, 183 px at 0.58), more behind (170 px at 0.42, 170 px at 0.42)
+PASS pick row (aegis): only the centre pack's light is live
+PASS pick row (aegis): before the pick nothing tells one pack from another (every slot the same markup, no other attributes, no seed / card / odds in the page)
+PASS pick row (aegis): ArrowRight moves one pack and settles on it (4)
+PASS pick row (aegis): ArrowLeft twice: pack 2
+PASS pick row (aegis): a wheel step moves one pack (3)
+PASS pick row (aegis): a tap on a side pack brings it to the centre without picking it (1)
+PASS pick row (aegis): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
+PASS pick row (aegis): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
+PASS pick row (aegis): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
+PASS pick row (aegis): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (aegis): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
+PASS pick row (aegis): Enter picks the centre pack too
+PASS pick row (aegis): no page error
+PASS pick row (swarm): seven packs: 7
+PASS pick row (swarm): every pack in the row is the swarm cover (owner 2026-11-28: one cover per row): Swarm
+PASS pick row (swarm): the centre pack largest and in front (270 px), its neighbours smaller and dimmer (183 px at 0.58, 183 px at 0.58), more behind (170 px at 0.42, 170 px at 0.42)
+PASS pick row (swarm): only the centre pack's light is live
+PASS pick row (swarm): before the pick nothing tells one pack from another (every slot the same markup, no other attributes, no seed / card / odds in the page)
+PASS pick row (swarm): ArrowRight moves one pack and settles on it (4)
+PASS pick row (swarm): ArrowLeft twice: pack 2
+PASS pick row (swarm): a wheel step moves one pack (3)
+PASS pick row (swarm): a tap on a side pack brings it to the centre without picking it (1)
+PASS pick row (swarm): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
+PASS pick row (swarm): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
+PASS pick row (swarm): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
+PASS pick row (swarm): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (swarm): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
+PASS pick row (swarm): Enter picks the centre pack too
+PASS pick row (swarm): no page error
+PASS pick row (null): seven packs: 7
+PASS pick row (null): every pack in the row is the null cover (owner 2026-11-28: one cover per row): Null
+PASS pick row (null): the centre pack largest and in front (270 px), its neighbours smaller and dimmer (183 px at 0.58, 183 px at 0.58), more behind (170 px at 0.42, 170 px at 0.42)
+PASS pick row (null): only the centre pack's light is live
+PASS pick row (null): before the pick nothing tells one pack from another (every slot the same markup, no other attributes, no seed / card / odds in the page)
+PASS pick row (null): ArrowRight moves one pack and settles on it (4)
+PASS pick row (null): ArrowLeft twice: pack 2
+PASS pick row (null): a wheel step moves one pack (3)
+PASS pick row (null): a tap on a side pack brings it to the centre without picking it (1)
+PASS pick row (null): a fast drag left of 270 px carries on past where the finger left it and snaps to a whole pack (released at 2.35, rests at 3)
+PASS pick row (null): a slow drag right of 200 px (about one pack, then held) moves back one pack and no further (3 -> 2)
+PASS pick row (null): a tap on the centre pack picks it: one pick event carrying only its slot ([{"slot":2}])
+PASS pick row (null): the picked pack lifts out (top 346 -> 307 px, 270 -> 292 px wide), the rest fade (opacity 0.00); "Your pack. Hold it, then drag across the top to tear it open."
+PASS pick row (null): no "Back to the row" and no "Pick this pack" (owner 2026-11-28, points 6-7: a pick is final)
+PASS pick row (null): Enter picks the centre pack too
+PASS pick row (null): no page error
+PASS pick row, phone 390: no sideways scroll (390 px), the centre pack wholly on screen (95-295 x 516-837)
+PASS pick row, phone: a tap on the right-hand neighbour brings it to the centre (4)
+PASS pick row, phone: no page error
+PASS pick row, reduced motion: a key moves the row at once, no easing (pos 4 one frame later)
+PASS pick row, reduced motion: the pick is instant (transition 0s)

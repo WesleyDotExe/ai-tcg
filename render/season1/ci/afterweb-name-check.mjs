@@ -118,8 +118,10 @@ for (const theme of ['light', 'dark']) {
 {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await page.goto(url('pack-pick.html?cover=cortex')); await page.waitForTimeout(1200);
-  const backs = await page.evaluate(() => { const js = [...document.scripts].map((s) => s.textContent).join('\n'); return ['const BACK_LOGO = "<span class=\\"aw-back', 'const REVEAL_BACK_LOGO = "<span class=\\"aw-back'].every((k) => js.includes(k)); });
-  ok(backs, `the opening: the tear's stack of backs and the dealt backs are drawn with the mark over AFTERWEB (both scripts; the dealt backs are checked in the page by pack-reveal-check)`);
+  // Render 125 (the owner's list, item 3): the backs are the Horizon card back now, not the mark over AFTERWEB (the
+  // Horizon carries no lettering); ci/identity-check.mjs checks them. Here: the stand-in is gone from both scripts.
+  const backs = await page.evaluate(() => { const js = [...document.scripts].map((s) => s.textContent).join('\n'); const css = [...document.styleSheets].flatMap((s) => [...s.cssRules]).map((x) => x.cssText); return !js.includes('aw-back') && css.some((t) => t.startsWith('.stack .back {') && t.includes('var(--cardback)')) && css.some((t) => t.startsWith('.rc .rb {') && t.includes('var(--cardback)')); });
+  ok(backs, `the opening: the tear's stack of backs and the dealt backs are the default card back, the Horizon (render 125: the mark-over-AFTERWEB stand-in retired; see ci/identity-check.mjs)`);
   await page.close();
 }
 
@@ -128,7 +130,7 @@ for (const theme of ['light', 'dark']) {
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   await page.goto(url('arena-cortex-vs-aegis-sig-seed2.html')); await page.waitForTimeout(3000);
   await page.screenshot({ path: join(EVID, 'arena-backs.png'), clip: { x: 420, y: 150, width: 260, height: 120 } });
-  note('arena: the held hand\'s backs (a canvas texture) carry the mark: see arena-backs.png');
+  note('arena: the held hand\'s backs (a canvas texture) are the Horizon card back since render 125: see arena-backs.png');
   await page.close();
 }
 

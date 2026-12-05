@@ -5925,3 +5925,14 @@ owner's mockup lays it out: the Afterweb logo, "SEASON 1 · S1-01", `hello, worl
 rewritten pack check 94 PASS, the opening's regressions and the Store and Packs tiles all 0 FAIL, the flash sampler all
 PASS, render suite 1,488 of 1,488, typecheck clean (`progress/render/evidence/season1-s1-01-packs-s124/`). Season 0
 untouched; nothing blocked. Next: item 3.
+
+**2026-12-05 — Render session 125 (the card back, the emblems and the two rank emblem fixes; item 3 of the owner's
+list before the trip).** Render lane by the owner's 2026-11-22 point 7 (the last merged PR, #234, was render 124; main
+holds it; no open PR). Every card back the Season 1 prototype draws is now the Horizon (the opening's stack and dealt
+cards, the arena); the faction emblems are the owner's art at 32 px and up and a matching vector under it (the Agent
+page, Results, Watch, the small packs); the placement badge fits its shield at every size in six fonts; Mythic is a
+prism of the four faction colours. The bright back made two builds fail the flash rule at first; a veil during the
+build fixed it. Ran it: `ci/identity-check.mjs` 17 PASS, the flash sampler all PASS, 19 regression checks 0 FAIL,
+render suite 1,493 of 1,493 (`progress/render/evidence/season1-identity-s125/`). Season 0 untouched; nothing blocked.
+Next: item 4.
+

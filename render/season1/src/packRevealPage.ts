@@ -9,7 +9,6 @@
 // face code (the website's card-face bundle, output/card-face.js, the same
 // packFaceHtml the Collection and the Season 0 opening draw).
 
-import { backLogoHtml } from "./brand.js";
 import { FACTION_TELL_HEX } from "../../src/packOpening.js";
 import { REVEAL_COLOURS, REVEAL_JS } from "./packReveal.js";
 
@@ -26,13 +25,13 @@ export const REVEAL_CSS = `
 .rc .rb, .rc .rf { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 6%/4.3%; }
 .rc .rf { transform: rotateY(180deg); }
 .rc.fade .rf { transform: none; opacity: 0; }
-.rc .rb { background:
-  radial-gradient(60% 40% at 50% 45%, rgba(143,166,255,.35), transparent 70%),
-  repeating-linear-gradient(60deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
-  linear-gradient(160deg, #1a2160, #0a0d26 60%, #141a4a);
-  box-shadow: inset 0 0 0 3px rgba(200,215,255,.55), inset 0 0 0 7px rgba(10,13,38,.9), inset 0 0 0 8px rgba(200,215,255,.25), 0 10px 28px rgba(0,0,0,.6);
-  display: grid; place-items: center; }
-.rc .rb .aw-back { font-size: calc(var(--cw) * .072); }
+/* the dealt card's back: the default card back, the Horizon (owner 2026-12-03; render 125), from the page's --cardback */
+.rc .rb { background: #0b0920 var(--cardback) center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(200,215,255,.3), 0 10px 28px rgba(0,0,0,.6); }
+/* the back's veil (render 125): the Horizon is bright and finely drawn, so while the room dims for a build the back
+   dims with it; trembling at 14 Hz at full brightness it flipped enough of the screen to fail the flash rule (gold
+   and Zero-Day, 5.5-6 flashes a second); veiled, 1 a second (progress/render/evidence/season1-identity-s125/flash) */
+.rc .rb .rd { position: absolute; inset: 0; border-radius: inherit; background: #05050f; opacity: 0; pointer-events: none; }
 .rc .rb .rh { position: absolute; inset: 0; border-radius: inherit; opacity: 0; pointer-events: none; box-shadow: inset 0 0 calc(var(--cw) * .14) color-mix(in srgb, var(--gc, #7fe3ff) 85%, transparent), inset 0 0 0 2px var(--gc, #7fe3ff); background: radial-gradient(70% 55% at 50% 50%, color-mix(in srgb, var(--gc, #7fe3ff) 22%, transparent), transparent 75%); }
 .rc .rg { position: absolute; inset: -22%; border-radius: 18%; opacity: 0; pointer-events: none; background: radial-gradient(closest-side, var(--gc, #7fe3ff) 30%, color-mix(in srgb, var(--gc, #7fe3ff) 40%, transparent) 62%, transparent 100%); filter: blur(10px); }
 .rc .cface { position: absolute; inset: 0; --cw: 100%; }
@@ -79,7 +78,6 @@ export const REVEAL_CSS = `
 export const REVEAL_CLIENT = `
 ${REVEAL_JS}
 const FACTION_WARD = ${JSON.stringify(FACTION_TELL_HEX)};
-const REVEAL_BACK_LOGO = ${JSON.stringify(backLogoHtml())};
 const R = window.__reveal = { phase: 'none', asked: false, answer: null, askedAt: null, answerAt: null, top: 0, face: 'down', holdUntil: 0, busy: false, events: [], lights: [], lastBigLight: -1e9, cards: [] };
 let deckEl = null, shakeEl = null, dimEl = null, blackEl = null, bloomEl = null, termEl = null, revealEl = null;
 const FACE = () => window.SITE_FACE;
@@ -161,7 +159,7 @@ function startReveal() {
     el.style.zIndex = String(n - i);
     el.style.transform = 'translate(' + (Math.min(i, 4) * 1.2) + 'px,' + (-Math.min(i, 4) * 1.6) + 'px) rotate(' + ((Math.min(i, 4) - 2) * 0.8) + 'deg)';
     el.innerHTML = '<div class="rg"></div><div class="ring"></div><svg class="ward" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="40" stroke-width="1.6"/><circle r="46" stroke-width=".8" stroke-dasharray="3 5"/></svg>' +
-      '<div class="rin"><div class="rb">' + REVEAL_BACK_LOGO + '<i class="rh"></i></div><div class="rf">' + faceMarkup(c) + '</div></div>';
+      '<div class="rin"><div class="rb"><i class="rd"></i><i class="rh"></i></div><div class="rf">' + faceMarkup(c) + '</div></div>';
     el.style.setProperty('--wc', wardColour(c.face.faction));
     shakeEl.appendChild(el);
     return { c, el, plan: planCard(c), light: revealLight(c, reducedFlash()), face: 'down' };
@@ -251,11 +249,14 @@ function trembleLoop() {
   el.style.translate = (a * Math.sin(t / 1000 * Math.PI * 2 * trem.hz)).toFixed(2) + 'px ' + (a * 0.6 * Math.sin(t / 1000 * Math.PI * 2 * trem.hz * 0.77 + 1)).toFixed(2) + 'px';
   requestAnimationFrame(trembleLoop);
 }
+// How far the back's veil falls while the room dims for a build (0.55: the art at about 45% of its light).
+const BACK_VEIL = 0.55;
 function build(i) {
   const k = R.cards[i]; R.face = 'busy'; k.face = 'busy'; R.busy = true;
   const L = revealLight(k.c, reducedFlash()); k.light = L;
   R.events.push({ build: i, step: k.c.build.step, stages: k.plan.stages.length });
   ramp(dimEl, L.dim, reducedFlash() ? REVEAL.dimReducedMs : REVEAL.dimMs, 'ease-out');
+  ramp(k.el.querySelector('.rd'), BACK_VEIL, reducedFlash() ? REVEAL.dimReducedMs : REVEAL.dimMs, 'ease-out');
   logLight('dim', L.dim);
   setNote('');
   if (!REDUCED) { trem = { el: k.el.querySelector('.rin'), t0: now(), amp: 0.4, hz: 14 }; requestAnimationFrame(trembleLoop); }

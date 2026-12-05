@@ -162,21 +162,36 @@ function drawMark(g: CanvasRenderingContext2D, cx: number, cy: number, h: number
   g.restore();
 }
 
-function backCanvas(seat: Seat): HTMLCanvasElement {
-  const W = 256, H = 358;
-  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-  const g = cv.getContext("2d")!;
+// The default card back, the Horizon (owner 2026-12-03; render 125): every card's back unless a player has a cosmetic
+// one, so both sides' backs are the same art. The page carries it once, as its CSS variable --cardback (brand.ts's
+// cardBackCss); the canvas draws it as soon as it is decoded. Until then (a moment, the image being in the page) a
+// back is the stand-in below: the Afterweb mark on the dark ground, its rim in the side's faction colour.
+const BACK_ART: HTMLImageElement | null = (() => {
+  const v = getComputedStyle(document.documentElement).getPropertyValue("--cardback").trim();
+  const m = /^url\((["']?)(.*)\1\)$/.exec(v);
+  if (!m) return null;
+  const im = new Image(); im.src = m[2]!; return im;
+})();
+const backReady = (): boolean => !!BACK_ART && BACK_ART.complete && BACK_ART.naturalWidth > 0;
+
+function drawBack(cv: HTMLCanvasElement, seat: Seat): void {
+  const W = cv.width, H = cv.height, g = cv.getContext("2d")!;
+  if (backReady()) {
+    // The art is 832 x 1216, a little taller than the card's 5 x 7: stretched 4% across, never cropped (its frame
+    // runs to every edge).
+    g.drawImage(BACK_ART!, 0, 0, W, H);
+    g.strokeStyle = "rgba(10,9,32,.9)"; g.lineWidth = 4; g.strokeRect(2, 2, W - 4, H - 4);
+    return;
+  }
   const c = colorOf(R.factions[seat]);
   const bg = g.createLinearGradient(0, 0, W, H); bg.addColorStop(0, "#151a36"); bg.addColorStop(1, "#05060d"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  // The standard back (no Season 0 card back item exists): a lattice of
-  // chevrons, its rim in the side's faction colour. An equipped back would
-  // draw here instead (the cardBack slot's code-drawn spec, then its art).
-  g.strokeStyle = c; g.globalAlpha = 0.28; g.lineWidth = 3;
-  for (let y = -20; y < H + 20; y += 26) { g.beginPath(); for (let x = 0; x <= W; x += 32) g.lineTo(x, y + ((x / 32) % 2 ? 12 : 0)); g.stroke(); }
-  g.globalAlpha = 1;
-  // The Afterweb mark at the centre (owner 2026-12-03: the name; the mark where small), from brandMark.ts's numbers.
-  drawMark(g, W / 2, H / 2, 150);
+  drawMark(g, W / 2, H / 2, W * 0.58);
   g.strokeStyle = c; g.lineWidth = 8; g.strokeRect(4, 4, W - 8, H - 8);
+}
+
+function backCanvas(seat: Seat): HTMLCanvasElement {
+  const cv = document.createElement("canvas"); cv.width = 400; cv.height = 560;
+  drawBack(cv, seat);
   return cv;
 }
 
@@ -260,7 +275,13 @@ for (const seat of SEATS) {
 const edgeMat = new THREE.MeshStandardMaterial({ color: 0x1a1f40, roughness: 0.6 });
 const backMats: Partial<Record<Seat, THREE.MeshStandardMaterial>> = {};
 function backMat(seat: Seat): THREE.MeshStandardMaterial {
-  return (backMats[seat] ??= new THREE.MeshStandardMaterial({ map: tex(backCanvas(seat)), roughness: 0.5, emissive: new THREE.Color(colorOf(R.factions[seat])), emissiveIntensity: 0.05 }));
+  if (!backMats[seat]) {
+    const cv = backCanvas(seat), map = tex(cv);
+    backMats[seat] = new THREE.MeshStandardMaterial({ map, roughness: 0.5 });
+    // Drawn as the stand-in before the art decoded: redraw with the art once it has.
+    if (BACK_ART && !backReady()) BACK_ART.decode().then(() => { drawBack(cv, seat); map.needsUpdate = true; }).catch(() => { /* keep the stand-in */ });
+  }
+  return backMats[seat]!;
 }
 const faceCache = new Map<string, THREE.MeshStandardMaterial>();
 function faceMat(f: CardFace): THREE.MeshStandardMaterial {

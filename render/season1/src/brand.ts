@@ -71,14 +71,22 @@ export const BRAND_CSS = `${BRAND_FONT_CSS}
 .aw-full .aw-mark { height: 2.1em; }
 /* Season 0's sealed pack drawn on Season 1's pages (homeFacts.sealedPack): the logo in its wordmark's place. */
 .spk .logo.aw-on { top: 21%; letter-spacing: 0; background: none; filter: none; font-size: calc(var(--pw) * .088); }
-.aw-back { display: flex; flex-direction: column; align-items: center; gap: .55em; line-height: 1; }
-.aw-back .aw-mark { height: 4.6em; }
 .aw-light { --aw-ink: #1c2152; --aw-sub: #3f4a78; --aw-glow: 0 0 .2em rgba(53,201,255,.35); }`;
 
-/** The logo as a card back carries it (until the Horizon back, item 3 of the
- * owner's 2026-12-03 list): the mark over AFTERWEB, centred. Decorative. */
-export function backLogoHtml(): string {
-  return `<span class="aw-back" aria-hidden="true">${markSvg()}<span class="aw-word">AFTERWEB</span></span>`;
+/** The default card back (owner 2026-12-03; ART.md, "Default card back"): the Horizon, every card's back unless a
+ * player has a cosmetic one. Render 123 drew the mark over AFTERWEB as a stand-in; since render 125 (item 3 of the
+ * owner's list) every back the prototype draws is the owner's art: a web-sized copy (400 px wide, 49 KB;
+ * mockup/prepPackArt.py) of art/card-backs/default.png, which stays untouched. The art has no lettering of its own
+ * (its prompt says no text or logos). Its 832 x 1216 is a little taller than a card's 5 x 7, so a back stretches it
+ * 4% across rather than crop the ornate frame. */
+export const CARD_BACK = { w: 832, h: 1216, file: join(dirname(fileURLToPath(import.meta.url)), "..", "assets", "card-back", "default.webp") } as const;
+let backUrl: string | null = null;
+export function cardBackUrl(): string {
+  return (backUrl ??= `data:image/webp;base64,${readFileSync(CARD_BACK.file).toString("base64")}`);
+}
+/** The back once per page as a CSS variable (--cardback), for a page that draws backs to paint with. */
+export function cardBackCss(): string {
+  return `:root { --cardback: url(${cardBackUrl()}); }`;
 }
 
 /** A favicon: the mark on the app icon's indigo, as an SVG data URL. */

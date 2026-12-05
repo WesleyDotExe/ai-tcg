@@ -7,6 +7,23 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The card back, the emblems and the rank emblem fixes (session 125)
+
+Session 125 drew the Horizon on every back, the faction emblems (art large, vector small) and fixed the placement badge
+and Mythic's colour (`progress/render/evidence/season1-identity-s125/`). What still falls short:
+- **The vectors are judged by eye against the art,** at 3x in headless Chromium; no real screen or the owner has seen
+  them. Swarm's eggs and Cortex's eye are near the limit of what reads at 10 px (the Store pack).
+- **The arena's 3D back draws a stand-in for a moment** (the mark on the dark ground) until the art decodes; on a slow
+  device that moment may be visible. The page carries the art, so it is short, but it was not measured.
+- **The back's veil was tuned on one flash run per finish** (plain, gold, Zero-Day, gold with Reduce flashing); a
+  Prototype run and a phone-size field were not sampled this session.
+- **Mythic's single colour (#999b97) is close to Placement's grey (#9aa0b8)** in the few places one colour is used (the
+  chart's floor line, a dim outline); names and shapes tell them apart, but a colour-only reader would not.
+- **The arena pile's label still reads "Standard back"** (the API's item name) under the Horizon.
+- **The Home's tiles mark no faction with the new vectors** (none drew a faction dot); the Collection tile's "Cards by
+  faction" bars are still words and bars only.
+- **The pick page grew by about 66 KB** (the back) and the arena pages by the same.
+
 ## The S1-01 packs (session 124)
 
 Session 124 put S1-01's four full-art covers with Crest's print on the pick row, the tear and the opening
@@ -16,8 +33,7 @@ Session 124 put S1-01's four full-art covers with Crest's print on the pick row,
 - **The torn strip and the scraps keep render 97's silver foil look;** with full art the strip that flies off is the
   top of the illustration, which reads right, but the lining's colours were tuned on the dark placeholder foil and
   have not been looked at again on the four covers frame by frame.
-- **The emblems are photos of glowing emblems shrunk to 128 px,** round-cropped. ART.md asks for a crisp vector shape
-  where an emblem is small: at the Store's 62 px pack the emblem is 10 px and reads as a coloured dot (item 3).
+- ~~The emblems are photos shrunk to 128 px; at the Store's 62 px pack a 10 px dot~~ (session 125: the vector under 32 px).
 - **The cover a row shows is a query parameter** (`?cover=`); nothing chooses it for the owner yet (checkpoint call 1).
 - **The pick page is about 520 KB** with the art inside; fine for a prototype, not for a phone on a slow line.
 - **No real-device look:** the art's colours and the cursor's blink were judged in headless Chromium stills only.

@@ -1,0 +1,10 @@
+tear=6000@gold (picked, gripped and torn open (one drag across)), tapping 900 ms after the page is ready: PASS
+  180 frames at 30 fps (6.0 s, 180 drawn), 0 taps, ended at its time (the pack: opened)
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 2.40 s (flashed area 40% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.031 -> 0.044 at 4.30 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/16%  0.27:1/13%  0.53:1/11%  0.80:0/4%  1.07:0/5%  1.33:0/10%  1.60:0/15%  1.87:0/18%
+    2.13:1/21%  2.40:2/40%  2.67:2/36%  2.93:2/28%  3.20:1/17%  3.47:1/17%  3.73:1/17%  4.00:1/17%
+    4.27:1/17%  4.53:0/0%  4.80:0/0%

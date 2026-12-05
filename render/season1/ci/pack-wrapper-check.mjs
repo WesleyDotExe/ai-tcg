@@ -89,7 +89,7 @@ async function layout(page, label) {
       const kind = pw.hasAttribute('data-hero') ? 'large' : 'size';
       const who = `${pw.dataset.cover} ${Math.round(face.width)} px (${kind})`;
       const art = pw.querySelector('.art'), ar = art.getBoundingClientRect();
-      const artUrl = getComputedStyle(art).backgroundImage, embUrl = getComputedStyle(pw.querySelector('.emb')).backgroundImage;
+      const artUrl = getComputedStyle(art).backgroundImage, embEl = pw.querySelector('.emb'), embVec = pw.querySelector('.rg-emblem svg.embv'), embUrl = embEl ? getComputedStyle(embEl).backgroundImage : (embVec && embVec.dataset.faction === pw.dataset.cover ? 'vector' : 'none');
       const tiFont = getComputedStyle(pw.querySelector('.ti')).fontFamily;
       const regions = {};
       for (const rg of pw.querySelectorAll('.rg')) {
@@ -105,12 +105,14 @@ async function layout(page, label) {
   }, { SAFE });
   let worstFit = '', small = [], unsafe = [], overlap = [], missing = [], order = [], art = [];
   // the art: one decoded image per cover, the same on every pack of that cover, filling the face
-  const decoded = await page.evaluate(async (urls) => Promise.all(urls.map(async (u) => { const m = /^url\("?(.*?)"?\)$/.exec(u); if (!m) return 0; const i = new Image(); i.src = m[1]; try { await i.decode(); return i.naturalWidth; } catch { return 0; } })), [...new Set(res.flatMap((p) => [p.artUrl, p.embUrl]))]);
+  const decoded = await page.evaluate(async (urls) => Promise.all(urls.map(async (u) => { const m = /^url\("?(.*?)"?\)$/.exec(u); if (!m) return 0; const i = new Image(); i.src = m[1]; try { await i.decode(); return i.naturalWidth; } catch { return 0; } })), [...new Set(res.flatMap((p) => [p.artUrl, p.embUrl]).filter((u) => u !== 'vector'))]);
   const urlsBy = {};
   for (const p of res) {
     (urlsBy[p.cover] ??= new Set()).add(p.artUrl);
     if (!p.artFill) art.push(`${p.who} art does not fill the face`);
-    if (!/^url\("?data:image\/webp/.test(p.artUrl) || !/^url\("?data:image\/webp/.test(p.embUrl)) art.push(`${p.who} no cover or emblem image`);
+    if (!/^url\("?data:image\/webp/.test(p.artUrl) || !(p.embUrl === 'vector' || /^url\("?data:image\/webp/.test(p.embUrl))) art.push(`${p.who} no cover or emblem image`);
+    // Render 125: the emblem is the owner's art where it is drawn 32 px or more (a pack 200 px or wider), the vector under it.
+    if ((p.width >= 200) !== (p.embUrl !== 'vector')) art.push(`${p.who} emblem should be ${p.width >= 200 ? 'the art' : 'the vector'}`);
   }
   const distinct = new Set(res.map((p) => p.artUrl)).size;
   ok(!art.length && decoded.every((w) => w > 0) && Object.values(urlsBy).every((s) => s.size === 1) && distinct === 4,

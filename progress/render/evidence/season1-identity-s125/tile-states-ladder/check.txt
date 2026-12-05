@@ -1,0 +1,196 @@
+
+=== light ===
+PASS unit 191px, placed: S, M and L fit their boxes, nothing spills
+PASS unit 191px, new: S, M and L fit their boxes, nothing spills
+PASS unit 191px, placing: S, M and L fit their boxes, nothing spills
+PASS unit 191px, just-placed: S, M and L fit their boxes, nothing spills
+PASS unit 191px, settled: S, M and L fit their boxes, nothing spills
+PASS unit 191px, top-tier: S, M and L fit their boxes, nothing spills
+PASS unit 191px, big-day: S, M and L fit their boxes, nothing spills
+PASS unit 191px, volatile: S, M and L fit their boxes, nothing spills
+PASS unit 191px, far-down: S, M and L fit their boxes, nothing spills
+PASS unit 218px, placed: S, M and L fit their boxes, nothing spills
+PASS unit 218px, new: S, M and L fit their boxes, nothing spills
+PASS unit 218px, placing: S, M and L fit their boxes, nothing spills
+PASS unit 218px, just-placed: S, M and L fit their boxes, nothing spills
+PASS unit 218px, settled: S, M and L fit their boxes, nothing spills
+PASS unit 218px, top-tier: S, M and L fit their boxes, nothing spills
+PASS unit 218px, big-day: S, M and L fit their boxes, nothing spills
+PASS unit 218px, volatile: S, M and L fit their boxes, nothing spills
+PASS unit 218px, far-down: S, M and L fit their boxes, nothing spills
+PASS unit 231px, placed: S, M and L fit their boxes, nothing spills
+PASS unit 231px, new: S, M and L fit their boxes, nothing spills
+PASS unit 231px, placing: S, M and L fit their boxes, nothing spills
+PASS unit 231px, just-placed: S, M and L fit their boxes, nothing spills
+PASS unit 231px, settled: S, M and L fit their boxes, nothing spills
+PASS unit 231px, top-tier: S, M and L fit their boxes, nothing spills
+PASS unit 231px, big-day: S, M and L fit their boxes, nothing spills
+PASS unit 231px, volatile: S, M and L fit their boxes, nothing spills
+PASS unit 231px, far-down: S, M and L fit their boxes, nothing spills
+PASS placed: every size says the same rating and tier ("1,774", "Platinum")
+PASS placed: the tier ladder at M and L, none at S
+PASS placed: S and M name the same next tier ("26 points to Diamond" / "26 to Diamond" / "26 points to Diamond" / "26 to Diamond" / "26 points to Diamond" / "26 to Diamond")
+PASS placed: L names the next step, never further than the next tier ("26 to Diamond 1" vs "26 points to Diamond")
+PASS placed: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS placed: the emblem is the agent's tier (Platinum)
+PASS placed: the pips light the step (3 of 3; Mythic and placement have none)
+PASS placed: L's caption under the emblem names the tier and step ("Platinum 3")
+PASS placed: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 14/30/35 px (64 or less)
+PASS placed: the emblem's accessible name says the tier and the step ("Platinum, step 3 of 3; 26 to Diamond 1, 49% of the way")
+PASS placed: the tiers read as levels: earned lit, its own brightest, the rest dimmed (litlitlitcurdimdim)
+PASS placed: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS placed: two step ticks in each tier below Mythic (10)
+PASS placed: the agent is its small portrait in its ring
+PASS placed: this week's move drawn with its direction in words too (down, ghost 1)
+PASS placed: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You · 1,774")
+PASS placed: the chart, the form and the standings are off the tile (moved to Results)
+PASS new: every size says the same rating and tier ("Placement", "0 of 5 matches")
+PASS new: the tier ladder at M and L, none at S
+PASS new: S and M name the same next tier ("5 more to place" / "5 more to place" / "5 more to place" / "5 more to place" / "5 more to place" / "5 more to place")
+PASS new: L names the next step, never further than the next tier ("5 more to place" vs "5 more to place")
+PASS new: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS new: the emblem is the agent's tier (Placement)
+PASS new: the pips light the step (0 of 0; Mythic and placement have none)
+PASS new: L's caption under the emblem names the tier and step ("none in placement")
+PASS new: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 25/42/46 px (64 or less)
+PASS new: the emblem's accessible name says the tier and the step ("In placement, 0 of 5 matches played; 5 more to place")
+PASS new: the tiers read as levels: earned lit, its own brightest, the rest dimmed (dimdimdimdimdimdim)
+PASS new: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS new: two step ticks in each tier below Mythic (10)
+PASS new: the agent is its small portrait in its ring
+PASS new: this week's move drawn with its direction in words too (none, ghost 0)
+PASS new: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You start here · 1,500")
+PASS new: the chart, the form and the standings are off the tile (moved to Results)
+PASS placing: every size says the same rating and tier ("Placement", "3 of 5 matches")
+PASS placing: the tier ladder at M and L, none at S
+PASS placing: S and M name the same next tier ("2 more to place" / "2 more to place" / "2 more to place" / "2 more to place" / "2 more to place" / "2 more to place")
+PASS placing: L names the next step, never further than the next tier ("2 more to place" vs "2 more to place")
+PASS placing: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS placing: the emblem is the agent's tier (Placement)
+PASS placing: the pips light the step (0 of 0; Mythic and placement have none)
+PASS placing: L's caption under the emblem names the tier and step ("none in placement")
+PASS placing: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 25/42/46 px (64 or less)
+PASS placing: the emblem's accessible name says the tier and the step ("In placement, 3 of 5 matches played; 2 more to place")
+PASS placing: the tiers read as levels: earned lit, its own brightest, the rest dimmed (dimdimdimdimdimdim)
+PASS placing: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS placing: two step ticks in each tier below Mythic (10)
+PASS placing: the agent is its small portrait in its ring
+PASS placing: this week's move drawn with its direction in words too (none, ghost 0)
+PASS placing: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You start here · 1,500")
+PASS placing: the chart, the form and the standings are off the tile (moved to Results)
+PASS just-placed: every size says the same rating and tier ("1,583", "Gold")
+PASS just-placed: the tier ladder at M and L, none at S
+PASS just-placed: S and M name the same next tier ("67 points to Platinum" / "67 to Platinum" / "67 points to Platinum" / "67 to Platinum" / "67 points to Platinum" / "67 to Platinum")
+PASS just-placed: L names the next step, never further than the next tier ("17 to Gold 3" vs "67 points to Platinum")
+PASS just-placed: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS just-placed: the emblem is the agent's tier (Gold)
+PASS just-placed: the pips light the step (2 of 3; Mythic and placement have none)
+PASS just-placed: L's caption under the emblem names the tier and step ("Gold 2")
+PASS just-placed: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 14/30/35 px (64 or less)
+PASS just-placed: the emblem's accessible name says the tier and the step ("Gold, step 2 of 3; 17 to Gold 3, 66% of the way")
+PASS just-placed: the tiers read as levels: earned lit, its own brightest, the rest dimmed (litlitcurdimdimdim)
+PASS just-placed: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS just-placed: two step ticks in each tier below Mythic (10)
+PASS just-placed: the agent is its small portrait in its ring
+PASS just-placed: this week's move drawn with its direction in words too (up, ghost 1)
+PASS just-placed: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You · 1,583")
+PASS just-placed: the chart, the form and the standings are off the tile (moved to Results)
+PASS settled: every size says the same rating and tier ("1,716", "Platinum")
+PASS settled: the tier ladder at M and L, none at S
+PASS settled: S and M name the same next tier ("84 points to Diamond" / "84 to Diamond" / "84 points to Diamond" / "84 to Diamond" / "84 points to Diamond" / "84 to Diamond")
+PASS settled: L names the next step, never further than the next tier ("34 to Platinum 3" vs "84 points to Diamond")
+PASS settled: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS settled: the emblem is the agent's tier (Platinum)
+PASS settled: the pips light the step (2 of 3; Mythic and placement have none)
+PASS settled: L's caption under the emblem names the tier and step ("Platinum 2")
+PASS settled: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 14/30/35 px (64 or less)
+PASS settled: the emblem's accessible name says the tier and the step ("Platinum, step 2 of 3; 34 to Platinum 3, 32% of the way")
+PASS settled: the tiers read as levels: earned lit, its own brightest, the rest dimmed (litlitlitcurdimdim)
+PASS settled: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS settled: two step ticks in each tier below Mythic (10)
+PASS settled: the agent is its small portrait in its ring
+PASS settled: this week's move drawn with its direction in words too (up, ghost 0)
+PASS settled: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You · 1,716")
+PASS settled: the chart, the form and the standings are off the tile (moved to Results)
+PASS top-tier: every size says the same rating and tier ("2,012", "Mythic")
+PASS top-tier: the tier ladder at M and L, none at S
+PASS top-tier: S and M name the same next tier ("Top tier" / "Top tier" / "Top tier" / "Top tier" / "Top tier" / "Top tier")
+PASS top-tier: L names the next step, never further than the next tier ("Top tier" vs "Top tier")
+PASS top-tier: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS top-tier: the emblem is the agent's tier (Mythic)
+PASS top-tier: the pips light the step (0 of 0; Mythic and placement have none)
+PASS top-tier: L's caption under the emblem names the tier and step ("Mythic")
+PASS top-tier: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 14/30/35 px (64 or less)
+PASS top-tier: the emblem's accessible name says the tier and the step ("Mythic, the top rank")
+PASS top-tier: the tiers read as levels: earned lit, its own brightest, the rest dimmed (litlitlitlitlitcur)
+PASS top-tier: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS top-tier: two step ticks in each tier below Mythic (10)
+PASS top-tier: the agent is its small portrait in its ring
+PASS top-tier: this week's move drawn with its direction in words too (none, ghost 0)
+PASS top-tier: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You · 2,012")
+PASS top-tier: the chart, the form and the standings are off the tile (moved to Results)
+PASS big-day: every size says the same rating and tier ("1,866", "Diamond")
+PASS big-day: the tier ladder at M and L, none at S
+PASS big-day: S and M name the same next tier ("84 points to Mythic" / "84 to Mythic" / "84 points to Mythic" / "84 to Mythic" / "84 points to Mythic" / "84 to Mythic")
+PASS big-day: L names the next step, never further than the next tier ("34 to Diamond 3" vs "84 points to Mythic")
+PASS big-day: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS big-day: the emblem is the agent's tier (Diamond)
+PASS big-day: the pips light the step (2 of 3; Mythic and placement have none)
+PASS big-day: L's caption under the emblem names the tier and step ("Diamond 2")
+PASS big-day: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 14/30/35 px (64 or less)
+PASS big-day: the emblem's accessible name says the tier and the step ("Diamond, step 2 of 3; 34 to Diamond 3, 32% of the way")
+PASS big-day: the tiers read as levels: earned lit, its own brightest, the rest dimmed (litlitlitlitcurdim)
+PASS big-day: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS big-day: two step ticks in each tier below Mythic (10)
+PASS big-day: the agent is its small portrait in its ring
+PASS big-day: this week's move drawn with its direction in words too (up, ghost 0)
+PASS big-day: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You · 1,866")
+PASS big-day: the chart, the form and the standings are off the tile (moved to Results)
+PASS volatile: every size says the same rating and tier ("1,712", "Platinum")
+PASS volatile: the tier ladder at M and L, none at S
+PASS volatile: S and M name the same next tier ("88 points to Diamond" / "88 to Diamond" / "88 points to Diamond" / "88 to Diamond" / "88 points to Diamond" / "88 to Diamond")
+PASS volatile: L names the next step, never further than the next tier ("38 to Platinum 3" vs "88 points to Diamond")
+PASS volatile: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS volatile: the emblem is the agent's tier (Platinum)
+PASS volatile: the pips light the step (2 of 3; Mythic and placement have none)
+PASS volatile: L's caption under the emblem names the tier and step ("Platinum 2")
+PASS volatile: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 14/30/35 px (64 or less)
+PASS volatile: the emblem's accessible name says the tier and the step ("Platinum, step 2 of 3; 38 to Platinum 3, 24% of the way")
+PASS volatile: the tiers read as levels: earned lit, its own brightest, the rest dimmed (litlitlitcurdimdim)
+PASS volatile: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS volatile: two step ticks in each tier below Mythic (10)
+PASS volatile: the agent is its small portrait in its ring
+PASS volatile: this week's move drawn with its direction in words too (down, ghost 1)
+PASS volatile: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You · 1,712")
+PASS volatile: the chart, the form and the standings are off the tile (moved to Results)
+PASS far-down: every size says the same rating and tier ("1,291", "Bronze")
+PASS far-down: the tier ladder at M and L, none at S
+PASS far-down: S and M name the same next tier ("59 points to Silver" / "59 to Silver" / "59 points to Silver" / "59 to Silver" / "59 points to Silver" / "59 to Silver")
+PASS far-down: L names the next step, never further than the next tier ("9 to Bronze 3" vs "59 points to Silver")
+PASS far-down: L shows the tier as an emblem with its ring, no tier label beside it; S and M keep their label
+PASS far-down: the emblem is the agent's tier (Bronze)
+PASS far-down: the pips light the step (2 of 3; Mythic and placement have none)
+PASS far-down: L's caption under the emblem names the tier and step ("Bronze 2")
+PASS far-down: L uses its space: the ladder 51/57/57% of the width (50+, was a thin column), its levels 34/44/46 px broad (32+; main 18-20), the emblem side's largest empty run 14/30/35 px (64 or less)
+PASS far-down: the emblem's accessible name says the tier and the step ("Bronze, step 2 of 3; 9 to Bronze 3, 82% of the way")
+PASS far-down: the tiers read as levels: earned lit, its own brightest, the rest dimmed (curdimdimdimdimdim)
+PASS far-down: a small emblem at each level in place of the text labels, the names in the ladder's accessible name
+PASS far-down: two step ticks in each tier below Mythic (10)
+PASS far-down: the agent is its small portrait in its ring
+PASS far-down: this week's move drawn with its direction in words too (down, ghost 1)
+PASS far-down: one marker for the agent on the rail, the ladder and its labels inside the tile, no two labels overlapping ("You · 1,291")
+PASS far-down: the chart, the form and the standings are off the tile (moved to Results)
+PASS light: no tile is the hero panel (81 tiles)
+PASS light, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 4.8:1, tier "Platinum")
+PASS light, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 4.9:1, tier "Platinum")
+PASS light, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 4.9:1, tier "Platinum")
+
+=== dark ===
+PASS dark: no tile is the hero panel (81 tiles)
+PASS dark, unit 191px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.7:1, climb "Top tier")
+PASS dark, unit 218px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, climb "26 to Diamond")
+PASS dark, unit 231px: every text line on the glass reads at 4.5:1 or more, measured from the pixels (lowest 6.8:1, climb "67 to Platinum")
+PASS no page errors
+PASS no outside requests
+
+190 PASS, 0 FAIL

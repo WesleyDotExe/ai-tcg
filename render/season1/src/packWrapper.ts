@@ -31,6 +31,7 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { logoHtml } from "./brand.js";
+import { RASTER_MIN_PX, factionMarkSvg } from "./factionMark.js";
 import { esc } from "../../src/site/siteModel.js";
 import { FACTION_HEX } from "../../src/site/siteModel.js";
 
@@ -243,6 +244,9 @@ export function packLabel(set: PackSet, cover: Cover): string {
   return `${setTitle(set)}, ${seasonLine(set)}, ${set.code}: a sealed pack, the ${cover} cover (${COVER_SCENE[cover]})`;
 }
 
+/** The emblem's drawn size on a pack `px` wide. */
+export const emblemPx = (px: number) => (px * regionOf("emblem").w) / PACK.w;
+
 /** One sealed pack, `px` wide. Its light is set through CSS variables on the
  * root (--ty, --tx, --lx, --ly, --holo), which the page's script drives with
  * lightAt(); without the script it sits in the still pose. */
@@ -261,7 +265,9 @@ export function packHtml(o: PackOpts): string {
       case "season": return small ? "" : reg(r, `<span class="sl">${esc(seasonLine(set))}<i aria-hidden="true"> · </i>${esc(set.code)}</span>`);
       // The set's lettering and its block cursor (a terminal's prompt after the program's first words).
       case "title": return reg(r, `<span class="ti${set.name ? "" : " placeholder"}">${esc(lettered)}<b class="cur" aria-hidden="true"></b></span>`);
-      case "emblem": return reg(r, `<span class="emb" aria-hidden="true"></span>`);
+      // The owner's emblem art where the pack is large enough to show it; on a small pack (the Store's 62 px, the
+      // covers sheet's 96 and 128) it would be a 10-20 px smudge of glow, so the crisp vector shape (render 125).
+      case "emblem": return reg(r, emblemPx(o.px) >= RASTER_MIN_PX ? `<span class="emb" aria-hidden="true"></span>` : factionMarkSvg(o.cover, { px: Math.round(emblemPx(o.px)), cls: "embv" }));
     }
   }).join("");
   return `<div class="pw${small ? " small" : ""}" style="--pw:${Math.round(o.px)}px;--fc:${FACTION_HEX[o.cover]};--ty:${still.turnY}deg;--tx:${still.turnX}deg;--lx:${still.lx}%;--ly:${still.ly}%;--holo:${still.holo}%" data-cover="${o.cover}" role="img" aria-label="${esc(packLabel(set, o.cover))}"${o.attrs ? ` ${o.attrs}` : ""}>` +
@@ -302,6 +308,7 @@ ${packArtCss()}
 @keyframes pw-blink { 0% { opacity: 1; } 50% { opacity: 0; } }
 /* the faction emblem, low right: round, as the mockup draws it, with a dark halo so it holds on any art */
 .pw .rg-emblem { justify-content: center; }
+.pw .embv { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 3cqw rgba(0,0,0,.8), 0 0 0 .4cqw rgba(255,255,255,.14); }
 .pw .emb { display: block; width: 100%; height: 100%; border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 0 3cqw rgba(0,0,0,.8), 0 0 0 .4cqw rgba(255,255,255,.14); }
 .pw .holo { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: ${LIGHT.holoAlpha}; mix-blend-mode: screen;
   background: repeating-linear-gradient(115deg, #ff7ad9 0%, #7affea 6%, #8f8bff 12%, #ffe37a 18%, #ff7ad9 24%); background-size: 260% 260%; background-position: var(--holo) 50%;

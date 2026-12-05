@@ -7,6 +7,61 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-05 — Render session 125: the card back, the emblems and the two rank emblem fixes — AWAITING FEEDBACK (eight small calls)
+
+**What it delivered.** Item 3 of the owner's list before the trip, in one session, inside `render/season1/` only:
+- **The Horizon card back** (`art/card-backs/default.png`) wherever the prototype draws a card's back: the tear's
+  stack, the dealt cards before they turn, the arena's 3D piles and held hand, and a hidden near hand. A 400 px web
+  copy (49 KB, `render/season1/assets/card-back/default.webp`, made by `mockup/prepPackArt.py`), once per page as the
+  CSS variable `--cardback` (`cardBackCss()` in `src/brand.ts`). Render 123's stand-in (the mark over AFTERWEB) is retired.
+- **The faction emblems** (`src/factionMark.ts`): the owner's art where a faction is marked at 32 px or more (the pick
+  row's packs, 43 px); under that a crisp vector matching each emblem on its dark disc (Cortex's ten-sided node, inner
+  hexagon and eye; Aegis's two walls and hot core; Swarm's eight-point star and three eggs; Null's broken ring and its
+  pixel). The vectors replace the plain colour dots on the Agent page (chips, deck rows, the faction lock), Results
+  (by faction, the opponents) and Watch's scoreboard and list, and the emblem on the small S1-01 packs (the Store's 62
+  px pack: 10 px, was a blurred photo).
+- **The placement badge** (owner fix): "3/5" and "placed" moved up into the shield's wide part; measured inside it, 3
+  units or more from the outline, at 95, 112, 150 and 176 px, light and dark, in six fonts (the page's sans, Arial,
+  Helvetica, DejaVu Sans, Liberation Sans, a serif). The tile sheet's font had pushed "placed" through the dashes.
+- **Mythic's colour** (owner fix): a prism of the four faction colours (cyan, orange, green, violet) on the emblem,
+  the top rank's badge ring, the Ladder's Mythic level and the Mythic pill; Season 0's `TIER_HEX` is unchanged
+  (Season 1 reads `S1_TIER_HEX` in `src/tierEmblem.ts`).
+
+**Look at first:** `render/season1/output/identity.html` (everything at every size it is drawn, light and dark), then
+`render/season1/output/pack-pick.html?cover=aegis` (tear it: the stack and the deck are the Horizon).
+Stills: `progress/render/evidence/season1-identity-s125/identity-sheet.png`, `review/desktop-3-deck.jpg`, `arena.png`.
+
+**Evidence.** `progress/render/evidence/season1-identity-s125/`: `ci/identity-check.mjs` 17 PASS (`check.txt`); the
+flash sampler on the opening (`flash/`, all PASS); the regressions (pack wrapper 94, tear 75, reveal 37, exits 22, name
+41, Results 153, Agent 132, Watch 175, Cards & Store 161, the new player's walk 29, ladder levels contrast 2, the
+Ladder, Store, Packs and My agent tiles 190 / 116 / 94 / 156, Home grid 182, arena 33, Watch's arena 24, CSS leak 24:
+all 0 FAIL); the opening's review stills (`review/`) and Part A (`review.md`); render suite 1,493 of 1,493.
+
+**What didn't work first time.** The Horizon is bright and finely drawn; in a gold or Zero-Day build the card
+trembles (14 Hz) in a dimmed room, and that flipped enough of the screen to fail the flash rule (5.5 and 6 flashes a
+second; the old dark gradient back passed). Fixed by a veil over the back that falls with the room's dim during a build
+(to about 45% of its light), then the card turns: gold 1.5/s, Zero-Day 2/s, all runs PASS. A smooth prism also ran
+orange into green through olive on Mythic's wings: the prism is banded.
+
+**Calls the owner may want to overrule (all small; each kept as built unless the owner says):**
+1. **Art at 32 px and up, the vector under it.** Below 32 px the art's glow and thin lines blur (see the sheet). Only
+   the pick row's packs show the art today; every list mark is a vector.
+2. **Neutral has no emblem,** so it keeps a plain cream dot.
+3. **Mythic's one colour** (where one colour is needed: a glow, the rating chart's floor line, a dimmed level's
+   outline) is the four colours averaged, a warm grey (#999b97). Everything that can take a gradient is the prism.
+4. **The prism is four bands,** not a smooth blend (a blend makes olive and brown between orange and green).
+5. **The back dims with the room during a build** (the veil, 0.55). Needed for the flash rule; the plain card's flip
+   and the waiting card keep the full art.
+6. **The back is the same on both sides of the arena,** as the owner's "every card's back" says; the side's faction
+   colour no longer rims it (the side is told by where it sits and its HUD). The deck pile's small label still says
+   the item's name from the API ("Standard back").
+7. **The back is stretched 4% across** to a card's 5:7 rather than cropping its frame top and bottom.
+8. **The loop maker's voice dots stay colour dots** (they are lights on the LM-01 instrument, not faction marks).
+
+**Next:** item 4, the decision brief for January (`progress/january-decisions.md`), then item 5.
+
+---
+
 ## 2026-12-04 — Render session 124: the S1-01 packs, full art — AWAITING FEEDBACK (five small calls)
 
 **What it delivered.** Item 2 of the owner's list before the trip, in one session. The pick row, the tear and the
