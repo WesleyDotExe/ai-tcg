@@ -414,6 +414,18 @@ call 5, 2026-12-02):**
   tear 75, pick row 70 PASS; render suite 1,478 of 1,478; typecheck clean.
 - **Waiting on the owner:** three small calls at the render checkpoint.
 
+**Render session 125 (the card back, the emblems and the two rank emblem fixes; item 3 of the owner's 2026-12-03 list):**
+- **The Horizon card back** on every back the prototype draws (the tear's stack, the dealt cards, the arena's 3D
+  backs and a hidden hand): a 400 px web copy (`render/season1/assets/card-back/default.webp`), once per page as
+  `--cardback` (`cardBackCss()` in `src/brand.ts`); a veil dims it with the room during a build (the flash rule).
+- **The faction emblems** (`src/factionMark.ts`): the owner's art at 32 px and up, a matching vector under it; the
+  vectors replace the colour dots on the Agent page, Results and Watch, and mark the small S1-01 packs.
+- **The rank emblem fixes** (`src/tierEmblem.ts`): the placement count and caption inside the shield at every size
+  (six fonts measured); Mythic the prism of the four faction colours (`S1_TIER_HEX`; Season 0 unchanged).
+- **Checks:** `output/identity.html` and `ci/identity-check.mjs` (17 PASS), the flash sampler all PASS, 19 regression
+  checks 0 FAIL, render suite 1,493 of 1,493 (`progress/render/evidence/season1-identity-s125/`, Part A in `review.md`).
+- **Waiting on the owner:** eight small calls at the render checkpoint.
+
 **Render session 124 (the S1-01 packs, full art; item 2 of the owner's 2026-12-03 list before the trip):**
 - **S1-01's real packs in the opening:** the pick row, the tear and the opening, and the covers sheet
   (`render/season1/output/pack-wrappers.html`), draw the four full-art covers with Crest's print as
@@ -487,20 +499,19 @@ stays off until the owner decides Season 1's server, domain and sign-in). Step 0
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (render 123's and 124's calls may be answered, or not until after the trip).
+as step 0 says. Read owner-feedback.md (render 123's and 125's calls may be answered, or not until after the trip).
 
 **The owner's 2026-12-03 list before the trip outranks everything below, one item a session, in order** (read
 `ART.md` and `LORE.md` first; only inside `render/season1/`; hardening and polish only; Part A on what it touches;
-evidence in the PR). Item 1 (the name) is done (render 123); item 2 (the S1-01 packs) is done (render 124).
-**Next: item 3, the card back, the emblems and the two rank emblem fixes:** the default card back
-(`art/card-backs/default.png`, the Horizon) wherever a card's back is drawn (the opening's stack and dealt backs,
-`backLogoHtml` in `src/brand.ts` and the `.stack .back` CSS in `src/packWrapperPage.ts` / `src/packRevealPage.ts`; the
-arena's back texture in `src/arenaClient.ts`), embedded as a web-sized copy as render 124 did the covers
-(`mockup/prepPackArt.py` is the pattern); the faction emblems (`art/emblems/`) where the prototype marks a faction at
-large sizes, and a matching vector shape where small (ART.md; the S1-01 pack's emblem at the Store's 62 px is a 10 px
-photo today: a vector there is part of this item); the placement badge's "3/5 placed" fitting its shield at every
-size, and Mythic's colour mixing the four faction colours (`src/tierEmblem.ts`). Then item 4 (the January
-decision brief, `progress/january-decisions.md`), item 5 (the checkpoint before the absence, Parts A and B). **When all
+evidence in the PR). Item 1 (the name) is done (render 123); item 2 (the S1-01 packs) is done (render 124); item 3
+(the card back, the emblems, the two rank emblem fixes) is done (render 125).
+**Next: item 4, a decision brief for January** (`progress/january-decisions.md`; plain language, no code): the choices
+for Season 1's **server**, **domain** (the owner's preference: afterwebtcg.com as the main domain, playafterweb.com as an
+optional redirect; the owner buys them) and **sign-in**, each with the options, costs, what each needs from the owner,
+and a recommendation; within the rules that the game runs with no outside services except payments and nothing
+personal goes in the repo (read the owner's 2026-12-03 entry in owner-feedback.md; the Mac mini guide and Season 0's
+server set-up in `progress/mac-mini-guide.md` say what runs today). Then item 5 (the checkpoint before the absence,
+Parts A and B). **When all
 five are done, stop:** a session that finds them done builds nothing, opens no PR, and adds one line to
 `progress/render/notes-for-owner.md`.
 

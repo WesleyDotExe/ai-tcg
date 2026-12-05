@@ -5,6 +5,7 @@ import { buildSync } from "esbuild";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { ArenaData } from "./arenaClient.js";
+import { cardBackCss } from "./brand.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 let cachedScript: string | null = null;
@@ -97,7 +98,8 @@ button { font: inherit; }
 .hc .hn { position: absolute; left: 6px; right: 20px; top: 5px; font-size: 10px; font-weight: 700; line-height: 1.1; max-height: 34px; overflow: hidden; }
 .hc .hcst { position: absolute; right: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--amber); color: #111; font-size: 10px; font-weight: 900; display: grid; place-items: center; }
 .hc .ht { position: absolute; left: 6px; bottom: 30px; font-size: 9px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
-.hc.back { background: repeating-linear-gradient(45deg, #121735 0 6px, #1a2148 6px 12px); cursor: default; }
+/* a held card's back: the default card back, the Horizon (owner 2026-12-03; render 125), the same for both sides */
+.hc.back { background: #0b0920 var(--cardback) center / 100% 100% no-repeat; border-color: rgba(200,215,255,.4); cursor: default; }
 .held { display: none; }
 .dmg { position: absolute; z-index: 20; font-weight: 900; font-size: 30px; color: #fff; pointer-events: none; text-shadow: 0 0 8px var(--bad), 0 0 18px var(--bad), 0 2px 0 #000;
   animation: dmg 1.1s ease-out forwards; }
@@ -196,7 +198,7 @@ export function renderArenaPage(data: ArenaData): string {
 <!-- Season 1 arena prototype (render/season1/, owner 2026-11-14): fenced off, not part of the Season 0 site.
      Built by render/season1/src/build.ts from a real recorded match. Placeholder art. -->
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Afterweb · Season 1 arena prototype</title><style>${ARENA_CSS}</style></head>
+<title>Afterweb · Season 1 arena prototype</title><style>${cardBackCss()}${ARENA_CSS}</style></head>
 <body><div class="app">
  <div class="topbar"><div class="live"><i></i>REPLAY</div><span class="title">${escHtml(title)} · ${escHtml(data.replay.title)}</span>
   <button class="btn" id="watchAs" type="button">Watch as</button><span class="tag">SEASON 1 PROTOTYPE<span class="long"> · PLACEHOLDER ART</span></span></div>

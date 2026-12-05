@@ -14,6 +14,7 @@
 // Pure: data in, strings out. Fenced off: nothing outside render/season1/ imports it.
 
 import { TIER_HEX } from "../../src/site/siteStanding.js";
+import { FACTION_HEX } from "../../src/site/siteModel.js";
 
 export const STEPS = 3;
 export type Tier = { tier: string; from: number | null };
@@ -74,6 +75,30 @@ export function mix(a: string, b: string, t: number): string {
 const CORE = "#0b0e26";
 let uid = 0;
 
+/* Mythic's colour (owner 2026-12-03, render 125): all four faction colours mixed, a prism of cyan, orange, green and
+   violet, so the top rank belongs to no faction (Season 0's Mythic was plain violet, Null's colour). Where a fill or
+   stroke can take a gradient (the emblem, the badge's ring, the ladder's Mythic level, the tier pill) it is the prism
+   itself; where one colour is needed (a glow, a line on the chart) it is the four averaged. Season 0's TIER_HEX is not
+   changed (render/src/site/siteStanding.ts): Season 1's pages read S1_TIER_HEX. */
+export const MYTHIC_PRISM: readonly string[] = (["Cortex", "Aegis", "Swarm", "Null"] as const).map((f) => FACTION_HEX[f]!);
+const avg = (cs: readonly string[]) => "#" + [0, 1, 2].map((i) => Math.round(cs.reduce((n, c) => n + hex(c)[i]!, 0) / cs.length).toString(16).padStart(2, "0")).join("");
+export const MYTHIC_SOLO = avg(MYTHIC_PRISM);
+export const S1_TIER_HEX: Record<string, string> = { ...TIER_HEX, Mythic: MYTHIC_SOLO };
+/** The prism as SVG gradient stops (each stop's colour mixed toward `toward` by `t`: lighter or deeper versions). */
+// Banded, not blended: each colour holds a quarter with a short crossing to the next. A smooth blend runs orange into
+// green through olive and brown (render 125's first try muddied Mythic's wings), which is none of the four.
+const PRISM_EDGE = 0.06;
+const prismBands = (): [number, number][] => MYTHIC_PRISM.map((_, i, a) => [i === 0 ? 0 : i / a.length + PRISM_EDGE / 2, i === a.length - 1 ? 1 : (i + 1) / a.length - PRISM_EDGE / 2]);
+const prismStops = (toward = "#ffffff", t = 0) => prismBands().map(([a, b], i) => { const c = mix(MYTHIC_PRISM[i]!, toward, t); return `<stop offset="${a.toFixed(3)}" stop-color="${c}"/><stop offset="${b.toFixed(3)}" stop-color="${c}"/>`; }).join("");
+/** An SVG linearGradient of the prism (diagonal by default), for a fill or a stroke: `url(#id)`. */
+export function prismGradient(id: string, o: { toward?: string; t?: number; x2?: number; y2?: number } = {}): string {
+  return `<linearGradient id="${id}" x1="0" y1="0" x2="${o.x2 ?? 1}" y2="${o.y2 ?? 1}">${prismStops(o.toward, o.t)}</linearGradient>`;
+}
+/** The prism as a CSS gradient (for a pill's or a bar's background); `a` the share of colour over transparent. */
+export function prismCss(angle = "90deg", a = 100): string {
+  return `linear-gradient(${angle}, ${prismBands().map(([x, y], i) => { const c = MYTHIC_PRISM[i]!, v = a >= 100 ? c : `color-mix(in srgb, ${c} ${a}%, transparent)`; return `${v} ${(x * 100).toFixed(1)}% ${(y * 100).toFixed(1)}%`; }).join(", ")})`;
+}
+
 /** The six silhouettes on a 100 x 100 box (the emblem's body sits in y 4-86; the pips go under it). Each returns
  * the body path(s) and the inner motif; `c` the tier colour, `g` the body's gradient id. */
 const SHIELD = "M50 7 L81 18 V43 C81 63 67 76 50 85 C33 76 19 63 19 43 V18 Z";
@@ -118,19 +143,30 @@ function silhouette(tier: string, c: string, light: string, deep: string, g: str
 /** One tier's emblem as an SVG (decorative: aria-hidden; its holder carries the tier's name). `pips` draws the three
  * step slots under the body with `pips` of them lit (null: no pips, as on the ladder's small emblems and Mythic). */
 export function emblemSvg(tier: string, o: { pips?: number | null; px?: number; cls?: string; dim?: boolean; box?: { x: number; y: number; s: number } } = {}): string {
-  const c = TIER_HEX[tier] ?? "#9aa0b8";
-  const light = mix(c, "#ffffff", 0.55), deep = mix(c, CORE, 0.55);
   const g = `eg${++uid}`;
-  const grad = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${deep}"/></linearGradient></defs>`;
+  let c = S1_TIER_HEX[tier] ?? "#9aa0b8", light = mix(c, "#ffffff", 0.55), deep = mix(c, CORE, 0.55);
+  let grad = `<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${light}"/><stop offset=".55" stop-color="${c}"/><stop offset="1" stop-color="${deep}"/></linearGradient></defs>`;
+  if (tier === "Mythic") {
+    // The prism: the body lit by the four colours across it, the crown, rays, wings and the gem's heart in them too.
+    grad = `<defs>${prismGradient(g, { toward: "#ffffff", t: 0.3 })}${prismGradient(`${g}c`)}${prismGradient(`${g}d`, { toward: CORE, t: 0.3, y2: 0 })}</defs>`;
+    c = `url(#${g}c)`; deep = `url(#${g}d)`; light = mix(MYTHIC_SOLO, "#ffffff", 0.7);
+  }
   const pips = o.pips == null ? "" : `<g class="pips"><rect x="29" y="87" width="42" height="14" rx="7" fill="${CORE}" stroke="${c}" stroke-width="1" stroke-opacity=".6"/>${[0, 1, 2].map((k) => `<circle class="${k < o.pips! ? "on" : "off"}" cx="${38 + k * 12}" cy="94" r="4.4" fill="${k < o.pips! ? light : CORE}" stroke="${c}" stroke-width="1.8"${k < o.pips! ? "" : ' opacity=".7"'}/>`).join("")}</g>`;
   const size = o.box ? ` x="${o.box.x.toFixed(1)}" y="${o.box.y.toFixed(1)}" width="${o.box.s}" height="${o.box.s}"` : o.px ? ` width="${o.px}" height="${o.px}"` : "";
   return `<svg class="emblem${o.cls ? " " + o.cls : ""}" data-tier="${tier}" viewBox="0 0 100 100"${size} aria-hidden="true"${o.dim ? ' opacity=".55"' : ""}>${grad}${silhouette(tier, c, light, deep, g)}${pips}</svg>`;
 }
 
+/** The placement emblem's two lines (owner 2026-12-03 fix 2: "3/5 placed" overflowed the shield on a wider sans).
+ * Both sit up in the shield's wide part, clear of where its sides curve in: the count's baseline at 45 (20 units,
+ * its top near 31, where the shield is 62 wide), "placed" at 59 (10.5 units; where its descender ends, about 62,
+ * the shield is still about 51 wide inside its stroke and the word about 37 in the widest sans tried).
+ * ci/tier-emblem-check.mjs measures the fit in six fonts at every size the badge is drawn. */
+export const PLACE_TEXT = { count: { y: 45, size: 20 }, cap: { y: 59, size: 10.5 } } as const;
+
 /** The placement emblem: the shield outlined and dimmed, the count inside (owner decision 1: "a player still placing
  * sees the emblem dimmed and outlined with the placement count"). */
 export function placementEmblemSvg(done: number, of: number): string {
-  return `<svg class="emblem placing" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHIELD}" fill="color-mix(in srgb, currentColor 6%, transparent)" stroke="currentColor" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round" opacity=".75"/><text x="50" y="50" text-anchor="middle" class="ecount">${done}/${of}</text><text x="50" y="64" text-anchor="middle" class="ecap">placed</text></svg>`;
+  return `<svg class="emblem placing" viewBox="0 0 100 100" aria-hidden="true"><path d="${SHIELD}" fill="color-mix(in srgb, currentColor 6%, transparent)" stroke="currentColor" stroke-width="2.6" stroke-dasharray="6 4" stroke-linejoin="round" opacity=".75"/><text x="50" y="${PLACE_TEXT.count.y}" text-anchor="middle" class="ecount">${done}/${of}</text><text x="50" y="${PLACE_TEXT.cap.y}" text-anchor="middle" class="ecap">placed</text></svg>`;
 }
 
 /** The Ladder L hero (owner decision 1): the player's emblem in a ring that is the progress to the next step, the
@@ -139,12 +175,14 @@ export function placementEmblemSvg(done: number, of: number): string {
 export function emblemBadge(s: TierStep): string {
   const R = 46, C = 2 * Math.PI * R;
   const pct = s.pct;
-  const ring = `<svg class="ering" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="${R}" class="trk"/>${pct > 0 ? `<circle cx="50" cy="50" r="${R}" class="prg" stroke-dasharray="${((pct / 100) * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ""}</svg>`;
+  const myth = s.kind === "top" && s.tier === "Mythic";
+  const rg = myth ? `er${++uid}` : "";
+  const ring = `<svg class="ering" viewBox="0 0 100 100" aria-hidden="true">${myth ? `<defs>${prismGradient(rg)}</defs>` : ""}<circle cx="50" cy="50" r="${R}" class="trk"/>${pct > 0 ? `<circle cx="50" cy="50" r="${R}" class="prg"${myth ? ` style="stroke:url(#${rg})"` : ""} stroke-dasharray="${((pct / 100) * C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 50 50)"/>` : ""}</svg>`;
   const tier = s.kind === "placement" ? "Placement" : s.tier;
   const inner = s.kind === "placement" ? placementEmblemSvg(s.done, s.of) : emblemSvg(s.tier, { pips: s.kind === "step" ? s.step : null });
   const said = s.kind === "placement" ? `In placement, ${s.done} of ${s.of} matches played; ${stepWords(s)}` : s.kind === "top" ? `${s.tier}, the top rank` : `${s.tier}, step ${s.step} of ${STEPS}; ${stepWords(s)}, ${Math.round(s.pct)}% of the way`;
   const title = s.kind === "step" ? s.name : tier;
-  const tc = TIER_HEX[tier] ?? "#9aa0b8";
+  const tc = S1_TIER_HEX[tier] ?? "#9aa0b8";
   return `<div class="temb${s.kind === "placement" ? " placing" : ""}" data-fact="tier" data-step="${s.kind === "step" ? s.step : ""}" style="--tc:${tc}" role="img" aria-label="${said}" title="${title}"><span class="vh">${s.kind === "placement" ? `${s.done} of ${s.of} matches` : tier}</span>${ring}<span class="emi">${inner}</span></div>`;
 }
 
@@ -159,5 +197,5 @@ export const EMBLEM_CSS = `
 .temb .emi { width: 80%; height: 80%; display: grid; place-items: center; filter: drop-shadow(0 0 calc(var(--px) * .06) color-mix(in srgb, var(--tc) 55%, transparent)); }
 .temb .emi svg { width: 100%; height: 100%; overflow: visible; }
 .temb.placing .emi { filter: none; color: var(--muted); }
-.emblem .ecount { font: 700 22px var(--sans); fill: var(--ink); } .emblem .ecap { font: 700 11px var(--sans); fill: var(--muted); }
+.emblem .ecount { font: 700 ${PLACE_TEXT.count.size}px var(--sans); fill: var(--ink); letter-spacing: 0; } .emblem .ecap { font: 700 ${PLACE_TEXT.cap.size}px var(--sans); fill: var(--muted); letter-spacing: 0; }
 `;

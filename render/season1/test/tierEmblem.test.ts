@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { gridTileHtml } from "../src/homePage.js";
 import { ladderStateCases } from "../src/ladderStates.js";
-import { emblemBadge, emblemSvg, stepTicks, stepWords, tierBands, tierStepOf } from "../src/tierEmblem.js";
+import { MYTHIC_PRISM, MYTHIC_SOLO, PLACE_TEXT, S1_TIER_HEX, emblemBadge, emblemSvg, placementEmblemSvg, stepTicks, stepWords, tierBands, tierStepOf } from "../src/tierEmblem.js";
+import { TIER_HEX } from "../../src/site/siteStanding.js";
 import type { HomeData } from "../src/homeFacts.js";
 
 const data = JSON.parse(readFileSync(join(import.meta.dirname, "..", "mockup", "data", "home-data.json"), "utf8")) as HomeData;
@@ -98,7 +99,7 @@ describe("the emblems (decisions 1, 2 and 4)", () => {
 });
 
 describe("the ladder as levels (owner 2026-11-30, the second Ladder entry)", () => {
-  const bands = (html: string) => [...html.matchAll(/<rect class="band (lit|cur|dim)"/g)].map((m) => m[1]).join(" ");
+  const bands = (html: string) => [...html.matchAll(/<rect class="band (lit|cur|dim)(?: myth)?"/g)].map((m) => m[1]).join(" ");
   it("earned tiers lit, its own brightest, the rest dimmed; in placement every tier is still to climb", () => {
     expect(bands(gridTileHtml("ladder", "L", byId.placed!))).toBe("lit lit lit cur dim dim");
     expect(bands(gridTileHtml("ladder", "M", byId["far-down"]!))).toBe("cur dim dim dim dim dim");
@@ -129,5 +130,41 @@ describe("the ladder as levels (owner 2026-11-30, the second Ladder entry)", () 
   it("a long name is shortened so its rating stays on the ladder", () => {
     const h = gridTileHtml("ladder", "L", byId["far-down"]!);
     expect(h).toMatch(/Quantum Lattice[^<]*… · 1,902/);
+  });
+});
+
+describe("the owner's two rank emblem fixes (2026-12-03, render 125)", () => {
+  it("Mythic's colour mixes the four faction colours: the emblem is the prism, not Null's violet", () => {
+    expect(MYTHIC_PRISM).toEqual(["#2fb6ff", "#ff7d24", "#6bdc3a", "#c95cff"]);
+    const m = emblemSvg("Mythic");
+    for (const c of MYTHIC_PRISM) expect(m).toContain(`stop-color="${c}"`);
+    // The body, the crown and the wings are painted with the prism's gradients, never one flat colour.
+    expect(m).toMatch(/fill="url\(#eg\d+c\)"/);
+    expect(m).toMatch(/fill="url\(#eg\d+d\)"/);
+    expect(m).not.toMatch(new RegExp(`(fill|stroke)="${TIER_HEX.Mythic}"`));
+    // The one colour where one is needed is the four averaged; Season 0's map is unchanged.
+    expect(MYTHIC_SOLO).toBe("#999b97");
+    expect(S1_TIER_HEX.Mythic).toBe(MYTHIC_SOLO);
+    expect(TIER_HEX.Mythic).toBe("#c95cff");
+    // Every other tier keeps its colour and its single gradient.
+    for (const t of TIERS.slice(0, 5)) { expect(S1_TIER_HEX[t]).toBe(TIER_HEX[t]); expect(emblemSvg(t)).not.toContain(MYTHIC_PRISM[1]); }
+  });
+
+  it("the top rank's badge ring is the prism too; the ladder's Mythic level carries it", () => {
+    const top = emblemBadge(tierStepOf(tiers, 2012, placed));
+    expect(top).toMatch(/class="prg" style="stroke:url\(#er\d+\)"/);
+    expect(emblemBadge(tierStepOf(tiers, 1774, placed))).not.toContain("stroke:url(");
+    const l = gridTileHtml("ladder", "L", byId["top-tier"]!);
+    expect(l).toMatch(/<rect class="band cur myth"[^>]*--tf:url\(#lp\d+\)/);
+    expect(l).toContain('data-tier="Mythic"');
+  });
+
+  it("the placement badge's count and caption sit up in the shield's wide part", () => {
+    const s = placementEmblemSvg(3, 5);
+    expect(s).toContain(`<text x="50" y="${PLACE_TEXT.count.y}" text-anchor="middle" class="ecount">3/5</text>`);
+    expect(s).toContain(`y="${PLACE_TEXT.cap.y}" text-anchor="middle" class="ecap">placed</text>`);
+    // Where the caption's descender ends (about 3 units under its baseline) the shield is still wide: below y 62,
+    // its sides have curved in too far. (The fit itself is measured in six fonts by ci/tier-emblem-check.mjs.)
+    expect(PLACE_TEXT.cap.y + 0.3 * PLACE_TEXT.cap.size).toBeLessThanOrEqual(62.2);
   });
 });

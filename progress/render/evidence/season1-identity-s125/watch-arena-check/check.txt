@@ -1,0 +1,36 @@
+
+=== Watch live L (board recommended, 1440x1200) ===
+PASS L: the arena page loads inside the tile
+tile 2x2 units, 452x452px; arena 418x352px
+PASS L: the arena is wholly inside the tile, landscape across its width, the tile 2x2
+PASS L: the still under the arena is the arena's own box (never an empty box while it loads)
+PASS L: the arena runs in its tile mode, its 3D canvas the frame's width and 80% of its height between the HUDs (418x280 of 418x352)
+PASS L: it plays by itself (beat 1 -> 4 in 3.5 s)
+PASS L: the button offers Pause while it plays
+PASS L: Pause stops it (beat held at 5 for 3 s) and the button offers Play
+PASS L: the button takes focus with a ring, and Enter plays it again (beat 5 -> 7)
+PASS L: no page errors
+PASS L: nothing requested from outside the page's folder
+
+=== Watch live M (board M, 1440x1200) ===
+PASS M: the arena page loads inside the tile
+tile 1x2 units, 218x452px; arena 184x347px
+PASS M: the arena is wholly inside the tile, portrait
+PASS M: the still under the arena is the arena's own box (never an empty box while it loads)
+PASS M: the arena runs in its tile mode, its 3D canvas the frame's width and 70% of its height between the HUDs (184x243 of 184x347)
+PASS M: it plays by itself (beat 1 -> 4 in 3.5 s)
+PASS M: the button offers Pause while it plays
+PASS M: Pause stops it (beat held at 4 for 3 s) and the button offers Play
+PASS M: the button takes focus with a ring, and Enter plays it again (beat 4 -> 6)
+PASS M: no page errors
+PASS M: nothing requested from outside the page's folder
+
+=== reduced motion (L, 1440x1200) ===
+PASS reduced motion: the arena loads
+PASS reduced motion: it starts still, mid-match (beat 37 of 63, held for 3 s)
+PASS reduced motion: the button offers Play
+PASS reduced motion: no page errors
+
+=== dark theme still (L) ===
+
+24 PASS, 0 FAIL

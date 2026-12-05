@@ -1,0 +1,9 @@
+Flash check (WCAG 2.3.1), render/season1/output/pack-pick.html, 1024x768, 30 fps, tapping 900 ms after the page is ready
+PASS open=0@plain (picked, torn open and revealed to the summary (one drag across)): worst 1 flashes/s (2 changes), red 0/s, 0 counted flashes, screen jump 0.045->0.015, 15.5 s, 7 taps, ended at the summary
+PASS open=0@gold (picked, torn open and revealed to the summary (one drag across)): worst 1.5 flashes/s (3 changes), red 0/s, 2 counted flashes, screen jump 0.063->0.023, 22.1 s, 8 taps, ended at the summary
+PASS open=0@zeroDay (picked, torn open and revealed to the summary (one drag across)): worst 2 flashes/s (4 changes), red 0/s, 2 counted flashes, screen jump 0.037->0.074, 29.7 s, 8 taps, ended at the summary
+PASS open=0@gold:reduced (picked, torn open and revealed to the summary (one drag across)): worst 1 flashes/s (2 changes), red 0/s, 0 counted flashes, screen jump 0.014->0.053, 23.0 s, 8 taps, ended at the summary
+PASS tear=6000@gold (picked, gripped and torn open (one drag across)): worst 1 flashes/s (2 changes), red 0/s, 0 counted flashes, screen jump 0.031->0.044, 6.0 s, 0 taps, ended at its time (the pack: opened)
+PASS idle=5000 (the page at rest): worst 0.5 flashes/s (1 changes), red 0/s, 0 counted flashes, screen jump 0.04->0.038, 5.0 s, 0 taps, ended at its time
+PASS sweep=5000 (the pointer swept across and back every 600 ms): worst 1 flashes/s (2 changes), red 0/s, 0 counted flashes, screen jump 0.04->0.037, 5.0 s, 0 taps, ended at its time
+0 of 7 fail

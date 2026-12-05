@@ -12,11 +12,11 @@
 //
 // Fenced off: nothing outside render/season1/ imports this.
 
+import { S1_TIER_HEX } from "./tierEmblem.js";
 import { logoHtml } from "./brand.js";
 import { LIVE_PACK_ODDS } from "@ai-tcg/economy";
 import { CARD_REGISTRY } from "@ai-tcg/engine";
 import { FACTION_HEX, esc } from "../../src/site/siteModel.js";
-import { TIER_HEX } from "../../src/site/siteStanding.js";
 import { avatarSvg } from "../../src/avatar.js";
 import { FACE_SCRIPT, SEALED_PACK_CSS, faceSymbols } from "../../src/site/siteFaces.js";
 import { ratingChart, ratingChartHtml, type Floor } from "./ratingChart.js";
@@ -142,12 +142,12 @@ export function climbOf(d: OwnerData): { kind: "placement" | "next" | "top"; pct
   const r = d.rating.rating.rating;
   const floors = d.ladder.tiers.filter((t) => t.from !== null) as { tier: string; from: number }[];
   const next = floors.find((t) => t.from > r);
-  if (!next) return { kind: "top", pct: 100, color: TIER_HEX[d.rating.rating.tier] };
+  if (!next) return { kind: "top", pct: 100, color: S1_TIER_HEX[d.rating.rating.tier] };
   const below = [...floors].reverse().find((t) => t.from <= r);
   // The lowest tier has no floor: measure it over the next tier's span.
   const span = below ? next.from - below.from : (floors[1]?.from ?? next.from + 150) - next.from;
   const from = below ? below.from : next.from - span;
-  return { kind: "next", pct: Math.max(0, Math.min(100, (100 * (r - from)) / span)), points: Math.ceil(next.from - r), next: next.tier, nextFrom: next.from, color: TIER_HEX[next.tier] };
+  return { kind: "next", pct: Math.max(0, Math.min(100, (100 * (r - from)) / span)), points: Math.ceil(next.from - r), next: next.tier, nextFrom: next.from, color: S1_TIER_HEX[next.tier] };
 }
 
 export interface StandingRow { rank: number | null; name: string; rating: number | null; me: boolean; gap?: boolean }
@@ -176,7 +176,7 @@ function tierScale(d: OwnerData): string {
     const to = all[i + 1]?.from ?? null;
     const n = ranked.filter((s) => s.rating >= (t.from ?? -Infinity) && (to === null || s.rating < to));
     const starts = start >= (t.from ?? -Infinity) && (to === null || start < to);
-    return `<li style="--tc:${TIER_HEX[t.tier]}"><i></i><span class="tn">${esc(t.tier)}</span><span class="fl">${t.from === null ? `under ${to}` : `${t.from}+`}</span><span class="who">${n.map((s) => `<b title="#${s.rank} ${esc(s.ownerName)}, ${n0(s.rating)}"></b>`).join("")}${starts ? `<em>start</em>` : ""}</span></li>`;
+    return `<li style="--tc:${S1_TIER_HEX[t.tier]}"><i></i><span class="tn">${esc(t.tier)}</span><span class="fl">${t.from === null ? `under ${to}` : `${t.from}+`}</span><span class="who">${n.map((s) => `<b title="#${s.rank} ${esc(s.ownerName)}, ${n0(s.rating)}"></b>`).join("")}${starts ? `<em>start</em>` : ""}</span></li>`;
   }).reverse().join("");
   const range = ranked.length ? `${plural(ranked.length, "ranked agent")}, ${n0(Math.min(...ranked.map((s) => s.rating)))} to ${n0(Math.max(...ranked.map((s) => s.rating)))}` : "no agent ranked yet";
   return `<ol class="scale" aria-label="the tiers, Mythic at the top; ${esc(range)}; every agent starts at 1,500">${rows}</ol>`;
@@ -324,7 +324,7 @@ export const RENDER: Record<Fact, Render> = {
   },
   tier: (d) => {
     const t = d.rating.rating.tier;
-    return fx("tier", isPlaced(d) ? `<span class="tier" style="--tc:${TIER_HEX[t] ?? "#9aa0b8"}">${esc(t)}</span>` : `<span class="tier" style="--tc:${TIER_HEX.Placement}">In placement</span>`);
+    return fx("tier", isPlaced(d) ? `<span class="tier" style="--tc:${S1_TIER_HEX[t] ?? "#9aa0b8"}">${esc(t)}</span>` : `<span class="tier" style="--tc:${S1_TIER_HEX.Placement}">In placement</span>`);
   },
   rank: (d, size) => {
     const you = d.ladder.you;
@@ -372,7 +372,7 @@ export const RENDER: Record<Fact, Render> = {
     if (!isPlaced(d)) return fx("trend", `${lab("Where the ratings sit")}${tierScale(d)}`, "blk");
     const c = ratingChart(d.stats.rating.chart, d.ladder.tiers.filter((t) => t.from !== null) as Floor[], d.rating.rating.rating);
     if (!c) return fx("trend", `${lab("Rating, 30 days")}<span>No rated match yet</span>`, "kv");
-    return fx("trend", `${lab("Rating, 30 days")}${ratingChartHtml(c, TIER_HEX, esc)}`, "blk");
+    return fx("trend", `${lab("Rating, 30 days")}${ratingChartHtml(c, S1_TIER_HEX, esc)}`, "blk");
   },
   // The tier ladder (render 103, the Ladder's hero on the tile sheet). The
   // Home draws it with the sheet's own SVG (tileSheet.ts ladderBody); this is

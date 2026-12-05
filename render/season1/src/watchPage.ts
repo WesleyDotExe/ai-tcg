@@ -28,6 +28,7 @@
 
 import { FACTION_HEX, esc } from "../../src/site/siteModel.js";
 import { featured, resultOf, when, type LiveMatch, type OwnerData } from "./homeFacts.js";
+import { FMARK_CSS, factionMarkSvg } from "./factionMark.js";
 
 const plural = (n: number, one: string, many = one + "s") => `${n} ${n === 1 ? one : many}`;
 
@@ -147,13 +148,14 @@ export function watchPageView(d: OwnerData): WatchView {
 
 /* ------------------------------------------------------------------ the HTML */
 
-const facDot = (hex: string) => `<i class="fdot" style="--fc:${hex}" aria-hidden="true"></i>`;
+// A side's faction is marked by its emblem, a crisp vector at this size (render 125; ART.md, "Faction emblems").
+const facDot = (faction: string) => factionMarkSvg(faction, { px: 18, cls: "fdot" });
 
 /** One side on the scoreboard: the faction's dot and the agent's name, the owner and faction, health as a bar and a
  * number (the words carry it too). */
 function sideHtml(s: SideView, align: "l" | "r"): string {
   const who = s.you ? `Your agent · ${esc(s.faction)}` : `${esc(s.owner)} · ${esc(s.faction)}`;
-  return `<div class="wt-side ${align}" style="--fc:${s.hex}"><p class="wt-an">${facDot(s.hex)}<b>${esc(s.agent)}</b></p><p class="wt-ow">${who}</p>` +
+  return `<div class="wt-side ${align}" style="--fc:${s.hex}"><p class="wt-an">${facDot(s.faction)}<b>${esc(s.agent)}</b></p><p class="wt-ow">${who}</p>` +
     `<div class="wt-hp" role="img" aria-label="${esc(`${s.agent}: ${s.health} of ${s.maxHealth} health`)}"><i style="width:${s.pct}%"></i></div><p class="wt-hn"><b>${s.health}</b> <span>of ${s.maxHealth} health</span></p></div>`;
 }
 
@@ -205,7 +207,7 @@ function heroHtml(v: WatchView): string {
 }
 
 function liveCard(v: LiveView): string {
-  const side = (s: SideView) => `<li style="--fc:${s.hex}"><span class="wl-n">${facDot(s.hex)}<b>${esc(s.agent)}</b><small>${s.you ? "your agent" : esc(s.owner)}</small></span><span class="wl-h"><i style="width:${s.pct}%"></i></span><span class="wl-hn">${s.health}</span></li>`;
+  const side = (s: SideView) => `<li style="--fc:${s.hex}"><span class="wl-n">${facDot(s.faction)}<b>${esc(s.agent)}</b><small>${s.you ? "your agent" : esc(s.owner)}</small></span><span class="wl-h"><i style="width:${s.pct}%"></i></span><span class="wl-hn">${s.health}</span></li>`;
   const label = `${v.p1.agent} vs ${v.p2.agent}, turn ${v.turn}`;
   return `<li class="wl" data-key="${esc(v.key)}">${v.group ? `<span class="wt-chip">${esc(v.group)}</span>` : ""}<ul class="wl-s" aria-label="${esc(`${v.p1.agent} against ${v.p2.agent}`)}">${side(v.p1)}${side(v.p2)}</ul>` +
     `<div class="wl-f"><span class="wl-t">Turn ${v.turn} · ${plural(v.viewers, "viewer")}</span><button type="button" class="btn" data-watch="${esc(v.key)}" aria-pressed="false" aria-label="${esc(`Watch ${label}`)}">Watch</button></div></li>`;
@@ -315,7 +317,8 @@ export const WATCH_PAGE_CSS = `
 .wt-hero:focus:not(:focus-visible), .wt-sec:focus:not(:focus-visible) { outline: none; }
 .wt-more { margin: 12px 0 0; }
 .wpg .lnk { display: inline-block; padding: 4px 2px; font: 700 15px var(--sans); color: color-mix(in srgb, var(--accent) 62%, var(--ink)); text-decoration: underline; text-underline-offset: 3px; }
-.wpg .fdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); margin-right: 7px; flex: none; }
+${FMARK_CSS}
+.wpg .fdot { margin-right: 7px; }
 .wt-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 14px; font-weight: 700; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); white-space: nowrap; }
 .wpg .chip { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 700 13px var(--sans); color: #fff; flex: none; font-style: normal; }
 .wpg .chip.win { background: color-mix(in srgb, var(--ok) 70%, #000); } .wpg .chip.loss { background: color-mix(in srgb, var(--live) 75%, #000); } .wpg .chip.draw, .wpg .chip.void { background: color-mix(in srgb, var(--muted) 80%, #000); }

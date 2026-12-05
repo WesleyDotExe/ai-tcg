@@ -8131,3 +8131,39 @@ What didn't work first time:
 - the name check still counted render 95's 24 packs: 16 now.
 
 Blocked: nothing. Next: item 3 (the Horizon card back, the emblems, the two rank emblem fixes).
+
+## 2026-12-05 — Render session 125: the card back, the emblems and the two rank emblem fixes, item 3 of the owner's list before the trip
+
+Lane: render (the owner's 2026-11-22 point 7 still holds; TASKS.md's alternation would say game, as the last merged
+PR, #234, was render 124; main holds it). No open PR. owner-feedback.md: the 2026-12-05 entry (render 124's five
+calls, all kept as built) read; item 3 done and marked HANDLED.
+
+Built (`render/season1/`):
+- the Horizon back: `assets/card-back/default.webp` (400 px, 49 KB; `mockup/prepPackArt.py`), `CARD_BACK`,
+  `cardBackUrl`, `cardBackCss` in `src/brand.ts` (`backLogoHtml` and `.aw-back` retired); the tear's stack
+  (`src/packWrapperPage.ts`), the dealt cards (`src/packRevealPage.ts`, with a veil that falls with the room during
+  a build), the arena's held hand and 3D texture (`src/arenaPage.ts`, `src/arenaClient.ts` `drawBack`);
+- the faction emblems: `src/factionMark.ts` (`factionMarkSvg`, four vectors on the art's dark ground; `factionEmblem`,
+  the art at 32 px and up; `FMARK_CSS`), in place of the colour dots on the Agent page, Results and Watch, and on the
+  small S1-01 packs (`src/packWrapper.ts` `emblemPx`);
+- the rank emblems (`src/tierEmblem.ts`): `PLACE_TEXT` (the count and caption up in the shield's wide part);
+  `MYTHIC_PRISM`, `MYTHIC_SOLO`, `S1_TIER_HEX`, `prismGradient`, `prismCss` (banded); Mythic's emblem, badge ring,
+  Ladder level (`src/tileSheet.ts`) and pill; `homeFacts`, `resultsPage`, `tileSheet` read `S1_TIER_HEX`;
+- the identity sheet `src/identitySheet.ts` -> `output/identity.html` (`mockup/buildIdentity.ts`) and its check
+  `ci/identity-check.mjs`; `ci/pack-reveal-check.mjs`, `ci/pack-wrapper-check.mjs` and `ci/afterweb-name-check.mjs`
+  updated for the new backs and the vector emblem; tests in `test/tierEmblem.test.ts` and `test/brand.test.ts`.
+
+Ran it: `progress/render/evidence/season1-identity-s125/`: identity check 17 PASS; flash sampler all PASS (worst 2/s);
+regressions pack wrapper 94, tear 75, reveal 37, exits 22, name 41, Results 153, Agent 132, Watch 175, Cards & Store
+161, new player's walk 29, ladder levels contrast 2, Ladder 190, Store 116, Packs 94, My agent 156, Home grid 182,
+arena 33, Watch's arena 24, CSS leak 24 (all 0 FAIL); Part A in `review.md`; render suite 1,493 of 1,493; typecheck
+clean.
+
+What didn't work first time:
+- the bright back made the gold and Zero-Day builds fail the flash rule (5.5 and 6/s): the veil (gold 1.5, Zero-Day 2);
+- a smooth prism ran olive between orange and green: banded;
+- the sheet showed the badges' screen-reader text (the sheet lacked `.vh`);
+- the reveal check still looked for AFTERWEB on the backs; the arena check first looked for DOM backs the far hand
+  never draws (it is 3D): it reads the rule and keeps a still.
+
+Blocked: nothing. Next: item 4, the January decision brief (`progress/january-decisions.md`).

@@ -1,0 +1,9 @@
+sweep=5000 (the pointer swept across and back every 600 ms), tapping 900 ms after the page is ready: PASS
+  150 frames at 30 fps (5.0 s, 150 drawn), 0 taps, ended at its time
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 3.33 s (flashed area 25% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.04 -> 0.037 at 4.20 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/21%  0.27:1/22%  0.53:1/22%  0.80:1/22%  1.07:1/20%  1.33:0/20%  1.60:1/20%  1.87:0/23%
+    2.13:1/23%  2.40:1/22%  2.67:1/23%  2.93:1/22%  3.20:1/21%  3.47:1/22%  3.73:1/20%  4.00:1/21%

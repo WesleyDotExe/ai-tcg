@@ -1,0 +1,19 @@
+open=0@gold:reduced (picked, torn open and revealed to the summary (one drag across)), tapping 900 ms after the page is ready: PASS
+  690 frames at 30 fps (23.0 s, 690 drawn), 8 taps, ended at the summary
+  field of view: 43 x 32 blocks (8 px); a flash counts over 344 blocks (25%)
+  worst second: 1 flashes (2 changes) from 2.37 s (flashed area 32% of a field); worst red: 0 (0 changes) from 0.00 s
+  biggest whole-screen jump (within 250 ms): mean luminance 0.014 -> 0.053 at 17.97 s
+  single flashes big enough to count (over 25% of a field): none
+  timeline (each quarter second: changes in the second from there / flashed area; 7 changes = more than 3 flashes):
+    0.00:1/12%  0.27:1/9%  0.53:1/8%  0.80:0/4%  1.07:0/6%  1.33:0/12%  1.60:0/16%  1.87:0/17%
+    2.13:1/18%  2.40:2/32%  2.67:1/23%  2.93:1/20%  3.20:1/12%  3.47:1/10%  3.73:1/10%  4.00:1/10%
+    4.27:1/10%  4.53:0/0%  4.80:0/0%  5.07:1/0%  5.33:1/0%  5.60:1/0%  5.87:0/0%  6.13:0/0%
+    6.40:1/8%  6.67:1/13%  6.93:1/13%  7.20:1/13%  7.47:0/0%  7.73:0/0%  8.00:1/11%  8.27:1/11%
+    8.53:1/11%  8.80:1/11%  9.07:0/0%  9.33:0/0%  9.60:1/4%  9.87:1/4%  10.13:1/4%  10.40:1/1%
+    10.67:1/1%  10.93:1/2%  11.20:1/5%  11.47:0/0%  11.73:0/6%  12.00:0/6%  12.27:0/6%  12.53:0/0%
+    12.80:1/5%  13.07:1/5%  13.33:1/5%  13.60:1/5%  13.87:1/1%  14.13:1/1%  14.40:1/1%  14.67:0/0%
+    14.93:0/0%  15.20:0/0%  15.47:0/0%  15.73:0/0%  16.00:0/0%  16.27:0/0%  16.53:0/0%  16.80:0/0%
+    17.07:0/0%  17.33:1/6%  17.60:1/10%  17.87:1/10%  18.13:1/11%  18.40:0/18%  18.67:0/18%  18.93:0/18%
+    19.20:0/18%  19.47:0/11%  19.73:0/11%  20.00:0/11%  20.27:0/11%  20.53:1/21%  20.80:2/30%  21.07:2/28%
+    21.33:2/25%  21.60:0/8%  21.87:0/8%
+  what played: ask:3 | answer:5 | deal:5 | ready:true | tap:key,act:flip,top:0 | flip:0,mode:snap | tap:key,act:fly,top:0 | fly:0 | flip:1,mode:snap | tap:key,act:fly,top:1 | fly:1 | flip:2,mode:snap | tap:key,act:fly,top:2 | fly:2 | tap:key,act:build,top:3 | build:3,step:rare,stages:1 | flip:3,mode:held,ms:495 | land:3,hit:false,finish:standard | tap:key,act:fly,top:3 | fly:3 | tap:key,act:build,top:4 | build:4,step:gold,stages:3 | flip:4,mode:held,ms:1243 | land:4,hit:true,finish:gold | tap:key,act:summary,top:4 | summary:5 || lights: dim@11.31s=0.33 glow@11.31s=0.08 settle@12.40s=0.05 roomUp@12.40s=0 dim@14.61s=0.35 glow@14.61s=0.08 glow@15.68s=0.11 glow@16.75s=0.14 roomUp@19.23s=0 bloom@19.23s=0.07

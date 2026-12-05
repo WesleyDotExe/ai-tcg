@@ -25,6 +25,7 @@
 
 import { CARD_REGISTRY } from "@ai-tcg/engine";
 import { FACTION_HEX, esc } from "../../src/site/siteModel.js";
+import { FMARK_CSS, factionMarkSvg } from "./factionMark.js";
 import { avatarSvg } from "../../src/avatar.js";
 import { agentState, styleTag, TICK, type OwnerData } from "./homeFacts.js";
 import { playTimeNow, startChoiceHtml } from "./playTime.js";
@@ -179,7 +180,9 @@ export function agentPageView(d: OwnerData): AgentPageView {
 /* ------------------------------------------------------------------ the HTML */
 
 const plural = (n: number, w: [string, string]) => `${n} ${n === 1 ? w[0] : w[1]}`;
-const facChip = (f: string | null) => f ? `<span class="fchip" style="--fc:${FACTION_HEX[f] ?? FACTION_HEX.Neutral}">${esc(f)}</span>` : "";
+// A faction is marked by its emblem, drawn as a crisp vector at these sizes (render 125; ART.md, "Faction emblems").
+const facChip = (f: string | null) => f ? `<span class="fchip" style="--fc:${FACTION_HEX[f] ?? FACTION_HEX.Neutral}">${factionMarkSvg(f, { px: 15 })}${esc(f)}</span>` : "";
+const facMark = (f: string) => factionMarkSvg(f, { px: 16, cls: "fdot" });
 
 /** The hero: the agent itself. The portrait is the tile's (AGENT_CSS .port), larger. */
 function heroHtml(v: AgentPageView, d: OwnerData): string {
@@ -223,7 +226,7 @@ function deckHtml(v: AgentPageView): string {
       `<p class="why">${esc(dv.builtFor ? dv.builtFor + "." : "A deck you saved.")} ${esc(TYPE_ORDER.map((t, i) => dv.types[i] ? plural(dv.types[i]!, TYPE_WORD[t]!) : "").filter(Boolean).join(", "))}${dv.neutral ? `; ${dv.neutral} of them neutral` : ""}.</p>` +
       curveHtml(dv) +
       `<details class="dlist"><summary>All ${dv.rows.length} different cards</summary><table><thead><tr><th scope="col">Cost</th><th scope="col">Card</th><th scope="col">Type</th><th scope="col"><span class="vh">Copies</span>×</th></tr></thead><tbody>` +
-      dv.rows.map((r) => `<tr><td class="c">${r.cost}</td><td><i class="fdot" style="--fc:${FACTION_HEX[r.faction] ?? FACTION_HEX.Neutral}" aria-hidden="true"></i>${esc(r.name)}</td><td class="t">${esc(r.type)}${r.stats ? ` · ${r.stats}` : ""}${r.faction === "Neutral" ? " · Neutral" : ""}</td><td class="x">${r.copies}</td></tr>`).join("") +
+      dv.rows.map((r) => `<tr><td class="c">${r.cost}</td><td>${facMark(r.faction)}${esc(r.name)}</td><td class="t">${esc(r.type)}${r.stats ? ` · ${r.stats}` : ""}${r.faction === "Neutral" ? " · Neutral" : ""}</td><td class="x">${r.copies}</td></tr>`).join("") +
       `</tbody></table></details></div>`
     : `<div class="deckcard empty"><p><b>No deck yet.</b> ${v.agent ? "It builds one from the cards you hold." : "Connect an agent first."}</p></div>`;
   const rb = v.rebuild;
@@ -237,7 +240,7 @@ function deckHtml(v: AgentPageView): string {
     ? `<div class="picks"${v.choice === "forced" ? "" : " hidden"} id="ap-picks"><p><b>Your saved decks</b></p><ul class="opts">${v.saved.map((s) => `<li><button type="button" class="opt${s.active ? " now" : ""}" data-ask="${esc(`Play ${s.name}? Your agent plays it as it is from its next match.`)}" data-ok="Play this deck" data-api="PUT /api/play/active-deck {deckId}" aria-pressed="${s.active}"${s.complete ? "" : " disabled"}><b>${esc(s.name)}</b>${s.active ? `<i class="cur"><i class="tick" aria-hidden="true">${TICK}</i>Now</i>` : ""}<span>${facChip(s.faction)} ${s.cards} cards${s.complete ? "" : ": missing cards"}</span></button></li>`).join("")}</ul></div>`
     : "";
   const lock = v.choice === "agent"
-    ? `<div class="lock"><p><b>Faction</b> <small>which faction it builds for</small></p><ul class="opts lk">${v.lock.map((o) => `<li><button type="button" class="opt${o.current ? " now" : ""}${o.buildable ? "" : " short"}" data-ask="${esc(o.ask)}" data-ok="${o.faction ? `Lock to ${esc(o.faction)}` : "Any faction"}" data-api="PUT /api/play/faction-lock {faction:${o.faction ?? "null"}}" aria-pressed="${o.current}"${o.faction ? ` style="--fc:${FACTION_HEX[o.faction]}"` : ""}><b>${o.faction ? `<i class="fdot" aria-hidden="true"></i>` : ""}${esc(o.label)}</b>${o.current ? `<i class="cur"><i class="tick" aria-hidden="true">${TICK}</i>Now</i>` : ""}<span>${o.buildable ? "" : `<i class="warnmark" aria-hidden="true">!</i>`}${esc(o.note)}</span></button></li>`).join("")}</ul></div>`
+    ? `<div class="lock"><p><b>Faction</b> <small>which faction it builds for</small></p><ul class="opts lk">${v.lock.map((o) => `<li><button type="button" class="opt${o.current ? " now" : ""}${o.buildable ? "" : " short"}" data-ask="${esc(o.ask)}" data-ok="${o.faction ? `Lock to ${esc(o.faction)}` : "Any faction"}" data-api="PUT /api/play/faction-lock {faction:${o.faction ?? "null"}}" aria-pressed="${o.current}"${o.faction ? ` style="--fc:${FACTION_HEX[o.faction]}"` : ""}><b>${o.faction ? facMark(o.faction) : ""}${esc(o.label)}</b>${o.current ? `<i class="cur"><i class="tick" aria-hidden="true">${TICK}</i>Now</i>` : ""}<span>${o.buildable ? "" : `<i class="warnmark" aria-hidden="true">!</i>`}${esc(o.note)}</span></button></li>`).join("")}</ul></div>`
     : "";
   return `<section class="pg ps ap-deck" id="deck" aria-labelledby="dk-h"><h2 id="dk-h">Deck</h2>` +
     `<div class="ap-choice" data-group="deck"><p class="sub">Who picks the deck it plays</p><ul class="opts two">${who}</ul></div>${picks}` +
@@ -310,7 +313,7 @@ export const AGENT_PAGE_JS = `(() => {
   });
 })();`;
 
-export const AGENT_PAGE_CSS = `
+export const AGENT_PAGE_CSS = `${FMARK_CSS}
 /* The Agent page (render session 111). */
 /* Render 112 (owner 2026-12-01 tidy-up 7): the Home's width (the grid fills the same content box), no strip on the right. */
 .ap { display: flex; flex-direction: column; gap: 16px; max-width: none; }
@@ -340,8 +343,7 @@ export const AGENT_PAGE_CSS = `
 .ap .opt .tick { display: inline-flex; }
 .ap .opt:focus-visible, .ap .btn:focus-visible, .ap summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ap .fchip { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; padding: 1px 8px 1px 6px; border-radius: 999px; background: color-mix(in srgb, var(--fc) 16%, var(--soft)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 55%, transparent); color: var(--ink); }
-.ap .fchip::before, .ap .fdot { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); flex: none; }
-.ap .fdot { margin-right: 6px; vertical-align: 1px; }
+.ap .fdot { margin-right: 6px; vertical-align: -3px; }
 .deckcard { padding: 14px 16px; border-radius: 16px; background: var(--soft); box-shadow: var(--soft-edge), inset 3px 0 0 var(--fc, var(--accent)), inset 0 0 0 1px var(--line); }
 .deckcard.empty p { margin: 0; font-size: 15px; line-height: 1.5; }
 .dc-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }

@@ -7,7 +7,7 @@
 // Pure: HTML strings out. Self-contained: no outside requests. Fenced off in
 // render/season1/.
 
-import { BRAND_CSS, backLogoHtml, faviconLink, pageTitle } from "./brand.js";
+import { BRAND_CSS, cardBackCss, faviconLink, pageTitle } from "./brand.js";
 import { ODDS_CSS, ODDS_JS, oddsHtml } from "./packOdds.js";
 import { esc } from "../../src/site/siteModel.js";
 import { COVER_SCENE, COVERS, LIGHT_JS, packCss, packHtml, S1_FIRST, setLettering, setTitle, type Cover } from "./packWrapper.js";
@@ -170,13 +170,9 @@ html.tearing, html.tearing body { touch-action: none; } /* until the pack is ope
 .leak { position: absolute; left: -40%; right: -40%; top: -60%; height: 90%; opacity: 0; pointer-events: none;
   background: radial-gradient(48% 44% at 50% 78%, var(--tell), transparent 72%); mix-blend-mode: screen; }
 .stack { position: absolute; left: 13%; width: 74%; top: 9%; aspect-ratio: 5 / 7; z-index: -1; }
-.stack .back { position: absolute; inset: 0; border-radius: 6%; background:
-  radial-gradient(60% 40% at 50% 45%, rgba(143,166,255,.35), transparent 70%),
-  repeating-linear-gradient(60deg, rgba(255,255,255,.05) 0 2px, transparent 2px 9px),
-  linear-gradient(160deg, #1a2160, #0a0d26 60%, #141a4a);
-  box-shadow: inset 0 0 0 3px rgba(200,215,255,.55), inset 0 0 0 7px rgba(10,13,38,.9), inset 0 0 0 8px rgba(200,215,255,.25), 0 6px 18px rgba(0,0,0,.55);
-  display: grid; place-items: center; }
-.stack .back .aw-back { font-size: 15px; }
+/* the stack of backs under the tear: the default card back, the Horizon (owner 2026-12-03; render 125) */
+.stack .back { position: absolute; inset: 0; border-radius: 6%; background: #0b0920 var(--cardback) center / 100% 100% no-repeat;
+  box-shadow: inset 0 0 0 1px rgba(200,215,255,.3), 0 6px 18px rgba(0,0,0,.55); }
 .scrap { position: absolute; width: 9px; height: 6px; background: linear-gradient(135deg, #e6ecff, #7d88aa); clip-path: polygon(0 20%, 70% 0, 100% 60%, 30% 100%); }
 .controls { display: flex; gap: 14px; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 6px; }
 .controls label { display: inline-flex; gap: 6px; align-items: center; cursor: pointer; }
@@ -203,7 +199,7 @@ export function packPickPage(): string {
 </main>${templates}${faceSymbols()}<script type="application/json" id="tear-lights">${JSON.stringify(lights)}</script>`;
   // The card face is the website's own face bundle (card-face.js: Season 0's packFaceHtml), loaded as the site loads it;
   // the cards themselves come from the stand-in server (pack-standin.js), asked only once the pack is torn.
-  return shell("Season 1 packs: pick, tear and reveal", body, LIGHT_DRIVER + PICK_CLIENT + TEAR_CLIENT + REVEAL_CLIENT + ODDS_JS, FACE_CSS + REVEAL_CSS + ODDS_CSS + ODDS_LINE_CSS, `<script src="card-face.js"></script>`);
+  return shell("Season 1 packs: pick, tear and reveal", body, LIGHT_DRIVER + PICK_CLIENT + TEAR_CLIENT + REVEAL_CLIENT + ODDS_JS, cardBackCss() + FACE_CSS + REVEAL_CSS + ODDS_CSS + ODDS_LINE_CSS, `<script src="card-face.js"></script>`);
 }
 
 /** The Probability line sits under the row, centred (render 114, owner 2026-12-01 point 5). The pick page's packs are
@@ -337,7 +333,6 @@ if (Q.get('flash') === 'reduced') lessFlash.checked = true;
 // The Sound switch is the game's one sound setting (Season 0's key and shape, { muted, volume }): it starts as the owner
 // left it anywhere in the game, and a change here is remembered there too. Not remembered when storage is blocked.
 const SOUND_KEY = 'ai-tcg.sound';
-const BACK_LOGO = ${JSON.stringify(backLogoHtml())};
 let soundPref = {};
 try { const raw = localStorage.getItem(SOUND_KEY); if (raw) { const p = JSON.parse(raw); if (p && typeof p === 'object') soundPref = p; } } catch (_) {}
 if (soundPref.muted === true) soundBox.checked = false;
@@ -382,7 +377,7 @@ function buildOverlay(k) {
   ov = document.createElement('div'); ov.className = 'ov';
   const L = light();
   ov.style.setProperty('--tell', L.colour); ov.style.setProperty('--fc', pwEl.style.getPropertyValue('--fc'));
-  ov.innerHTML = '<div class="stack" aria-hidden="true">' + Array.from({ length: OPEN.cards }, (_, i) => '<div class="back" style="transform:translate(' + (i * 1.2) + 'px,' + (-i * 1.6) + 'px) rotate(' + ((i - 2) * 0.8) + 'deg)">' + BACK_LOGO + '</div>').join('') + '</div>' +
+  ov.innerHTML = '<div class="stack" aria-hidden="true">' + Array.from({ length: OPEN.cards }, (_, i) => '<div class="back" style="transform:translate(' + (i * 1.2) + 'px,' + (-i * 1.6) + 'px) rotate(' + ((i - 2) * 0.8) + 'deg)"></div>').join('') + '</div>' +
     '<div class="leak"></div><div class="seam"></div>' +
     '<svg class="cut" viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true">' + FOIL_DEFS +
     '<polygon id="cutshadow" fill="rgba(2,3,12,.62)" filter="url(#cutsoft)"/>' +

@@ -31,7 +31,6 @@
 // render/season1/ imports it.
 
 import { FACTION_HEX, esc } from "../../src/site/siteModel.js";
-import { TIER_HEX } from "../../src/site/siteStanding.js";
 import { FACE_CSS } from "../../src/site/siteFaces.js";
 import { avatarSvg } from "../../src/avatar.js";
 import { cardFaceOf } from "../../src/packOpening.js";
@@ -40,7 +39,7 @@ import { bCss } from "./homeMockupB.js";
 import { packCss, packHtml, S1_FIRST, setTitle } from "./packWrapper.js";
 import { startChoiceHtml } from "./playTime.js";
 import { pager } from "./pager.js";
-import { EMBLEM_CSS, emblemBadge, emblemSvg, stepTicks, stepWords, tierStepOf } from "./tierEmblem.js";
+import { EMBLEM_CSS, S1_TIER_HEX, emblemBadge, emblemSvg, prismCss, prismGradient, stepTicks, stepWords, tierStepOf } from "./tierEmblem.js";
 
 export type Size = "S" | "M" | "L";
 export const SHEET_TILES = ["agent", "collection", "ladder", "history", "watch", "daily", "store", "packs"] as const;
@@ -272,6 +271,7 @@ function ladderPortrait(name: string, cx: number, cy: number, r: number, start: 
  * where it was a week ago and an arrow to where it is (green up, red down; the arrow's direction and the label carry
  * it too), and at L the agents near it as small dots with their names. Each band is as tall as its span of rating.
  * `dir` v (vertical, top = Mythic) or h (horizontal, right = Mythic). */
+let prismUid = 0;
 export function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", detail: "min" | "names"): string {
   const { lo, hi } = ladderSpan(d);
   const len = dir === "v" ? h - 8 : w - 8;
@@ -292,18 +292,24 @@ export function ladderSvg(d: OwnerData, w: number, h: number, dir: "v" | "h", de
   const state = (i: number) => (cur < 0 ? "dim" : i < cur ? "lit" : i === cur ? "cur" : "dim");
   const bands = tiers.map((t, i) => {
     const a = at(t.from), b = at(t.to);
-    const c = TIER_HEX[t.tier] ?? "#9aa0b8";
+    const c = S1_TIER_HEX[t.tier] ?? "#9aa0b8";
     const st = state(i);
     const [p0, p1] = dir === "v" ? [b + GAP, a - GAP] : [a + GAP, b - GAP];
+    // Mythic's level is the prism (owner 2026-12-03, render 125): its fill and glow the four faction colours across it;
+    // a dim Mythic keeps the tint as a faint prism and its outline in the four averaged, mixed with the ink as every
+    // dim level's is (ci/ladder-levels-contrast.mjs measures it).
+    const myth = t.tier === "Mythic" ? `lp${++prismUid}` : "";
+    const style = myth ? `--tc:${c};--tf:url(#${myth})` : `--tc:${c}`;
     const rect = (cls: string, grow = 0) => (dir === "v"
-      ? `<rect class="${cls}" x="${railX - grow}" y="${(p0 - grow).toFixed(1)}" width="${railW + 2 * grow}" height="${(p1 - p0 + 2 * grow).toFixed(1)}" rx="3" style="--tc:${c}"/>`
-      : `<rect class="${cls}" x="${(p0 - grow).toFixed(1)}" y="${railY - grow}" width="${(p1 - p0 + 2 * grow).toFixed(1)}" height="${railW + 2 * grow}" rx="3" style="--tc:${c}"/>`);
+      ? `<rect class="${cls}${myth ? " myth" : ""}" x="${railX - grow}" y="${(p0 - grow).toFixed(1)}" width="${railW + 2 * grow}" height="${(p1 - p0 + 2 * grow).toFixed(1)}" rx="3" style="${style}"/>`
+      : `<rect class="${cls}${myth ? " myth" : ""}" x="${(p0 - grow).toFixed(1)}" y="${railY - grow}" width="${(p1 - p0 + 2 * grow).toFixed(1)}" height="${railW + 2 * grow}" rx="3" style="${style}"/>`);
+    const defs = myth ? `<defs>${prismGradient(myth, dir === "v" ? { x2: 1, y2: 0 } : { x2: 1, y2: 1 })}</defs>` : "";
     const mid = (a + b) / 2;
     const box = dir === "v" ? { x: railX - EMB - 5, y: mid - EMB / 2, s: EMB } : { x: mid - EMB / 2, y: railY + railW + 5, s: EMB };
     // Room for the emblem in the band's span (a squeezed Bronze or Mythic at the ladder's ends keeps it inside).
     if (dir === "v") box.y = Math.max(0, Math.min(h - EMB, box.y)); else box.x = Math.max(0, Math.min(w - EMB, box.x));
     const emb = emblemSvg(t.tier, { box, cls: `lv ${st}` });
-    return (st === "cur" ? rect("band glow", 3) : "") + rect(`band ${st}`) + emb;
+    return defs + (st === "cur" ? rect("band glow", 3) : "") + rect(`band ${st}`) + emb;
   }).join("");
   // The steps: two ticks a tier below the top, at its thirds (the emblem's pips).
   const ticks = stepTicks(d.ladder.tiers).filter((r) => r > lo && r < hi).map((r) => {
@@ -367,14 +373,14 @@ export function ladderBody(size: Size, d: OwnerData): string {
   const c = climbOf(d);
   const p = placementOf(d);
   const tier = placed ? r.tier : "Placement";
-  const tc = TIER_HEX[tier] ?? "#7b84a8";
+  const tc = S1_TIER_HEX[tier] ?? "#7b84a8";
   const rank = d.ladder.you.rank;
   const ranked = d.ladder.standings.filter((x) => x.rank !== null).length;
   // In placement the tier's pill is the placement count (the tier it will be is not known yet). A fact the agent has
   // no answer for yet (its place, in placement; its week, before it is rated) is not drawn: the tile names it in
   // data-absent, so a check can tell "not yet" from "forgot".
   const head = placed
-    ? `<b class="rt" data-fact="rating">${n0(r.rating)}</b><span class="tier" data-fact="tier" style="--tc:${tc}">${esc(tier)}</span>`
+    ? `<b class="rt" data-fact="rating">${n0(r.rating)}</b><span class="tier" data-fact="tier" data-tier="${esc(tier)}" style="--tc:${tc}">${esc(tier)}</span>`
     : `<b class="rt sm" data-fact="rating">Placement</b><span class="tier" data-fact="tier" style="--tc:${tc}">${p.done} of ${p.of} matches</span>`;
   const next = c.kind === "next" ? `${c.points} to ${c.next}` : c.kind === "top" ? "Top tier" : `${p.of - p.done} more to place`;
   // Owner 2026-11-29 (the tile sheet's answers, point 6): S shows no coloured tier ladder, only the rating, the tier,
@@ -745,6 +751,8 @@ export const LADDER_CSS = `
 .ladr .band.cur { fill: var(--tc); stroke: color-mix(in srgb, var(--tc) 45%, #fff); stroke-width: 1.2; }
 .ladr .band.glow { fill: none; stroke: var(--tc); stroke-width: 3; opacity: .45; filter: blur(2px); }
 .ladr .band.dim { fill: color-mix(in srgb, var(--tc) 14%, transparent); stroke: color-mix(in srgb, var(--tc) 55%, var(--ink)); stroke-width: 1.2; }
+.ladr .band.myth.lit, .ladr .band.myth.cur { fill: var(--tf); } .ladr .band.myth.glow { stroke: var(--tf); }
+.ladr .band.myth.dim { fill: var(--tf); fill-opacity: .16; }
 .ladr .emblem.lv.dim { opacity: .5; }
 .ladr .tick { stroke-width: 1.2; stroke-linecap: round; } .ladr .tick.lit, .ladr .tick.cur { stroke: rgba(11,14,38,.45); } .ladr .tick.dim { stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
 .ladr .me .pr { fill: var(--halo); stroke: color-mix(in srgb, var(--ink) 85%, transparent); stroke-width: 2.4; } .ladr .me .pa { color: #e8ecff; }
@@ -766,6 +774,7 @@ ${EMBLEM_CSS}
 /* Scoped to the Ladder: the Home's Match history has its own .rt (render 103: the sheet's rule had grown it 4 px). */
 .tile[data-tile="ladder"] .rt { font: 700 30px/1 var(--sans); letter-spacing: -.02em; } .tile[data-tile="ladder"] .rt.sm { font-size: 22px; }
 .tile[data-tile="ladder"] .tier { width: max-content; font: 700 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); background: color-mix(in srgb, var(--tc) 22%, transparent); }
+.tile[data-tile="ladder"] .tier[data-tier="Mythic"] { color: var(--ink); background: ${prismCss("90deg", 26)}; }
 .tile[data-tile="ladder"] .rk { font: 700 13px var(--sans); }
 .ld-m { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
 .ld-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ld-top > div:first-child { display: flex; flex-direction: column; gap: 4px; }

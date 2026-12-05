@@ -40,8 +40,6 @@ b, strong { font-weight: 700; }
 .aw-full .aw-mark { height: 2.1em; }
 /* Season 0's sealed pack drawn on Season 1's pages (homeFacts.sealedPack): the logo in its wordmark's place. */
 .spk .logo.aw-on { top: 21%; letter-spacing: 0; background: none; filter: none; font-size: calc(var(--pw) * .088); }
-.aw-back { display: flex; flex-direction: column; align-items: center; gap: .55em; line-height: 1; }
-.aw-back .aw-mark { height: 4.6em; }
 .aw-light { --aw-ink: #1c2152; --aw-sub: #3f4a78; --aw-glow: 0 0 .2em rgba(53,201,255,.35); }
 .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
 /* The top bar. */
@@ -506,6 +504,9 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 @media (prefers-reduced-motion: reduce) { .tile[data-tile="agent"] .choice { transition: none; } .tile[data-tile="agent"] .choice:not(.on):is(:hover, .hov, :active, .prs) { transform: none; } }
 
 
+.fmark { display: inline-block; flex: none; vertical-align: -.18em; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink, #e8ecff) 22%, transparent); }
+.femb { display: inline-block; flex: none; border-radius: 50%; }
+
 /* The Agent page (render session 111). */
 /* Render 112 (owner 2026-12-01 tidy-up 7): the Home's width (the grid fills the same content box), no strip on the right. */
 .ap { display: flex; flex-direction: column; gap: 16px; max-width: none; }
@@ -535,8 +536,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ap .opt .tick { display: inline-flex; }
 .ap .opt:focus-visible, .ap .btn:focus-visible, .ap summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ap .fchip { display: inline-flex; align-items: center; gap: 5px; font-size: 13px; font-weight: 700; padding: 1px 8px 1px 6px; border-radius: 999px; background: color-mix(in srgb, var(--fc) 16%, var(--soft)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 55%, transparent); color: var(--ink); }
-.ap .fchip::before, .ap .fdot { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); flex: none; }
-.ap .fdot { margin-right: 6px; vertical-align: 1px; }
+.ap .fdot { margin-right: 6px; vertical-align: -3px; }
 .deckcard { padding: 14px 16px; border-radius: 16px; background: var(--soft); box-shadow: var(--soft-edge), inset 3px 0 0 var(--fc, var(--accent)), inset 0 0 0 1px var(--line); }
 .deckcard.empty p { margin: 0; font-size: 15px; line-height: 1.5; }
 .dc-h { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
@@ -603,6 +603,8 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .ladr .band.cur { fill: var(--tc); stroke: color-mix(in srgb, var(--tc) 45%, #fff); stroke-width: 1.2; }
 .ladr .band.glow { fill: none; stroke: var(--tc); stroke-width: 3; opacity: .45; filter: blur(2px); }
 .ladr .band.dim { fill: color-mix(in srgb, var(--tc) 14%, transparent); stroke: color-mix(in srgb, var(--tc) 55%, var(--ink)); stroke-width: 1.2; }
+.ladr .band.myth.lit, .ladr .band.myth.cur { fill: var(--tf); } .ladr .band.myth.glow { stroke: var(--tf); }
+.ladr .band.myth.dim { fill: var(--tf); fill-opacity: .16; }
 .ladr .emblem.lv.dim { opacity: .5; }
 .ladr .tick { stroke-width: 1.2; stroke-linecap: round; } .ladr .tick.lit, .ladr .tick.cur { stroke: rgba(11,14,38,.45); } .ladr .tick.dim { stroke: color-mix(in srgb, var(--ink) 30%, transparent); }
 .ladr .me .pr { fill: var(--halo); stroke: color-mix(in srgb, var(--ink) 85%, transparent); stroke-width: 2.4; } .ladr .me .pa { color: #e8ecff; }
@@ -628,7 +630,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .temb .emi { width: 80%; height: 80%; display: grid; place-items: center; filter: drop-shadow(0 0 calc(var(--px) * .06) color-mix(in srgb, var(--tc) 55%, transparent)); }
 .temb .emi svg { width: 100%; height: 100%; overflow: visible; }
 .temb.placing .emi { filter: none; color: var(--muted); }
-.emblem .ecount { font: 700 22px var(--sans); fill: var(--ink); } .emblem .ecap { font: 700 11px var(--sans); fill: var(--muted); }
+.emblem .ecount { font: 700 20px var(--sans); fill: var(--ink); letter-spacing: 0; } .emblem .ecap { font: 700 10.5px var(--sans); fill: var(--muted); letter-spacing: 0; }
 
 .ld-s { display: flex; gap: 14px; align-items: stretch; flex: 1; min-height: 0; } .ld-s .ld-n { gap: 6px; } .ld-s .nx { font-size: 13px; color: var(--muted); }
 .ld-n { display: flex; flex-direction: column; gap: 4px; min-width: 0; justify-content: center; }
@@ -636,6 +638,7 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 /* Scoped to the Ladder: the Home's Match history has its own .rt (render 103: the sheet's rule had grown it 4 px). */
 .tile[data-tile="ladder"] .rt { font: 700 30px/1 var(--sans); letter-spacing: -.02em; } .tile[data-tile="ladder"] .rt.sm { font-size: 22px; }
 .tile[data-tile="ladder"] .tier { width: max-content; font: 700 12.5px var(--sans); padding: 2px 9px; border-radius: 999px; color: color-mix(in srgb, var(--tc) 40%, var(--ink)); background: color-mix(in srgb, var(--tc) 22%, transparent); }
+.tile[data-tile="ladder"] .tier[data-tier="Mythic"] { color: var(--ink); background: linear-gradient(90deg, color-mix(in srgb, #2fb6ff 26%, transparent) 0.0% 22.0%, color-mix(in srgb, #ff7d24 26%, transparent) 28.0% 47.0%, color-mix(in srgb, #6bdc3a 26%, transparent) 53.0% 72.0%, color-mix(in srgb, #c95cff 26%, transparent) 78.0% 100.0%); }
 .tile[data-tile="ladder"] .rk { font: 700 13px var(--sans); }
 .ld-m { display: flex; flex-direction: column; gap: 6px; flex: 1; justify-content: space-between; }
 .ld-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; } .ld-top > div:first-child { display: flex; flex-direction: column; gap: 4px; }
@@ -741,7 +744,11 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .rs .btn:focus-visible, .rs .lnk:focus-visible, .rs .chipbtn:focus-visible, .rs summary:focus-visible, .rs .rs-sec:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .rs .rs-sec:focus:not(:focus-visible) { outline: none; }
 .rs .lnk { border: 0; background: none; padding: 4px 2px; min-height: 24px; font: 700 15px var(--sans); color: color-mix(in srgb, var(--accent) 62%, var(--ink)); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-.rs .fdot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); margin-right: 6px; vertical-align: 1px; flex: none; }
+
+.fmark { display: inline-block; flex: none; vertical-align: -.18em; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink, #e8ecff) 22%, transparent); }
+.femb { display: inline-block; flex: none; border-radius: 50%; }
+
+.rs .fdot { margin-right: 6px; vertical-align: -3px; }
 .rs .kv { margin: 10px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 16px; }
 .rs .kv > span:first-child { color: var(--muted); min-width: 92px; } .rs .kv small { color: var(--muted); font-size: 14px; }
 /* The hero: the emblem, the numbers, the chart. */
@@ -1043,7 +1050,11 @@ main { padding: 22px 26px 48px; max-width: 1440px; margin: 0 auto; min-width: 0;
 .wt-hero:focus:not(:focus-visible), .wt-sec:focus:not(:focus-visible) { outline: none; }
 .wt-more { margin: 12px 0 0; }
 .wpg .lnk { display: inline-block; padding: 4px 2px; font: 700 15px var(--sans); color: color-mix(in srgb, var(--accent) 62%, var(--ink)); text-decoration: underline; text-underline-offset: 3px; }
-.wpg .fdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--fc); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 35%, transparent); margin-right: 7px; flex: none; }
+
+.fmark { display: inline-block; flex: none; vertical-align: -.18em; border-radius: 50%; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink, #e8ecff) 22%, transparent); }
+.femb { display: inline-block; flex: none; border-radius: 50%; }
+
+.wpg .fdot { margin-right: 7px; }
 .wt-chip { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 13px; font-size: 14px; font-weight: 700; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--edge); white-space: nowrap; }
 .wpg .chip { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; font: 700 13px var(--sans); color: #fff; flex: none; font-style: normal; }
 .wpg .chip.win { background: color-mix(in srgb, var(--ok) 70%, #000); } .wpg .chip.loss { background: color-mix(in srgb, var(--live) 75%, #000); } .wpg .chip.draw, .wpg .chip.void { background: color-mix(in srgb, var(--muted) 80%, #000); }

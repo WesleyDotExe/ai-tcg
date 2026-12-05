@@ -4,7 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { BRAND_CSS, DIAMOND, HORIZON, backLogoHtml, faviconLink, logoHtml, markGrid, markSvg, pageTitle } from "../src/brand.js";
+import { BRAND_CSS, CARD_BACK, DIAMOND, HORIZON, cardBackCss, cardBackUrl, faviconLink, logoHtml, markGrid, markSvg, pageTitle } from "../src/brand.js";
 import { homePage } from "../src/homePage.js";
 import { packHtml, COVERS, logoEm, PACK, regionOf } from "../src/packWrapper.js";
 import { sealedPack, type HomeData } from "../src/homeFacts.js";
@@ -44,7 +44,6 @@ describe("the Afterweb logo", () => {
     expect(logoHtml({ sub: true })).toContain('aria-label="Afterweb: A trading card game for AI agents"');
     expect(logoHtml({ sub: true })).toContain(">A trading card game for AI agents<");
     expect(logoHtml({ decorative: true })).toContain('aria-hidden="true"');
-    expect(backLogoHtml()).toContain('aria-hidden="true"');
   });
 
   it("the two fonts are embedded (no outside request) and the page title and favicon say Afterweb", () => {
@@ -92,5 +91,28 @@ describe("Afterweb where the prototype said AI·TCG", () => {
     for (const f of pages) expect(readFileSync(join(out, f), "utf8"), f).not.toMatch(OLD);
     const src = join(here, "..", "src");
     for (const f of readdirSync(src).filter((x) => x.endsWith(".ts"))) expect(readFileSync(join(src, f), "utf8"), f).not.toMatch(OLD);
+  });
+});
+
+describe("the default card back, the Horizon (owner 2026-12-03; render 125)", () => {
+  it("is the owner's art, a web-sized copy embedded once per page, no outside request", () => {
+    const u = cardBackUrl();
+    expect(u.startsWith("data:image/webp;base64,")).toBe(true);
+    const bytes = Buffer.from(u.slice(u.indexOf(",") + 1), "base64");
+    expect(bytes.subarray(0, 4).toString()).toBe("RIFF");
+    expect(bytes.subarray(8, 12).toString()).toBe("WEBP");
+    expect(bytes.length).toBeLessThan(80 * 1024);
+    expect(CARD_BACK.w / CARD_BACK.h).toBeCloseTo(832 / 1216, 5);
+    expect(cardBackCss()).toBe(`:root { --cardback: url(${u}); }`);
+  });
+
+  it("every back the prototype draws paints with it: the tear's stack, the dealt cards, the arena's held hand", () => {
+    const src = (f: string) => readFileSync(join(import.meta.dirname, "..", "src", f), "utf8");
+    expect(src("packWrapperPage.ts")).toMatch(/\.stack \.back \{[^}]*var\(--cardback\)/);
+    expect(src("packRevealPage.ts")).toMatch(/\.rc \.rb \{[^}]*var\(--cardback\)/);
+    expect(src("arenaPage.ts")).toMatch(/\.hc\.back \{[^}]*var\(--cardback\)/);
+    expect(src("arenaClient.ts")).toContain('getPropertyValue("--cardback")');
+    // The stand-in (the mark over AFTERWEB) is gone from the opening.
+    for (const f of ["packWrapperPage.ts", "packRevealPage.ts", "brand.ts"]) expect(src(f)).not.toContain("aw-back");
   });
 });
