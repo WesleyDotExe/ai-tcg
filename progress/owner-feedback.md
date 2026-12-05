@@ -5933,3 +5933,18 @@ All five kept as recommended:
 3. **The cursor after `hello, world` blinks only on the live pack**, never on the row's other packs or the Store tile, and never with reduced motion.
 4. **The season line stays in Space Grotesk 500**, as the mockup has it.
 5. **The pages keep the web-sized copies of the pack art** (the originals in `art/` stay untouched).
+
+---
+
+## 2026-12-06 — Owner: render session 125's eight calls
+
+"Looks really good": all eight kept as built.
+
+1. The owner's emblem art at 32 px and up, the matching vector under it.
+2. Neutral keeps a plain cream dot (it has no emblem yet).
+3. Mythic's one colour, where one is needed, is the four faction colours averaged (#999b97).
+4. Mythic's prism is four bands, not a smooth blend.
+5. The card back dims with the room during a build (the veil), for the flash rule.
+6. The back is the same on both sides of the arena, with no faction rim.
+7. The back is stretched 4% across to a card's 5:7.
+8. The loop maker's voice dots stay colour dots.
