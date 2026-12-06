@@ -4,6 +4,9 @@ Written by render session 126 (2026-12-06), item 4 of the owner's 2026-12-03 lis
 no code. Nothing here is built or bought; every choice below is the owner's. The game lane stays off until these
 three are decided (owner 2026-11-22, point 7), so this page is what restarts it.
 
+**After launch:** how storage and the servers grow from 1,000 to 1,000,000 players is in `progress/post-launch-plan.md`
+(owner, 2026-12-07).
+
 **The rules every option was held to** (from `progress/owner-feedback.md`):
 - **No outside services while the game runs, except payments** (2026-10-05, the paid-packs entry, point 9; 2026-10-10,
   point 4; 2026-11-22's art plan). Only the shop talks to the payment provider.
@@ -60,8 +63,8 @@ own server and domain (owner 2026-11-13). What it has to carry:
 **B. Rent a virtual server (a "VPS") and run everything on it ourselves.** *(Recommended.)*
 - What it is: a slice of a computer in a data centre, rented by the month. We install and run the same code as on
   the Mac mini (Node, the season server, the website, the database). Nothing of ours is handed to an outside service:
-  the host only supplies the machine and the network, the way a landlord supplies a room. **This reading of the rule
-  is the owner's call:** say if a rented machine counts as an outside service.
+  the host only supplies the machine and the network, the way a landlord supplies a room. **The owner answered
+  (2026-12-07): a rented server counts as hosting, not an outside service.**
 - Cost, December 2026 (check the live page):
   - DigitalOcean: from US$4 a month; a usable 2 GB, 2-core machine is about US$18 a month, with a Sydney region.
   - Vultr and Linode (Akamai): similar, about US$12–24 a month for 2–4 GB, also with Sydney regions.

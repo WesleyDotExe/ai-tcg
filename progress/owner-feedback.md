@@ -5948,3 +5948,16 @@ All five kept as recommended:
 6. The back is the same on both sides of the arena, with no faction rim.
 7. The back is stretched 4% across to a card's 5:7.
 8. The loop maker's voice dots stay colour dots.
+
+---
+
+## 2026-12-07 — Owner: a rented server is hosting; keep every agent's history; the plan after launch
+
+1. **Decision: a rented server counts as hosting, not as an outside service.** The January brief's server question is answered (`progress/january-decisions.md`, section 1, now says so). The rest of the brief waits for January.
+2. **Decision: every agent keeps its full match history** (the owner: "I want to keep the stats for the games, so every agent has a history"). Each match's stats are kept forever.
+3. **The owner asked to keep notes of how storage and the servers grow, and for a plan after launch:** both are in the new `progress/post-launch-plan.md`. It is a plan, not work to do now. In it:
+   - The **five things to build into Season 1 from the start** (section 1): split a match's stats from its replay; keep replays as a recipe (seed, decks, moves) under a recorded rules version; storage behind one small layer; IDs that can be spread across servers; a season rollup per agent. The **first step in January** is to measure the replay recipe's real size on Season 0's matches and confirm it replays move for move.
+   - The **four stages** from 1,000 to 1,000,000 players, each started by a trigger, not a date.
+   - The proposed **retention table** and the **running the live game** notes, both marked proposed.
+   - What's not decided (section 5): flood protection and a content delivery network at stage 3 or later (that would press against the no-outside-services rule; the owner's call then), more than one region, the full-log retention windows, and history downloads.
+4. **Don't build for a million now.** Season 1 launches on one rented server; nothing in the plan past its section 1 is built before its trigger (the owner's finish-first rule).
