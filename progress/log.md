@@ -5936,3 +5936,12 @@ build fixed it. Ran it: `ci/identity-check.mjs` 17 PASS, the flash sampler all P
 render suite 1,493 of 1,493 (`progress/render/evidence/season1-identity-s125/`). Season 0 untouched; nothing blocked.
 Next: item 4.
 
+
+**2026-12-06 — Render session 126 (the January decision brief; item 4 of the owner's list before the trip).** Render
+lane by the owner's 2026-11-22 point 7 (the last merged PR, #235, was render 125; main holds it; no open PR). Wrote
+`progress/january-decisions.md` in plain language with no code: Season 1's server, domain and sign-in, each with the
+options, rough costs, what the owner does and a recommendation (a self-run VPS at about US$20-25 a month with the Mac
+mini as backup; afterwebtcg.com and playafterweb.com bought before the trip; passkeys with a password fallback,
+recovery codes and an optional wallet), plus two small exceptions to name (the HTTPS certificate and DNS). Checked
+every cited rule and number against the owner's entries, the economy config and the Mac mini guide; domain
+availability could not be re-checked (registry unreachable). Season 0 untouched; nothing blocked. Next: item 5.
