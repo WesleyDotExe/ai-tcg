@@ -7,6 +7,17 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The January decision brief (session 126)
+
+Session 126 wrote `progress/january-decisions.md` (no code). What still falls short:
+- **Prices are from public pages and secondary reviews on one day,** not quotes; Hetzner's in particular disagreed
+  between sources. Re-check the live pages before buying.
+- **Domain availability was not re-checked** (the registry was unreachable from the session).
+- **The server size and the 10 GB a month storage figure are estimates** (Season 0's 35 KB a match times an assumed
+  20 matches an owner a day), not the load test the launch gate requires.
+- **Passkeys and recovery codes have not been tried in this codebase;** the brief says what they are, not how hard
+  they are to build on Season 0's sign-in.
+
 ## The card back, the emblems and the rank emblem fixes (session 125)
 
 Session 125 drew the Horizon on every back, the faction emblems (art large, vector small) and fixed the placement badge

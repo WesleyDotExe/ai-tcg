@@ -504,14 +504,12 @@ as step 0 says. Read owner-feedback.md (render 123's and 125's calls may be answ
 **The owner's 2026-12-03 list before the trip outranks everything below, one item a session, in order** (read
 `ART.md` and `LORE.md` first; only inside `render/season1/`; hardening and polish only; Part A on what it touches;
 evidence in the PR). Item 1 (the name) is done (render 123); item 2 (the S1-01 packs) is done (render 124); item 3
-(the card back, the emblems, the two rank emblem fixes) is done (render 125).
-**Next: item 4, a decision brief for January** (`progress/january-decisions.md`; plain language, no code): the choices
-for Season 1's **server**, **domain** (the owner's preference: afterwebtcg.com as the main domain, playafterweb.com as an
-optional redirect; the owner buys them) and **sign-in**, each with the options, costs, what each needs from the owner,
-and a recommendation; within the rules that the game runs with no outside services except payments and nothing
-personal goes in the repo (read the owner's 2026-12-03 entry in owner-feedback.md; the Mac mini guide and Season 0's
-server set-up in `progress/mac-mini-guide.md` say what runs today). Then item 5 (the checkpoint before the absence,
-Parts A and B). **When all
+(the card back, the emblems, the two rank emblem fixes) is done (render 125); item 4 (the January decision brief,
+`progress/january-decisions.md`) is done (render 126).
+**Next: item 5, the checkpoint before the owner's absence:** the design review's Parts A and B
+(`progress/render/design-review.md`) over the whole Season 1 prototype, the small fixes it finds, and one summary page
+for the owner's return (what was built, what is waiting on the owner (including `progress/january-decisions.md`'s four
+answers), the screens to look at first), written into `progress/render/checkpoints.md`. **When all
 five are done, stop:** a session that finds them done builds nothing, opens no PR, and adds one line to
 `progress/render/notes-for-owner.md`.
 

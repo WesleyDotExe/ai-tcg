@@ -5,6 +5,15 @@ separate from the shared `progress/notes-for-owner.md`).
 
 ---
 
+## 2026-12-06 — Render session 126: waiting on owner (one to do before the trip)
+
+1. **Before the trip, if you agree:** buy afterwebtcg.com and playafterweb.com (`progress/january-decisions.md`,
+   section 2). Nobody can hold a name without buying it.
+2. **Four answers for January** at the top of `progress/january-decisions.md`: the server, the domain, sign-in and two
+   small exceptions. "As recommended" restarts the game lane.
+
+---
+
 ## 2026-12-02 — Render session 121: waiting on owner (none blocks; safe to read after the trip)
 
 1. **The owner's list is done** (the 2026-12-01 order ended with "a final hardening and summary"): the summary of

@@ -8167,3 +8167,27 @@ What didn't work first time:
   never draws (it is 3D): it reads the rule and keeps a still.
 
 Blocked: nothing. Next: item 4, the January decision brief (`progress/january-decisions.md`).
+
+---
+
+## 2026-12-06 — Render session 126: the January decision brief (item 4 of the owner's list before the trip)
+
+Lane: render, by the owner's 2026-11-22 point 7 (every scheduled session is render until the owner says otherwise;
+the last merged PR, #235, was render 125, and main holds it; no open PR). Owner feedback read: the 2026-12-06 entry
+(render 125's eight calls, all kept) needs nothing built.
+
+Wrote `progress/january-decisions.md`, plain language, no code: Season 1's server (the Mac mini opened to the
+internet, a rented VPS, a dedicated machine, a managed platform; recommended a VPS in a Sydney region at about
+US$20-25 a month with the Mac mini as the backup copy), the domain (afterwebtcg.com plus playafterweb.com as a
+redirect, at an at-cost registrar with privacy on; buy before the trip) and sign-in (password only, email resets,
+Google / Apple sign-in, wallet, passkeys; recommended passkeys first with a password fallback, recovery codes and a
+wallet as an added way in), plus the HTTPS certificate and DNS as two small exceptions to name. Each with costs, what
+the owner does and the owner's rules it was held to; a four-row summary at the top.
+
+Checked it: every rule and date it cites against `progress/owner-feedback.md` (one date fixed: the MetaMask entry is
+2026-10-05); Season 0's sign-in settings against `economy/src/config.ts` and the render notes (10 characters, 30-day
+sessions, the lock); the storage numbers against `progress/mac-mini-guide.md` (35 KB a match); prices from public
+pages on 2026-12-06. What didn't work: the domain registry (RDAP) was unreachable from the session, so availability
+is as of 2026-12-03. No code changed; no render check needed re-running.
+
+Blocked: nothing. Next: item 5, the checkpoint before the absence (Parts A and B, small fixes, one summary page).

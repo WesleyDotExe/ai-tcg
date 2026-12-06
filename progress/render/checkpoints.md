@@ -7,6 +7,34 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-06 — Render session 126: the January decision brief — AWAITING FEEDBACK (four answers, all in the brief)
+
+**What it delivered.** Item 4 of the owner's list before the trip: `progress/january-decisions.md`, plain language, no
+code, nothing built or bought. Season 1's server, domain and sign-in, each with the options, rough costs (public price
+pages and reviews, 2026-12-06), what the owner does, and a recommendation, held to the owner's rules (no outside
+services while the game runs except payments; self-hosted storage; backups somewhere the owner owns; nothing personal
+in the repo). It opens with a four-row table so "as recommended" is a one-line answer.
+
+**The four answers it asks for (recommended in brackets):**
+1. **Server** (a rented VPS we run ourselves in a Sydney region, about US$20-25 a month, the Mac mini as the backup
+   copy). Includes a reading of the rule for the owner to confirm: a rented machine running our own code is hosting,
+   not an outside service.
+2. **Domain** (buy afterwebtcg.com and playafterweb.com before the trip, at an at-cost registrar, privacy and
+   auto-renew on; about US$21-24 a year for both).
+3. **Sign-in** (passkeys first, a password fallback, recovery codes for everyone, a wallet as an added way in; the
+   owner's wallet lean is written up as the alternative, with what it would need).
+4. **Two small exceptions to name** (the HTTPS certificate and DNS; allow both).
+
+**Where it's thin.** The prices are a guide from secondary sources (one host changed its prices twice in 2026); domain
+availability was not re-checked (the registry was unreachable from the session; both names looked free on
+2026-12-03); the storage estimate (about 10 GB a month at 1,000 owners) is Season 0's per-match size times an assumed
+play rate, not a load test; no lawyer has looked at any of it.
+
+**Next:** item 5, the checkpoint before the absence (Parts A and B over the whole Season 1 prototype, the small fixes,
+one summary page).
+
+---
+
 ## 2026-12-05 — Render session 125: the card back, the emblems and the two rank emblem fixes — AWAITING FEEDBACK (eight small calls)
 
 **What it delivered.** Item 3 of the owner's list before the trip, in one session, inside `render/season1/` only:
