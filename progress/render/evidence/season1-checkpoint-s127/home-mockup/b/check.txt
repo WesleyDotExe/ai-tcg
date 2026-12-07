@@ -1,0 +1,99 @@
+Mockup B (home-mockup-b.html)
+
+=== Nova (weeks in) ===
+
+[recommended board, 1440x900] 9 tiles: My agent M 686x215, Watch live M 335x648, Earned today S 335x229, Packs S 335x185, Ladder M 686x370, Card showcase S 335x351, Notifications S 335x207, Store M 686x293, Match history M 686x215
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the rating (1,774) only in Ladder: ladder
+PASS the credits (449) only in Store: not on this board
+PASS the agent's name only in My agent (and Watch live, where it is a player) (and on alerts: two agents): agent
+
+[all at S, 1440x900] 10 tiles: My agent S 335x227, Ladder S 335x272, Watch live S 335x160, Packs S 335x185, Store S 335x133, Card showcase S 335x351, Earned today S 335x229, Match history S 335x172, Notifications S 335x207, Music S 335x133
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the rating (1,774) only in Ladder: ladder
+PASS the credits (449) only in Store: not on this board
+PASS the agent's name only in My agent (and Watch live, where it is a player) (and on alerts: two agents): agent
+
+[all at M, 1440x900] 10 tiles: My agent M 686x215, Ladder M 686x370, Watch live M 335x648, Packs M 686x185, Store M 686x293, Card showcase M 686x304, Earned today M 686x201, Match history M 686x215, Notifications M 686x258, Music M 686x211
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the rating (1,774) only in Ladder: ladder
+PASS the credits (449) only in Store: not on this board
+PASS the agent's name only in My agent (and Watch live, where it is a player) (and on alerts: two agents): agent
+
+[all at L, 1440x900] 10 tiles: My agent L 1388x329, Ladder L 1388x338, Watch live L 686x800, Packs L 1388x185, Store L 1388x395, Card showcase L 1388x433, Earned today L 1388x344, Match history L 1388x253, Notifications L 1388x421, Music L 1388x489
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the rating (1,774) only in Ladder: ladder
+PASS the credits (449) only in Store: not on this board
+PASS the agent's name only in My agent (and Watch live, where it is a player) (and on alerts: two agents): agent
+
+[phone 390x844, recommended] 9 tiles, 2725px tall (3.2 screens); places: Home | My agent | Watch | Cards | Ladder
+PASS phone: no sideways scroll (0px)
+PASS phone: five places, no rail
+PASS phone: no tile overflows
+PASS phone: every tile shows its S face (Watch live its 9:16 M)
+
+=== Wren (just signed up) ===
+
+[recommended board, 1440x900] 9 tiles: My agent M 686x215, Watch live M 335x689, Earned today S 335x229, Packs S 335x185, Ladder M 686x370, Card showcase S 335x351, Notifications S 335x207, Store M 686x293, Match history M 686x205
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the new player sees none of the labels the audit flagged (±n, "0 since a", "No packs opened yet", "credits short")
+
+[all at S, 1440x900] 10 tiles: My agent S 335x227, Ladder S 335x272, Watch live S 335x160, Packs S 335x185, Store S 335x133, Card showcase S 335x351, Earned today S 335x229, Match history S 335x161, Notifications S 335x207, Music S 335x133
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the new player sees none of the labels the audit flagged (±n, "0 since a", "No packs opened yet", "credits short")
+
+[all at M, 1440x900] 10 tiles: My agent M 686x215, Ladder M 686x370, Watch live M 335x689, Packs M 686x185, Store M 686x293, Card showcase M 686x304, Earned today M 686x201, Match history M 686x205, Notifications M 686x213, Music M 686x205
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the new player sees none of the labels the audit flagged (±n, "0 since a", "No packs opened yet", "credits short")
+
+[all at L, 1440x900] 10 tiles: My agent L 1388x329, Ladder L 1388x338, Watch live L 686x823, Packs L 1388x185, Store L 1388x395, Card showcase L 1388x433, Earned today L 1388x268, Match history L 1388x205, Notifications L 1388x460, Music L 1388x489
+PASS every tile shows the spec's facts at its size, its name, its question and one next action
+PASS no tile overflows
+PASS no two tiles overlap (masonry)
+PASS no sideways scroll (0px)
+PASS the new player sees none of the labels the audit flagged (±n, "0 since a", "No packs opened yet", "credits short")
+
+[phone 390x844, recommended] 9 tiles, 2737px tall (3.2 screens); places: Home | My agent | Watch | Cards | Ladder
+PASS phone: no sideways scroll (0px)
+PASS phone: five places, no rail
+PASS phone: no tile overflows
+PASS phone: every tile shows its S face (Watch live its 9:16 M)
+
+=== navigation (Nova, 1440x900) ===
+navigation: Home | My agent | Watch | Cards | Ladder | Settings
+PASS five places, then Settings
+PASS Home has no wallet or bell (the Store and Notifications tiles are their homes)
+tile arrows: agent -> #/agent, ladder -> #/ladder, watch -> #/watch, packs -> #/cards, store -> #/cards, collection -> #/cards, daily -> #/ladder, history -> #/agent, notif -> #/alerts
+PASS every tile arrow opens the page the mockup says (one page per question)
+PASS My agent: the wallet and the bell are there, and the navigation marks it
+PASS Watch: the wallet and the bell are there, and the navigation marks it
+PASS Cards: the wallet and the bell are there, and the navigation marks it
+PASS Ladder: the wallet and the bell are there, and the navigation marks it
+PASS the free pack's alert shows the Daily rewards tile (where it is claimed)
+PASS the "?" shows the tile's question: "How good is my agent, and is it getting better?"
+PASS Edit board: Ladder -> L
+PASS no page errors
+PASS no outside requests
+
+68 PASS, 0 FAIL

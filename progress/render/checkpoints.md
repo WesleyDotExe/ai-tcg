@@ -7,6 +7,80 @@ checkpoint process: this flags and continues, never blocks.
 
 ---
 
+## 2026-12-07 — Render session 127: the checkpoint before the owner's absence — AWAITING FEEDBACK (a summary for your return; no new calls)
+
+Item 5, the last of your 2026-12-03 list. **All five items are done;** the scheduled sessions stop here until you
+restart them in January (a session that finds the list done builds nothing and adds one line to
+`progress/render/notes-for-owner.md`).
+
+### Start here when you're back
+
+**What's waiting on you, in the order it unblocks things:**
+1. **The rest of the January brief** (`progress/january-decisions.md`): the domain (buy afterwebtcg.com, and
+   playafterweb.com as a redirect), sign-in (passkeys first, a password fallback, recovery codes; a wallet added later)
+   and the two small exceptions (the HTTPS certificate and DNS). You answered the server on 2026-12-07 (a rented
+   server is hosting). **These answers restart the game lane** (off since 2026-11-22, point 7).
+2. **The game lane's first jobs in January** (already decided, nothing to answer): Season 1's launch set (about 56 new
+   cards from `LORE.md`, 2026-12-03); the post-launch plan's section 1, starting with measuring the replay recipe on
+   Season 0's real matches (`progress/post-launch-plan.md`, 2026-12-07); the owner API's missing requests the prototype
+   already draws (save the Home's board, the music slots, the showcase's pins, Connect another agent, Season 1's live
+   feed and replays for Watch, each press's failure in plain words, the card viewer's per-card request).
+3. **Season 0's own end:** it ends by itself at 00:00 27 Dec Sydney; you asked for a Season 0 analysis report after it
+   (2026-11-14), which is game-lane work.
+4. **Things only you can do, no rush:** listen to the music listening page (`render/season1/output/music-listen.html`;
+   render 118's 40 sounds are still unheard); pick any cosmetics test art for the prototype (2026-12-04, point 4).
+
+**Every earlier render call is answered** (renders 79-125; render 126 asked only the brief's four).
+
+**Screens to look at first** (open the files in a browser; nothing loads from outside):
+1. `render/season1/output/home.html` — the Home (Nova; `?owner=wren` for a new player; the Theme switch for dark;
+   a phone width too). The menu opens Agent, Results, Cards & Store and Watch on the same page.
+2. `render/season1/output/pack-pick.html?cover=swarm` — the S1-01 opening: pick, hold, drag across the top, turn the
+   cards (`?best=gold` or `?best=zeroDay` for the big pulls).
+3. `render/season1/output/identity.html` — the Horizon back, the four emblems large and small, the ranks.
+4. `render/season1/output/arena-cortex-vs-aegis-sig-seed2.html` — the 3D arena (Watch plays it too).
+5. `render/season1/output/music-listen.html`, then Home's Music button for the LM-01 loop maker.
+
+Stills of all of these, light and dark, desktop and phone, are in
+`progress/render/evidence/season1-checkpoint-s127/` (`partA-home-after/`, `partA-opening/`, `partB-walk/`).
+
+### What was built (Season 1 prototype, `render/season1/`, renders 79-127)
+
+Fenced off from Season 0 (nothing in Season 0 links to it; the Mac mini runs Season 0 unchanged). Every number on it is
+the Season 0 owner API's answer for two owners (Nova, weeks in; Wren, just signed up).
+- **The name and identity** (123, 125): Afterweb's logo on every page; the Horizon card back; the four faction emblems
+  (your art large, a matching vector small); the rank emblems with Mythic's four-colour prism.
+- **The Home** (82-109): your B direction on the uniform grid, light by default, S / M / L tiles you can edit, one
+  filled button that follows the loop; eight tiles, each drawn for every size and state.
+- **The pages behind the menu** (111-115, 121): Agent, Results, Cards & Store (packs, the full Store, the binder, the
+  card viewer with craft and salvage), Watch.
+- **The pack opening** (85, 95-98, 114, 122, 124): S1-01 "Hello, World" in Crest's print on the four full-art covers;
+  the pick row, the grip and the torn-foil tear, the reveal with held builds and the Zero-Day takeover, the summary with
+  its ways on; the odds table; every flash run under the limit.
+- **The 3D arena** (79-80, 103): the round table, both sides, HUDs, the play-by-play panel, Watch as, a phone layout.
+- **Music** (110, 118-120): the spec, the loop player, the listening page, the LM-01 loop maker and the optional tile.
+- **The checks:** 32 browser scripts and 1,495 unit tests; the design review's Part A every hardening pass, Part B at
+  renders 99, 116 and here.
+
+### This session
+
+- **The review** (`progress/render/evidence/season1-checkpoint-s127/review.md`): Part A over every screen (no blocker,
+  no major: one family, two weights, one primary per screen, every text line 4.5:1 or more, every control 3:1 or more;
+  16 px body text on the Home's tiles stays your render 99 call) and Part B as a new player (13 findings: 1 fixed, 3
+  for January, 1 listed).
+- **Fixed:** the music design sheet could no longer be built (a load-order crash; fixed, with a test); the two music
+  pages were rebuilt with the current shared styles; the Agent page told a new player with no deck to "Rebuild now"
+  (now "Its first deck is due" / "Build its deck now"); three checks that had gone stale or blind since render 123.
+- **Every check re-run:** all pass; two music checks failed once each on a timing or random-noise measure and passed
+  on every re-run (named in the debt list).
+
+**Where it's thin:** the prototype still draws no failure, loading or offline state (for the site build); the Home's
+Store and Packs tiles show Season Zero's pack while the opening shows S1-01's, until Season 1's server serves both;
+the phone's Cards & Store page is 12,118 px long with the whole binder in one column; no real device or person has
+used any of it, only headless Chromium.
+
+---
+
 ## 2026-12-06 — Render session 126: the January decision brief — AWAITING FEEDBACK (four answers, all in the brief)
 
 **What it delivered.** Item 4 of the owner's list before the trip: `progress/january-decisions.md`, plain language, no

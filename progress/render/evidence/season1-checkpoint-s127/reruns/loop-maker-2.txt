@@ -1,0 +1,117 @@
+loop maker check (render session 119): 114 PASS, 0 FAIL
+PASS  light: no page errors
+PASS  light: no outside requests
+PASS  light: no AudioContext at load (nothing plays by itself)
+PASS  light: the Music button is ready and says what will play ("Music, ready: Night shift starts on your first click")
+PASS  light: "Plays on the site" is one radio group of 8 (Lobby, Arena theme, Shuffle my loops, 1Night shift*, 2Victory lap, 3Empty(off), 4Rain on glass, 5Empty(off))
+PASS  light: an empty slot can't be picked
+PASS  a source pick keeps the panel open
+PASS  the pick (Arena theme) is kept in the store
+PASS  the arrow keys move the pick (to Shuffle) and keep the focus on it
+PASS  picking a source makes no sound by itself
+PASS  Play makes one AudioContext and plays the source (Night shift, shuffled)
+PASS  the button shows playing and names it
+PASS  Pause stops it and is remembered in the one music setting (ai-tcg.music)
+PASS  paused: the button shows off
+PASS  dark: no page errors
+PASS  dark: no outside requests
+PASS  dark: no AudioContext at load (nothing plays by itself)
+PASS  dark: the Music button is ready and says what will play ("Music, ready: Night shift starts on your first click")
+PASS  dark: "Plays on the site" is one radio group of 8 (Lobby, Arena theme, Shuffle my loops, 1Night shift*, 2Victory lap, 3Empty(off), 4Rain on glass, 5Empty(off))
+PASS  dark: an empty slot can't be picked
+PASS  music that is on starts on the first press anywhere (Night shift)
+PASS  Watch puts the site music aside (the match plays its own)
+PASS  leaving Watch brings it back
+PASS  Open the loop maker: the dialog opens with the focus on Play
+PASS  the panel closes behind it
+PASS  the maker's Play pauses the site music and plays the loop
+PASS  the maker's Pause brings the site music back
+PASS  closing while it plays stops the loop and the site music comes back
+PASS  focus returns to the Music button
+PASS  1440: no page errors
+PASS  1440: nothing scrolls sideways (the instrument 1240 px wide)
+PASS  1440: 96 keys showing (the whole bar)
+PASS  1440: keys 31.1 x 31.1 px (24 px or more)
+PASS  1440: keys 38.1 px apart in a row, 38.0 px between rows (24 px or more, WCAG 2.5.8)
+PASS  1440: every control is a 24 px target or more
+PASS  1440: no label under 11 px (smallest 11 px, SPAN)
+PASS  1280: no page errors
+PASS  1280: nothing scrolls sideways (the instrument 1232 px wide)
+PASS  1280: 96 keys showing (the whole bar)
+PASS  1280: keys 30.6 x 30.6 px (24 px or more)
+PASS  1280: keys 37.6 px apart in a row, 37.0 px between rows (24 px or more, WCAG 2.5.8)
+PASS  1280: every control is a 24 px target or more
+PASS  1280: no label under 11 px (smallest 11 px, SPAN)
+PASS  1024: no page errors
+PASS  1024: nothing scrolls sideways (the instrument 976 px wide)
+PASS  1024: 96 keys showing (the whole bar)
+PASS  1024: keys 43.1 x 43.1 px (24 px or more)
+PASS  1024: keys 50.1 px apart in a row, 50.0 px between rows (24 px or more, WCAG 2.5.8)
+PASS  1024: every control is a 24 px target or more
+PASS  1024: no label under 11 px (smallest 11 px, SPAN)
+PASS  phone: no page errors
+PASS  phone: nothing scrolls sideways (the instrument 374 px wide)
+PASS  phone: 48 keys showing (half a bar)
+PASS  phone: keys 35.0 x 35.0 px (34 px or more)
+PASS  phone: keys 38.0 px apart in a row, 42.0 px between rows (24 px or more, WCAG 2.5.8)
+PASS  phone: every control is a 24 px target or more
+PASS  phone: no label under 11 px (smallest 11 px, SPAN)
+PASS  phone: "Steps 9–16" shows the second half
+PASS  phone: a tap on the Tempo knob opens a plain slider, focused
+PASS  phone: the plain slider sets the tempo (120)
+PASS  the keys are one tab stop
+PASS  a click turns "Snare, step 5" on
+PASS  the screen says the loop is edited
+PASS  the arrow keys move between keys (to "Clap, step 6")
+PASS  Space turns it on
+PASS  End goes to the row's last step
+PASS  Tempo: the up arrow steps 4 (112 -> 116); its value is spoken and on the screen
+PASS  Page Down jumps 12
+PASS  End / Home: 132 / 84
+PASS  a drag up and right raises the tempo (84 -> 124)
+PASS  Groove: Home is Straight, on the screen
+PASS  the Pad switch flips the pad
+PASS  Bass: Pulse
+PASS  Voice: the right arrow moves the pick (Null -> Neutral)
+PASS  Chords: Uplink on the screen (F G Am Am)
+PASS  the screen's layers line follows
+PASS  before Play: no playhead
+PASS  Play: the playhead steps (2 -> 6), one column outlined on the keys, lit on the screen
+PASS  the screen's position bar lights the same step
+PASS  Play becomes Pause
+PASS  editing while it plays keeps it playing
+PASS  Pause stops it; the playhead is gone
+PASS  Shift+Tab from the first control stays in the dialog
+PASS  Save here asks a name, the field focused
+PASS  a free name is suggested ("My night shift")
+PASS  an empty name is refused in plain words, the field marked invalid and described
+PASS  Enter saves it to slot 3, now the open slot
+PASS  the screen says so
+PASS  Save over a full slot asks once ("Replace Late shift?"), Replace focused
+PASS  Replace saves it
+PASS  a reload keeps it (the store seam: this browser until Season 1's server)
+PASS  ⋯ opens the slot's menu, focused
+PASS  Rename refuses a name over 24 characters, in plain words
+PASS  and renames with a good one
+PASS  Play on the site: slot 2 plays on the site
+PASS  Clear empties it at once, with Undo
+PASS  the panel can still be drawn
+PASS  Undo brings it back
+PASS  Presets opens its menu, focused
+PASS  Escape closes the menu first, not the dialog
+PASS  a preset loads as a new loop ("New loop · from Arena, peak")
+PASS  Undo brings back the edited loop
+PASS  a stored slot that fails checkLoop is dropped; its source falls back to Lobby
+PASS  the maker says why, in plain words
+PASS  a new owner sees how to make a loop
+PASS  a new owner starts from Lobby; "Play this loop on the site" waits for a saved slot
+PASS  light: the dark ink on the orange Play 4.94:1 (4.5:1 or more)
+PASS  light: an on key against an off key 3.52:1 (3:1 or more, WCAG 1.4.11; the on key also carries a dark bar)
+PASS  light: an off key's outline against the case 4.10:1 (3:1 or more)
+PASS  light: the screen's text 6.98:1 on the screen (4.5:1 or more)
+      light: on 217,96,10, off 247,248,252, off beat 254,254,255, play 217,96,10, screen 228,236,216
+PASS  dark: the dark ink on the orange Play 7.84:1 (4.5:1 or more)
+PASS  dark: an on key against an off key 4.74:1 (3:1 or more, WCAG 1.4.11; the on key also carries a dark bar)
+PASS  dark: an off key's outline against the case 7.11:1 (3:1 or more)
+PASS  dark: the screen's text 6.61:1 on the screen (4.5:1 or more)
+      dark: on 255,138,42, off 33,36,71, off beat 54,57,88, play 255,138,42, screen 40,54,33

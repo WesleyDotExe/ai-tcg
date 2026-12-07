@@ -293,7 +293,10 @@ for (const w of [1440, 1280]) {
     const lines = Math.round(a.getBoundingClientRect().height / parseFloat(getComputedStyle(a).lineHeight || '20'));
     return { text: a.innerText.replace(/\s+/g, ' '), shown: getComputedStyle(pp).display !== 'none', oneLine: a.scrollHeight <= a.clientHeight + 1 && a.getBoundingClientRect().height < 56, navOver: nav.scrollWidth > nav.clientWidth + 1, h: Math.round(a.getBoundingClientRect().height), label: a.getAttribute('aria-label') };
   });
-  ok(t.shown && /pack points \(for crafting\)/.test(t.text) && t.oneLine && !t.navOver, `${w} px: the top bar reads "${t.text}" on one line (${t.h} px tall), nothing past the bar`);
+  // Render 123 (owner-approved) hides the pack points at 1300 px and less so the Afterweb logo fits; the wallet's name
+  // still carries them. This line expected them at 1280 until render 127 brought it up to date.
+  const ppOk = w === 1440 ? t.shown && /pack points \(for crafting\)/.test(t.text) : !t.shown && /pack points/.test(t.label);
+  ok(ppOk && t.oneLine && !t.navOver, `${w} px: the top bar reads "${t.text}" on one line (${t.h} px tall), nothing past the bar${w === 1440 ? '' : '; the pack points in its name only'}`);
   if (w === 1440) ok(/pack points \(for crafting\): open Cards & Store/.test(t.label), `its name says it too ("${t.label}")`);
   if (w === 1280) await stills(page, 'topbar-1280', { x: 0, y: 0, width: 1280, height: 90 });
   await ctx.close();

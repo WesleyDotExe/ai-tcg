@@ -1,0 +1,43 @@
+Every sound on the listening page, rendered offline (44.1 kHz) through the page's own loop player, graph and limiter
+(render session 118). Peak and RMS in dBFS; "sounding rms" is over the samples above -60 dBFS only.
+
+drum-kick              Kick                     3.11 s  peak  -11.5 dBFS  rms  -30.9  sounding rms  -24.8
+drum-snare             Snare                    3.11 s  peak  -22.9 dBFS  rms  -50.0  sounding rms  -38.7
+drum-clap              Clap                     3.11 s  peak  -25.5 dBFS  rms  -52.5  sounding rms  -40.9
+drum-hat               Hat                      3.11 s  peak  -32.4 dBFS  rms  -64.9  sounding rms  -47.0
+drum-shaker            Shaker                   3.11 s  peak  -40.6 dBFS  rms  -73.6  sounding rms  -51.8
+drum-perc              Perc                     3.11 s  peak  -25.8 dBFS  rms  -52.4  sounding rms  -38.1
+perc-cortex            Perc · Cortex            5.42 s  peak  -31.5 dBFS  rms  -54.4  sounding rms  -41.9
+perc-aegis             Perc · Aegis             5.42 s  peak  -29.2 dBFS  rms  -54.9  sounding rms  -41.3
+perc-swarm             Perc · Swarm             5.42 s  peak  -26.0 dBFS  rms  -51.2  sounding rms  -38.2
+perc-null              Perc · Null              5.42 s  peak  -32.3 dBFS  rms  -55.1  sounding rms  -42.5
+perc-neutral           Perc · Neutral           5.42 s  peak  -25.8 dBFS  rms  -50.4  sounding rms  -37.7
+chords-arena           Arena                   10.23 s  peak  -18.5 dBFS  rms  -34.1  sounding rms  -33.6
+chords-orbit           Low orbit               10.23 s  peak  -18.3 dBFS  rms  -34.0  sounding rms  -33.5
+chords-uplink          Uplink                  10.23 s  peak  -17.1 dBFS  rms  -33.9  sounding rms  -33.4
+chords-static          Static                  10.23 s  peak  -17.5 dBFS  rms  -33.9  sounding rms  -33.4
+layer-pad              Pad                      5.62 s  peak  -22.6 dBFS  rms  -36.1  sounding rms  -35.2
+layer-pulse            Bass · pulse             5.42 s  peak  -20.0 dBFS  rms  -39.1  sounding rms  -34.8
+layer-drive            Bass · drive             5.42 s  peak  -20.7 dBFS  rms  -40.1  sounding rms  -35.6
+layer-bells            Bells                    7.52 s  peak  -34.5 dBFS  rms  -52.5  sounding rms  -45.2
+arp8-cortex            Cortex · 8ths            5.42 s  peak  -35.5 dBFS  rms  -53.8  sounding rms  -47.3
+arp8-aegis             Aegis · 8ths             5.42 s  peak  -32.8 dBFS  rms  -53.9  sounding rms  -47.0
+arp8-swarm             Swarm · 8ths             5.42 s  peak  -29.8 dBFS  rms  -51.4  sounding rms  -44.4
+arp8-null              Null · 8ths              5.42 s  peak  -36.2 dBFS  rms  -55.9  sounding rms  -47.8
+arp8-neutral           Neutral · 8ths           5.42 s  peak  -30.6 dBFS  rms  -45.8  sounding rms  -44.3
+arp16-cortex           Cortex · 16ths           5.42 s  peak  -31.6 dBFS  rms  -50.5  sounding rms  -45.5
+arp16-aegis            Aegis · 16ths            5.42 s  peak  -30.1 dBFS  rms  -50.8  sounding rms  -46.0
+arp16-swarm            Swarm · 16ths            5.42 s  peak  -28.1 dBFS  rms  -47.3  sounding rms  -42.5
+arp16-null             Null · 16ths             5.42 s  peak  -32.5 dBFS  rms  -52.7  sounding rms  -46.5
+arp16-neutral          Neutral · 16ths          5.42 s  peak  -28.3 dBFS  rms  -42.6  sounding rms  -41.8
+groove-straight        Straight                 5.42 s  peak  -10.9 dBFS  rms  -30.1  sounding rms  -25.1
+groove-light           Light swing              5.42 s  peak  -11.0 dBFS  rms  -30.1  sounding rms  -25.1
+groove-heavy           Heavy swing              5.42 s  peak  -11.1 dBFS  rms  -30.1  sounding rms  -25.2
+tempo-84               84 BPM                   6.71 s  peak  -10.8 dBFS  rms  -31.5  sounding rms  -30.9
+tempo-132              132 BPM                  4.64 s  peak   -9.4 dBFS  rms  -30.7  sounding rms  -29.8
+preset-lobby           Lobby                   11.00 s  peak  -17.1 dBFS  rms  -33.5  sounding rms  -33.0
+preset-arena-calm      Arena, calm             10.23 s  peak  -10.5 dBFS  rms  -32.0  sounding rms  -31.5
+preset-arena-build     Arena, building         10.23 s  peak  -10.0 dBFS  rms  -30.4  sounding rms  -29.9
+preset-arena-peak      Arena, peak             10.23 s  peak   -9.1 dBFS  rms  -28.1  sounding rms  -27.7
+preset-half-time       Half-time               11.91 s  peak  -10.0 dBFS  rms  -30.6  sounding rms  -30.2
+preset-broken          Broken beat              9.57 s  peak   -8.9 dBFS  rms  -28.2  sounding rms  -27.7

@@ -231,10 +231,12 @@ function deckHtml(v: AgentPageView): string {
     : `<div class="deckcard empty"><p><b>No deck yet.</b> ${v.agent ? "It builds one from the cards you hold." : "Connect an agent first."}</p></div>`;
   const rb = v.rebuild;
   const rebuild = v.choice === "agent"
-    ? `<div class="rebuild${rb.needed ? " due" : ""}" role="group" aria-labelledby="rb-h"><p id="rb-h"><b>${rb.running ? "Building…" : rb.needed ? "A rebuild is due" : "Up to date"}</b></p>` +
+    // An agent with no deck yet is due its first build, not a rebuild (render 127, the checkpoint's walk): the same
+    // request (the API's "Rebuild now"), in the words a new player reads.
+    ? `<div class="rebuild${rb.needed ? " due" : ""}" role="group" aria-labelledby="rb-h"><p id="rb-h"><b>${rb.running ? "Building…" : rb.needed ? (dv ? "A rebuild is due" : "Its first deck is due") : "Up to date"}</b></p>` +
       (rb.needed ? `<ul class="reasons">${rb.reasons.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : rb.why ? `<p class="why">${esc(rb.why)}</p>` : "") +
       (rb.failed ? `<p class="why err">The last build failed: ${esc(rb.failed)}</p>` : "") +
-      (rb.canRun ? `<button type="button" class="btn" id="ap-rebuild" data-api="POST /api/play/rebuild">Rebuild now</button><p class="why" role="status" id="ap-rb-st"></p>` : "") + `</div>`
+      (rb.canRun ? `<button type="button" class="btn" id="ap-rebuild" data-api="POST /api/play/rebuild"${dv ? "" : " data-first"}>${dv ? "Rebuild now" : "Build its deck now"}</button><p class="why" role="status" id="ap-rb-st"></p>` : "") + `</div>`
     : "";
   const picks = v.choice === "forced" || v.saved.length
     ? `<div class="picks"${v.choice === "forced" ? "" : " hidden"} id="ap-picks"><p><b>Your saved decks</b></p><ul class="opts">${v.saved.map((s) => `<li><button type="button" class="opt${s.active ? " now" : ""}" data-ask="${esc(`Play ${s.name}? Your agent plays it as it is from its next match.`)}" data-ok="Play this deck" data-api="PUT /api/play/active-deck {deckId}" aria-pressed="${s.active}"${s.complete ? "" : " disabled"}><b>${esc(s.name)}</b>${s.active ? `<i class="cur"><i class="tick" aria-hidden="true">${TICK}</i>Now</i>` : ""}<span>${facChip(s.faction)} ${s.cards} cards${s.complete ? "" : ": missing cards"}</span></button></li>`).join("")}</ul></div>`
@@ -308,7 +310,7 @@ export const AGENT_PAGE_JS = `(() => {
     const rb = e.target.closest('#ap-rebuild');
     if (rb) {
       rb.disabled = true; rb.textContent = 'Building…';
-      const s = document.getElementById('ap-rb-st'); if (s) s.textContent = 'Building now (prototype: the site sends ' + rb.dataset.api + ' and reads the job until it is done). It takes a few minutes; it keeps playing its current deck meanwhile.';
+      const s = document.getElementById('ap-rb-st'); if (s) s.textContent = 'Building now (prototype: the site sends ' + rb.dataset.api + ' and reads the job until it is done). It takes a few minutes; ' + (rb.hasAttribute('data-first') ? 'it plays once the deck is built.' : 'it keeps playing its current deck meanwhile.');
     }
   });
 })();`;

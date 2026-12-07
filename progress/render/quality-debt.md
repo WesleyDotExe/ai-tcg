@@ -7,6 +7,30 @@ short of DESIGN.md's arena bar and principle 2 (a human must enjoy
 watching) right now. Most important first. Each session updates it; fixed
 items are removed, with the fix in `log.md`.
 
+## The checkpoint before the absence (session 127)
+
+Session 127 ran Parts A and B over the whole Season 1 prototype (`progress/render/evidence/season1-checkpoint-s127/`).
+What still falls short:
+- **No failure, loading or offline state anywhere** (Part B 11, since render 99): each press's 409, a tile that can't
+  load, the season ended. For the site build, but nothing in the prototype shows what they look like.
+- **The Home's Store and Packs tiles draw Season Zero's pack; the opening draws S1-01's** (Part B 4). Right for the
+  data (Season 0's server sells only Season Zero) but a new player sees two different packs a tap apart.
+- **Cards & Store on a phone is 12,118 px tall** (all 202 binder places in one column; Part B 9). The section links and
+  filters help; a collapsed binder or its own view is for the site build (the page is approved as is).
+- **Two music checks are flaky:** `music-listen`'s shaker peaks between -38.1 and -40.6 dBFS run to run against a
+  -40 dBFS floor (random noise, unseeded); `loop-maker`'s position-bar step comparison failed once while playing. Seed
+  the noise in the offline render or give the shaker its own floor; give the step comparison a frame of slack.
+- **Checks are run by hand, one by one;** renders 123-126 didn't re-run the card viewer check and its stale 1280 px
+  line sat failing on main. There is no single runner for all 32 scripts (this session used a scratch script). A
+  `ci/run-all.mjs` that writes one summary would stop the next drift.
+- **Minors (Part A):** the phone's top bar puts "Cards & Store" on two centred lines under its icon; "Card showcase"
+  and "Watch live" wrap to two lines in a one-unit header on a phone (by design since render 109, but it is the only
+  two-line header text on the board); a phone's board leaves one empty unit beside Packs.
+- **Body text under 16 px on the Home's tiles** (77-84% under 14 px) remains the owner's render 99 call; noted so it
+  isn't forgotten when the site's tiles are built.
+- **Headless Chromium only:** no real phone, browser other than Chromium, screen reader or person has used the
+  prototype.
+
 ## The January decision brief (session 126)
 
 Session 126 wrote `progress/january-decisions.md` (no code). What still falls short:

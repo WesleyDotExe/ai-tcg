@@ -49,7 +49,8 @@ const TYPE_JS = () => {
     const text = n.textContent.replace(/\s+/g, ' ').trim();
     if (!text) continue;
     const el = n.parentElement;
-    if (el.closest('.mock, .mockstrip, .q, [hidden], script, style, .arena916, .vh, .brand, .mcard, [aria-hidden="true"]')) continue;
+    if (el.closest('.mock, .mockstrip, .q, [hidden], script, style, .arena916, .vh, .brand, .aw-logo, .mcard, [aria-hidden="true"]')) continue;
+    // .aw-logo: the Afterweb logo at the page foot (render 123) is the brand's own lettering (Audiowide, Space Grotesk 500), exempt like .brand (render 127).
     const s = getComputedStyle(el);
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1 || s.visibility === 'hidden' || s.display === 'none' || Number(s.opacity) === 0) continue;

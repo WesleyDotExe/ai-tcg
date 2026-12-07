@@ -1,0 +1,4 @@
+Ladder levels: the dimmed tiers' outline contrast (render session 109) — 2 PASS, 0 FAIL
+
+PASS light: every dimmed tier's outline is 3:1 or more against the glass, from the pixels (162 outlines; lowest 3.48:1, placing M 231px Platinum)
+PASS dark: every dimmed tier's outline is 3:1 or more against the glass, from the pixels (162 outlines; lowest 8.13:1, new L 191px Bronze)

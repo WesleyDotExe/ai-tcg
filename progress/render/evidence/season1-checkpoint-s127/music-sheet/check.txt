@@ -1,0 +1,67 @@
+music-sheet-check (render session 110): 66 PASS, 0 FAIL
+PASS  light: no page errors
+PASS  light: no outside requests
+PASS  light: no AudioContext made (design only: the sheet makes no sound)
+PASS  light: nova panel content inside its box
+PASS  light: wren panel content inside its box
+PASS  light: nova tile S content inside its box
+PASS  light: nova tile M content inside its box
+PASS  light: nova tile L content inside its box
+PASS  light: wren tile S content inside its box
+PASS  light: wren tile M content inside its box
+PASS  light: wren tile L content inside its box
+PASS  light: nova maker content inside its box
+PASS  light: nova maker content inside its box
+PASS  light: wren maker content inside its box
+PASS  light: nova tile S is 218 x 218 (the grid's 218 x 218)
+PASS  light: nova tile M is 452 x 218 (the grid's 452 x 218)
+PASS  light: nova tile L is 452 x 452 (the grid's 452 x 452)
+PASS  light: wren tile S is 218 x 218 (the grid's 218 x 218)
+PASS  light: wren tile M is 452 x 218 (the grid's 452 x 218)
+PASS  light: wren tile L is 452 x 452 (the grid's 452 x 452)
+PASS  light: grid nova-L steps 20 px, 24 px apart across and 24 down (24 or more, WCAG 2.5.8)
+PASS  light: grid wren-L steps 20 px, 24 px apart across and 24 down (24 or more, WCAG 2.5.8)
+PASS  light: grid nova-maker steps 44 px, 50 px apart across and 50 down (24 or more, WCAG 2.5.8)
+PASS  light: grid nova-ph0 steps 34 px, 39 px apart across and 39 down (24 or more, WCAG 2.5.8)
+PASS  light: grid wren-ph0 steps 34 px, 39 px apart across and 39 down (24 or more, WCAG 2.5.8)
+PASS  light: the phone's steps are 34 px or more (34, 34)
+PASS  light: nova-maker an on step against an off step 3.19:1 (3:1, WCAG 1.4.11)
+PASS  light: nova-maker an off step's edge on its glass 6.71:1 (3:1)
+PASS  light: nova-L an on step against an off step 3.28:1 (3:1, WCAG 1.4.11)
+PASS  light: nova-L an off step's edge on its glass 6.87:1 (3:1)
+PASS  dark: no page errors
+PASS  dark: no outside requests
+PASS  dark: no AudioContext made (design only: the sheet makes no sound)
+PASS  dark: nova panel content inside its box
+PASS  dark: wren panel content inside its box
+PASS  dark: nova tile S content inside its box
+PASS  dark: nova tile M content inside its box
+PASS  dark: nova tile L content inside its box
+PASS  dark: wren tile S content inside its box
+PASS  dark: wren tile M content inside its box
+PASS  dark: wren tile L content inside its box
+PASS  dark: nova maker content inside its box
+PASS  dark: nova maker content inside its box
+PASS  dark: wren maker content inside its box
+PASS  dark: nova tile S is 218 x 218 (the grid's 218 x 218)
+PASS  dark: nova tile M is 452 x 218 (the grid's 452 x 218)
+PASS  dark: nova tile L is 452 x 452 (the grid's 452 x 452)
+PASS  dark: wren tile S is 218 x 218 (the grid's 218 x 218)
+PASS  dark: wren tile M is 452 x 218 (the grid's 452 x 218)
+PASS  dark: wren tile L is 452 x 452 (the grid's 452 x 452)
+PASS  dark: grid nova-L steps 20 px, 24 px apart across and 24 down (24 or more, WCAG 2.5.8)
+PASS  dark: grid wren-L steps 20 px, 24 px apart across and 24 down (24 or more, WCAG 2.5.8)
+PASS  dark: grid nova-maker steps 44 px, 50 px apart across and 50 down (24 or more, WCAG 2.5.8)
+PASS  dark: grid nova-ph0 steps 34 px, 39 px apart across and 39 down (24 or more, WCAG 2.5.8)
+PASS  dark: grid wren-ph0 steps 34 px, 39 px apart across and 39 down (24 or more, WCAG 2.5.8)
+PASS  dark: the phone's steps are 34 px or more (34, 34)
+PASS  dark: nova-maker an on step against an off step 5.98:1 (3:1, WCAG 1.4.11)
+PASS  dark: nova-maker an off step's edge on its glass 8.81:1 (3:1)
+PASS  dark: nova-L an on step against an off step 5.97:1 (3:1, WCAG 1.4.11)
+PASS  dark: nova-L an off step's edge on its glass 8.83:1 (3:1)
+PASS  a click toggles a step (snare, step 3: false -> true)
+PASS  Space toggles it back
+PASS  the arrow keys move along the grid (right then down from snare 3: clap 3)
+PASS  the phone shows steps 1-8 first
+PASS  Steps 9-16 shows the other half
+PASS  phone: no sideways page scroll (390 in 390)

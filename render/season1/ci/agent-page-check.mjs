@@ -180,6 +180,9 @@ for (const owner of ['nova', 'wren']) {
       } else {
         ok(f.deckCards === null && f.rows === 0, `${tag}: no deck yet, drawn as none (no invented list)`);
         ok(await page.$eval('.rebuild', (e) => e.classList.contains('due') && /hasn't built a deck yet/.test(e.textContent)), `${tag}: the rebuild is due, with the store's reason in words`);
+        // render 127: with no deck, it is the first build, in those words (not "Rebuild now").
+        const first = await page.$eval('.rebuild', (e) => ({ h: e.querySelector('#rb-h').textContent, b: e.querySelector('#ap-rebuild')?.textContent ?? '' }));
+        ok(first.h === 'Its first deck is due' && first.b === 'Build its deck now', `${tag}: no deck yet reads as the first build ("${first.h}", "${first.b}")`);
       }
       ok(f.lock.length === 5 && f.lock[0].t === 'Any faction' && f.lock[0].pressed === 'true', `${tag}: Any faction (pressed, the lock is null) and four factions`);
       ok(f.lock.every((l) => l.short === l.mark && l.short === l.word), `${tag}: every short faction says "short" and carries the ! mark (${f.lock.filter((l) => l.short).map((l) => l.t).join(', ')})`);

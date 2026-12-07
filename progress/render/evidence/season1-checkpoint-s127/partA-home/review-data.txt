@@ -1,0 +1,134 @@
+
+=== nova-1440-light ===
+  families: -apple-system 96%, Space Grotesk 3%, Audiowide 1%
+  weights: 400 52%, 700 45%, 500 3% (3 in use)
+  sizes (most text first): 12.5px 23%, 12px 20%, 13px 18%, 11.5px 15%, 14px 9%, 14.5px 7%, 26px 2%, 19px 2%; under 12 px 16%, under 14 px 77%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.51-4.25, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.83 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-phone-light ===
+  families: -apple-system 91%, Space Grotesk 8%, Audiowide 2%
+  weights: 700 73%, 400 19%, 500 8% (3 in use)
+  sizes (most text first): 13px 46%, 12px 18%, 11px 12%, 12.5px 8%, 22px 5%, 14px 4%, 20px 3%, 24px 2%; under 12 px 12%, under 14 px 84%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 3 runs, line height 1.05-1.15, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.30-4.42, median 3.73), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.81 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-1440-dark ===
+  families: -apple-system 96%, Space Grotesk 3%, Audiowide 1%
+  weights: 400 52%, 700 45%, 500 3% (3 in use)
+  sizes (most text first): 12.5px 23%, 12px 20%, 13px 18%, 11.5px 15%, 14px 9%, 14.5px 7%, 26px 2%, 19px 2%; under 12 px 16%, under 14 px 77%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.65-6.88, median 5.30), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 5.17 (personality "Current"); tiles under 4.5:1: none
+
+=== nova-phone-dark ===
+  families: -apple-system 91%, Space Grotesk 8%, Audiowide 2%
+  weights: 700 73%, 400 19%, 500 8% (3 in use)
+  sizes (most text first): 13px 46%, 12px 18%, 11px 12%, 12.5px 8%, 22px 5%, 14px 4%, 20px 3%, 24px 2%; under 12 px 12%, under 14 px 84%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 3 runs, line height 1.05-1.15, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.84-6.90, median 5.28), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 6.32 (lastResult "Won"); tiles under 4.5:1: none
+
+=== wren-1440-light ===
+  families: -apple-system 96%, Space Grotesk 3%, Audiowide 1%
+  weights: 400 55%, 700 42%, 500 3% (3 in use)
+  sizes (most text first): 12.5px 27%, 13px 19%, 12px 18%, 11.5px 14%, 14px 8%, 14.5px 6%, 26px 2%, 19px 1%; under 12 px 15%, under 14 px 79%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 5 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.52-4.25, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 5.20 (buyPacks "100 more credits"); tiles under 4.5:1: none
+
+=== wren-phone-light ===
+  families: -apple-system 91%, Space Grotesk 7%, Audiowide 2%
+  weights: 700 70%, 400 23%, 500 7% (3 in use)
+  sizes (most text first): 13px 38%, 12px 20%, 12.5px 13%, 11px 11%, 22px 6%, 20px 5%, 14px 4%, 24px 2%; under 12 px 11%, under 14 px 83%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 4 runs, line height 1.05-1.45, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.30-4.42, median 3.73), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 5.41 (bestCards "1/20"); tiles under 4.5:1: none
+
+=== wren-1440-dark ===
+  families: -apple-system 96%, Space Grotesk 3%, Audiowide 1%
+  weights: 400 55%, 700 42%, 500 3% (3 in use)
+  sizes (most text first): 12.5px 27%, 13px 19%, 12px 18%, 11.5px 14%, 14px 8%, 14.5px 6%, 26px 2%, 19px 1%; under 12 px 15%, under 14 px 79%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 5 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.66-6.85, median 5.13), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 5.19 (personality "Current"); tiles under 4.5:1: none
+
+=== wren-phone-dark ===
+  families: -apple-system 91%, Space Grotesk 7%, Audiowide 2%
+  weights: 700 70%, 400 23%, 500 7% (3 in use)
+  sizes (most text first): 13px 38%, 12px 20%, 12.5px 13%, 11px 11%, 22px 6%, 20px 5%, 14px 4%, 24px 2%; under 12 px 11%, under 14 px 83%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: "Cards & Store" (topbar)
+  multi-line body text: 4 runs, line height 1.05-1.45, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.84-6.90, median 4.82), 0 under 3:1
+  filled primary buttons on the board: 1 (agent "Start")
+  text contrast (pixels): lowest 7.25 (personality "Play style"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-S ===
+  families: -apple-system 92%, Space Grotesk 7%, Audiowide 2%
+  weights: 700 73%, 400 20%, 500 7% (3 in use)
+  sizes (most text first): 14px 34%, 13px 25%, 12px 16%, 12.5px 11%, 11px 5%, 26px 4%, 20px 3%, 30px 3%; under 12 px 5%, under 14 px 56%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 0 runs, line height n/a
+  controls' edge against the glass: 26 measured (secondary edges 3.51-4.41, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.83 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-M ===
+  families: -apple-system 94%, Space Grotesk 5%, Audiowide 1%
+  weights: 700 61%, 400 34%, 500 5% (3 in use)
+  sizes (most text first): 12px 26%, 13px 19%, 12.5px 15%, 14px 14%, 14.5px 11%, 26px 3%, 11.5px 2%, 19px 2%; under 12 px 4%, under 14 px 64%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 1 runs, line height 1.15-1.15, median 1.15
+  controls' edge against the glass: 26 measured (secondary edges 3.51-4.25, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 4.83 (tier "Platinum"); tiles under 4.5:1: none
+
+=== nova-1440-light-all-L ===
+  families: -apple-system 97%, Space Grotesk 3%, Audiowide 1%
+  weights: 400 50%, 700 48%, 500 3% (3 in use)
+  sizes (most text first): 12.5px 24%, 12px 20%, 13px 18%, 11.5px 18%, 14px 9%, 14.5px 6%, 26px 2%, 19px 1%; under 12 px 19%, under 14 px 81%
+  uppercase runs: 1, longest 8 chars ("AFTERWEB", page)
+  pure black text: 0; centred text over 1 line: none
+  multi-line body text: 4 runs, line height 1.20-1.45, median 1.20
+  controls' edge against the glass: 26 measured (secondary edges 3.51-4.32, median 3.89), 0 under 3:1
+  filled primary buttons on the board: 1 (daily "Claim free pack")
+  text contrast (pixels): lowest 5.23 (buyPacks "Season Zero · 50 cards"); tiles under 4.5:1: none
+
+=== summary ===
+nova-1440-light              weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 16%  <14px 77%  longest caps 8  black 0  controls<3:1 0  text min 4.83  primaries 1
+nova-phone-light             weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 12%  <14px 84%  longest caps 8  black 0  controls<3:1 0  text min 4.81  primaries 1
+nova-1440-dark               weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 16%  <14px 77%  longest caps 8  black 0  controls<3:1 0  text min 5.17  primaries 1
+nova-phone-dark              weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 12%  <14px 84%  longest caps 8  black 0  controls<3:1 0  text min 6.32  primaries 1
+wren-1440-light              weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 15%  <14px 79%  longest caps 8  black 0  controls<3:1 0  text min 5.20  primaries 1
+wren-phone-light             weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 11%  <14px 83%  longest caps 8  black 0  controls<3:1 0  text min 5.41  primaries 1
+wren-1440-dark               weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 15%  <14px 79%  longest caps 8  black 0  controls<3:1 0  text min 5.19  primaries 1
+wren-phone-dark              weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 11%  <14px 83%  longest caps 8  black 0  controls<3:1 0  text min 7.25  primaries 1
+nova-1440-light-all-S        weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 5%  <14px 56%  longest caps 8  black 0  controls<3:1 0  text min 4.83  primaries 1
+nova-1440-light-all-M        weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 4%  <14px 64%  longest caps 8  black 0  controls<3:1 0  text min 4.83  primaries 1
+nova-1440-light-all-L        weights 3  families -apple-system/Space Grotesk/Audiowide  <12px 19%  <14px 81%  longest caps 8  black 0  controls<3:1 0  text min 5.23  primaries 1

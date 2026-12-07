@@ -1,0 +1,37 @@
+The Music tile's fit (render session 120): width, owner, theme, size; the tile's box; how far down its content goes
+1440 nova light S        218x218  content to 203px  
+1440 nova light M        452x218  content to 203px  
+1440 nova light L        452x452  content to 437px  keys 96 20px, 24/24px apart
+1440 nova dark S         218x218  content to 203px  
+1440 nova dark M         452x218  content to 203px  
+1440 nova dark L         452x452  content to 437px  keys 96 20px, 24/24px apart
+1440 wren light S        218x218  content to 203px  
+1440 wren light M        452x218  content to 203px  
+1440 wren light L        452x452  content to 437px  keys 96 20px, 24/24px apart
+1440 wren dark S         218x218  content to 203px  
+1440 wren dark M         452x218  content to 203px  
+1440 wren dark L         452x452  content to 437px  keys 96 20px, 24/24px apart
+1280 nova light S        191x191  content to 176px  
+1280 nova light M        399x191  content to 176px  
+1280 nova light L        399x399  content to 384px  keys 48 (half bar) 20px, 24/24px apart
+1280 nova dark S         191x191  content to 176px  
+1280 nova dark M         399x191  content to 176px  
+1280 nova dark L         399x399  content to 384px  keys 48 (half bar) 20px, 24/24px apart
+1280 wren light S        191x191  content to 176px  
+1280 wren light M        399x191  content to 176px  
+1280 wren light L        399x399  content to 384px  keys 48 (half bar) 20px, 24/24px apart
+1280 wren dark S         191x191  content to 176px  
+1280 wren dark M         399x191  content to 176px  
+1280 wren dark L         399x399  content to 384px  keys 48 (half bar) 20px, 24/24px apart
+1024 nova light S        231x231  content to 216px  
+1024 nova light M        478x231  content to 216px  
+1024 nova light L        478x478  content to 463px  keys 96 20px, 24/24px apart
+1024 nova dark S         231x231  content to 216px  
+1024 nova dark M         478x231  content to 216px  
+1024 nova dark L         478x478  content to 463px  keys 96 20px, 24/24px apart
+1024 wren light S        231x231  content to 216px  
+1024 wren light M        478x231  content to 216px  
+1024 wren light L        478x478  content to 463px  keys 96 20px, 24/24px apart
+1024 wren dark S         231x231  content to 216px  
+1024 wren dark M         478x231  content to 216px  
+1024 wren dark L         478x478  content to 463px  keys 96 20px, 24/24px apart

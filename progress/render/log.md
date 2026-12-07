@@ -8191,3 +8191,41 @@ pages on 2026-12-06. What didn't work: the domain registry (RDAP) was unreachabl
 is as of 2026-12-03. No code changed; no render check needed re-running.
 
 Blocked: nothing. Next: item 5, the checkpoint before the absence (Parts A and B, small fixes, one summary page).
+
+
+## 2026-12-07 — Render session 127: the checkpoint before the owner's absence (item 5 of the owner's list before the trip)
+
+Lane: render, by the owner's 2026-11-22 point 7 (every scheduled session is render until the owner says otherwise; the
+2026-12-07 entry answered only the server, so the game lane stays off). The last merged PR, #236, was render 126, and
+main holds it; no open PR in either lane. owner-feedback.md: the 2026-12-06 entry (render 125's calls, all kept) and
+the 2026-12-07 entry (server, history, post-launch plan; nothing to build now) marked READ.
+
+Ran first, then judged: every Season 1 browser check into `progress/render/evidence/season1-checkpoint-s127/` (Part A's
+`ci/design-review.mjs` and `ci/pack-review.mjs`, Part B's `ci/new-player-walk.mjs`, and all 30 page and tile checks),
+the render unit suite and the typecheck; rebuilt every output from source and diffed it.
+
+Found and fixed:
+- `mockup/buildMusicSheet.ts` crashed on a load-order cycle (`musicSheet.ts` -> `homeMockupB.ts` -> ... ->
+  `loopMaker.ts`, which used `MUSIC_OWNERS` at load): the seed's check moved into `musicSeed()`; new
+  `test/musicSheetBuild.test.ts` (fails to load on the old code, 2 PASS now).
+- `output/music-sheet.html` and `music-listen.html` had been built before render 123 (the shared CSS's old wordmark
+  styles): rebuilt, CSS-only diff.
+- The Agent page told a new player with no deck "A rebuild is due ... Rebuild now" and, pressed, "it keeps playing its
+  current deck": now "Its first deck is due" / "Build its deck now" / "it plays once the deck is built"
+  (`src/agentPage.ts`; `ci/agent-page-check.mjs` 136 PASS with four new lines).
+- Three checks: `card-viewer-check` still expected the pack points in the 1280 px top bar (render 123 hides them at
+  1300 px and less, approved; it had failed on main unnoticed): now 52 PASS; `design-review.mjs` counted the foot
+  logo's lettering as interface type (one family, two weights again); `new-player-walk.mjs` read nothing after the pick
+  (an `aria-live` note, not `role=status`) and only a tile's `.body`: now reads both and checks the step line (31 PASS).
+
+Results: Part A no blocker, no major (16 px body on the tiles stays render 99's call); Part B 13 findings, 1 fixed, 3
+for January (Home's Season Zero pack vs S1-01's opening, the phone binder's 12,118 px, failure states), 1 listed. Every
+check passes; `loop-maker` and `music-listen` each failed once on a timing / random-noise measure and passed on every
+re-run (`reruns/`). Render suite 1,495 of 1,495; typecheck clean. The summary for the owner's return is at the top of
+`progress/render/checkpoints.md`.
+
+What didn't work first time: my first probe script imported `playwright` by name from the scratchpad (not resolvable
+there); the walk's FAIL count in my sweep counted its summary line; I rebuilt `home.html` mid-sweep, so the Agent page
+check was re-run afterwards on the final page.
+
+Blocked: nothing. **The owner's list is done; the next session builds nothing** (owner 2026-12-03).
