@@ -1,0 +1,25 @@
+Edge contrast of the top bar pills and the tiles' secondary buttons, by device scale (the weaker side of each control).
+Pass: 3:1 or more at 2x and at 3x (WCAG 1.4.11; a 1x screen blends a 1.5 px outline with the glass).
+
+screen | control                                                  1x     2x     3x
+PASS light 1440 | top bar "449 credits and 65 pack po"            3.89   4.44   4.44
+PASS light 1440 | top bar "Alerts, 24 new"                        3.89   4.44   4.44
+PASS light 1440 | top bar "Music, ready: Night shift "            3.80   3.83   3.83
+PASS light 1440 | store "See the whole Store"                     4.22   4.21   4.21
+PASS light phone | top bar "449 credits and 65 pack po"           3.97   4.19   4.19
+PASS light phone | top bar "Alerts, 24 new"                       4.25   4.68   4.68
+PASS light phone | top bar "Music, ready: Night shift "           3.57   3.57   3.57
+PASS light phone | store "Buy a pack"                             4.41   4.41   4.41
+PASS dark 1440 | top bar "449 credits and 65 pack po"             5.13   5.69   5.69
+PASS dark 1440 | top bar "Alerts, 24 new"                         5.13   5.69   5.69
+PASS dark 1440 | top bar "Music, ready: Night shift "             4.33   4.32   4.32
+PASS dark 1440 | store "See the whole Store"                      6.64   6.67   6.67
+PASS dark phone | top bar "449 credits and 65 pack po"            4.81   5.29   5.29
+PASS dark phone | top bar "Alerts, 24 new"                        5.01   5.28   5.28
+PASS dark phone | top bar "Music, ready: Night shift "            3.93   3.93   3.93
+PASS dark phone | store "Buy a pack"                              7.19   7.16   7.16
+
+top bar pills: median 1x 4.25, 2x 4.44, 3x 4.44 (12 measured)
+tile buttons: median 1x 6.64, 2x 6.67, 3x 6.67 (4 measured)
+
+all PASS

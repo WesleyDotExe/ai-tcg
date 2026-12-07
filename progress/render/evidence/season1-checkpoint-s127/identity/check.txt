@@ -1,0 +1,20 @@
+identity-check (render session 125): 17 PASS, 0 FAIL
+
+PASS  placement badge, font the page's sans: "3/5 placed" inside the shield and 3+ units clear of its outline in all 10 badges (95, 112, 150, 176 px, light and dark); widest count 34, caption 34.6 units
+PASS  placement badge, font Arial: "3/5 placed" inside the shield and 3+ units clear of its outline in all 10 badges (95, 112, 150, 176 px, light and dark); widest count 28.5, caption 33.5 units
+PASS  placement badge, font Helvetica: "3/5 placed" inside the shield and 3+ units clear of its outline in all 10 badges (95, 112, 150, 176 px, light and dark); widest count 28.5, caption 33.5 units
+PASS  placement badge, font DejaVu Sans: "3/5 placed" inside the shield and 3+ units clear of its outline in all 10 badges (95, 112, 150, 176 px, light and dark); widest count 35.1, caption 39.4 units
+PASS  placement badge, font Liberation Sans: "3/5 placed" inside the shield and 3+ units clear of its outline in all 10 badges (95, 112, 150, 176 px, light and dark); widest count 28.5, caption 33.5 units
+PASS  placement badge, font serif: "3/5 placed" inside the shield and 3+ units clear of its outline in all 10 badges (95, 112, 150, 176 px, light and dark); widest count 35.1, caption 39.1 units
+PASS  Mythic (light): the emblem's colour is the four faction colours, not Null's violet: Cortex 9%, Aegis 29%, Swarm 40%, Null 9% of 9383 coloured pixels
+PASS  Mythic (dark): the emblem's colour is the four faction colours, not Null's violet: Cortex 7%, Aegis 26%, Swarm 40%, Null 7% of 9324 coloured pixels
+PASS  the top rank's badge ring is painted with the prism gradient (8 badges: url("#er31"))
+PASS  the owner's emblem art decodes (128 px copy) and draws at 128, 64, 43, 32 px for each faction, light and dark
+PASS  under 32 px each faction is its vector shape, drawn at 24, 20, 18, 16, 15, 12, 10 px
+PASS  the four vectors are four different shapes, not one shape in four colours (4 distinct)
+PASS  the pack's emblem: the art on the 270 px pack, the vector on the 128, 96, 62 px packs
+PASS  the card back: --cardback is the Horizon's web copy (400 x 585 WebP, decodes), painting all 8 backs on the sheet
+PASS  the opening: the tear's stack of backs and the dealt cards' backs paint with --cardback (the Horizon, 400 px wide, decodes); the mark-over-AFTERWEB stand-in is gone
+PASS  the arena: a hidden hand's card (.hc.back) paints with the page's --cardback, the Horizon
+      arena.png: the 3D piles and the cards face down are a canvas texture drawn from the same art once it decodes (arenaClient.ts drawBack)
+PASS  no page errors

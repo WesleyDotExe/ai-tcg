@@ -414,6 +414,17 @@ call 5, 2026-12-02):**
   tear 75, pick row 70 PASS; render suite 1,478 of 1,478; typecheck clean.
 - **Waiting on the owner:** three small calls at the render checkpoint.
 
+**Render session 127 (the checkpoint before the owner's absence; item 5, the last of the owner's 2026-12-03 list):**
+- **The review:** the design review's Parts A and B over the whole Season 1 prototype, every browser check re-run
+  (`progress/render/evidence/season1-checkpoint-s127/review.md`): no blocker or major; Part B 13 findings, 1 fixed,
+  3 for January (failure states; the Home's Season Zero pack vs the opening's S1-01; the phone binder's length).
+- **Fixed:** `mockup/buildMusicSheet.ts`'s load-order crash (`musicSeed()` checks on the call;
+  `test/musicSheetBuild.test.ts`); the two music pages rebuilt with the current shared CSS; the Agent page's first
+  build for an agent with no deck ("Its first deck is due" / "Build its deck now"); `ci/card-viewer-check.mjs`,
+  `ci/design-review.mjs` and `ci/new-player-walk.mjs` brought up to date (stale since render 123, or blind).
+- **The summary for the owner's return** is at the top of `progress/render/checkpoints.md` ("Start here when you're
+  back"). Render suite 1,495 of 1,495; typecheck clean. **The owner's list is done.**
+
 **Render session 125 (the card back, the emblems and the two rank emblem fixes; item 3 of the owner's 2026-12-03 list):**
 - **The Horizon card back** on every back the prototype draws (the tear's stack, the dealt cards, the arena's 3D
   backs and a hidden hand): a 400 px web copy (`render/season1/assets/card-back/default.webp`), once per page as
@@ -495,23 +506,19 @@ browser checks (no Season 0 page changed). Nothing is blocking.**
 **Lane first (TASKS.md step 0; keep this line whenever you rewrite this file):** if the last merged PR's title starts
 with "Render:", this is a game session; otherwise render. **But the owner's 2026-11-22 entry (point 7) overrides
 the alternation: every scheduled session is a render-lane session until the owner says otherwise** (the game lane
-stays off until the owner decides Season 1's server, domain and sign-in). Step 0's open-PR check still applies: one
+stays off until the owner decides Season 1's server, domain and sign-in; the server was answered 2026-12-07, the
+domain and sign-in were not). Step 0's open-PR check still applies: one
 session at a time.
 
 At the start: check for an open render PR; if one is open, fix it if it has failed checks or conflicts, else wait
-as step 0 says. Read owner-feedback.md (render 123's and 125's calls may be answered, or not until after the trip).
+as step 0 says. Read owner-feedback.md (every render call through 125 is answered; render 126's brief waits for January).
 
-**The owner's 2026-12-03 list before the trip outranks everything below, one item a session, in order** (read
-`ART.md` and `LORE.md` first; only inside `render/season1/`; hardening and polish only; Part A on what it touches;
-evidence in the PR). Item 1 (the name) is done (render 123); item 2 (the S1-01 packs) is done (render 124); item 3
-(the card back, the emblems, the two rank emblem fixes) is done (render 125); item 4 (the January decision brief,
-`progress/january-decisions.md`) is done (render 126).
-**Next: item 5, the checkpoint before the owner's absence:** the design review's Parts A and B
-(`progress/render/design-review.md`) over the whole Season 1 prototype, the small fixes it finds, and one summary page
-for the owner's return (what was built, what is waiting on the owner (including `progress/january-decisions.md`'s four
-answers), the screens to look at first), written into `progress/render/checkpoints.md`. **When all
-five are done, stop:** a session that finds them done builds nothing, opens no PR, and adds one line to
-`progress/render/notes-for-owner.md`.
+**The owner's 2026-12-03 list before the trip is DONE (all five items, renders 123-127).** By that list's own rule:
+**a session that finds all five items done builds nothing, opens no PR, and adds one line to
+`progress/render/notes-for-owner.md` saying so.** The owner pauses the scheduled task until January. When the owner
+restarts it, read owner-feedback.md first: the answers to the rest of `progress/january-decisions.md` (domain,
+sign-in, the two exceptions) are what restart the game lane; the summary of what waits is at the top of
+`progress/render/checkpoints.md`.
 
 Game lane, when it resumes: the owner API has no request to save the Home's board (its tiles, sizes and order, and so
 whether the optional Music tile is on it; render 120), nor the music slots and source (MUSIC.md, "Server"); nor the Card showcase's pins (`collection.pinned`, a

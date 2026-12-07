@@ -1,0 +1,40 @@
+Music listening page check (render session 118): 37 PASS, 1 FAIL
+
+PASS  light: no page errors
+PASS  light: no outside requests
+PASS  light: no AudioContext at load (nothing plays by itself)
+PASS  light: 40 sounds, a Play button each (40)
+PASS  light: every control is a 24 px target or more (0 smaller)
+PASS  light: text contrast 4.5:1 or more (lowest 4.99:1, "The pad and the pulsing ")
+PASS  dark: no page errors
+PASS  dark: no outside requests
+PASS  dark: no AudioContext at load (nothing plays by itself)
+PASS  dark: 40 sounds, a Play button each (40)
+PASS  dark: every control is a 24 px target or more (0 smaller)
+PASS  dark: text contrast 4.5:1 or more (lowest 5.51:1, "The arena’s")
+PASS  rendered all 40 sounds offline (40)
+FAIL  every sound makes sound: peak above -40 dBFS — silent: drum-shaker (quietest drum-shaker -40.6 dBFS)
+PASS  no sound clips: peak at most 0 dBFS (loudest -8.9 dBFS)
+PASS  Clap sits within 6 dB of the arena's Snare (sounding rms -40.9 vs -38.7)
+PASS  Perc's five voices within 6 dB of each other (-42.5 to -37.7)
+PASS  Perc sits with the arena's drums, within 12 dB of the Hat (-37.7 vs -47.0)
+PASS  chord loop orbit within 3 dB of the arena's (-34.0 vs -34.1 rms)
+PASS  chord loop uplink within 3 dB of the arena's (-33.9 vs -34.1 rms)
+PASS  chord loop static within 3 dB of the arena's (-33.9 vs -34.1 rms)
+PASS  both tempo ends make sound
+PASS  a press makes the one AudioContext (1)
+PASS  the press plays that sound (drum-kick)
+PASS  its button turns to Stop ("Stop Kick")
+PASS  the status line names it ("Playing Kick, bar 1 of 1") and Stop is enabled
+PASS  the audio clock runs: 4 more steps queued in 0.5 s
+PASS  a finite sound ends by itself; the button returns to Play ("Nothing playing. Press Play on any sound.")
+PASS  a second press stops it
+PASS  another Play replaces the first: one pressed (1), playing arp16-null
+PASS  Stop stops it
+PASS  Repeat is a switch, on
+PASS  with Repeat on, a one-bar sound is still playing after 3.6 s ("Playing Kick, bar 1 of 1, repeating")
+PASS  Enter on a focused Play button plays it
+PASS  Enter again stops it
+PASS  still one AudioContext after every press (1)
+PASS  no page errors while playing
+PASS  a 390 px phone: no sideways scroll (0 px over)

@@ -1690,3 +1690,8 @@ everywhere (open `render/season1/output/home.html`: the top bar, and the foot fo
 Four small calls at the top of `progress/render/checkpoints.md` (the logo drawn in code so it can be dark ink on the
 light theme; the mark alone on a phone; the full logo at Home's foot; the top bar giving way sooner). None blocks;
 the next session starts item 2, the S1-01 packs.
+
+Render session 127 (2026-12-07): **your list before the trip is done (all five items).** The summary for your return
+is at the top of `progress/render/checkpoints.md` ("Start here when you're back"): what waits on you (the rest of the
+January brief restarts the game lane), the screens to open first, and what was built. No new calls. Any session that
+runs before you restart things in January will find the list done, build nothing and add one line here.

@@ -1,0 +1,102 @@
+Music tile check (render session 120): 97 PASS, 0 FAIL
+PASS  light: Music is not on the default board
+PASS  light: no AudioContext at load (nothing plays by itself)
+PASS  light: Edit board shows "Add a tile" with "+ Music" (["+ Music"])
+PASS  light: Add puts Music on the board at M, focus on its M size button (lane 0)
+PASS  light: the tray then says every tile is on the board
+PASS  light: Music's edit bar has Remove ("Remove Music from Home"); the default tiles have none (1 on the board)
+PASS  light: Edit board resizes it to S
+PASS  light: Edit board resizes it to L
+PASS  light: Edit board resizes it to M
+PASS  light: Remove takes it off Home, focus back on "+ Music"
+PASS  light: Done keeps it on the board and closes the tray
+PASS  light: no page errors
+PASS  light: no outside requests
+PASS  dark: Music is not on the default board
+PASS  dark: no AudioContext at load (nothing plays by itself)
+PASS  dark: Edit board shows "Add a tile" with "+ Music" (["+ Music"])
+PASS  dark: Add puts Music on the board at M, focus on its M size button (lane 0)
+PASS  dark: the tray then says every tile is on the board
+PASS  dark: Music's edit bar has Remove ("Remove Music from Home"); the default tiles have none (1 on the board)
+PASS  dark: Edit board resizes it to S
+PASS  dark: Edit board resizes it to L
+PASS  dark: Edit board resizes it to M
+PASS  dark: Remove takes it off Home, focus back on "+ Music"
+PASS  dark: Done keeps it on the board and closes the tray
+PASS  dark: no page errors
+PASS  dark: no outside requests
+PASS  fit 1440 nova light S: inside its 218x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 nova light M: inside its 452x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 nova light L: inside its 452x452 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  fit 1440 nova dark S: inside its 218x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 nova dark M: inside its 452x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 nova dark L: inside its 452x452 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  fit 1440 wren light S: inside its 218x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 wren light M: inside its 452x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 wren light L: inside its 452x452 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  fit 1440 wren dark S: inside its 218x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 wren dark M: inside its 452x218 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1440 wren dark L: inside its 452x452 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  fit 1280 nova light S: inside its 191x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 nova light M: inside its 399x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 nova light L: inside its 399x399 box, nothing sideways, no text under 11 px, buttons 24 px or more, 48 keys of 20 px 24 px apart
+PASS  fit 1280 nova dark S: inside its 191x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 nova dark M: inside its 399x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 nova dark L: inside its 399x399 box, nothing sideways, no text under 11 px, buttons 24 px or more, 48 keys of 20 px 24 px apart
+PASS  fit 1280 wren light S: inside its 191x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 wren light M: inside its 399x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 wren light L: inside its 399x399 box, nothing sideways, no text under 11 px, buttons 24 px or more, 48 keys of 20 px 24 px apart
+PASS  fit 1280 wren dark S: inside its 191x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 wren dark M: inside its 399x191 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1280 wren dark L: inside its 399x399 box, nothing sideways, no text under 11 px, buttons 24 px or more, 48 keys of 20 px 24 px apart
+PASS  fit 1024 nova light S: inside its 231x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 nova light M: inside its 478x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 nova light L: inside its 478x478 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  fit 1024 nova dark S: inside its 231x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 nova dark M: inside its 478x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 nova dark L: inside its 478x478 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  fit 1024 wren light S: inside its 231x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 wren light M: inside its 478x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 wren light L: inside its 478x478 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  fit 1024 wren dark S: inside its 231x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 wren dark M: inside its 478x231 box, nothing sideways, no text under 11 px, buttons 24 px or more
+PASS  fit 1024 wren dark L: inside its 478x478 box, nothing sideways, no text under 11 px, buttons 24 px or more, 96 keys of 20 px 24 px apart
+PASS  the headline says what plays ("Night shift")
+PASS  the first press (Edit board) started the music that is on; the tile says Pause
+PASS  Pause stops it; the tile says Play and "off"
+PASS  Play plays what the site plays again (one AudioContext in all)
+PASS  a key tapped is tried: Kick step 3 false -> true; the playing loop's kick x..x...x..x..... -> x.xx...x..x.....
+PASS  the change plays at once, without restarting the loop
+PASS  the slot is not saved over (the store's slot 1 unchanged; nothing stored)
+PASS  the headline is marked "tried" and the line says "Tried, not saved."
+PASS  the tempo nudge (+4 to 116) and the groove (Heavy) are tried too
+PASS  Undo tries puts the loop back as it is saved
+PASS  the grid is one tab stop (1)
+PASS  the tab stop stays on the last key used ("Kick, step 3"); the arrow keys move across and down ("Snare, step 4")
+PASS  Space toggles it and focus stays on it (false -> true)
+PASS  M and L's choices: Lobby and the saved slots, empty slots not drawn (Lobby, 1Night shift*, 2Victory lap, 4Rain on glass)
+PASS  an arrow key picks the next choice: Victory lap plays, the tries dropped, focus kept (slot:2)
+PASS  the pick is kept in the store (as the panel's is)
+PASS  with tries, the button reads "Keep it in the loop maker"
+PASS  the loop maker opens on the tries, unsaved, on slot 2 (Slot 2 · Victory lap · edited)
+PASS  Escape closes the loop maker
+PASS  Pause stops it and is remembered as music off
+PASS  no page errors in the run
+PASS  a new owner: Lobby (the site's own music), the one choice, and how to make a loop ("No loops yet: make one in the loop maker.")
+PASS  a phone shows the tile's S face (as every tile; 175 px wide, nothing sideways)
+PASS  light S: every text line 4.5:1 or more on the tile (lowest 6.04:1, nowPlaying "Your loop, slot 1"; 4 lines)
+PASS  light M: every text line 4.5:1 or more on the tile (lowest 6.04:1, nowPlaying "Your loop, slot 1"; 11 lines)
+PASS  light L: every text line 4.5:1 or more on the tile (lowest 6.04:1, nowPlaying "Your loop, slot 1"; 11 lines)
+PASS  light: an on key against an off key 3.40:1 (3:1 or more; the on key also carries a dark bar)
+PASS  light: an off key's outline on the tile's glass 4.36:1 (3:1 or more)
+      light: on 79,107,255, off 221,229,243, the glass beside 234,241,255
+PASS  dark S: every text line 4.5:1 or more on the tile (lowest 7.85:1, nowPlaying "Your loop, slot 1"; 4 lines)
+PASS  dark M: every text line 4.5:1 or more on the tile (lowest 5.41:1, musicSlots "Night shift"; 11 lines)
+PASS  dark L: every text line 4.5:1 or more on the tile (lowest 5.41:1, musicSlots "Night shift"; 11 lines)
+PASS  dark: an on key against an off key 6.29:1 (3:1 or more; the on key also carries a dark bar)
+PASS  dark: an off key's outline on the tile's glass 6.25:1 (3:1 or more)
+      dark: on 143,160,255, off 28,35,68, the glass beside 15,22,57
+PASS  light: the case's glass is 0.82 opaque with a 64 px blur (was about 0.6 and 34 px)
+      light: the bare case band (1070x42 px): luminance spread (sd) 0.0084, 5th-95th 0.781-0.807
+PASS  dark: the case's glass is 0.84 opaque with a 64 px blur (was about 0.6 and 34 px)
+      dark: the bare case band (1070x42 px): luminance spread (sd) 0.0004, 5th-95th 0.008-0.010

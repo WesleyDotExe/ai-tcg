@@ -5945,3 +5945,13 @@ mini as backup; afterwebtcg.com and playafterweb.com bought before the trip; pas
 recovery codes and an optional wallet), plus two small exceptions to name (the HTTPS certificate and DNS). Checked
 every cited rule and number against the owner's entries, the economy config and the Mac mini guide; domain
 availability could not be re-checked (registry unreachable). Season 0 untouched; nothing blocked. Next: item 5.
+
+
+**2026-12-07 — Render session 127 (the checkpoint before the owner's absence; item 5, the last of the owner's list before
+the trip).** Render lane by the owner's 2026-11-22 point 7 (the last merged PR, #236, was render 126; main holds it; no
+open PR). Ran the design review's Parts A and B over the whole Season 1 prototype with every browser check re-run
+(`progress/render/evidence/season1-checkpoint-s127/review.md`): no blocker or major; fixed the music design sheet's
+build crash (a load-order cycle; with a test), two stale music pages, the Agent page's "Rebuild now" for an agent with
+no deck, and three stale or blind checks. Every check passes (two music measures flaky once, passing on re-runs); render
+suite 1,495 of 1,495. The summary for the owner's return is at the top of `progress/render/checkpoints.md`. Season 0
+untouched; nothing blocked. **All five items are done; sessions build nothing until the owner restarts them.**

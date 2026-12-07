@@ -175,13 +175,16 @@ const ms = new Function(
 export const { msParse, msSerialize, msPlayable, msSourceName, msSiteLoop, msShuffleNext, msSave, msRename, msClear, msLayersLine, msToggle, msTempo, msSuggest } = ms;
 
 /** Each prototype owner's start (MUSIC_OWNERS, the design sheet's): what the store holds before anything is saved. */
+// The seed's own check runs on the call, not at load: musicSheet.ts (which holds MUSIC_OWNERS) reaches this module
+// through homeMockupB.ts, so a load-time call ran before MUSIC_OWNERS existed and `buildMusicSheet.ts` crashed (render 127).
 export function musicSeed(): Record<string, { source: string; slots: (Slot | null)[] }> {
-  return Object.fromEntries(MUSIC_OWNERS.map((o) => [o.id, {
+  const seed = Object.fromEntries(MUSIC_OWNERS.map((o) => [o.id, {
     source: o.source.kind === "slot" ? `slot:${o.source.n}` : o.source.kind,
     slots: o.slots.map((s) => (s ? { ...s, loop: JSON.parse(encodeLoop(s.loop)) as Loop } : null)),
   }]));
+  for (const [id, s] of Object.entries(seed)) for (const x of s.slots) if (x && !checkLoop(x.loop).ok) throw new Error(`seed ${id}: slot ${x.n} is not a loop`);
+  return seed;
 }
-for (const [id, s] of Object.entries(musicSeed())) for (const x of s.slots) if (x && !checkLoop(x.loop).ok) throw new Error(`seed ${id}: slot ${x.n} is not a loop`);
 
 /* ------------------------------------------------------------ the instrument (fixed parts) */
 

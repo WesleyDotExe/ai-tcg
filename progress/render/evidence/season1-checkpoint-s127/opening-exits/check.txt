@@ -1,0 +1,24 @@
+PASS Nova has 11 packs waiting (the fixture's wallet), so the walk has a next pack
+PASS Home's "Open a pack" carries the owner, theme and count to the pick row (pack-pick.html?owner=nova&theme=dark&waiting=11)
+PASS the back link "← Cards & Store" is the page's first thing, top left (36, 28), 44 px tall, to home.html?owner=nova&theme=dark#/cards
+PASS the back link's text on its fill 14.80:1 (4.5:1 or more, from the pixels)
+PASS the summary says "10 more packs waiting" and offers "Open another" (primary) and "Done"
+PASS Open another goes to the next pack's row (pack-pick.html?owner=nova&theme=dark&cover=cortex&waiting=10); Done to Cards & Store (home.html?owner=nova&theme=dark#/cards)
+PASS focus lands on Open another; the status line says the count too ("5 cards, 4 new. Pack points: +5. 10 more packs waiting.")
+PASS both links 44 px tall or more (44, 44) and on screen
+PASS the links' text on their fills: Open another 12.55:1, Done 13.99:1 (4.5:1 or more, from the pixels)
+PASS Open another opened a fresh row of seven packs, nothing picked (waiting 10)
+PASS the last pack's summary says "No more packs waiting" and offers "Get packs" (primary, focused) and "Done"
+PASS Get packs goes to the Store (home.html?owner=nova&theme=dark&at=store#/cards)
+PASS Get packs lands on Cards & Store's Store section, its heading at the top (0 px) and focused (store), still Nova in dark
+PASS no page errors on the walk
+PASS Done lands on Cards & Store at its top (Packs first), Nova's
+PASS the back link leaves before a pick, to Cards & Store (wren's)
+PASS a direct visit: "2 more packs waiting", pack-pick.html?cover=cortex&waiting=2 / home.html#/cards
+PASS no page errors
+PASS phone: the back link top left (16, 8), 44 px tall
+PASS phone: one pack waiting, its summary offers "Get packs" (44 px, on screen) and "Done" (44 px, on screen)
+PASS phone: no sideways scroll at the summary
+PASS phone: no page errors
+
+22 PASS, 0 FAIL

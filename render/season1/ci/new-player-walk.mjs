@@ -51,7 +51,9 @@ for (const [label, phone, theme] of [['1440 px, light', false, 'light'], ['phone
   say(`== 1. Home, first visit (${label})`);
   say(`top bar: ${flat(await page.innerText('header'))}`);
   for (const t of await page.$$eval('main [data-tile]', (es) => es.map((e) => e.dataset.tile))) {
-    const head = flat(await page.$eval(`main [data-tile="${t}"] .body`, (e) => e.innerText).catch(() => '')).slice(0, 160);
+    // Everything the tile shows but its header and its "?" panel (render 127: `.body` alone missed lines a tile keeps in
+    // its foot or headline, e.g. the phone's Store S read empty).
+    const head = flat(await page.$eval(`main [data-tile="${t}"]`, (e) => [...e.children].filter((c) => c.tagName !== 'HEADER' && !c.matches('.q')).map((c) => c.innerText).join(' ')).catch(() => '')).slice(0, 160);
     const q = flat(await page.$eval(`main [data-tile="${t}"] .q`, (e) => e.textContent).catch(() => '-'));
     say(`  ${t}: "?" = ${q} | reads: ${head}`);
   }
@@ -110,7 +112,10 @@ for (const phone of [false, true]) {
   say(`links out of the page other than the prototype's design switches: ${exits.join(', ') || 'none'}`);
   await shot(page, `open-1-row-${phone ? 'phone' : '1440'}.jpg`);
   await page.focus('#pick'); await page.keyboard.press('Enter'); await page.waitForTimeout(650);
-  say(`after the pick: ${flat(await page.evaluate(() => [...document.querySelectorAll('[role=status]')].map((e) => e.textContent).join(' | ')))}`);
+  // The pick page's step line is an aria-live note (#note), not role=status: read both (render 127; the walk read nothing here before).
+  const afterPick = flat(await page.evaluate(() => [...document.querySelectorAll('[role=status], [aria-live]')].map((e) => e.textContent).filter((x) => x.trim()).join(' | ')));
+  say(`after the pick: ${afterPick}`);
+  ok(/tear/i.test(afterPick), `after the pick, the step line says what to do next (${afterPick || 'nothing'})`);
   await shot(page, `open-2-picked-${phone ? 'phone' : '1440'}.jpg`);
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.__reveal.phase === 'cards', null, { timeout: 8000 });
