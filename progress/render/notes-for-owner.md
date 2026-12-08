@@ -1695,3 +1695,5 @@ Render session 127 (2026-12-07): **your list before the trip is done (all five i
 is at the top of `progress/render/checkpoints.md` ("Start here when you're back"): what waits on you (the rest of the
 January brief restarts the game lane), the screens to open first, and what was built. No new calls. Any session that
 runs before you restart things in January will find the list done, build nothing and add one line here.
+
+Scheduled run (2026-12-08): the list before the trip is still done and nothing new is in owner-feedback.md, so this run built nothing and opened no PR (owner rule, 2026-12-03).
